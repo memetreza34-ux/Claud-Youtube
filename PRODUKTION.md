@@ -17,7 +17,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
 - Notizen und Quellen: `skripte/<video>.md`.
 
 ### 2. Skript & Szenen-Regieplan
-- **Hook unter 7 Sekunden** (Neuigkeit + Grund + Frage), **danach** „Willkommen beim Strichermittler.“, dann logische Beweisführung, Fallbeispiele und Pointierung (Details: `planung/reel-regeln.md`).
+- **Hook unter 7 Sekunden** (Neuigkeit + Grund + Frage), **danach** „Willkommen beim Strichermittler.“, dann logische Beweisführung, Fallbeispiele und Pointierung (Details: `planung/reel-regeln.md`). Prüfen mit `python3 tools/hook.py <sprechtext> [--untertitel <json>] [--video <mp4>]` – im Skript, nach der Vertonung und am fertigen Video.
 - Szenen-Einteilung:
   - **Reels (9:16):** Ø 4–6 Sekunden pro Bild (~12–18 Szenen). Erklär-Animationen dürfen 10–25 s laufen und sich aufbauen.
   - **Longform (16:9):** Ø 4–8 Sekunden pro Bild.
