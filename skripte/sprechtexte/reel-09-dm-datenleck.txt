@@ -1,0 +1,11 @@
+Hacker greifen auf Daten von De-Em-Kunden zu, ohne De-Em selbst anzugreifen. Wie geht das?
+---
+Willkommen beim Strichermittler.
+---
+Am neunundzwanzigsten November macht De-Em den Vorfall öffentlich. Vom fünfzehnten bis zum zweiundzwanzigsten Oktober hatten Unbefugte Zugriff auf Vornamen, E-Mail-Adressen, Bestellnummern und Bestellwerte von Kunden, die bei De-Em online bestellt haben. Passwörter und Zahlungsdaten sind laut De-Em nicht darunter.
+---
+Interessant ist, wo die Daten lagen. Nach einer Bestellung kannst du bei De-Em Produkte bewerten. Diese Bewertungen verwaltet ein amerikanischer Dienstleister namens Basaarwois. Laut WinFuture bekommt er dafür Bestelldaten, und genau dort brachen die Angreifer ein. Fachleute nennen das einen Lieferketten-Angriff: Man knackt nicht den großen Laden, sondern einen seiner Dienstleister.
+---
+Und dieser Dienstleister arbeitet nach eigenen Angaben für Tausende Händler und Marken. Laut De-Em trifft der Angriff zahlreiche davon weltweit. Wie viele Kunden betroffen sind und wer dahintersteckt, ist offen. Basaarwois hat den Zugang der Angreifer gesperrt, Betroffene bekommen eine Mail. Hinweise auf Missbrauch gibt es laut De-Em bisher nicht.
+---
+Mit echter Bestellnummer und echtem Betrag wirkt eine gefälschte Mail aber sehr glaubwürdig. De-Em fragt niemals per Mail nach Passwörtern oder Zahlungsdaten. Öffne dein Konto nur selbst über die App oder die Webseite. Ich bleibe dran.

@@ -220,8 +220,8 @@ const HookReaktion: React.FC<{ s: number }> = ({ s }) => {
 
 /* ───────────────────────── 2. BELEGE: groß, Kamera fährt zur Stelle ───────────────────────── */
 
-type Kamera = [t: number, x: number, y: number, zoom: number];
-type Markierung = { ab: number; box: [number, number, number, number]; farbe?: string };
+export type Kamera = [t: number, x: number, y: number, zoom: number];
+export type Markierung = { ab: number; box: [number, number, number, number]; farbe?: string };
 
 const kameraBei = (s: number, k: Kamera[]) => {
   const ts = k.map((p) => p[0]);
@@ -233,7 +233,7 @@ const kameraBei = (s: number, k: Kamera[]) => {
   };
 };
 
-const BelegFahrt: React.FC<{ s: number; start: number; bild: string; kamera: Kamera[]; marken: Markierung[]; dimmenAb?: number }> = ({ s, start, bild, kamera, marken, dimmenAb }) => {
+export const BelegFahrt: React.FC<{ s: number; start: number; bild: string; kamera: Kamera[]; marken: Markierung[]; dimmenAb?: number; quelle?: string }> = ({ s, start, bild, kamera, marken, dimmenAb, quelle }) => {
   const { x, y, zoom } = kameraBei(s, kamera);
   const auftritt = rein(s, start, 0.5);
   const kipp = (1 - auftritt) * 10;
@@ -273,7 +273,7 @@ const BelegFahrt: React.FC<{ s: number; start: number; bild: string; kamera: Kam
       {/* weicher Abschluss über den Untertiteln */}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,5,6,0.0) 62%, rgba(5,5,6,0.96) 74%, #050506 100%)" }} />
       <div style={{ position: "absolute", left: 28, bottom: 40, fontFamily: TEXT_SCHRIFT, fontSize: 22, color: "rgba(255,255,255,0.45)" }}>
-        {bild.includes("gbhackers") ? "Quelle: GBHackers, 26.11.2026" : "Quelle: Todoist Security Advisory, Nov. 2026"}
+        {quelle ?? (bild.includes("gbhackers") ? "Quelle: GBHackers, 26.11.2026" : "Quelle: Todoist Security Advisory, Nov. 2026")}
       </div>
     </AbsoluteFill>
   );
