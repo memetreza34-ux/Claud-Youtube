@@ -112,11 +112,13 @@ export const Regie: React.FC<{
   musik?: string; // fertige Musik aus tools/musik.py (duckt schon unter der Stimme)
   untertitel?: { datei: string; ohne?: [number, number][] };
   eigeneSzenen?: Record<string, (s: number, sz: Szene) => React.ReactNode>;
-}> = ({ plan, audio, musik, untertitel, eigeneSzenen = {} }) => {
+  zeit?: number; // fremde Zeit in Sekunden (Short aus langem Video): nur Bild, Ton kommt von außen
+}> = ({ plan, audio, musik, untertitel, eigeneSzenen = {}, zeit }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { H, hoch } = useFlaeche();
-  const s = frame / fps;
+  const s = zeit ?? frame / fps;
+  const nurBild = zeit !== undefined;
   const [land, setLand] = React.useState<[number, number][][] | null>(null);
   const brauchtKarte = plan.some((p) => p.typ === "karte");
   React.useEffect(() => {
@@ -174,24 +176,24 @@ export const Regie: React.FC<{
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#050506" }}>
-      {audio ? <Audio src={staticFile(audio)} /> : null}
-      {musik ? <Audio src={staticFile(musik)} /> : null}
+      {audio && !nurBild ? <Audio src={staticFile(audio)} /> : null}
+      {musik && !nurBild ? <Audio src={staticFile(musik)} /> : null}
       {plan.map((p, i) =>
-        KLANG[p.typ] && !p.stumm ? (
+        KLANG[p.typ] && !p.stumm && !nurBild ? (
           <Sequence key={`k${i}`} from={Math.round(p.ab * fps)} durationInFrames={30}>
             <Audio src={sfx(KLANG[p.typ]!)} volume={0.28} />
           </Sequence>
         ) : null,
       )}
       {plan.flatMap((p, i) =>
-        (p.klaenge ?? []).map((k, j) => (
+        (nurBild ? [] : p.klaenge ?? []).map((k, j) => (
           <Sequence key={`e${i}-${j}`} from={Math.round(k.ab * fps)}>
             <Audio src={klang(k.name)} volume={k.laut ?? 0.4} />
           </Sequence>
         )),
       )}
       {plan.map((p, i) =>
-        p.atmo ? (
+        p.atmo && !nurBild ? (
           <Sequence key={`a${i}`} from={Math.round(p.ab * fps)} durationInFrames={Math.max(1, Math.round((p.bis - p.ab) * fps))}>
             <AtmoKlang name={p.atmo.name} laut={p.atmo.laut ?? 0.12} dauer={p.bis - p.ab} />
           </Sequence>

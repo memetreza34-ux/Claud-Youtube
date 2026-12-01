@@ -12,7 +12,16 @@ mkdir -p "$OUT"
 NAME="$K-$VON-$BIS"
 F1=$(python3 -c "print(round($VON*30))"); F2=$(python3 -c "print(round($BIS*30)-1)")
 cd "$REPO/animationen"
-npx remotion render "$K" "$OUT/$NAME.mp4" --frames="$F1-$F2" --scale="$SCALE" --concurrency=3 --timeout=300000 --log=error
+# Liegt das Ende hinter dem Video, auf das letzte Bild kürzen statt abzubrechen
+if ! FEHLER=$(npx remotion render "$K" "$OUT/$NAME.mp4" --frames="$F1-$F2" --scale="$SCALE" --concurrency=3 --timeout=300000 --log=error 2>&1); then
+  N=$(printf '%s' "$FEHLER" | sed -n 's/.*evaluated to be \([0-9]*\).*/\1/p' | head -1)
+  if [ -n "$N" ]; then
+    F2=$((N - 1)); echo "Ende auf Bild $F2 gekürzt (Video hat $N Bilder)"
+    npx remotion render "$K" "$OUT/$NAME.mp4" --frames="$F1-$F2" --scale="$SCALE" --concurrency=3 --timeout=300000 --log=error
+  else
+    printf '%s\n' "$FEHLER"; exit 1
+  fi
+fi
 "$REPO/tools/kontaktbogen.sh" "$OUT/$NAME.mp4" 0.5 6 >/dev/null
 echo "Video:        $OUT/$NAME.mp4"
 echo "Kontaktbogen: $OUT/$NAME-bogen.jpg"

@@ -21,6 +21,7 @@ import { CoverVideo02, Video02, VIDEO02_SEK } from "./Video02";
 import { DOKU_DEMO_SEK, DokuDemo } from "./DokuDemo";
 import { DOKU_DEMO2_SEK, DokuDemo2 } from "./DokuDemo2";
 import { DOKU_DEMO3_SEK, DokuDemo3 } from "./DokuDemo3";
+import { CoverShort03, CoverVideo03, Short03, SHORT03_SEK, Video03, VIDEO03_SEK } from "./Video03";
 import { FOTO3D_DEMO_SEK, Foto3DDemo, MEME_DEMO_SEK, MemeDemo, REGIE_DEMO_LANG_SEK, REGIE_DEMO_SHORT_SEK, RegieDemoLang, RegieDemoShort } from "./RegieDemos";
 import { NoirBegruessung } from "./intro-noir";
 
@@ -112,6 +113,15 @@ export const RemotionRoot: React.FC = () => {
         {/* Video 02 (16:9): Kühlanlagen-Sabotage */}
         <Composition id="Video02Kuehlanlagen" component={Video02} durationInFrames={Math.round(VIDEO02_SEK * 30)} fps={30} width={1920} height={1080} />
         <Composition id="CoverVideo02" component={CoverVideo02} durationInFrames={1} fps={30} width={1920} height={1080} />
+        {/* Video 03 (16:9): QR-Bankbrief */}
+        <Composition id="Video03QrBrief" component={Video03} durationInFrames={Math.round(VIDEO03_SEK * 30)} fps={30} width={1920} height={1080} />
+        <Composition id="CoverVideo03" component={CoverVideo03} durationInFrames={1} fps={30} width={1920} height={1080} />
+        <Composition id="Short03aFreigabe" component={Short03} defaultProps={{ teil: "a" as const }} durationInFrames={Math.round(SHORT03_SEK.a * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="Short03bKurier" component={Short03} defaultProps={{ teil: "b" as const }} durationInFrames={Math.round(SHORT03_SEK.b * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverShort03a" component={CoverShort03} defaultProps={{ oben: "DEINE BANK RUFT AN?", akzent: "GIB DAS NIE FREI!", unten: "„Stornieren“ = du überweist selbst", objekt: "freigabe" as const, pose: "frei-a-3-warnung-fingerzeig.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="CoverShort03b" component={CoverShort03} defaultProps={{ oben: "EIN BRIEF.", akzent: "100.000 € WEG.", unten: "Und dann klingelt der Kurier …", objekt: "tuer" as const, pose: "frei-b-mind-blown.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="CoverShort03c" component={CoverShort03} defaultProps={{ oben: "EIN STRICH", akzent: "ENTSCHEIDET.", unten: "So erkennst du die falsche Bankseite", objekt: "url" as const, pose: "frei-b-zeigt-auf-dich.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="Short03cBindestrich" component={Short03} defaultProps={{ teil: "c" as const }} durationInFrames={Math.round(SHORT03_SEK.c * 30)} fps={30} width={1080} height={1920} />
         {/* Vorführung der Doku-Bausteine (planung/visuelle-techniken.md) */}
         <Composition id="DokuDemo" component={DokuDemo} durationInFrames={DOKU_DEMO_SEK * 30} fps={30} width={1920} height={1080} />
         <Composition id="DokuDemo2" component={DokuDemo2} durationInFrames={DOKU_DEMO2_SEK * 30} fps={30} width={1920} height={1080} />

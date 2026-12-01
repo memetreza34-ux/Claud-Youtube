@@ -22,9 +22,14 @@ TMP = Path("/Volumes/T7/strichermittler-tmp/tonpruefung")
 MODELLE = "/Volumes/T7/strichermittler-modelle/whisper"
 
 
+# Absichtlich lautgetreu geschriebene Wörter im Sprechtext (planung/stimme.md) → so schreibt Whisper sie
+LAUTGETREU = {"kuhercode": "qrcode", "kwisching": "quishing", "fisching": "phishing", "klaud": "cloud", "punkt": ""}
+
+
 def norm(w):
     w = w.lower().replace("ß", "ss")
-    return re.sub(r"[^0-9a-zäöü]", "", w)
+    n = re.sub(r"[^0-9a-zäöü]", "", w)
+    return LAUTGETREU.get(n, n)
 
 
 def skript_woerter(pfad):

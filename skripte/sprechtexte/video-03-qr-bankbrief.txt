@@ -1,0 +1,35 @@
+Ein Mann aus Mülheim an der Ruhr bekommt einen Brief. Angeblich von seiner Bank. Ganz normal, auf Papier. Er scannt einen Kuh-Er-Code. Einen Tag später steht ein Fremder vor seiner Haustür und nimmt seine Kreditkarte mit. Und am Ende fehlt auf seinem Konto ein sechsstelliger Betrag. Wie kann ein einfacher Brief dich ein Vermögen kosten?
+---
+Willkommen beim Strichermittler.
+---
+Fangen wir mit dem Ablauf an. Laut Polizei Essen passiert es am Montag, dem sechzehnten November. Gegen halb zwei am Mittag bekommt der Mann einen Brief. Adressiert nicht an seine Wohnung, sondern an seine Arbeitsstelle. Absender: angeblich seine Bank. Der Inhalt: Er müsse sein Konto bestätigen. Sonst werde es bald gesperrt. Und damit das schnell geht, ist ein Kuh-Er-Code aufgedruckt. Er scannt ihn und gibt seine Daten ein.
+---
+Eine halbe Stunde später klingelt sein Telefon. Am Apparat: angeblich ein Mitarbeiter seiner Bank. Und der hat schlechte Nachrichten. Auf seinem Konto gebe es illegale Abbuchungen. Der Anrufer lässt nicht locker. Er verwickelt den Mann immer wieder in neue Gespräche. Am Ende steht der Plan: Der Mann soll eine neue Kreditkarte beantragen. Die alte wird abgeholt. Von einem Kurier.
+---
+Am nächsten Tag steht dieser Kurier tatsächlich vor seiner Haustür. Der Mann übergibt seine Kreditkarte. Und die Pin dazu. Erst als danach am Telefon noch weitere Karten und weitere Pins abgefragt werden, wird er misstrauisch. Er ruft selbst bei seiner Bank an. Und erst da fliegt alles auf. Zu spät. Von seinem Konto ist inzwischen eine niedrige sechsstellige Summe abgebucht worden. Also mindestens hunderttausend Euro.
+---
+Aber es geht noch weiter. Denn das ist kein Einzelfall. Am siebenundzwanzigsten November warnt die Kriminalpolizei Euskirchen vor genau dieser Masche. Und der Fall, den die Polizei schildert, zeigt, wie ausgefeilt das inzwischen ist. Auch hier: ein Brief, ein Kuh-Er-Code, eine gefälschte Bankseite. Dann der Anruf. Und auf dem Display steht die echte Telefonnummer der Bank. Der Anrufer spricht akzentfreies Deutsch und wirkt absolut professionell.
+---
+Er erzählt: Es gebe zwei verdächtige Überweisungen. Einmal zehntausend Euro, einmal zweitausendachthundert Euro. Die habe man zum Glück noch zurückgehalten. Gemeinsam könne man sie jetzt stornieren. Dafür soll sich der Kunde in seiner Banking-App anmelden. Dort erscheint eine Überweisung an einen Empfänger, den er nicht kennt. Und der Anrufer sagt: Die müssen Sie jetzt freigeben, damit das System sie stornieren kann.
+---
+Tatsächlich passiert genau das Gegenteil. Mit seiner Freigabe schickt der Kunde das Geld selbst an die Betrüger. Nicht gehackt, nicht geknackt. Freigegeben. Von ihm selbst.
+---
+Was uns zur eigentlichen Frage bringt: Wie schafft es ein Stück Papier, so viel Vertrauen aufzubauen? Die Antwort hat drei Teile. Und jeder Teil ist eine Falle.
+---
+Erste Falle: das Papier. Bei E-Mails sind wir längst misstrauisch. Aber ein Brief? Der kommt mit der Post, liegt im Briefkasten und fühlt sich amtlich an. Laut Verbraucherzentrale warnt die Apobank Ende November sogar, dass Betrüger ihre falschen Briefe als Einschreiben verschicken. Den ersten solchen Bankbrief hat die Verbraucherzentrale schon Ende August zweitausendvierundzwanzig gemeldet bekommen. Ein angeblicher Commerzbank-Brief an eine Frau aus München. Das Absurde: Sie hatte bei der Commerzbank gar kein Konto.
+---
+Zweite Falle: der Code. Einen Link in einer E-Mail kannst du lesen, bevor du klickst. Einen Kuh-Er-Code nicht. Er ist nur ein Muster aus schwarzen Quadraten. Was drinsteht, siehst du erst, wenn du ihn scannst. Und manche Handys öffnen die Seite dann sofort. Das nennt man Kwisching, eine Mischung aus Kuh-Er-Code und Fisching, also dem Fischen nach Passwörtern. Im Fall aus München sah die Adresse sogar echt aus. Sie begann mit commerzbank punkt de. Aber direkt danach kam ein Bindestrich statt eines Schrägstrichs. Und damit war es eine ganz andere Seite. Die der Betrüger.
+---
+Dritte Falle: die Daten. Auf der falschen Seite tippst du nicht nur deine Zugangsdaten ein. Laut Polizei Euskirchen fragen die Betrüger auch Name, Geburtsdatum, Adresse und Telefonnummer ab. Und genau das ist der Trick. Die Seite ist nur die Vorbereitung. Mit diesen Daten wirkt der Anruf danach absolut echt. Der Anrufer kennt deinen Namen, deine Bank, deine Adresse. Warum solltest du da zweifeln?
+---
+Und die echte Nummer auf dem Display? Auch die lässt sich fälschen. Seit Dezember zweitausendzweiundzwanzig müssen Telefonanbieter eigentlich verhindern, dass Anrufe aus ausländischen Netzen eine deutsche Nummer anzeigen. So steht es im Gesetz. Und trotzdem stand in dem Fall, den die Polizei schildert, die echte Nummer der Bank auf dem Display. Wie die Täter das geschafft haben, sagt die Polizei nicht. Deshalb rät auch die Telekom: Vertrau nicht der Nummer auf dem Display. Leg auf und ruf selbst an. Mit einer Nummer, die du selbst nachgeschlagen hast.
+---
+Und hier kommt die bittere Wendung. Denn das eigentliche Problem ist die Freigabe. Wer eine Überweisung selbst bestätigt hat, bekommt von seiner Bank immer wieder zu hören: grob fahrlässig. Dann bleibt manchmal nur der Weg vor Gericht. Ein Beispiel: Ein Kunde folgt dem Link aus einer gefälschten SMS, dann kommt ein Anruf. Laut Gericht bestätigt er in seiner Bank-App drei Aufträge, darunter eine Erhöhung seines Limits. Danach fehlen fast fünfzigtausend Euro. Das Oberlandesgericht Frankfurt entscheidet zweitausenddreiundzwanzig: grob fahrlässig, die Bank muss nicht zahlen. Der Kunde war übrigens Rechtsanwalt und Steuerberater.
+---
+Der Verbraucherzentrale Bundesverband kritisiert, dass Banken Betroffenen mitunter pauschal grobe Fahrlässigkeit vorwerfen. Denn Betrug ist laut den Verbraucherschützern für Verbraucher nicht zuverlässig zu erkennen. Ob jemand grob fahrlässig war, entscheiden Gerichte im Einzelfall. Verlassen kannst du dich darauf aber nicht.
+---
+Darum frag dich mal ganz konkret: Würdest du bei einem Brief deiner Bank zweifeln? Würden es deine Eltern tun? Merk dir vier Regeln. Erstens: Scanne keinen Kuh-Er-Code aus einem unerwarteten Bankbrief. Öffne deine Bank nur über die App oder die Adresse, die du kennst. Zweitens: Gib nie eine Überweisung frei, um etwas zu stornieren. So funktioniert Stornieren nicht. Niemals.
+---
+Drittens: Leg auf und ruf selbst an. Mit der Nummer von deiner Bankkarte, nicht mit der vom Display. Viertens: Gib deine Karte und deine Pin niemals an einen Kurier oder an irgendeinen Fremden. Und falls es doch passiert ist: Ruf sofort deine Bank an, lass Konto und Karten sperren und die Überweisung zurückrufen. Dann geh zur Polizei und heb den Brief und die Telefonnummern auf.
+---
+Schick dieses Video an jemanden, der noch Briefe von seiner Bank bekommt. Vielleicht rettest du damit hunderttausend Euro. Ich bleibe dran.

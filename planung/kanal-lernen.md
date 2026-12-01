@@ -14,3 +14,11 @@ Fehler, die beim Bauen schon einmal passiert sind – nicht wiederholen:
 - Reel 09: Belege von ComputerBase und WinFuture kamen nur als Cookie-Wand → bei Newsseiten mit Zustimm-Wand gleich die Primärquelle (Pressemitteilung, Behörde) aufnehmen.
 - Reel 09: Bühnen-Szene mit Kamera-Zoom 1,0 wirkte im Hochformat leer und klein → Objekte so groß bauen, dass die Kamera meist bei Zoom 1,2–1,6 läuft; Rauszoomen nur als bewusste Pointe („Tausende Händler“).
 - Reel 09: `interpolate` mit `Infinity` als Zeit bricht den Render ab → für „nie“ eine große Zahl (9999) oder vorher prüfen.
+- Video 03: Ein Zähler im Hook („Kontostand stürzt“) zeigte unterwegs falsche Zwischenwerte (−56.000 €), obwohl der Fall „sechsstellig“ ist → bei unklaren Summen verdeckt zeigen (`1••.••• €`), Zählanimation nur, wenn der Endwert belegt ist und sie in < 1 s durchläuft.
+- Video 03: `memeZwei` und andere Bausteine, die für 9:16 gebaut wurden, wirken im 16:9-Video winzig → vor dem Einsatz im Querformat ein Standbild in voller Größe prüfen; sonst `meme` (klassisch) nehmen.
+- Video 03: Remotions `<Freeze>` springt nicht über die Länge der eigenen Komposition hinaus (Short zeigte überall dieselbe Szene) → für Shorts aus langen Videos `zeit` an `<Regie>` übergeben (`regie/ShortAusVideo.tsx`).
+- Video 03: Whisper „verbessert“ beim Korrigieren leicht zu viel (aus „geht“ wurde überall „geh“) → Korrekturen in `untertitel.json` nur an einer Zeitstelle, nicht per Suchen-und-Ersetzen über alles.
+- Video 03: Faktenprüfer fand 9 Stellen, darunter erfundene Details („mit Logo“, „freundlich, ruhig“) und „mehr als“ statt „mindestens“ → Ausschmückungen nie ohne Quelle, Schätzwörter („niedrige sechsstellige Summe“) wörtlich übersetzen („mindestens hunderttausend“).
+- Video 03 (video-kritiker 6/10): Ab der Mitte wurden Erklärteile zu kleinen Kästen auf grauem Grund (Regeln, Fallen, Daten), die 5–10 s stillstanden → Merkteile (Regeln, Zusammenfassungen) bekommen je Punkt ein bildfüllendes Ereignis mit einem Helden aus dem Video; jeder Kapitelanfang bekommt ein neues Leitbild (z. B. Waage für „Wer zahlt?“), nie das Handy von vorher. Den `video-kritiker` schon nach der Vorschau laufen lassen, nicht erst nach dem finalen Render.
+- Video 03: Aufgenommene Belege nicht vergessen (`beleg-vz-bindestrich` lag ungenutzt) → vor dem Rendern `grep` über den Plan: jedes `beleg-*.png` muss vorkommen.
+

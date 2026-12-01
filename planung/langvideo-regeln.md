@@ -37,3 +37,11 @@ Gelernt aus der Analyse von Hood Informatik (28.11.2026): Kanalseite nach „Bel
 
 ## Bausteine verpflichtend (Arman, 28.11.2026: „in Zukunft sowas reinbringen“)
 Ab Video 03 stehen die Doku-Bausteine aus `animationen/src/doku-bausteine.tsx` (und Folgedateien) als Werkzeugkasten bereit – eingesetzt, wo sie die beste Lösung sind, sonst wird die Szene eigens gebaut (`planung/regie-system.md`): `FilmLook` um das ganze Video, Artikel als `ArtikelSchraeg`, Technik im `Bauplan`-Stil, Belege-Sammlungen als `Pinnwand`, dazu Memes mit eigener Figur. Übersicht und Demo: `planung/visuelle-techniken.md`.
+
+## Shorts aus jedem langen Video (seit Video 03)
+Aus jedem langen Video werden 2–3 Shorts geschnitten, ohne neu zu vertonen:
+1. Stücke wählen: Hook-Satz (< 7 s, die Sache selbst), „Willkommen beim Strichermittler.“, ein abgeschlossener Abschnitt (Fall, Trick oder Erklärung), eine passende Regel, „Ich bleibe dran.“ Satzgrenzen aus `untertitel.json` nehmen.
+2. `python3 tools/short_aus_video.py animationen/public/video-0X animationen/public/short-0Xa "von-bis" …` → Ton, Untertitel, `stuecke.json`; dann `tools/musik.py` für die Musik.
+3. Belege zusätzlich im Hochformat aufnehmen (`…-hoch.png`); `ShortAusVideo` tauscht sie automatisch ein.
+4. Komposition mit `<ShortAusVideo plan stuecke ordner begruessungStueck={1} />` – alle Szenen laufen dank `useFlaeche()` auch in 9:16. Eigene Szenen deshalb von Anfang an für beide Formate bauen und im Hochformat über den Untertiteln (y < 1500) halten.
+5. Nach dem Rendern `tools/lautheit.sh <short.mp4>` (Shorts liegen sonst bei ~−17 LUFS) und `tools/srt.py` für die Untertitel-Datei.
