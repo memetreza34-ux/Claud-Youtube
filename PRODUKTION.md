@@ -41,6 +41,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   - Fertige Posen liegen schon in `figur/posen/` (Stil B passt zur Master-Figur) – erst dort suchen, dann neu erzeugen.
 - Der Agent öffnet über **Flow MCP** (`flow_new_project`) ein Projekt in Google Flow:
   1. **Genau EIN Cover (Arman, 28.11.2026 – keine 3 Varianten mehr):** Bildgrundlage ist eine Flow-Szene mit dem Strichermittler und dem Thema (z. B. Figur mit der gehackten App), darüber setzt Remotion **erklärenden Text**: große Schlagzeile (wer/was ist passiert) + eine Zeile, warum es den Zuschauer betrifft. Man muss die Story auf dem Cover in 2 Sekunden verstehen. Der Agent prüft das Cover selbst per `read_file` und bessert nach, statt Alternativen zu bauen.
+     **Gestaltung (aus dem Thumbnail-Vergleich von Hood Informatik, Simplicissimus, Fern, 01.12.2026):** Figur mit klarer Emotion/Pose groß an einer Seite, Schlagzeile mit dicker schwarzer Kontur auf der anderen, **genau eine Signalfarbe** (Orange, Rot oder Gelb) auf sonst dunklem Bild, ein einziges Themen-Objekt (App-Icon, Logo, Gerät). Muss auch in Briefmarken-Größe lesbar sein.
 
 ### 5. Vollautomatische Szenen-Produktion & Strenge Eigenkontrolle (`flow-mcp`)
 - Der Agent übergibt alle benötigten Posen und illustrativen Szenen mit der angehängten Referenz `figur/master.jpg` an Flow MCP (`flow_agent_images` / `flow_generate`) und lädt sie per `flow_download` herunter. Bilder kosten 0 Credits; Videoclips kosten Credits und brauchen vorher die Zustimmung von Arman.

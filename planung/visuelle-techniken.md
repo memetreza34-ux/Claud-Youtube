@@ -59,6 +59,21 @@ Ergänzt `reel-regeln.md` (Motion-Standard 2.0) und `langvideo-regeln.md`.
 ## Quellen-Regel dazu
 Deutsche Belege zuerst: tagesschau.de, heise, Spiegel, Zeit, BR/WDR/NDR, Lokalzeitungen, BSI, BKA, Polizei-Pressestellen (presseportal.de). Englisch nur, wenn es keine deutsche Quelle gibt.
 
+## Nachtrag 01.12.2026: zweite Analyse (Kontaktbögen über ganze Videos)
+Mit `tools/yt_storyboard.py` ganze Videos durchgesehen: Hood Informatik („Warum hat Berlin die 2 Mio € Lösegeld NICHT gezahlt?“, „Wird CODE jetzt wertlos?!“), Simplicissimus („Der Größte Hack …“, „Das berühmteste Attentat der Geschichte“), Barely Sociable („Der Pemberton-Vorfall“), Fern („How the Internet Exposed a $10,000,000 Scam“), OverSimplified („Der Zweite Punische Krieg“), dazu je 6 Thumbnails. **Nur das, was oben noch fehlte:**
+
+| Kanal | Neu beobachtet | Bei uns |
+|---|---|---|
+| Hood Informatik | **Akteur-Ablauf aus Icons:** Opfer-Firma, Hacker, Ordner, Geldsack stehen nebeneinander; die Ordner wandern zum Hacker, der Geldsack zurück. Erklärt Erpressung ohne ein Wort Text. | `AkteurKette` (Bauplan-Stil, Gegenstände wandern zwischen Stationen) |
+| Hood Informatik | Maskottchen steht **das ganze Video über klein in wechselnden Ecken** mit Pose zum Satz, Belege schweben als kleine Karten mit viel Luft. | Figur bleibt gezielt (unsere Regel „nie Dauer-Hintergrund“, „ganze Fläche nutzen“ gilt weiter). Übernehmen nur: **Pose passt zum Satz** (`ReaktionsPop`). |
+| Simplicissimus | **Personen-Kette:** Büsten/Porträts erscheinen nacheinander und werden mit Ketten verbunden („Pompeius – Caesar – Crassus“), Name darunter. | `PersonenKette` (Porträt-Rahmen + Kettenglieder, die sich schließen) |
+| Simplicissimus | Cold Open in einer Szene mit **Datums-Chip** unten links („15. März, 44 v. Chr.“) und Namensschild an der Person. Hauptperson ist die **einzige farbige Figur**, alle anderen grau. | `OrtZeitChip` (nur lange Videos, dort sind kurze Schlagwörter erlaubt). Flow-Prompt-Trick: „alle Figuren entsättigt grau, nur [Hauptfigur] farbig“. |
+| Fern | **Zitat-Stapel:** Textausschnitte aus Artikeln/Akten als schräge Streifen, die sich nacheinander stapeln, einzelne Wörter orange markiert. Alte Fotos werden stilisiert (Farbfilter, Halbton), damit sie zum Look passen. | `ZitatStapel` (echter Zitattext, Quelle klein, Markierung wächst) |
+| Barely Sociable | Nachrichtensendungen als **eingerahmtes Fenster** mit Quelle unten links, Social-Kommentare als Belege. | Mit `BrowserFenster`/`ArtikelSchraeg` abgedeckt. |
+| OverSimplified | Figuren **spielen** die Szene (zeigen mit Stock auf eine Karte an der Staffelei). Humor fast in jeder Szene. | Flow-Szenen, in denen der Strichermittler handelt (zeigt auf Karte, hält Beweis), statt nur zu posieren. |
+
+**Thumbnails (alle fünf Kanäle):** ein Motiv, eine Signalfarbe (meist Rot oder Gelb) auf dunklem Bild, Schrift mit dicker Kontur. Hood: Maskottchen rechts mit Pose, Text links, ein Objekt (App-Icon, Logo). Simplicissimus/Fern: fotorealistische Szene mit nur einem roten Element. → Für unser „EIN Cover“ (`PRODUKTION.md`) übernehmen: Figur mit klarer Emotion, Schlagzeile mit dicker Kontur, **genau eine Signalfarbe**, ein Themen-Objekt. Der erklärende Text bleibt (Armans Regel).
+
 ## Stand der Bausteine
 **Gebaut (28.11.2026)** in `animationen/src/doku-bausteine.tsx`, Vorführung: Komposition `DokuDemo` (`animationen/src/DokuDemo.tsx`):
 1. `ArtikelSchraeg` – schräge Seite, scharfer Streifen um `fokusY`, Rest unscharf, immer ganz im Bild.
@@ -73,5 +88,11 @@ Deutsche Belege zuerst: tagesschau.de, heise, Spiegel, Zeit, BR/WDR/NDR, Lokalze
 8. `Fallakte` – Mappe klappt auf, Zeilen werden geschwärzt, Stempel knallt drauf, Lupe fährt über eine Zeile.
 9. `KarteRaum` + `ladeLand` – gekippte Karte (Natural Earth `public/karten/land-110m.json`), Orte als pulsierende Punkte mit Namen, leuchtende Bögen als Spur, Kamerafahrt.
 10. `BrowserFenster` – ganze Seite (`shot.py --voll`) scrollt in einem Browser-Rahmen mit Adresszeile.
+
+**Gebaut, Teil 3 (01.12.2026)** in `animationen/src/doku-bausteine3.tsx`, Vorführung: Komposition `DokuDemo3`:
+11. `AkteurKette` – Stationen (Strich-Icon + Name) nebeneinander, Gegenstände (Ordner, Geld, Schlüssel …) wandern auf ein Wort von Station zu Station; Station kann in Alarm-Rot umschlagen.
+12. `PersonenKette` – Porträts (Foto oder Pose) erscheinen nacheinander mit Namen, Kettenglieder verbinden sie; eine Person kann farbig hervorgehoben werden, der Rest wird grau.
+13. `ZitatStapel` – echte Zitate als schräge Papierstreifen, stapeln sich, Markierung wächst über das Schlüsselwort, Quelle klein unten links.
+14. `OrtZeitChip` – kleiner Ort/Datum-Chip unten links für den Cold Open (nur lange Videos).
 
 **Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (nur nach OK für den Download).

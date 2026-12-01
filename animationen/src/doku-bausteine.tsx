@@ -172,7 +172,7 @@ export const DatenPaket: React.FC<{ s: number; ab: number; d: string; anzahl?: n
 };
 
 // Gerät/Station als gezeichneter Kasten mit Strich-Icon und kleiner Beschriftung
-export const BauplanBox: React.FC<{ s: number; ab: number; x: number; y: number; b?: number; h?: number; label: string; icon: React.ReactNode; farbe?: string; alarm?: boolean }> = ({ s, ab, x, y, b = 340, h = 260, label, icon, farbe = BAUPLAN, alarm = false }) => {
+export const BauplanBox: React.FC<{ s: number; ab: number; x: number; y: number; b?: number; h?: number; label: string; icon: React.ReactNode; farbe?: string; alarm?: boolean; labelGroesse?: number }> = ({ s, ab, x, y, b = 340, h = 260, label, icon, farbe = BAUPLAN, alarm = false, labelGroesse = 32 }) => {
   const k = interpolate(s, [ab, ab + 0.6], [0, 1], { ...klemm, easing: SANFT });
   if (k <= 0) return null;
   const f = alarm ? NOIR_ROT : farbe;
@@ -186,7 +186,7 @@ export const BauplanBox: React.FC<{ s: number; ab: number; x: number; y: number;
         ))}
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: f, opacity: interpolate(k, [0.5, 1], [0, 1], klemm) }}>{icon}</div>
-      <div style={{ position: "absolute", left: -40, right: -40, top: h + 16, textAlign: "center", fontFamily: "monospace", fontSize: 32, letterSpacing: 3, color: f, opacity: interpolate(k, [0.6, 1], [0, 1], klemm) }}>{label}</div>
+      <div style={{ position: "absolute", left: -40, right: -40, top: h + 16, textAlign: "center", fontFamily: "monospace", fontSize: labelGroesse, letterSpacing: 3, color: f, opacity: interpolate(k, [0.6, 1], [0, 1], klemm) }}>{label}</div>
     </div>
   );
 };
