@@ -27,4 +27,5 @@
 6. **Genau EIN Cover**, das mit Text die Story erklärt; Caption mit Tipps, Frage und Quellen.
 7. **Untertitel:** Reels ja, lange Videos nein (Überschriften erlaubt).
 8. **Alles auf der SSD T7**, öffentliches Repo: nie Stimme, Videos, Posen, Screenshots committen.
-9. **Remotion** in `animationen/` (Szenenpläne `src/plaene/`, eigene Szenen `src/szenen/`, Renderer `src/regie/`).
+9. **Entscheiden nach Maßstab, nie nach Gefühl:** Thema per Punkteraster (≥ 7/10), Hook aus ≥ 5 Varianten (`tools/hook.py --varianten`, ≥ 8), Cover-Briefmarken-Test (`tools/cover_test.py`), Abgabe erst ab `video-kritiker` 8/10 und vollständiger Abnahme-Liste (`PRODUKTION.md`, Schritt 7).
+10. **Remotion** in `animationen/` (Szenenpläne `src/plaene/`, eigene Szenen `src/szenen/`, Renderer `src/regie/`).

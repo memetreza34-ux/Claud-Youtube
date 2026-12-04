@@ -4,7 +4,13 @@
   python3 tools/hook.py <sprechtext.txt>                       # schon beim Skript
   python3 tools/hook.py <sprechtext.txt> --untertitel <json>   # nach der Vertonung (echte Wortzeiten)
   python3 tools/hook.py <sprechtext.txt> --untertitel <json> --video <video.mp4>   # fertiges Video
+  python3 tools/hook.py --varianten <hooks.txt>               # Hook-Wettbewerb: Varianten bewerten
   Optionen: --lang  (langes Video: nur bis zur ersten Frage, Grenze 10 s)
+            --short (Short aus einem langen Video: darf nicht mitten im Satz beginnen)
+
+Hook-Wettbewerb (planung/reel-regeln.md): mindestens 5 Varianten in eine Datei, getrennt durch
+Leerzeilen, dann --varianten. Jede bekommt Punkte nach festen Regeln; die beste kommt ins Skript.
+Nicht nach Gefühl wählen.
 
 Prüft die Regeln aus planung/reel-regeln.md (Punkt 1 und 2) und planung/kanal-lernen.md:
 - Hook (erster Block vor „---“) unter 7 s, Neuigkeit + Grund, endet mit einer Frage
@@ -32,6 +38,41 @@ def woerter(s):
     return [w for w in re.split(r"\s+", s) if re.search(r"\w", w)]
 
 
+SPRECHTEXTE = Path(__file__).resolve().parent.parent / "skripte" / "sprechtexte"
+SATZ_ANSCHLUSS = ("und ", "aber ", "doch ", "denn ", "also ", "oder ", "dann ", "da ", "das ", "dabei ", "deshalb ")
+DU = re.compile(r"\b(du|dein\w*|dich|dir|wer|jede[rnms]?|deutschland|millionen deutsche)\b")
+
+
+def alte_hooks(ausser=None):
+    """Hooks aller bisherigen Sprechtexte (erster Block), ohne den gerade geprüften."""
+    hooks = []
+    for f in sorted(SPRECHTEXTE.glob("*.txt")):
+        if f.name.endswith("-marken.txt") or (ausser and f.resolve() == Path(ausser).resolve()):
+            continue
+        bl = bloecke(f.read_text(encoding="utf-8"))
+        if bl:
+            hooks.append((f.stem, bl[0]))
+    return hooks
+
+
+def frage_von(hook):
+    fr = re.findall(r"[^.!?]*\?", hook)
+    return fr[-1].strip().lower() if fr else ""
+
+
+def schablone_pruefen(hook, befunde, ausser=None):
+    """Gleicher Anfang oder gleiche Frage wie frühere Videos = Zuschauer erkennen das Muster und wischen."""
+    alt = alte_hooks(ausser)
+    w0 = (woerter(hook) or [""])[0].lower().strip(",.")
+    gleich_anfang = [n for n, h in alt if (woerter(h) or [""])[0].lower().strip(",.") == w0]
+    if len(gleich_anfang) >= 2:
+        befunde.append(("FEHLER", f"Hook beginnt mit „{w0}“ wie schon {len(gleich_anfang)} Videos ({', '.join(gleich_anfang[:4])}) – anderen Einstieg wählen"))
+    f = frage_von(hook)
+    gleich_frage = [n for n, h in alt if f and frage_von(h) == f]
+    if len(gleich_frage) >= 2:
+        befunde.append(("FEHLER", f"Frage „{f}“ gab es schon in {len(gleich_frage)} Videos – eigene, konkrete Frage zum Fall"))
+
+
 def text_pruefen(hook, zweiter, grenze, befunde, gemessen, lang=False):
     if lang and "?" in hook:
         # langes Video (langvideo-regeln.md): Titelfrage sofort, danach darf der Einstieg weitergehen
@@ -52,6 +93,8 @@ def text_pruefen(hook, zweiter, grenze, befunde, gemessen, lang=False):
         befunde.append(("FEHLER", "Hook beginnt wie eine gespielte Szene („Du …“) – mit der Neuigkeit selbst beginnen"))
     if klein.startswith(WEICHER_START):
         befunde.append(("FEHLER", "weicher Einstieg (Begrüßung/„Heute“) vor der Neuigkeit"))
+    if not DU.search(klein):
+        befunde.append(("HINWEIS", "kein Bezug zum Zuschauer (du/dein/wer …) – warum betrifft es MICH?"))
     if not re.search(r"\d|zahl|million|milliard|prozent|tausend|hundert|\b(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\b|zig\b|ßig\b", klein):
         befunde.append(("HINWEIS", "keine Zahl im Hook – eine konkrete Zahl macht ihn oft stärker"))
     if zweiter is None or "willkommen" not in zweiter.lower():
@@ -134,20 +177,58 @@ def video_pruefen(pfad, hook_ende, befunde):
             break
 
 
+def varianten_wettbewerb(pfad, grenze):
+    """Bewertet Hook-Varianten nach festen Regeln: 10 Punkte, je FEHLER −3, je HINWEIS −1."""
+    roh = Path(pfad).read_text(encoding="utf-8")
+    var = [v.strip() for v in re.split(r"\n\s*\n", roh) if v.strip() and not v.strip().startswith("#")]
+    if len(var) < 5:
+        print(f"HINWEIS  nur {len(var)} Varianten – mindestens 5 schreiben, sonst entscheidet der Zufall")
+    ergebnis = []
+    for v in var:
+        b = []
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()):
+            text_pruefen(v, "Willkommen beim Strichermittler.", grenze, b, False)
+        schablone_pruefen(v, b)
+        punkte = 10 - 3 * sum(s == "FEHLER" for s, _ in b) - sum(s == "HINWEIS" for s, _ in b)
+        ergebnis.append((punkte, len(woerter(v)), v, b))
+    fehler = lambda e: sum(s == "FEHLER" for s, _ in e[3])
+    ergebnis.sort(key=lambda e: (-e[0], fehler(e), e[1]))
+    for i, (p, n, v, b) in enumerate(ergebnis, 1):
+        print(f"{i}. {p:3d} Punkte · {n} Wörter ≈ {n / TEMPO:.1f} s\n   „{v}“")
+        for st, t in b:
+            print(f"     {st}: {t}")
+    print("\nGewinner (bei Gleichstand: weniger Fehler, dann kürzer):", f"„{ergebnis[0][2]}“" if ergebnis else "–")
+    if not ergebnis or ergebnis[0][0] < 8:
+        print("Keine Variante erreicht 8 Punkte → neue Varianten schreiben, nicht die beste schlechte nehmen.")
+        sys.exit(1)
+    sys.exit(0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sprechtext")
+    ap.add_argument("sprechtext", nargs="?")
+    ap.add_argument("--varianten", help="Datei mit Hook-Varianten (durch Leerzeilen getrennt)")
+    ap.add_argument("--short", action="store_true", help="Short aus langem Video: Einstieg darf nicht an einen Satz davor anschließen")
     ap.add_argument("--untertitel")
     ap.add_argument("--video")
     ap.add_argument("--lang", action="store_true", help="langes Video: Titelfrage bis 10 s, Einstieg danach frei")
     a = ap.parse_args()
 
     grenze = 10.0 if a.lang else 7.0
+    if a.varianten:
+        varianten_wettbewerb(a.varianten, grenze)
+    if not a.sprechtext:
+        ap.error("Sprechtext fehlt")
     bl = bloecke(Path(a.sprechtext).read_text(encoding="utf-8"))
     if not bl:
         sys.exit("Sprechtext ist leer")
     befunde = []
     n = text_pruefen(bl[0], bl[1] if len(bl) > 1 else None, grenze, befunde, bool(a.untertitel), a.lang)
+    if not a.short:
+        schablone_pruefen(bl[0], befunde, a.sprechtext)
+    if a.short and bl[0].lower().startswith(SATZ_ANSCHLUSS):
+        befunde.append(("FEHLER", "Short beginnt mitten im Gedanken („Und/Aber/Das …“) – Stück davor mitnehmen oder eigenen Hook-Satz vertonen"))
     hook_ende = None
     if a.untertitel:
         hook_ende = wortzeiten_pruefen(a.untertitel, n, grenze, befunde)

@@ -58,6 +58,17 @@ def main():
     json.dump(karte, open(os.path.join(ziel, "stuecke.json"), "w"))
     print(f"{ziel}: {len(stuecke)} Stücke, {start:.1f} s, {len(neu)} Wörter")
 
+    # Einstieg prüfen: ein Short darf nicht mitten im Gedanken beginnen, der Hook muss < 7 s sein
+    if neu:
+        erstes = neu[0]["text"].strip().lower().strip(",.")
+        if erstes in ("und", "aber", "doch", "denn", "also", "oder", "dann", "da", "das", "dabei", "deshalb"):
+            print(f"FEHLER  Short beginnt mit „{neu[0]['text'].strip()}“ – wirkt wie mitten im Satz. Stück früher beginnen "
+                  "oder einen eigenen Hook-Satz vertonen (tools/hook.py --varianten).")
+        frage = next((w for w in neu if "?" in w["text"]), None)
+        if frage is None or frage["endMs"] > 7000:
+            ende = f"{frage['endMs'] / 1000:.1f} s" if frage else "nie"
+            print(f"FEHLER  Hook-Frage endet bei {ende} – im Short muss sie vor 7 s fallen.")
+
 
 if __name__ == "__main__":
     main()

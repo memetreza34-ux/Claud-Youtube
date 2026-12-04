@@ -22,4 +22,6 @@ Prüfe jede Szene auf:
 
 Antworte auf Deutsch, kurz, als Liste nach Zeitpunkt sortiert:
 - `mm:ss` – **Problem** – **konkreter Vorschlag** (was genau anders bauen, mit welchen Mitteln)
-Am Ende: die drei wichtigsten Verbesserungen und eine Gesamtnote 1–10 mit einem Satz Begründung. Lobe nur, was wirklich herausragt.
+Wird ein Cover-Test (`tools/cover_test.py`, Cover in Feed-Größe) mitgegeben, prüfe in der **kleinsten** Größe: Schlagzeile lesbar? Figur und Themen-Objekt erkennbar? Genau **eine** Signalfarbe? Story in 2 Sekunden klar? Jeder Punkt Ja/Nein.
+
+Am Ende: die drei wichtigsten Verbesserungen und eine Gesamtnote 1–10 mit einem Satz Begründung, gemessen an den Vorbildern, nicht an unseren früheren Videos. **Abgabe ist erst ab 8/10 erlaubt** – unter 8 schreib klar „NICHT ABGEBEN“ und welche Stellen zuerst besser werden müssen. Lobe nur, was wirklich herausragt; gib keine höhere Note, damit es fertig wird.

@@ -54,7 +54,7 @@ Ergänzt `reel-regeln.md` (Motion-Standard 2.0) und `langvideo-regeln.md`.
 - Hintergrund nie flach schwarz: dunkles, raues Papier bzw. Noir-Rauch, kaum sichtbar.
 
 ### 9. Kurze echte Videoclips (B-Roll)
-- 2–4 s echte Aufnahmen (z. B. Supermarkt-Kühlregal, Serverraum) aus freien Quellen (Pexels/Pixabay-Lizenz). **Vor jedem Download Datei, Größe und Lizenz nennen und Armans OK holen.**
+- 2–4 s echte Aufnahmen (z. B. Supermarkt-Kühlregal, Serverraum) aus freien Quellen (Pexels/Pixabay-Lizenz). Von Wikimedia Commons, Pexels und Pixabay dauerhaft erlaubt (Arman, 28.11.2026, mit `tools/bilder.py`, Nachweis automatisch); alle anderen Quellen nur nach Armans OK.
 
 ## Quellen-Regel dazu
 Deutsche Belege zuerst: tagesschau.de, heise, Spiegel, Zeit, BR/WDR/NDR, Lokalzeitungen, BSI, BKA, Polizei-Pressestellen (presseportal.de). Englisch nur, wenn es keine deutsche Quelle gibt.
@@ -108,4 +108,4 @@ Gestaltung des Reels: ein einziges Motiv (Qualle) trägt das ganze Video und zei
 13. `ZitatStapel` – echte Zitate als schräge Papierstreifen, stapeln sich, Markierung wächst über das Schlüsselwort, Quelle klein unten links.
 14. `OrtZeitChip` – kleiner Ort/Datum-Chip unten links für den Cold Open (nur lange Videos).
 
-**Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (nur nach OK für den Download).
+**Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (Wikimedia/Pexels/Pixabay ohne Nachfrage, andere Quellen nur nach OK).

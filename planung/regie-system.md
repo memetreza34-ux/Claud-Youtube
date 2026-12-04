@@ -9,7 +9,7 @@ Gilt für **alle** Videos: lange Videos (16:9) und Reels/Shorts (9:16).
 2. **Was wäre die stärkste denkbare Darstellung?** Ohne an vorhandene Bausteine zu denken: Wie würden Simplicissimus, Kurzgesagt, Johnny Harris, Barely Sociable oder ein Kinofilm genau diesen Moment zeigen?
 3. **Womit lässt sich das am besten umsetzen?** Alles ist erlaubt und wird kombiniert:
    - eigene Animation in Remotion (SVG, CSS-3D, `@remotion/three` für echtes 3D, Partikel, Pfade, Masken)
-   - echtes Material: Fotos, Screenshots, Dokumente, Karten, Videoclips (Download nur nach OK)
+   - echtes Material: Fotos, Screenshots, Dokumente, Karten, Videoclips (Wikimedia/Pexels/Pixabay ohne Nachfrage, andere Quellen nur nach OK)
    - Google-Flow-Bilder (0 Credits): eigens für die Szene erzeugt, auch in Ebenen für Parallaxe
    - Flow-Videoclips (kosten Credits, nur nach OK)
    - die Figur, Memes mit eigenen Posen, Reaktionen

@@ -1,4 +1,4 @@
-# Regeln für lange Videos (16:9, 7–12 Min.)
+# Regeln für lange Videos (16:9, Ziel 7–10 Min.)
 
 Ergänzt `reel-regeln.md` (Motion-Standard 2.0 gilt auch hier). Bildtechniken aus der Doku-Analyse (schräge Artikel, Pinnwand, Bauplan-Stil, Karten, Parallaxe): `visuelle-techniken.md`. Abweichend: keine Untertitel, Belege kaum zoomen – siehe „Feedback Arman zu Video 02“ unten. Technischer Ablauf: `PRODUKTION.md`.
 
@@ -19,6 +19,9 @@ Gelernt aus der Analyse von Hood Informatik (28.11.2026): Kanalseite nach „Bel
   8. Persönlicher Appell an den Zuschauer, dann kurzer Schluss
 - **Brückensätze alle 30–60 s:** „Aber es geht noch weiter“, „Und genau da …“, „Frag dich mal konkret …“. Halten die Leute im Video.
 - **Bild:** ruhig. Ein großes Bild pro Aussage, mittig auf dunklem Grund: echte Screenshots (Darknet-Seite, Leak-Liste, Artikel), einfache Icon-Grafiken, kurz die Kanal-Figur. Untertitel unten (übernehmen wir nicht), Quelle winzig oben links.
+
+## Länge (04.12.2026)
+Video 02 (6:48) und Video 03 (5:56) lagen unter der Vorgabe. **Ziel 7–10 Minuten**, aber nie durch Füllstoff: Reicht der Stoff nicht, kommt eine echte zweite Ebene dazu (zweiter Fall, Zahlen der Behörde, wer dahintersteckt, was Firmen/Politik tun). Ergibt das Thema ehrlich keine 7 Minuten, wird es ein Reel. Sobald Zuschauerdaten da sind, entscheiden die Bindungskurven über die Länge (`kanal-lernen.md`).
 
 ## Was wir anders und besser machen
 - Gleicher Aufbau, aber im **Motion-Standard 2.0**: Belege mit Kamerafahrt und Markierung (`BelegFahrt`), ein Held pro Kapitel, der sich verwandelt, Zustand über Farbe.
