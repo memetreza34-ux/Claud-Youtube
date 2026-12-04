@@ -6,11 +6,11 @@ import { ArtikelSchraeg, BauplanBox, BauplanGrund, DatenPaket, FilmLook, GluehLi
 import { BrowserFenster, ChatVerlauf, Fallakte, KarteRaum, ladeLand, MemeChaos, MemeErwartung, MemeKlassisch, MemeStufen, MemeZoom, MemeZweiFelder, ReaktionsPop, Terminal } from "../doku-bausteine2";
 import { useFlaeche } from "../format";
 import { Foto3D } from "../foto3d";
-import { klang, klemm, NOIR_ORANGE, NOIR_ROT, rein, SANFT, sfx } from "../noir-buehne";
+import { ausholen, klang, klemm, Lichtkegel, type LichtPunkt, nachziehen, NOIR_ORANGE, NOIR_ROT, rein, SANFT, sfx } from "../noir-buehne";
 import { TEXT_SCHRIFT, ZAHLEN_SCHRIFT } from "../stil";
 import { Untertitel } from "../Untertitel";
 import { KapitelTitel } from "../video02-bausteine";
-import type { Szene } from "./typen";
+import type { Klang, Szene } from "./typen";
 
 // Regie: rendert einen Szenenplan. Jede Szene bekommt automatisch Film-Look, Lichtschein beim Wechsel,
 // einen passenden Klang und optional Kapitel-Titel und Figur-Reaktion.
@@ -41,12 +41,12 @@ const ZahlSzene: React.FC<{ s: number; ab: number; wert: number; vorsilbe?: stri
     <AbsoluteFill style={{ backgroundColor: "#050506", overflow: "hidden" }}>
       {bild ? <Img src={staticFile(bild)} style={{ position: "absolute", width: W, height: H, objectFit: "cover", filter: "blur(10px) brightness(0.35)", transform: `scale(${1.15 - 0.05 * k})` }} /> : null}
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-        <div style={{ fontFamily: ZAHLEN_SCHRIFT, fontSize: hoch ? 300 : 340, lineHeight: 1, color: f, textShadow: `0 0 80px ${f}88`, transform: `scale(${0.85 + 0.15 * rein(s, ab, 0.5)})` }}>
+        <div style={{ fontFamily: ZAHLEN_SCHRIFT, fontSize: hoch ? 300 : 340, lineHeight: 1, color: f, textShadow: `0 0 80px ${f}88`, transform: `scale(${0.8 + 0.2 * ausholen(s, ab, 0.6)})` }}>
           {vorsilbe}
           {zahl}
           {einheit}
         </div>
-        <div style={{ marginTop: 20, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: hoch ? 52 : 56, letterSpacing: 4, color: "#f5f5f5", textAlign: "center", padding: "0 60px", opacity: rein(s, ab + 0.6, 0.4) }}>{label}</div>
+        <div style={{ marginTop: 20, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: hoch ? 52 : 56, letterSpacing: 4, color: "#f5f5f5", textAlign: "center", padding: "0 60px", opacity: rein(s, ab + 0.6, 0.4), transform: `translateY(${30 * (1 - nachziehen((t, t0) => ausholen(t, t0, 0.6), s, ab + 0.5))}px)` }}>{label}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -86,6 +86,64 @@ const BauplanSzene: React.FC<{ s: number; sz: Extract<Szene, { typ: "bauplan" }>
       ) : null}
     </AbsoluteFill>
   );
+};
+
+// LICHT: wohin das Auge soll. Eigene Angabe (sz.licht) gewinnt, sonst automatisch für Zahl und Bauplan.
+const lichtFuer = (sz: Szene): LichtPunkt[] => {
+  if (sz.licht) return sz.licht === "aus" ? [] : sz.licht;
+  if (sz.typ === "zahl") return [{ ab: sz.ab, x: 0.5, y: 0.45, r: 0.42 }];
+  if (sz.typ === "bauplan" && sz.knoten.length > 1) {
+    // Licht folgt dem neuesten Knoten; schlägt ein Knoten Alarm, springt es dorthin
+    const ereignisse = [...sz.knoten.map((n) => ({ ab: n.ab, n })), ...sz.knoten.filter((n) => n.alarmAb !== undefined).map((n) => ({ ab: n.alarmAb!, n }))].sort((a, b) => a.ab - b.ab);
+    return ereignisse.map((e) => ({ ab: e.ab, x: e.n.x, y: e.n.y, r: 0.4 }));
+  }
+  return [];
+};
+
+// TON: jede sichtbare Bewegung bekommt ihren Klang (leise), nicht nur der Szenenwechsel.
+// Eigene klaenge zur selben Zeit (±0,15 s) und der Szenenwechsel-Klang haben Vorrang.
+const autoKlaenge = (p: Szene): Klang[] => {
+  if (p.stumm || p.autoKlang === false) return [];
+  const k: Klang[] = [];
+  const dazu = (name: string, ab: number, laut = 0.22) => k.push({ name, ab, laut });
+  switch (p.typ) {
+    case "bauplan":
+      p.knoten.forEach((n) => dazu("klick", n.ab, 0.25));
+      p.linien.forEach((l) => dazu("whoosh-weich", l.ab, 0.16));
+      p.knoten.forEach((n) => (n.alarmAb !== undefined ? dazu("piepen", n.alarmAb, 0.22) : null));
+      break;
+    case "pinnwand":
+      p.elemente.forEach((e) => dazu("papier", e.ab, 0.28));
+      break;
+    case "chat":
+      p.nachrichten.forEach((n) => dazu("pop", n.ab, 0.2));
+      break;
+    case "terminal":
+      p.zeilen.forEach((z) => dazu(z.befehl ? "tippen" : "klick", z.ab, 0.16));
+      break;
+    case "memeStufen":
+      p.stufen.forEach((st) => dazu("pop", st.ab, 0.24));
+      break;
+    case "memeErwartung":
+      dazu("schnipp", p.realitaet.ab, 0.26);
+      break;
+    case "memeZwei":
+      dazu("pop", p.ja.ab, 0.24);
+      break;
+    case "akte":
+      if (p.stempel) dazu("stempel-dumpf", p.stempel.ab, 0.4);
+      break;
+    case "karte":
+      p.orte.forEach((o) => dazu("pop", o.ab, 0.18));
+      (p.routen ?? []).forEach((r) => dazu("whoosh-weich", r.ab, 0.16));
+      break;
+    case "zahl":
+      dazu("einschlag", p.ab + 0.25, 0.22);
+      break;
+  }
+  if (p.reaktion) dazu("pop", p.reaktion.ab, 0.26);
+  const belegt = [p.ab, ...(p.klaenge ?? []).map((e) => e.ab)];
+  return k.filter((e, i) => !belegt.some((b) => Math.abs(b - e.ab) < 0.15) && !k.slice(0, i).some((o) => Math.abs(o.ab - e.ab) < 0.08));
 };
 
 const KLANG: Partial<Record<Szene["typ"], Parameters<typeof sfx>[0]>> = {
@@ -192,6 +250,13 @@ export const Regie: React.FC<{
           </Sequence>
         )),
       )}
+      {plan.flatMap((p, i) =>
+        (nurBild ? [] : autoKlaenge(p)).map((k, j) => (
+          <Sequence key={`auto${i}-${j}`} from={Math.round(k.ab * fps)} durationInFrames={Math.round(1.5 * fps)}>
+            <Audio src={klang(k.name)} volume={k.laut ?? 0.22} />
+          </Sequence>
+        )),
+      )}
       {plan.map((p, i) =>
         p.atmo && !nurBild ? (
           <Sequence key={`a${i}`} from={Math.round(p.ab * fps)} durationInFrames={Math.max(1, Math.round((p.bis - p.ab) * fps))}>
@@ -201,6 +266,7 @@ export const Regie: React.FC<{
       )}
       <FilmLook s={s} lichtschein={plan.slice(1).map((p) => p.ab)}>
         <AbsoluteFill>{render()}</AbsoluteFill>
+        <Lichtkegel key={`licht-${sz.ab}`} s={s} punkte={lichtFuer(sz)} />
         {sz.kapitel && !hoch ? <KapitelTitel s={s} ab={sz.ab} nr={sz.kapitel.nr} text={sz.kapitel.text} /> : null}
         {sz.reaktion ? <ReaktionsPop s={s} ab={sz.reaktion.ab} bis={sz.reaktion.bis} pose={sz.reaktion.pose} text={sz.reaktion.text} /> : null}
       </FilmLook>

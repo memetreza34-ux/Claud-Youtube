@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, staticFile } from "remotion";
 import { RauerGrund } from "./doku-bausteine";
-import { EXPO, klemm, NOIR_ORANGE, NOIR_ROT, rein, SANFT, schwung } from "./noir-buehne";
+import { EXPO, klemm, nachziehen, NOIR_ORANGE, NOIR_ROT, rein, SANFT, schwung } from "./noir-buehne";
 import { ANTON_SCHRIFT, TEXT_SCHRIFT } from "./stil";
 import { useFlaeche } from "./format";
 
@@ -56,13 +56,17 @@ export const MemeZweiFelder: React.FC<{ s: number; ab: number; nein: { pose: str
 // Kurze Reaktion der Figur, die über eine laufende Szene springt (unten rechts, rund)
 export const ReaktionsPop: React.FC<{ s: number; ab: number; bis: number; pose: string; text?: string }> = ({ s, ab, bis, pose, text }) => {
   if (s < ab || s > bis + 0.3) return null;
-  const k = Math.min(1.1, schwung(s, ab)) * (1 - rein(s, bis, 0.25));
+  const raus = 1 - rein(s, bis, 0.25);
+  const k = Math.min(1.1, schwung(s, ab)) * raus;
+  // Nachziehen: Text und Drehung kommen etwas später zur Ruhe als der Kreis
+  const kText = Math.min(1.15, nachziehen(schwung, s, ab, 0.12)) * raus;
+  const dreh = -10 * (1 - Math.min(1.2, nachziehen(schwung, s, ab, 0.06)));
   return (
-    <div style={{ position: "absolute", right: 70, bottom: 70, width: 340, height: 340, transform: `scale(${k}) rotate(${-6 + 6 * k}deg)`, transformOrigin: "100% 100%" }}>
+    <div style={{ position: "absolute", right: 70, bottom: 70, width: 340, height: 340, transform: `scale(${k}) rotate(${dreh}deg)`, transformOrigin: "100% 100%" }}>
       <div style={{ width: 340, height: 340, borderRadius: 170, overflow: "hidden", border: `8px solid ${NOIR_ORANGE}`, boxShadow: `0 0 40px ${NOIR_ORANGE}88, 0 30px 60px rgba(0,0,0,0.7)` }}>
         <Img src={staticFile(`posen/${pose}`)} style={{ width: 340, height: 340, objectFit: "cover" }} />
       </div>
-      {text ? <div style={{ ...MEME_TEXT, position: "absolute", left: -60, right: -60, top: -40, fontSize: 64, WebkitTextStroke: "8px #000" }}>{text}</div> : null}
+      {text ? <div style={{ ...MEME_TEXT, position: "absolute", left: -60, right: -60, top: -40, fontSize: 64, WebkitTextStroke: "8px #000", transform: `scale(${kText / Math.max(0.01, k)})`, transformOrigin: "50% 100%" }}>{text}</div> : null}
     </div>
   );
 };

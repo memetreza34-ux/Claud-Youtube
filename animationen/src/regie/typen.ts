@@ -15,7 +15,9 @@ type Basis = {
   notiz?: string; // warum diese Szene (für den Prüfer/Menschen)
   klaenge?: Klang[]; // eigene Klänge genau auf Wortzeiten/Ereignisse (Dateien in public/klang/, siehe tools/klang.py)
   atmo?: { name: string; laut?: number }; // Klangteppich unter der ganzen Szene, läuft in Schleife (brummen, spannung, raum)
-  stumm?: boolean; // automatischen Standard-Klang beim Szenenwechsel weglassen
+  stumm?: boolean; // alle automatischen Klänge dieser Szene weglassen (Szenenwechsel und pro Element)
+  autoKlang?: boolean; // false = keine automatischen Klänge pro Element (Knoten, Zettel, Nachrichten …)
+  licht?: { ab: number; x: number; y: number; r?: number }[] | "aus"; // Lichtkegel: wohin das Auge soll (x/y 0 … 1); Zahl und Bauplan haben automatisches Licht
 };
 
 export type Klang = { name: string; ab: number; laut?: number };

@@ -43,6 +43,41 @@ export const schwung = (s: number, t0: number) => {
 // Motive bewegen sich „auf Zweiern“ (15 fps) wie von Hand animiert, Kamera bleibt flüssig bei 30 fps
 export const zweier = (s: number) => Math.floor(s * 15) / 15;
 
+// Disney-Regeln (Illusion of Life, 1981). Nichts bewegt sich mit gleicher Geschwindigkeit:
+// AUSHOLEN: erst kurz in die Gegenrichtung, dann schnell los und leicht übers Ziel. Für Sprünge, Pops, Zooms.
+export const AUSHOLEN = Easing.bezier(0.55, -0.45, 0.35, 1.45);
+export const ausholen = (s: number, t0: number, d = 0.55) =>
+  interpolate(s, [t0, t0 + d], [0, 1], { ...klemm, easing: AUSHOLEN });
+// NACHZIEHEN: der Körper hält an, die Teile (Schatten, Beschriftung, Linien, Haare) kommen etwas später zur Ruhe.
+// Beispiel: const k = schwung(s, ab); const kText = nachziehen(schwung, s, ab);
+export const nachziehen = (f: (s: number, t0: number) => number, s: number, t0: number, versatz = 0.09) => f(s, t0 + versatz);
+
+// LICHT: das Auge geht zur hellsten Stelle. Ein Lichtkegel macht alles außer dem Wichtigen dunkler.
+// punkte: wohin das Licht wann wandert (x/y relativ 0 … 1), es gleitet weich von Punkt zu Punkt.
+export type LichtPunkt = { ab: number; x: number; y: number; r?: number };
+export const Lichtkegel: React.FC<{ s: number; punkte: LichtPunkt[]; dunkel?: number; warm?: boolean }> = ({ s, punkte, dunkel = 0.62, warm = true }) => {
+  if (punkte.length === 0) return null;
+  let x = punkte[0].x;
+  let y = punkte[0].y;
+  let r = punkte[0].r ?? 0.34;
+  for (let i = 1; i < punkte.length; i++) {
+    const p = punkte[i];
+    const k = lauf(s, p.ab - 0.15, p.ab + 0.45, 0, 1);
+    x = mix(x, p.x, k);
+    y = mix(y, p.y, k);
+    r = mix(r, p.r ?? 0.34, k);
+  }
+  const an = rein(s, punkte[0].ab, 0.6);
+  const flacker = 1 + 0.015 * Math.sin(s * 7.3) + 0.01 * Math.sin(s * 13.1);
+  const R = r * 100 * flacker;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at ${x * 100}% ${y * 100}%, transparent ${R * 0.55}%, rgba(0,0,0,${dunkel * an}) ${R * 1.6}%)` }} />
+      {warm ? <AbsoluteFill style={{ background: `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,150,60,${0.1 * an}) 0%, transparent ${R}%)`, mixBlendMode: "screen" }} /> : null}
+    </AbsoluteFill>
+  );
+};
+
 // Durchgehender Noir-Hintergrund mit subtiler Parallax-Skyline und Sternen/Staub
 export const NoirGrund: React.FC<{ s: number; camX: number; rot?: number }> = ({
   s,

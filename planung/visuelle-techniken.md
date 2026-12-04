@@ -74,6 +74,19 @@ Mit `tools/yt_storyboard.py` ganze Videos durchgesehen: Hood Informatik („Waru
 
 **Thumbnails (alle fünf Kanäle):** ein Motiv, eine Signalfarbe (meist Rot oder Gelb) auf dunklem Bild, Schrift mit dicker Kontur. Hood: Maskottchen rechts mit Pose, Text links, ein Objekt (App-Icon, Logo). Simplicissimus/Fern: fotorealistische Szene mit nur einem roten Element. → Für unser „EIN Cover“ (`PRODUKTION.md`) übernehmen: Figur mit klarer Emotion, Schlagzeile mit dicker Kontur, **genau eine Signalfarbe**, ein Themen-Objekt. Der erklärende Text bleibt (Armans Regel).
 
+## Nachtrag 04.12.2026: „Regie statt längerer Prompt“ (Instagram-Reel über billig wirkende KI-Animationen)
+Kernaussage: Ohne Vorgaben rät die KI 1.000 Dinge und nimmt jedes Mal die sicherste Wahl, das Ergebnis ist langweilig. Drei Dinge entscheiden, **vor dem ersten Bild** festgelegt:
+1. **Bewegung** (Disney, *The Illusion of Life*, 1981): nie gleichmäßige Geschwindigkeit; weich an- und abbremsen; **ausholen**, bevor etwas springt; **nachziehen**: der Körper steht, die Teile schwingen noch. Fehlt das, wirkt es in einer halben Sekunde „unecht“.
+2. **Licht:** Das Auge geht zur hellsten Stelle. Billig = alles gleich hell. Pro Moment genau **eine** helle Stelle.
+3. **Ton** (George Lucas: „Ton ist die Hälfte des Filmerlebnisses“): Eine Bewegung ohne Klang hat kein Gewicht.
+
+Gestaltung des Reels: ein einziges Motiv (Qualle) trägt das ganze Video und zeigt jeden Punkt vorher/nachher (grau und starr gegen orange, weich und mit Ton). Kapitelmarke klein oben links („01 — MOVEMENT“). Skript: harter Angriff („deins sieht billig aus“), Irrtum widerlegen („kein längerer Prompt, sondern …“), greifbare Zahl, drei Punkte mit je einem Beleg mit Name und Jahr. Große Textüberschriften übernehmen wir **nicht** (Reel-Regel: keine Text-Einblendungen).
+
+**Umgesetzt (in `noir-buehne.tsx` und der Regie):**
+- `ausholen(s, ab, d)` / `AUSHOLEN`: Kurve geht erst kurz zurück, dann übers Ziel. `nachziehen(f, s, ab, versatz)`: dieselbe Bewegung etwas später für Teile. Eingebaut in `ZahlSzene` (Zahl holt aus, Label zieht nach) und `ReaktionsPop` (Text und Drehung ziehen nach). **Regel für neue Szenen:** kein `interpolate` ohne `easing`; Hauptbewegung mit `ausholen` oder `schwung`, Beiwerk mit `nachziehen`.
+- `Lichtkegel` (Punkte, zwischen denen das Licht weich wandert): in der Regie automatisch bei `zahl` (Mitte) und `bauplan` (folgt dem neuesten Knoten, springt bei Alarm dorthin). In jedem Plan per `licht: [{ ab, x, y, r }]` setzbar, `licht: "aus"` schaltet ab.
+- Automatischer Ton pro Element: Knoten `klick`, Linie `whoosh-weich`, Alarm `piepen`, Zettel `papier`, Chat/Stufen/Orte/Reaktion `pop`, Terminal `tippen`/`klick`, Stempel `stempel-dumpf`, Zahl `einschlag`. Leise (0,16–0,4); eigene `klaenge` zur selben Zeit haben Vorrang. `autoKlang: false` schaltet nur diese ab, `stumm` alle.
+
 ## Stand der Bausteine
 **Gebaut (28.11.2026)** in `animationen/src/doku-bausteine.tsx`, Vorführung: Komposition `DokuDemo` (`animationen/src/DokuDemo.tsx`):
 1. `ArtikelSchraeg` – schräge Seite, scharfer Streifen um `fokusY`, Rest unscharf, immer ganz im Bild.

@@ -41,6 +41,7 @@ Für eine eigene Szene: Komponente schreiben (`animationen/src/szenen/<video>-<s
 
 ## 4. Bauen → ansehen → besser machen
 1. Szene einzeln rendern: `tools/szene.sh <Komposition> <von_s> <bis_s>` → Kontaktbogen **und** Bewegungsbild (`…-bewegung.jpg`, 10 Bilder/s) mit Read ansehen, Bewegungsbericht abarbeiten (STILL, HARTSTART, RUCKELN …). Ton als Bild prüfen: `python3 tools/klang.py --ansehen <ton.wav>`.
+2. Disney-Check (planung/visuelle-techniken.md, Nachtrag 04.12.): Holt die Hauptbewegung aus (`ausholen`/`schwung`)? Ziehen Teile nach (`nachziehen`)? Gibt es genau **eine** helle Stelle (`Lichtkegel`/`licht`)? Hat jede sichtbare Bewegung ihren Klang?
 2. Selbstkritik gegen die Vorbilder: Ist das die stärkste mögliche Darstellung? **Passt jedes Bild genau zu dem Satz, der in dem Moment fällt?** Lebt jedes Schlüsselwort (Bild **und** Klang)? Ist die Fläche voll? Liest man alles auf dem Handy? Fließt die Bewegung?
 3. Für einen unabhängigen Blick den Agenten `video-kritiker` mit Kontaktbogen und Szenen-Aussage starten.
 4. Nachbessern, bis die Szene überzeugt. Erst dann zur nächsten.
