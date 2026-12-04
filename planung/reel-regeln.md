@@ -5,7 +5,7 @@ Der technische Ablauf steht in `PRODUKTION.md`, diese Datei regelt Stil und Inha
 Gelernt aus dem Feedback zu Reel 02–04 und der Analyse von Hood Informatik (Outlook- und Nvidia-Short, 14.11.2026). Diese Datei gilt; ältere Notizen in den Reel-Dateien sind Geschichte.
 
 ## Aufbau
-1. **Hook (unter 7 s):** Neuigkeit + Grund in einem Satz, dann eine Frage. Beispiel: „Hacker brechen bei einem KI-Anbieter ein, den kaum jemand kennt, und erbeuten Daten von Uber und Notion. Wie geht das?“ Keine gespielte Szene („Du öffnest Outlook …“). **Bild:** ab Frame 1 Bewegung und die Sache selbst (App, Gerät, Logo), nie ein stehendes Figur-Bild mit Titel. Die Figur kommt erst zur Frage als Reaktion (siehe „Motion-Standard 2.0“).
+1. **Hook (unter 7 s):** Neuigkeit + Grund in einem Satz, dann eine Frage. Beispiel: „Hacker brechen bei einem KI-Anbieter ein, den kaum jemand kennt, und erbeuten Daten von Uber und Notion. Wie geht das?“ Keine gespielte Szene („Du öffnest Outlook …“). **Bild:** ab Frame 1 Bewegung und die Sache selbst (App, Gerät, Logo), nie ein stehendes Figur-Bild mit Titel. Die Figur kommt erst zur Frage als Reaktion (siehe „Motion-Standard 2.0“). **Prüfen:** `python3 tools/hook.py` misst die echte Hook-Dauer aus den Wortzeiten und die Bewegung im Hook. 7 s heißt gesprochen ≈ 18 Wörter (Tempo der Stimme ≈ 2,7 Wörter/s) – lieber 15.
 2. **Begrüßung:** „Willkommen beim Strichermittler.“ mit der Noir-Intro (`animationen/src/intro-noir.tsx`): Lampe flackert an, orangefarbener Strich legt den Namen frei. Die Ballon-Animation ist abgelöst.
 3. **Fakten:** wann, wer, was betroffen ist.
 4. **Das Warum:** Überleitung mit Neugier („Interessant ist …“), Fachwörter sofort im Satz erklären („Das nennt man …“, „also …“), Ursache als Kette.
