@@ -35,15 +35,22 @@ Gilt für **alle** Videos: lange Videos (16:9) und Reels/Shorts (9:16).
 | `memeErwartung` | Erwartung vs. Realität: Erwartung füllt erst alles, dann knallt die Realität rein |
 | `memeChaos` | „Alles in Ordnung“: ruhige Pose, drumherum Feuer (`art: "feuer"`) oder Störung (`"glitch"`) |
 | `memeZoom` | dramatischer Dreifach-Zoom aufs Gesicht als Reaktion auf eine Enthüllung (dazu `klaenge` einschlag) |
+| `ausschnitte` | **Vox-Bühne:** fester Grund, freigestellte Personen/Objekte/Logos springen gestaffelt auf, versetzte Kontur, optional Halbton – Akteure eines Falls, „wer hängt mit drin“ |
+| `wortSchnitt` | **„Überall dasselbe“:** markiertes Wort aus vielen Belegen in der Mitte, immer schneller (Punkte mit `tools/markierung.py`) |
 | `figur` | Begrüßung, Wendepunkt, Schluss |
 | `eigen` | **alles andere: die eigens gebaute, beste Lösung für genau diese Szene** |
 
 Code: `animationen/src/regie/` (Typen, Renderer `Regie`, Prüfer), Bausteine `animationen/src/doku-bausteine*.tsx`, Pläne `animationen/src/plaene/<video>.ts`. Eigene Szenen werden der Regie über `eigeneSzenen` übergeben.
 
+## Tempo-Plan (seit 04.12.2026)
+Vor dem Bauen je Abschnitt ein Tempo festlegen – **ruhig / mittel / schnell** – mit dem Gefühl, das es tragen soll (in `notiz`, z. B. „schnell: Chaos des Angriffs“, „ruhig: Pointe sacken lassen“). Tempo entsteht aus Schnittfolge, Bewegung im Bild, Bildgröße (nah = schneller) und Kamerabewegung. Der wichtigste Moment eines Abschnitts bekommt **mehr** Zeit, nicht weniger. Tempo wechselt nur mit Grund.
+
 ## Klang – jede Szene wird auch gehört
 Ich höre nicht, darum: Klänge auf exakte Wortzeiten setzen und das Ergebnis als Bild prüfen.
 - **Eigene Klänge** (kostenlos, eigene Rechte): `python3 tools/klang.py --liste`, dann z. B. `python3 tools/klang.py brummen --dauer 8 --name kuehlregal`. Arten: whoosh, riser, einschlag, brummen, alarm, piepen, klick, tippen, glitch, herzschlag, kasse, spannung, raum, zischen, papier, kamera, stempel. Regler: `--dauer`, `--hoehe` (Tonhöhe), `--hall`, `--seed` (andere Variante). Alle Klänge sind gleich laut eingepegelt (−20 dBFS Mittel), `laut` im Plan bedeutet also überall dasselbe.
 - **Im Plan:** `klaenge: [{ name: "einschlag", ab: <Wortzeit>, laut: 0.4 }]` für Ereignisse, `atmo: { name: "brummen", laut: 0.12 }` als Teppich unter der ganzen Szene (Schleife, weich ein/aus), `stumm: true` schaltet den automatischen Wechsel-Klang ab.
+- **Große Momente:** `wucht` (tiefer Stoß + Luftzug + Glanz in einem) statt eines lauteren Whooshs. Pro Video **ein** Klangstil.
+- **Musik:** `tools/musik.py` senkt die Musik automatisch dort ab, wo die Stimme verständlich wird (Tasche). Vor einer Pointe `--pausen "<Sekunde>"`: Musik wird 1,2 s vorher dumpf und leise – die Pointe trifft auf Stille.
 - **Faustregeln:** Klang auf das Wort, nicht davor. Atmo leise (0,08–0,15), Ereignisse 0,25–0,5, harte Klänge (alarm, glitch) eher 0,2–0,3. Nicht jede Sekunde klingeln: ein starker Klang pro Aussage.
 - **Prüfen:** Ton der gerenderten Szene als Bild: `ffmpeg -i <szene.mp4> -vn <ton.wav>` und `python3 tools/klang.py --ansehen <ton.wav>` (Wellenform + Spektrum: sitzt der Klang an der richtigen Stelle, übertönt er die Stimme?). Am Ende `tools/endkontrolle.sh` (−14 LUFS).
 - **ElevenLabs** (`generate_sound_effect`) klingt realistischer, **kostet aber Geld** → nur mit Armans OK.

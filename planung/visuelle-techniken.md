@@ -43,7 +43,7 @@ Ergänzt `reel-regeln.md` (Motion-Standard 2.0) und `langvideo-regeln.md`.
 - Wirkt wie eine Filmszene, kostet 0 Credits.
 
 ### 6. Echte Fotos + Animation darauf
-- Echtes Foto (frei lizenziert, z. B. Wikimedia Commons, Pressefotos der Behörde) groß, darauf handgezeichnete Kreise, Pfeile und Zahlen (`rough-notation` ist schon installiert).
+- Echtes Foto (frei lizenziert, z. B. Wikimedia Commons, Pressefotos der Behörde) groß, darauf handgezeichnete Kreise, Pfeile und Zahlen (eigene SVG-Pfade mit `@remotion/paths`).
 - Pro Kapitel mindestens ein echtes Foto (Ort, Gerät, Person, Gebäude).
 
 ### 7. Bildschirmaufnahme im Browser-Fenster (Barely Sociable)
@@ -87,6 +87,22 @@ Gestaltung des Reels: ein einziges Motiv (Qualle) trägt das ganze Video und zei
 - `Lichtkegel` (Punkte, zwischen denen das Licht weich wandert): in der Regie automatisch bei `zahl` (Mitte) und `bauplan` (folgt dem neuesten Knoten, springt bei Alarm dorthin). In jedem Plan per `licht: [{ ab, x, y, r }]` setzbar, `licht: "aus"` schaltet ab.
 - Automatischer Ton pro Element: Knoten `klick`, Linie `whoosh-weich`, Alarm `piepen`, Zettel `papier`, Chat/Stufen/Orte/Reaktion `pop`, Terminal `tippen`/`klick`, Stempel `stempel-dumpf`, Zahl `einschlag`. Leise (0,16–0,4); eigene `klaenge` zur selben Zeit haben Vorrang. `autoKlang: false` schaltet nur diese ab, `stumm` alle.
 
+## Nachtrag 04.12.2026 (2): Tutorial-Auswertung (13 Videos per Transkript, `tools/yt_text.py`)
+Gelesen: Vox-Stil mit Claude + Remotion (MoSidd), Ben Marriott (Vorwegnahme), Envato „Principles of Motion Design“, Johnny-Harris-Schnitt (Motion Array), Kurzgesagt „1200 Stunden“, Flick (KI-Animation ohne Einheitslook), Inside The Edit (Tempo), Herman Huang (2× Sounddesign), Shorts-Skript (Daniel Bitton), Remotion-Masterclass (Nachbau-System mit Benotung), vidIQ, Fern-Stil in Blender. **Nur was uns fehlte:**
+
+| Quelle | Technik | Bei uns |
+|---|---|---|
+| Vox / MoSidd | **Feste Bühne:** ein Hintergrund bleibt stehen, Freisteller springen gestaffelt davor auf → wirkt wie eine durchgehende Einstellung statt vieler Schnitte. Fotos in Schwarz-Weiß mit Rasterpunkten (Zeitungs-Look), **versetzte Farbkontur** hinter jedem Ausschnitt. | Szenentyp `ausschnitte` (`doku-bausteine4.tsx`), Freisteller mit `tools/freistellen.sh` |
+| Johnny Harris | **Foto kommt durch die Linse:** startet etwas tiefer und unscharf, gleitet in ~8 Bildern mit langem Auslauf an seinen Platz, Klick dazu. | `FotoAuftritt`, bei `foto3d` automatisch (Klang `tick`) |
+| Johnny Harris | **Wort-Schnitt:** dasselbe Wort aus vielen echten Dokumenten immer in der Bildmitte, Takt von 8 Bildern auf 3 beschleunigt, Klick je Bild. Zeigt „überall dasselbe“ ohne Erklärsatz. | Szenentyp `wortSchnitt`; Wort-Position automatisch aus der gelben Markierung: `tools/markierung.py` |
+| Johnny Harris | Alles hat **Oberfläche** (Papier, Holz, Korn), Ränder leicht unscharf. | `FilmLook`/`RauerGrund` (schon da) |
+| Ben Marriott / Envato | Vorwegnahme lenkt das Auge **dorthin, wo gleich etwas passiert**; sie darf auch auf einer anderen Eigenschaft liegen (Drehung gegen die Laufrichtung, kurzes Stauchen). Erst die **Schlüsselposen** blocken, dann Feinheiten. Nachschwingen + Nebenbewegung (Rauchspur, versetzter Kopf). | `ausholen`/`nachziehen` (da); Regel: Vorwegnahme gezielt vor der Hauptaussage der Szene |
+| Envato / Inside The Edit | **Tempo ist Rangordnung in der Zeit:** Dauer jeder Szene bewusst wählen, der „Huch“-Moment bekommt mehr Zeit. Tempo kommt aus 4 Reglern: Schnittfolge, Bewegung im Bild, Bildgröße (nah = schneller), Kamerabewegung. **Zufällige Tempowechsel wirken laienhaft.** | Tempo-Plan je Abschnitt (`regie-system.md`) |
+| Herman Huang | Große Bewegung = **Schichten** (tief + mittel + hoch) statt eines lauteren Whooshs; **ein** Klangstil pro Video; Musik bekommt eine **Tasche** für die Stimme (Mitten absenken); **Stille/Dumpf vor der Pointe** macht sie lauter als jeder Effekt. | `tools/klang.py wucht`, `tools/musik.py` (Tasche automatisch, `--pausen`) |
+| Kurzgesagt | Vor dem Animieren alle Szenen als **Bildmetaphern** skizzieren und festlegen, welche Szenen die meiste Arbeit bekommen. | Schritt „Bildmetapher“ im Skill `szene-gestalten` |
+| Remotion-Masterclass | **Nachbauen mit Benotung:** Vorbild-Moment in Stücke teilen, Kontaktbogen, nachbauen, Original und Nachbau nebeneinander benoten, erst ab 9/10 weiter; das Gelernte als Regel festhalten. | `szene-gestalten` Schritt „Vorbild-Nachbau“ |
+| Flick | Stil einmal als **wiederverwendbaren Stil-Text** festlegen, Requisiten als eigene Referenzbilder, Schnitte hinter einem **vorbeiziehenden Vordergrund-Objekt** verstecken. | Flow-Prompts mit festem Stil-Text (`figur/MASTER.md`), Verdeckungs-Schnitt in eigenen Szenen |
+
 ## Stand der Bausteine
 **Gebaut (28.11.2026)** in `animationen/src/doku-bausteine.tsx`, Vorführung: Komposition `DokuDemo` (`animationen/src/DokuDemo.tsx`):
 1. `ArtikelSchraeg` – schräge Seite, scharfer Streifen um `fokusY`, Rest unscharf, immer ganz im Bild.
@@ -107,5 +123,10 @@ Gestaltung des Reels: ein einziges Motiv (Qualle) trägt das ganze Video und zei
 12. `PersonenKette` – Porträts (Foto oder Pose) erscheinen nacheinander mit Namen, Kettenglieder verbinden sie; eine Person kann farbig hervorgehoben werden, der Rest wird grau.
 13. `ZitatStapel` – echte Zitate als schräge Papierstreifen, stapeln sich, Markierung wächst über das Schlüsselwort, Quelle klein unten links.
 14. `OrtZeitChip` – kleiner Ort/Datum-Chip unten links für den Cold Open (nur lange Videos).
+
+**Gebaut, Teil 4 (04.12.2026)** in `animationen/src/doku-bausteine4.tsx`, Vorführung: Komposition `TutorialDemoLang`/`TutorialDemoShort`:
+15. `FotoAuftritt` – Foto gleitet unscharf → scharf an seinen Platz (bei `foto3d` automatisch).
+16. `Ausschnitte` – Vox-Bühne: fester Grund, Freisteller springen gestaffelt auf, versetzte orange/rote Kontur, optional Halbton.
+17. `WortSchnitt` – Match-Cut auf ein markiertes Wort über viele Belege, beschleunigt, Schlusswort.
 
 **Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (Wikimedia/Pexels/Pixabay ohne Nachfrage, andere Quellen nur nach OK).

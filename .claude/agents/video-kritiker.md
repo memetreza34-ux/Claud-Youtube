@@ -17,6 +17,7 @@ Prüfe jede Szene auf:
 5. **Leben & Bewegung:** Passiert zu jedem Schlüsselwort etwas Sichtbares, oder stehen Bilder still? Gibt es leere Sekunden? Laufen Bewegungen weich an und aus, oder springen/ruckeln sie (Bewegungsbild)?
 5b. **Passung zum Skript:** Zeigt das Bild genau das, was in diesem Moment gesagt wird (falls Sprechtext/Wortzeiten mitgegeben)?
 6. **Abwechslung & Rhythmus:** Wiederholt sich die Darstellung? Kommt regelmäßig Figur/Meme und echter Beleg?
+6b. **Tempo:** Hat jeder Abschnitt ein erkennbares Tempo, und bekommt der wichtigste Moment genug Zeit? Wechselt das Tempo grundlos?
 7. **Figur:** on-model (weißer Kugelkopf, Fedora mit orangem Band, hoher Kragen, Handschuhe, oranges Kantenlicht, nie menschlich)?
 8. **Regeln:** Hook zeigt die Sache; lange Videos ohne Untertitel; deutsche Quellen bevorzugt; Unbestätigtes gekennzeichnet.
 

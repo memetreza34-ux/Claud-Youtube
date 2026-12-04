@@ -16,7 +16,12 @@ import sys
 import wave
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # NumPy liegt in der Screenshot-Umgebung (System-Python hat es nach dem Update nicht)
+    import os
+    _py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
+    os.execv(_py, [str(_py), "-I", *sys.argv])
 
 SR = 48000
 REPO = Path(__file__).resolve().parent.parent
@@ -128,6 +133,20 @@ def whoosh(d=0.9, h=1.0):
     y = gleitfilter(gleitfilter(gleitfilter(x, fc), fc), fc * 1.5)  # steiler Tiefpass, der mitfährt
     y = y * np.sin(np.linspace(0, np.pi, n)) ** 1.5
     return panorama(band(y, 120, None), -0.7, 0.7)
+
+
+def wucht(d=1.1, h=1.0):
+    """Großer Moment: drei Schichten statt einem Whoosh – tiefer Stoß (Gewicht), Luftzug (Mitte), Zischen (Glanz)."""
+    n = int(SR * d)
+    # Stoß auf dem Höhepunkt des Luftzugs (Mitte), nicht am Anfang – alle Schichten treffen zusammen
+    m = n // 2
+    stoss = sinus(55 * h, d - m / SR) * abklingen(n - m, 0.18) * 0.9
+    tief = np.concatenate([np.zeros(m), stoss])[:n]
+    tief = np.stack([tief, tief])
+    mitte = whoosh(d, h) * 0.8
+    hoch = band(rauschen(n), 5000, None) * huelle(n, 0.005, 0.25) * 0.25
+    hoch = np.stack([hoch, hoch])
+    return mitte + tief + hoch
 
 
 def riser(d=3.0, h=1.0):
@@ -293,6 +312,7 @@ def stempel(d=0.7, h=1.0):
 
 ARTEN = {
     "whoosh": (whoosh, "Luftzug für Bildwechsel, Kamerafahrt"),
+    "wucht": (wucht, "großer Moment: Schichten aus tiefem Stoß, Luftzug und Glanz (Enthüllung, Szenenwechsel mit Gewicht)"),
     "riser": (riser, "Spannung baut sich auf, vor einer Enthüllung"),
     "einschlag": (einschlag, "tiefer Treffer: Enthüllung, große Zahl, Titel"),
     "brummen": (brummen, "Kühlregal/Serverraum, als Atmo schleifenfähig"),

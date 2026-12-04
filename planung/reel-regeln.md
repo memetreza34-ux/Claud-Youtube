@@ -15,6 +15,13 @@ Gelernt aus dem Feedback zu Reel 02–04 und der Analyse von Hood Informatik (Ou
 6. **Was heißt das für dich:** ein Satz direkt an den Zuschauer.
 7. **Schluss:** „Ich bleibe dran.“
 
+## Spannungsbogen im Skript (Shorts-Skript-Analyse, 04.12.2026)
+- In den ersten 5 s ist klar, **worum es geht** (Firma/Masche/Ort im Hook), ein Reizwort wie „Betrug“, „Datenleck“ früh.
+- **Die naheliegende Antwort ausschließen** („dm wurde gar nicht gehackt“) → der Zuschauer weiß, dass er etwas Neues erfährt.
+- **Neugier in Fallhöhe verwandeln:** nicht nur „warum?“, sondern was auf dem Spiel steht (dein Konto, Millionen Kunden).
+- Satz 3–4: **Ort und Zeit** setzen, dann Kette bis zur Auflösung; unterwegs kleine Hinweise streuen.
+- Die **Auflösung beantwortet genau die Hook-Frage** – erst dann Tipp und „Ich bleibe dran.“
+
 ## Sprache
 - Jeder Satz bringt eine neue Info. Kein Füllstoff („Und es wird schnell mehr“, „Bleibt die Frage …“).
 - Quelle im Satz nennen („Laut Microsoft …“), nicht im Bild.

@@ -14,6 +14,7 @@ Werbung, Cookie-Wand und versteckter Browser bremsen den Browser-Weg aus. Deshal
 3. Bögen mit `Read` ansehen: Anfang (`sheet_00`), Mitte, Ende. Daraus: Bildwechsel-Takt, Hintergrund, wie Belege/Personen/Abläufe gezeigt werden, wann Figur/Memes kommen.
 4. Thumbnails vergleichen: `https://i.ytimg.com/vi/ID/mqdefault.jpg` für 5–6 Videos pro Kanal laden und mit Pillow oder `ffmpeg -filter_complex tile` zu einem Bild kleben.
 5. Podcast-Folgen (ein Standbild) erkennt man sofort am Bogen → überspringen.
+6. **Text ohne Abspielen:** `python3 -I tools/yt_text.py ID [ID …] --max 1200` → Untertitel als kompakter Text (Original-Sprache, gleichmäßig gekürzt, ganzer Text in `/Volumes/T7/strichermittler-tmp/texte/`). Für Tutorials und Skript-Analysen der schnellste und günstigste Weg; Videos nacheinander holen (sonst sperrt YouTube kurz).
 Nur für Transkript oder echte Bewegung (Animationstempo) den Browser-Weg unten nehmen.
 
 ## Vorgehen im eingebauten Browser (`mcp__Claude_Browser__*`)

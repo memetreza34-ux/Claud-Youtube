@@ -45,6 +45,8 @@ export type Szene = Basis &
     | { typ: "figur"; bild: string; ursprung?: string; zoomVon?: number; zoomBis?: number }
     | { typ: "zahl"; wert: number; vorsilbe?: string; einheit?: string; label: string; bild?: string; rot?: boolean }
     | { typ: "foto3d"; bild: string; tiefe: string; bewegung?: "rein" | "raus" | "links" | "rechts" | "hoch" | "kreisen"; staerke?: number; hell?: number; fokus?: [x: number, y: number]; vorne?: { bild: string; hoehe: number; x?: number; y?: number }; titel?: string } // 2,5D-Kamerafahrt ins Foto (tools/tiefe.sh, tools/freistellen.sh)
+    | { typ: "ausschnitte"; grund?: string; elemente: { bild: string; ab: number; x: number; y: number; hoehe: number; drehung?: number; stil?: "farbe" | "halbton"; kontur?: boolean; rot?: boolean }[]; kamera?: [t: number, zoom: number, x: number, y: number][] } // Vox-Bühne: fester Grund, Freisteller springen gestaffelt auf (x/y = Fußpunkt 0 … 1, hoehe = Anteil der kürzeren Bildseite)
+    | { typ: "wortSchnitt"; belege: { bild: string; punkt: [x: number, y: number]; breite?: number }[]; wort?: string } // Match-Cut: dasselbe Wort aus vielen Belegen in der Bildmitte, immer schneller
     | { typ: "eigen"; komponente: string } // videospezifischer Held (z. B. Kühltruhe), wird über eigeneSzenen übergeben
   );
 

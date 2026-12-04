@@ -6,6 +6,7 @@ import { ArtikelSchraeg, BauplanBox, BauplanGrund, DatenPaket, FilmLook, GluehLi
 import { BrowserFenster, ChatVerlauf, Fallakte, KarteRaum, ladeLand, MemeChaos, MemeErwartung, MemeKlassisch, MemeStufen, MemeZoom, MemeZweiFelder, ReaktionsPop, Terminal } from "../doku-bausteine2";
 import { useFlaeche } from "../format";
 import { Foto3D } from "../foto3d";
+import { Ausschnitte, FotoAuftritt, WortSchnitt, wortSchnittZeiten } from "../doku-bausteine4";
 import { ausholen, klang, klemm, Lichtkegel, type LichtPunkt, nachziehen, NOIR_ORANGE, NOIR_ROT, rein, SANFT, sfx } from "../noir-buehne";
 import { TEXT_SCHRIFT, ZAHLEN_SCHRIFT } from "../stil";
 import { Untertitel } from "../Untertitel";
@@ -140,6 +141,12 @@ const autoKlaenge = (p: Szene): Klang[] => {
     case "zahl":
       dazu("einschlag", p.ab + 0.25, 0.22);
       break;
+    case "ausschnitte":
+      p.elemente.forEach((e) => dazu("pop", e.ab, 0.22));
+      break;
+    case "wortSchnitt":
+      wortSchnittZeiten(p.ab, p.belege.length).forEach((t, i) => (i > 0 ? dazu("klick", t, 0.2) : null));
+      break;
   }
   if (p.reaktion) dazu("pop", p.reaktion.ab, 0.26);
   const belegt = [p.ab, ...(p.klaenge ?? []).map((e) => e.ab)];
@@ -155,7 +162,9 @@ const KLANG: Partial<Record<Szene["typ"], Parameters<typeof sfx>[0]>> = {
   memeStufen: "pop",
   memeErwartung: "pop",
   memeZoom: "whoosh",
-  foto3d: "whoosh",
+  foto3d: "tick", // Foto kommt durch die Linse (FotoAuftritt) – Klick statt Luftzug
+  ausschnitte: "pop",
+  wortSchnitt: "tick",
   chat: "pop",
   terminal: "tick",
   akte: "schnipp",
@@ -223,10 +232,16 @@ export const Regie: React.FC<{
       case "foto3d":
         return (
           <AbsoluteFill>
-            <Foto3D s={s} ab={sz.ab} bis={sz.bis} bild={sz.bild} tiefe={sz.tiefe} bewegung={sz.bewegung} staerke={sz.staerke} hell={sz.hell} vorne={sz.vorne} fokus={sz.fokus} />
+            <FotoAuftritt s={s} ab={sz.ab}>
+              <Foto3D s={s} ab={sz.ab} bis={sz.bis} bild={sz.bild} tiefe={sz.tiefe} bewegung={sz.bewegung} staerke={sz.staerke} hell={sz.hell} vorne={sz.vorne} fokus={sz.fokus} />
+            </FotoAuftritt>
             {sz.titel ? <FotoTitel s={s} ab={sz.ab} text={sz.titel} /> : null}
           </AbsoluteFill>
         );
+      case "ausschnitte":
+        return <Ausschnitte s={s} grund={sz.grund} elemente={sz.elemente} kamera={sz.kamera} />;
+      case "wortSchnitt":
+        return <WortSchnitt s={s} ab={sz.ab} belege={sz.belege} wort={sz.wort} />;
       case "eigen":
         return eigeneSzenen[sz.komponente]?.(s, sz) ?? null;
     }

@@ -29,10 +29,19 @@ def main():
     ap.add_argument("--laut", type=float, default=-24)
     ap.add_argument("--start", type=float, default=0, help="ab Sekunde x im Musikstück beginnen")
     ap.add_argument("--ausblenden", type=float, default=3)
+    ap.add_argument("--ohne-tasche", action="store_true", help="Musik nicht in den Stimm-Frequenzen absenken")
+    ap.add_argument("--pausen", default="", help="Sekunden der Pointen, z. B. \"12.4,48\": Musik wird 1,2 s davor dumpf und leise (Atem anhalten)")
     a = ap.parse_args()
     d = dauer(a.stimme)
+    # Tasche: Musik bei 1–4 kHz absenken, dort sitzt die Verständlichkeit der Stimme (Sounddesign-Tutorials 04.12.2026)
+    tasche = "" if a.ohne_tasche else "equalizer=f=2200:t=o:w=1.6:g=-6,"
+    # Negativraum vor der Pointe: Tiefpass + leiser, die Pointe selbst trifft dann auf Stille
+    pausen = ""
+    for p in [float(x) for x in a.pausen.split(",") if x.strip()]:
+        v0, v1 = max(0, p - 1.2), p + 0.35
+        pausen += f"lowpass=f=450:enable='between(t,{v0:.2f},{v1:.2f})',volume=0.35:enable='between(t,{v0:.2f},{v1:.2f})',"
     f = (f"[0:a]atrim=start={a.start},asetpts=PTS-STARTPTS,aloop=loop=-1:size=2e9,atrim=0:{d:.3f},"
-         f"aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I={a.laut}:TP=-3:LRA=11,"
+         f"aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I={a.laut}:TP=-3:LRA=11,{tasche}{pausen}"
          f"afade=t=in:d=1.5,afade=t=out:st={max(0, d - a.ausblenden):.3f}:d={a.ausblenden}[m];"
          f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo[sc];"
          f"[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=80:release=600:makeup=1[out]")

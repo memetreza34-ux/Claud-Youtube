@@ -17,7 +17,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # NumPy liegt in der Screenshot-Umgebung (System-Python hat es nicht)
+    import os
+    _py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
+    if __name__ == "__main__":
+        os.execv(_py, [str(_py), "-I", *sys.argv])
+    raise
 from PIL import Image, ImageDraw, ImageFont
 
 KLEIN = 192  # Breite für die Messung (Weichzeichner nimmt das Filmkorn raus)

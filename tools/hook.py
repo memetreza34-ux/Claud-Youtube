@@ -215,6 +215,13 @@ def main():
     ap.add_argument("--lang", action="store_true", help="langes Video: Titelfrage bis 10 s, Einstieg danach frei")
     a = ap.parse_args()
 
+    if a.video:
+        try:
+            import numpy  # noqa: F401
+        except ImportError:  # Videoprüfung braucht NumPy/Pillow aus der Screenshot-Umgebung
+            import os
+            py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
+            os.execv(py, [str(py), "-I", *sys.argv])
     grenze = 10.0 if a.lang else 7.0
     if a.varianten:
         varianten_wettbewerb(a.varianten, grenze)
