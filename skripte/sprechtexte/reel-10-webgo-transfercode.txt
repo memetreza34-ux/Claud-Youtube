@@ -1,0 +1,15 @@
+Wer seine Webseite bei Web-Go hat, sollte heute ein Wort kennen: Transfercode. Warum ist der so gefährlich?
+---
+Willkommen beim Strichermittler.
+---
+Am dritten Dezember verschaffen sich Unbefugte Zugriff auf den Hamburger Webhoster Web-Go. Nach Angaben von Web-Go nicht auf die Webseiten, sondern auf die Kundenverwaltung. Bemerkt wird das am nächsten Tag.
+---
+Dort liegen, je nach Konto, Namen, Adressen, Bankverbindungen und Rechnungen. Und laut Web-Go auch einzelne Transfercodes.
+---
+Jetzt kommt der Haken. Ein Transfercode ist der Schlüssel für den Umzug deiner Domain, also deiner Adresse im Netz. Wer ihn bei einem neuen Anbieter eingibt, holt die Domain zu sich. Bei Punkt-de-Domains zieht die Domain laut Denic dann sofort um. Und wer die Domain hat, bestimmt, wohin Webseite und E-Mails gehen.
+---
+Web-Go hat die betroffenen Codes deshalb deaktiviert und die Service-PINs zurückgesetzt. Webseiten und Postfächer sind laut Web-Go nach aktuellem Stand nicht betroffen.
+---
+Gegen die anderen Daten hilft aber keine Sperre. Eine gefälschte Rechnung kann deinen Namen und echte Bestelldaten tragen. Prüfe Rechnungen deshalb nur im Kundenportal.
+---
+Bekommst du einen Transfercode, den du nie bestellt hast, melde dich sofort beim Anbieter. Und hast du in Vertragskommentaren im Kundenportal Passwörter notiert, ändere sie sofort, bei jedem Dienst, der sie nutzt. Ich bleibe dran.

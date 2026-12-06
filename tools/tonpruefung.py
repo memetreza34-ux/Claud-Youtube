@@ -43,7 +43,9 @@ def abschrift(quelle, name):
     TMP.mkdir(parents=True, exist_ok=True)
     wav = TMP / f"{name}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(quelle), "-vn", "-ac", "1", "-ar", "16000", str(wav)], check=True)
-    befehl = ["whisper", str(wav), "--model", "small", "--language", "de", "--word_timestamps", "True",
+    import shutil
+    wpy = next((x for x in (shutil.which(py) for py in ("python3", "python3.14", "python3.13", "python3.12")) if x and subprocess.run([x, "-c", "import whisper"], capture_output=True).returncode == 0), None)
+    befehl = [*([wpy, "-m", "whisper"] if wpy else ["whisper"]), str(wav), "--model", "small", "--language", "de", "--word_timestamps", "True",
               "--output_format", "json", "--output_dir", str(TMP), "--fp16", "False", "--verbose", "False"]
     if Path(MODELLE).exists():
         befehl += ["--model_dir", MODELLE]

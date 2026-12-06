@@ -1,5 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { REEL_DM_SEK, ReelDm } from "./ReelDm";
+import { REEL_WEBGO_SEK, ReelWebgo } from "./ReelWebgo";
+import { CoverWebgo } from "./szenen/reel10-webgo";
 import { CoverDm } from "./szenen/reel09-dm";
 import { BkaZahlen } from "./BkaZahlen";
 import { McAfeeBalken } from "./McAfeeBalken";
@@ -107,6 +109,8 @@ export const RemotionRoot: React.FC = () => {
         {/* Reel 08: Todoist gehackt – Passwörter in Aufgaben gesucht */}
         <Composition id="ReelTodoist" component={ReelTodoist} durationInFrames={Math.round(REEL_TODOIST_SEK * 30)} fps={30} width={1080} height={1920} />
         {/* Probe: Reel 08 neu (0–35 s) nach Vorbild-Regeln */}
+        <Composition id="ReelWebgo" component={ReelWebgo} durationInFrames={Math.round(REEL_WEBGO_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverWebgo" component={CoverWebgo} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelDm" component={ReelDm} durationInFrames={Math.round(REEL_DM_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverDm" component={CoverDm} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ProbeTodoist" component={ProbeTodoist} durationInFrames={Math.round(PROBE_TODOIST_SEK * 30)} fps={30} width={1080} height={1920} />

@@ -46,8 +46,18 @@ else:
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", quelle, "-af", filter_, ziel_wav], check=True)
 print("Pausen gekürzt:", len(schnitte), "· gespart:", round(sum(b - a for a, b in schnitte), 2), "s")
 
+def whisper_aufruf():
+    """Whisper-Befehl, der wirklich läuft: nach Python-Updates fehlt das Modul oft im neuen python3."""
+    import shutil
+    for py in ("python3", "python3.14", "python3.13", "python3.12"):
+        pfad = shutil.which(py) or (f"/opt/homebrew/bin/{py}" if os.path.exists(f"/opt/homebrew/bin/{py}") else None)
+        if pfad and subprocess.run([pfad, "-c", "import whisper"], capture_output=True).returncode == 0:
+            return [pfad, "-m", "whisper"]
+    return ["whisper"]
+
+
 whisper_befehl = [
-    "whisper", ziel_wav, "--model", "small", "--language", "de", "--word_timestamps", "True",
+    *whisper_aufruf(), ziel_wav, "--model", "small", "--language", "de", "--word_timestamps", "True",
     "--output_format", "json", "--output_dir", arbeits, "--fp16", "False", "--verbose", "False",
 ]
 modellordner = "/Volumes/T7/strichermittler-modelle/whisper"
