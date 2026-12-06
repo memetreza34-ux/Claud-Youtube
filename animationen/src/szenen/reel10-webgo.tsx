@@ -34,7 +34,7 @@ const KAMERA: KF[] = [
   [0, HAUS_X + 110, yB(1.35), 1.35],
   [Z.warum, HAUS_X + 80, yB(1.3, -40), 1.3],
   [Z.dritten - 0.2, AKTE_X - 20, yB(1.45), 1.45],
-  [Z.zugriff, AKTE_X + 40, BODEN - 470, 1.9],
+  [Z.zugriff, AKTE_X + 40, BODEN - 400, 1.75],
   [Z.hamburger, AKTE_X, yB(1.45, 40), 1.45],
   [Z.nicht - 0.8, HAUS_X + 20, yB(1.35), 1.35],
   [Z.kundenverwaltung - 0.45, AKTE_X, yB(1.45), 1.45],
@@ -395,7 +395,7 @@ export const BelegAusschnitt: React.FC<{ s: number; ab: number; bild: string; ob
   const KOPF = kopf ? Math.round(kopf * 0.8) : 0;
   // ganze Seitenbreite mit weißem Rand zeigen (q), oben 24 px Luft: keine Zeile an der Kante
   const q = 0.92, RAND_O = 24;
-  const hoehe = Math.min(1230 - (kopf ? KOPF + 16 : 0), (bis - oben) * q + RAND_O);
+  const hoehe = Math.min(1170 - (kopf ? KOPF + 16 : 0), (bis - oben) * q + RAND_O);
   // kurze Ausschnitte mittig über den Untertiteln statt oben kleben
   const BLOCK = Math.max(250, 860 - ((kopf ? KOPF + 16 : 0) + hoehe) / 2);
   const TOP = BLOCK + (kopf ? KOPF + 16 : 0);

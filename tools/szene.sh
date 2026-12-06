@@ -2,6 +2,7 @@
 # Eine einzelne Szene (Zeitbereich) einer Komposition schnell rendern und als Kontaktbogen ansehen.
 #   tools/szene.sh <Komposition> <von_s> <bis_s> [scale=0.5]
 # Ergebnis: /Volumes/T7/strichermittler-tmp/szenen/<Komposition>-<von>-<bis>.mp4, …-bogen.jpg (Standbilder)
+#           sowie Rand-Prüfung (…/rand/<Komposition>-<von>-<bis>-rand.jpg)
 #           und …-bewegung.jpg (Bewegung, 10 Bilder/s) plus Bewegungsbericht
 # Gedacht für die Schleife „bauen → ansehen → besser machen“ pro Szene (planung/regie-system.md).
 set -eu
@@ -29,3 +30,5 @@ echo "Kontaktbogen: $OUT/$NAME-bogen.jpg"
 python3 "$REPO/tools/bewegung.py" "$OUT/$NAME.mp4" --offset "$VON"
 # Neuigkeits-Prüfung: Wo steht das Bild länger als 3 s ohne neuen Zustand? (Bogen …-zustaende.jpg)
 python3 "$REPO/tools/neuigkeit.py" "$OUT/$NAME.mp4" --offset "$VON"
+# Rand-Prüfung: Text/Schild/Karte am Bildrand angeschnitten oder im Untertitelband? (rendert klein ohne Untertitel)
+python3 "$REPO/tools/randpruefung.py" "$K" "$VON" "$BIS" || echo "Rand-Prüfung fehlgeschlagen (siehe oben)"

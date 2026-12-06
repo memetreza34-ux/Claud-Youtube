@@ -1,7 +1,7 @@
 import React from "react";
 import * as Icons from "lucide-react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ArtikelSchraeg, BauplanBox, BauplanGrund, DatenPaket, FilmLook, GluehLinie, Pinnwand } from "../doku-bausteine";
 import { BrowserFenster, ChatVerlauf, Fallakte, KarteRaum, ladeLand, MemeChaos, MemeErwartung, MemeKlassisch, MemeStufen, MemeZoom, MemeZweiFelder, ReaktionsPop, Terminal } from "../doku-bausteine2";
 import { useFlaeche } from "../format";
@@ -285,7 +285,7 @@ export const Regie: React.FC<{
         {sz.kapitel && !hoch ? <KapitelTitel s={s} ab={sz.ab} nr={sz.kapitel.nr} text={sz.kapitel.text} /> : null}
         {sz.reaktion ? <ReaktionsPop s={s} ab={sz.reaktion.ab} bis={sz.reaktion.bis} pose={sz.reaktion.pose} text={sz.reaktion.text} /> : null}
       </FilmLook>
-      {untertitel ? <Untertitel datei={untertitel.datei} top={hoch ? H - 420 : H - 180} wechselMs={1080} groesse={hoch ? 60 : 46} saetze ohne={untertitel.ohne} /> : null}
+      {untertitel && !getInputProps().ohneUntertitel ? <Untertitel datei={untertitel.datei} top={hoch ? H - 420 : H - 180} wechselMs={1080} groesse={hoch ? 60 : 46} saetze ohne={untertitel.ohne} /> : null}
     </AbsoluteFill>
   );
 };
