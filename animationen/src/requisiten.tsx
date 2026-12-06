@@ -45,10 +45,12 @@ export const zustand = (s: number, zeiten: number[]) => zeiten.filter((t) => s >
 export const Stempel: React.FC<{ s: number; ab: number; text: string; farbe?: string; dreh?: number; breite?: number }> = ({ s, ab, text, farbe = NOIR_ROT, dreh = -10, breite = 420 }) => {
   if (s < ab) return null;
   const k = rein(s, ab, 0.18), w = schwung(s, ab + 0.12);
+  // Schrift passt sich an, damit der Text nie über den Rahmen läuft
+  const fs = Math.min(78, (breite - 70) / (text.length * 0.5));
   return (
     <g transform={`rotate(${dreh + (1 - w) * 4}) scale(${1 + (1 - k) * 0.9})`} opacity={c01(k * 1.6)}>
       <rect x={-breite / 2} y={-56} width={breite} height={112} rx={14} fill="rgba(0,0,0,0.25)" stroke={farbe} strokeWidth={12} />
-      <text y={26} textAnchor="middle" fontFamily={ANTON_SCHRIFT} fontSize={78} fill={farbe} letterSpacing={4}>{text}</text>
+      <text y={fs / 3} textAnchor="middle" fontFamily={ANTON_SCHRIFT} fontSize={fs} fill={farbe} letterSpacing={4}>{text}</text>
     </g>
   );
 };

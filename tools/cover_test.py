@@ -12,6 +12,10 @@ Danach mit Read ansehen bzw. dem video-kritiker geben. Bestanden, wenn in der KL
 (1) die Schlagzeile lesbar ist, (2) Figur und Themen-Objekt erkennbar sind,
 (3) genau eine Signalfarbe auffällt, (4) man in 2 Sekunden weiß, worum es geht.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import os
 import sys
 from pathlib import Path

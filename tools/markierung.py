@@ -8,6 +8,10 @@ Ausgabe je Bild: punkt [x, y] (0 … 1) – direkt nutzbar für
   - artikel:     fokusY = y                   (scharfer Streifen genau auf der Markierung)
 Ohne Markierung: „keine“.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import json
 import os
 import sys

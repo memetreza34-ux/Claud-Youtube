@@ -15,6 +15,10 @@ Quellen:
 Downloads nur von diesen Quellen und nur Bilder/Videos (Armans Dauer-OK vom 28.11.2026).
 Keine Menschengesichter in Großaufnahme als Hauptmotiv (Kanalregel) – Orte, Technik, Gebäude, Hände, Objekte.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import argparse
 import io
 import json

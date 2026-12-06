@@ -16,10 +16,16 @@ export const PLAN: Szene[] = [
   },
   { typ: "eigen", komponente: "begruessung", ab: T.willkommen, bis: T.dritten - 0.2, stumm: true, notiz: "Noir-Intro" },
   {
-    typ: "eigen", komponente: "buehne", ab: T.dritten - 0.2, bis: T.bemerkt,
-    notiz: "Kalender 3 DEZ, Brecheisen an der Kundenakte, Schild Webhoster Hamburg; Rückzoom: Haus grün, Akte rot",
+    typ: "eigen", komponente: "buehne", ab: T.dritten - 0.2, bis: T.hamburger - 0.1,
+    notiz: "Kalender 3 DEZ, Brecheisen an der Kundenakte (mit echtem webgo-Logo)",
     atmo: { name: "brummen", laut: 0.1 },
-    klaenge: [{ name: "whoosh", ab: T.dritten - 0.2, laut: 0.28 }, { name: "tick", ab: T.dritten, laut: 0.35 }, { name: "schnipp", ab: T.unbefugte, laut: 0.3 }, { name: "einschlag", ab: T.zugriff + 0.1, laut: 0.4 }, { name: "alarm", ab: T.zugriff + 0.15, laut: 0.14 }, { name: "pop", ab: T.hamburger, laut: 0.25 }, { name: "whoosh-weich", ab: T.nicht, laut: 0.28 }, { name: "ding", ab: T.webseiten, laut: 0.3 }, { name: "glitch", ab: T.kundenverwaltung, laut: 0.22 }],
+    klaenge: [{ name: "whoosh", ab: T.dritten - 0.2, laut: 0.28 }, { name: "tick", ab: T.dritten, laut: 0.35 }, { name: "schnipp", ab: T.unbefugte, laut: 0.3 }, { name: "einschlag", ab: T.zugriff + 0.1, laut: 0.4 }, { name: "alarm", ab: T.zugriff + 0.15, laut: 0.14 }],
+  },
+  { typ: "eigen", komponente: "webgoSeite", ab: T.hamburger - 0.1, bis: T.nicht - 0.05, notiz: "Echte webgo-Startseite (Logo, Warnhinweis), Ortsmarke Hamburg", klaenge: [{ name: "whoosh", ab: T.hamburger - 0.1, laut: 0.28 }, { name: "pop", ab: T.hamburger + 0.15, laut: 0.25 }] },
+  {
+    typ: "eigen", komponente: "buehne", ab: T.nicht - 0.05, bis: T.bemerkt,
+    notiz: "Haus grün (Webseiten nicht betroffen), zurück zur Akte (Kundenverwaltung rot)",
+    klaenge: [{ name: "whoosh-weich", ab: T.nicht, laut: 0.28 }, { name: "ding", ab: T.webseiten, laut: 0.3 }, { name: "glitch", ab: T.kundenverwaltung, laut: 0.22 }],
   },
   { typ: "eigen", komponente: "belegAngriff", ab: T.bemerkt, bis: T.dort, notiz: "Beleg webgo: 'Heute am 04.12.2026 mussten wir feststellen'", klaenge: [{ name: "whoosh", ab: T.bemerkt, laut: 0.3 }, { name: "tick", ab: T.naechsten, laut: 0.3 }] },
   {

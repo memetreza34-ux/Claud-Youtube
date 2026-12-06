@@ -5,6 +5,10 @@
 Weiß = nah, Schwarz = fern. Wird für die 2,5D-Kamerafahrt gebraucht (Szenentyp `foto3d`).
 Modell: /Volumes/T7/strichermittler-modelle/hub (onnx-community/depth-anything-v2-small).
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import sys
 from pathlib import Path
 

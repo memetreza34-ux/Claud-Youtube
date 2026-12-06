@@ -8,6 +8,10 @@ Nutzung: python3 tools/yt_storyboard.py VIDEO_ID [ZIELORDNER]
 Ergebnis: ZIELORDNER/VIDEO_ID/sheet_00.jpg ... (3x3 Bilder je Bogen, 320x180)
           + info.txt (Titel, Länge, Abstand zwischen Bildern)
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import json, os, re, sys, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/131 Safari/537.36",

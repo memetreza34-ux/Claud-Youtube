@@ -24,7 +24,7 @@ export const MemeKlassisch: React.FC<{ s: number; ab: number; pose: string; oben
         <Img src={staticFile(`posen/${pose}`)} style={{ height: gr, width: gr, objectFit: "cover" }} />
       </AbsoluteFill>
       {oben ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, top: hoch ? 260 : 50, fontSize: hoch ? 88 : 96 }}>{oben}</div> : null}
-      {unten && s >= (untenAb ?? ab) ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, bottom: hoch ? 380 : 60, fontSize: hoch ? 110 : 96, transform: `scale(${Math.min(1.08, schwung(s, untenAb ?? ab))})` }}>{unten}</div> : null}
+      {unten && s >= (untenAb ?? ab) ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, bottom: hoch ? 560 : 60, fontSize: hoch ? 110 : 96, transform: `scale(${Math.min(1.08, schwung(s, untenAb ?? ab))})` }}>{unten}</div> : null}
     </AbsoluteFill>
   );
 };
@@ -184,7 +184,7 @@ export const MemeChaos: React.FC<{ s: number; ab: number; pose: string; oben?: s
       )}
       <AbsoluteFill style={{ boxShadow: "inset 0 0 220px rgba(0,0,0,0.85)" }} />
       {oben ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, top: hoch ? 260 : 50, fontSize: hoch ? 84 : 92 }}>{oben}</div> : null}
-      {unten && s >= (untenAb ?? ab) ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, bottom: hoch ? 380 : 60, fontSize: hoch ? 104 : 96, transform: `scale(${Math.min(1.08, schwung(s, untenAb ?? ab))})` }}>{unten}</div> : null}
+      {unten && s >= (untenAb ?? ab) ? <div style={{ ...MEME_TEXT, position: "absolute", left: hoch ? 50 : 120, right: hoch ? 50 : 120, bottom: hoch ? 560 : 60, fontSize: hoch ? 104 : 96, transform: `scale(${Math.min(1.08, schwung(s, untenAb ?? ab))})` }}>{unten}</div> : null}
     </AbsoluteFill>
   );
 };

@@ -11,6 +11,10 @@ Ergebnis neben dem Video:
 --offset: Zeit, ab der das Video im Gesamtvideo beginnt (szene.sh setzt sie), damit die
 Zeitangaben zum Szenenplan passen.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from pyumgebung import brauche as _brauche
+_brauche("PIL")
 import argparse
 import json
 import subprocess

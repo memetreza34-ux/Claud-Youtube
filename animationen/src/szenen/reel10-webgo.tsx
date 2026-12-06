@@ -32,25 +32,25 @@ export const BRUCH = Z.pins - 0.1;
 type KF = [t: number, x: number, y: number, z: number];
 const KAMERA: KF[] = [
   [0, HAUS_X + 110, yB(1.35), 1.35],
-  [Z.warum, HAUS_X + 230, yB(1.6, -60), 1.6],
+  [Z.warum, HAUS_X + 80, yB(1.3, -40), 1.3],
   [Z.dritten - 0.2, AKTE_X - 20, yB(1.45), 1.45],
   [Z.zugriff, AKTE_X + 40, BODEN - 470, 1.9],
   [Z.hamburger, AKTE_X, yB(1.45, 40), 1.45],
-  [Z.nicht, HAUS_X + 20, yB(1.35), 1.35],
-  [Z.kundenverwaltung, AKTE_X, yB(1.45), 1.45],
-  [Z.dort - 0.2, AKTE_X, yB(1.12, 40), 1.12],
-  [Z.einzelne, AKTE_X, yB(1.3, 160), 1.3],
-  [Z.haken + 0.85, AKTE_X, BODEN - 760, 2.0],
-  [Z.schluessel, HAUS_X + 60, yB(1.4), 1.4],
+  [Z.nicht - 0.8, HAUS_X + 20, yB(1.35), 1.35],
+  [Z.kundenverwaltung - 0.45, AKTE_X, yB(1.45), 1.45],
+  [Z.dort - 0.2, AKTE_X, yB(1.12, 60), 1.12],
+  [Z.einzelne, AKTE_X, yB(1.05, 40), 1.05],
+  [Z.haken + 0.85, AKTE_X, yB(1.05, 40), 1.05],
+  [Z.schluessel, HAUS_X + 180, yB(1.08, -20), 1.08],
   [Z.neuen, FREMD_X, yB(1.25), 1.25],
-  [Z.anbieter1 + 0.25, FREMD_X + 120, BODEN - 160, 2.3],
+  [Z.anbieter1 + 0.25, FREMD_X - 60, BODEN - 200, 1.9],
   [Z.holt, FREMD_X - 230, yB(1.05, -80), 1.05],
   [Z.holt + 0.55, 1770, yB(0.74, -60), 0.74],
   [Z.domainHat, FREMD_X - 160, yB(1.0, -60), 1.0],
   [Z.mails, FREMD_X - 120, yB(1.05, -60), 1.05],
   [BRUCH - 0.05, FREMD_X - 60, yB(1.05), 1.05],
-  [BRUCH + 0.7, 1770, yB(0.74, -80), 0.74],
-  [Z.postfaecher, HAUS_X + 20, yB(1.35), 1.35],
+  [BRUCH + 0.7, 1800, yB(0.68, -80), 0.68],
+  [Z.postfaecher, HAUS_X + 20, yB(1.2, -40), 1.2],
   [Z.gegen - 0.2, AKTE_X + 60, yB(1.0, 40), 1.0],
 ];
 const kamera = (s: number) => {
@@ -63,6 +63,18 @@ const kamera = (s: number) => {
     z = mix(z, kz, k);
   }
   return { x, y, z };
+};
+
+/** echtes webgo-Logo (Ausschnitt der Startseite) auf weißer Plakette */
+const LOGO_B = 226, LOGO_H = 80;
+const LogoPlakette: React.FC<{ breite: number; rand?: string }> = ({ breite, rand = "#9a9aa3" }) => {
+  const h = (breite * LOGO_H) / LOGO_B;
+  return (
+    <g>
+      <rect x={-breite / 2 - 18} y={-h / 2 - 10} width={breite + 36} height={h + 20} rx={12} fill="#fff" stroke={rand} strokeWidth={4} />
+      <image href={staticFile(`reel-webgo/webgo-logo.png`)} x={-breite / 2} y={-h / 2} width={breite} height={h} />
+    </g>
+  );
 };
 
 const K = { stroke: "#09090c", strokeWidth: 6, strokeLinejoin: "round" as const };
@@ -121,16 +133,13 @@ const Akte: React.FC<{ auf: number; rot: number; schild: number }> = ({ auf, rot
           <rect x={-190} y={dy} width={380} height={170} rx={10} fill={i === 0 ? "#34343c" : "#2d2d34"} stroke={i === 0 && rot > 0.3 ? NOIR_ROT : "#09090c"} strokeWidth={i === 0 && rot > 0.3 ? 7 : 5} />
           <rect x={-60} y={dy + 70} width={120} height={26} rx={13} fill="#5a5a63" />
           <rect x={-170} y={dy + 16} width={340} height={44} rx={4} fill={PAPIER} opacity={0.92} />
+          <text y={dy + 46} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={24} fill="#1d1d22">{["KUNDENVERWALTUNG", "VERTRÄGE", "RECHNUNGEN"][i]}</text>
         </g>
       );
     })}
-    <text y={-524} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={23} fill="#1d1d22">KUNDENVERWALTUNG</text>
-    <text y={-338} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={23} fill="#1d1d22">VERTRÄGE</text>
-    <text y={-152} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={23} fill="#1d1d22">RECHNUNGEN</text>
     {/* Schild oben: wer und wo */}
-    <g opacity={schild} transform={`translate(0 ${-640 + (1 - schild) * 30})`}>
-      <rect x={-200} y={-46} width={400} height={80} rx={12} fill="#111" stroke={NOIR_ORANGE} strokeWidth={4} />
-      <text y={8} textAnchor="middle" fontFamily={ANTON_SCHRIFT} fontSize={42} fill={NOIR_ORANGE} letterSpacing={3}>WEBHOSTER · HAMBURG</text>
+    <g opacity={schild} transform={`translate(0 ${-650 + (1 - schild) * 30})`}>
+      <LogoPlakette breite={250} rand={NOIR_ORANGE} />
     </g>
   </g>
 );
@@ -222,23 +231,23 @@ const Kalender: React.FC<{ tag: string; k: number }> = ({ tag, k }) => (
 /* ───────────── DIE BÜHNE ───────────── */
 
 const KARTEN = [
-  { t: () => Z.namen, titel: "NAME", zeile: "Max Muster", x: -310, y: -1060 },
-  { t: () => Z.adressen, titel: "ADRESSE", zeile: "Hauptstr. ••", x: -105, y: -1180 },
-  { t: () => Z.bank, titel: "IBAN", zeile: "DE•• •••• ••••", x: 115, y: -1180 },
-  { t: () => Z.rechnungen, titel: "RECHNUNG", zeile: "Nr. 2026-••••", x: 320, y: -1060 },
+  { t: () => Z.namen, titel: "NAME", zeile: "Max Muster", x: -230, y: -1290 },
+  { t: () => Z.adressen, titel: "ADRESSE", zeile: "Hauptstr. ••", x: -80, y: -1420 },
+  { t: () => Z.bank, titel: "IBAN", zeile: "DE•• •••• ••••", x: 80, y: -1420 },
+  { t: () => Z.rechnungen, titel: "RECHNUNG", zeile: "Nr. 2026-••••", x: 230, y: -1290 },
 ];
 
 /** Wo ist der Schlüssel (Welt-Koordinaten, Drehung, Größe)? */
 const schluesselOrt = (s: number) => {
   // Hook: fällt vor deinem Haus ins Licht
   if (s < Z.dort) {
-    const fall = lauf(s, Z.wort - 0.1, Z.wort + 0.5, -700, 0, EXPO);
-    return { x: HAUS_X + 260, y: 1010 + fall, r: -18, g: 0.85, dreh: 0, zeig: s >= Z.wort - 0.1 && s < Z.willkommen };
+    const rein_ = lauf(s, Z.wort - 0.1, Z.wort + 0.5, 600, 0, EXPO);
+    return { x: HAUS_X + 260 + rein_, y: 1010, r: -18, g: 0.85, dreh: 0, zeig: s >= Z.wort - 0.1 && s < Z.willkommen };
   }
   // in der Akte, dann steigt er heraus
   const hoch = lauf(s, Z.einzelne - 0.1, Z.codes1 + 0.4, 0, 1, EXPO);
   let x = AKTE_X;
-  let y = mix(BODEN - 520, BODEN - 760, hoch);
+  let y = mix(BODEN - 520, BODEN - 960, hoch);
   let r = mix(0, -12, hoch);
   let g = mix(0.6, 1.1, hoch);
   // zum eigenen Haus
@@ -273,7 +282,7 @@ export const Buehne: React.FC<{ s: number }> = ({ s }) => {
   const gefahr = (s >= Z.warum && s < Z.willkommen) || (s >= Z.zugriff && s < Z.nicht) || (s >= Z.holt && s < BRUCH + 0.4);
   const rotLicht = gefahr ? 1 : 0;
   // Unbefugte an der Akte
-  const eisen = rein(s, Z.unbefugte - 0.1, 0.5) * (1 - rein(s, Z.dort, 0.3));
+  const eisen = rein(s, Z.unbefugte - 0.1, 0.5) * (1 - rein(s, Z.angaben, 0.3));
   const hebel = lauf(s, Z.zugriff - 0.15, Z.zugriff + 0.2, 0, 1, EXPO);
   const auf = s >= Z.zugriff ? Math.min(1, hebel + (s >= Z.dort ? 1 : 0)) : 0;
   // Webseite und Mails wandern zum Fremden und kommen zurück
@@ -304,30 +313,33 @@ export const Buehne: React.FC<{ s: number }> = ({ s }) => {
               const k = lauf(s, t0, t0 + 0.55, 0, 1, EXPO);
               const x = mix(0, kt.x, k) + drift * (900 + i * 120);
               const y = mix(-480, kt.y + 200, k) + Math.sin(s * 1.6 + i) * 10 - drift * (i % 2 ? 60 : -40);
-              return <g key={i} transform={`translate(${x} ${y}) rotate(${mix(0, (i - 1.5) * 7, k)}) scale(${0.5 + 0.5 * k})`} opacity={1 - c01((drift - 0.8) * 5)}><Datenkarte titel={kt.titel} zeile={kt.zeile} /></g>;
+              return <g key={i} transform={`translate(${x} ${y}) rotate(${mix(0, (i - 1.5) * 7, k)}) scale(${0.45 + 0.4 * k})`} opacity={1 - c01((drift - 0.8) * 5)}><Datenkarte titel={kt.titel} zeile={kt.zeile} /></g>;
             })}
             {/* Sperre: hält den Code auf, nicht die Daten */}
-            {sperre > 0 && <g transform="translate(360 0)">
-              <rect x={-14} y={-420} width={28} height={420} fill="#333" {...K} strokeWidth={4} />
-              <g transform={`rotate(${-90 + sperre * 90} 0 -400)`}>
-                {Array.from({ length: 6 }, (_, i) => <rect key={i} x={0} y={-420 + 0} width={60} height={40} transform={`translate(${i * 60} 0)`} fill={i % 2 ? "#fff" : NOIR_ROT} />)}
+            {sperre > 0 && <g transform="translate(290 0)">
+              <rect x={-16} y={-360} width={32} height={360} fill="#333" {...K} strokeWidth={4} />
+              <g transform={`rotate(${90 - sperre * 90} 0 -330)`}>
+                {Array.from({ length: 8 }, (_, i) => <rect key={i} x={-60 * (i + 1)} y={-355} width={60} height={50} fill={i % 2 ? "#fff" : NOIR_ROT} stroke="#1d1d22" strokeWidth={3} />)}
               </g>
-              <text x={180} y={-460} textAnchor="middle" fontFamily={ANTON_SCHRIFT} fontSize={44} fill={NOIR_ROT} opacity={sperre}>SPERRE</text>
+              <g transform="translate(60 -430)" opacity={sperre}>
+                <rect x={-120} y={-38} width={240} height={76} rx={12} fill="#f4f1ea" stroke="#1d1d22" strokeWidth={4} />
+                <text y={18} textAnchor="middle" fontFamily={ANTON_SCHRIFT} fontSize={50} fill={NOIR_ROT} letterSpacing={3}>SPERRE</text>
+              </g>
             </g>}
           </g>
           {/* Haus = deine Domain */}
           <g transform={`translate(${HAUS_X} ${BODEN}) scale(${s < Z.webseite - 0.1 ? 0.9 : 0.9 + 0.1 * Math.min(1.06, schwung(s, Z.webseite - 0.1))})`}>
             <Haus s={s} schild={sch.x === HAUS_X ? 1 : 0} browser={1 - webWeg} post={1 - postWeg} schutz={schutz} dunkel={rein(s, Z.holt + 0.3, 0.4) * (1 - rein(s, BRUCH + 0.8, 0.4))} />
           </g>
-          {s >= Z.stand - 0.1 && s < Z.gegen && <g transform={`translate(${HAUS_X} ${BODEN + 90}) scale(${Math.min(1.06, schwung(s, Z.stand - 0.1))})`}>
-            <rect x={-260} y={-44} width={520} height={88} rx={10} fill="#111" stroke={NOIR_GRUEN} strokeWidth={4} />
+          {s >= Z.stand - 0.1 && s < Z.gegen && <g transform={`translate(${HAUS_X} ${BODEN - 1000}) scale(${Math.min(1.06, schwung(s, Z.stand - 0.1))})`}>
+            <rect x={-330} y={-44} width={660} height={88} rx={10} fill="#111" stroke={NOIR_GRUEN} strokeWidth={4} />
             <text y={16} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={40} fill={NOIR_GRUEN} letterSpacing={2}>LAUT WEBGO · STAND 5.12.</text>
           </g>}
           {s >= Z.webseite + 0.5 && s < Z.dritten && <g transform={`translate(${HAUS_X} ${BODEN - 395}) scale(${Math.min(1.06, schwung(s, Z.webseite + 0.5))})`}>
-            <rect x={-200} y={-34} width={400} height={68} rx={10} fill="#111" stroke="#9a9aa3" strokeWidth={3} />
-            <text y={14} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={800} fontSize={36} fill="#e9e6df">gehostet bei <tspan fill={NOIR_ORANGE} fontWeight={900}>webgo</tspan></text>
+            <text x={-110} y={14} textAnchor="end" fontFamily={TEXT_SCHRIFT} fontWeight={800} fontSize={38} fill="#e9e6df">bei</text>
+            <g transform="translate(40 0)"><LogoPlakette breite={200} /></g>
           </g>}
-          {s >= Z.adresse - 0.15 && s < Z.neuen + 0.3 && <g transform={`translate(${HAUS_X} ${BODEN - 930}) scale(${Math.min(1.06, schwung(s, Z.adresse - 0.15)) * (1 - rein(s, Z.neuen, 0.3))})`}>
+          {s >= Z.adresse - 0.15 && s < Z.neuen + 0.3 && <g transform={`translate(${HAUS_X + 60} ${BODEN - 930}) scale(${0.78 * Math.min(1.06, schwung(s, Z.adresse - 0.15)) * (1 - rein(s, Z.neuen, 0.3))})`}>
             <rect x={-380} y={-62} width={760} height={124} rx={62} fill="#f4f3f0" stroke={NOIR_ORANGE} strokeWidth={6} style={{ filter: `drop-shadow(0 0 24px ${NOIR_ORANGE}88)` }} />
             <text x={-320} y={20} fontFamily={TEXT_SCHRIFT} fontWeight={800} fontSize={58} fill="#1d1d22">{"https://deine-firma.de".slice(0, Math.floor(lauf(s, Z.adresse, Z.netz + 0.3, 0, 22, (x) => x)))}</text>
           </g>}
@@ -357,7 +369,7 @@ export const Buehne: React.FC<{ s: number }> = ({ s }) => {
           </g>}
           {bruch > 0 && s < Z.gegen && <g transform={`translate(${FREMD_X - 120} ${BODEN - 470})`}><Stempel s={s} ab={BRUCH + 0.05} text="DEAKTIVIERT" breite={520} /></g>}
           {/* Service-PIN wird zurückgesetzt */}
-          {s >= Z.pins - 0.1 && s < Z.gegen && <g transform={`translate(${(HAUS_X + FREMD_X) / 2} ${BODEN - 960}) scale(${Math.min(1.06, schwung(s, Z.pins - 0.1)) * (1 - rein(s, Z.postfaecher - 0.4, 0.3))})`}>
+          {s >= Z.pins - 0.1 && s < Z.gegen && <g transform={`translate(${FREMD_X - 150} ${BODEN - 1170}) scale(${Math.min(1.06, schwung(s, Z.pins - 0.1)) * (1 - rein(s, Z.postfaecher - 0.4, 0.3))})`}>
             <rect x={-230} y={-80} width={460} height={160} rx={16} fill="#111" stroke={s >= Z.zurueck ? NOIR_GRUEN : NOIR_ORANGE} strokeWidth={6} />
             <text y={-28} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={900} fontSize={30} fill="#bbb" letterSpacing={3}>SERVICE-PIN</text>
             <text y={50} textAnchor="middle" fontFamily={ZAHLEN_SCHRIFT} fontSize={80} fill={s >= Z.zurueck ? NOIR_GRUEN : "#fff"} letterSpacing={20}>
@@ -381,7 +393,9 @@ export const Buehne: React.FC<{ s: number }> = ({ s }) => {
 export const BelegAusschnitt: React.FC<{ s: number; ab: number; bild: string; oben: number; von?: number; bis?: number; quelle: string; zusatz?: { ab: number; text: string }; kopf?: number; fokus?: [y0: number, y1: number] }> = ({ s, ab, bild, oben, von, bis = 1765, quelle, zusatz, kopf, fokus }) => {
   const k = rein(s, ab, 0.5);
   const KOPF = kopf ? Math.round(kopf * 0.8) : 0;
-  const hoehe = Math.min(1230 - (kopf ? KOPF + 16 : 0), bis - oben);
+  // ganze Seitenbreite mit weißem Rand zeigen (q), oben 24 px Luft: keine Zeile an der Kante
+  const q = 0.92, RAND_O = 24;
+  const hoehe = Math.min(1230 - (kopf ? KOPF + 16 : 0), (bis - oben) * q + RAND_O);
   // kurze Ausschnitte mittig über den Untertiteln statt oben kleben
   const BLOCK = Math.max(250, 860 - ((kopf ? KOPF + 16 : 0) + hoehe) / 2);
   const TOP = BLOCK + (kopf ? KOPF + 16 : 0);
@@ -395,16 +409,16 @@ export const BelegAusschnitt: React.FC<{ s: number; ab: number; bild: string; ob
         <div style={{ width: 14, height: 52, borderRadius: 4, background: NOIR_ORANGE }} />{quelle}
       </div>
       <div style={{ position: "absolute", left: 30, top: TOP + (1 - k) * 70, width: 1020, height: hoehe, overflow: "hidden", borderRadius: 20, boxShadow: `0 40px 120px rgba(0,0,0,0.9), 0 0 0 3px rgba(255,138,31,0.4)`, transform: `perspective(1800px) rotateX(${(1 - k) * 10}deg) scale(${zoom})`, transformOrigin: "50% 70%", opacity: k, background: "#fff" }}>
-        <Img src={staticFile(bild)} style={{ position: "absolute", left: -30, top: -zeile, width: 1080, height: 1920 }} />
+        <Img src={staticFile(bild)} style={{ position: "absolute", left: (1020 - 1080 * q) / 2, top: RAND_O - zeile * q, width: 1080 * q, height: 1920 * q }} />
         {fokus && <>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: Math.max(0, fokus[0] - zeile - 12), background: "rgba(5,5,6,0.72)", opacity: rein(s, ab + 1.0, 0.5) }} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: fokus[1] - zeile + 12, bottom: 0, background: "rgba(5,5,6,0.72)", opacity: rein(s, ab + 1.0, 0.5) }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: Math.max(0, RAND_O + (fokus[0] - zeile) * q - 12), background: "rgba(5,5,6,0.72)", opacity: rein(s, ab + 1.0, 0.5) }} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: RAND_O + (fokus[1] - zeile) * q + 12, bottom: 0, background: "rgba(5,5,6,0.72)", opacity: rein(s, ab + 1.0, 0.5) }} />
         </>}
       </div>
       {kopf && <div style={{ position: "absolute", left: 30, top: BLOCK + (1 - k) * 70, width: 1020, height: KOPF, overflow: "hidden", borderRadius: 20, opacity: k, background: "#fff", boxShadow: "0 20px 60px rgba(0,0,0,0.8)" }}>
         <Img src={staticFile(bild)} style={{ position: "absolute", left: 78, top: 0, width: 864, height: 1536 }} />
       </div>}
-      {zusatz && s >= zusatz.ab && <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><g transform={`translate(540 ${TOP + hoehe + 30})`}><Stempel s={s} ab={zusatz.ab} text={zusatz.text} farbe={NOIR_ORANGE} dreh={-4} breite={720} /></g></svg>}
+      {zusatz && s >= zusatz.ab && <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><g transform={`translate(540 ${TOP + hoehe + 130})`}><Stempel s={s} ab={zusatz.ab} text={zusatz.text} farbe={NOIR_ORANGE} dreh={-3} breite={900} /></g></svg>}
     </AbsoluteFill>
   );
 };
@@ -412,14 +426,14 @@ export const BelegAusschnitt: React.FC<{ s: number; ab: number; bild: string; ob
 /* ───────────── Rechnung, Portal, Kommentar ───────────── */
 
 const Nachgestellt: React.FC = () => (
-  <div style={{ position: "absolute", left: 50, top: 70, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: "rgba(255,255,255,0.7)", border: "1.5px solid rgba(255,255,255,0.35)", padding: "4px 12px", borderRadius: 4 }}>NACHGESTELLT</div>
+  <div style={{ position: "absolute", left: 60, top: 80, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: "rgba(255,255,255,0.7)", border: "1.5px solid rgba(255,255,255,0.35)", padding: "4px 12px", borderRadius: 4 }}>NACHGESTELLT</div>
 );
 
 export const RechnungSzene: React.FC<{ s: number }> = ({ s }) => (
   <AbsoluteFill style={{ backgroundColor: "#060607" }}>
     <RauerGrund />
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-      <g transform={`translate(540 ${ZONE_Y + 170}) scale(1.62) rotate(${-2 + Math.sin(s) * 0.6})`} style={{ filter: `drop-shadow(0 34px 40px rgba(0,0,0,0.8)) drop-shadow(-5px -4px 3px rgba(255,138,31,0.5))` }}>
+      <g transform={`translate(540 ${ZONE_Y - 154}) scale(1.2) rotate(${-2 + Math.sin(s) * 0.6})`} style={{ filter: `drop-shadow(0 34px 40px rgba(0,0,0,0.8)) drop-shadow(-5px -4px 3px rgba(255,138,31,0.5))` }}>
         <Brief s={s} absender="IHR WEBHOSTER" z={{ auf: Z.gefaelschte - 0.3, oeffnen: Z.gefaelschte, stempel: { ab: Z.bestelldaten + 0.55, text: "GEFÄLSCHT" } }} zeilen={[
           { text: "RECHNUNG Nr. 2026-1184" },
           { text: "An: Max Muster", markieren: Z.namen2 - 0.05 },
@@ -433,37 +447,59 @@ export const RechnungSzene: React.FC<{ s: number }> = ({ s }) => (
   </AbsoluteFill>
 );
 
+/** Echte Login-Seite von webgo; die Adresse wird selbst eingetippt */
 export const PortalSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
   const url = "login.webgo.de";
   const n = Math.floor(lauf(s, Z.kundenportal - 0.5, Z.kundenportal + 0.5, 0, url.length, (x) => x));
   const ok = schwung(s, Z.kundenportal + 0.6);
   const k = rein(s, ab, 0.5);
+  const B = 980, SK = B / 1080, HB = 1000 * SK;
   return (
     <AbsoluteFill style={{ backgroundColor: "#060607" }}>
       <RauerGrund />
-      <div style={{ position: "absolute", left: 50, top: 200 + (1 - k) * 60, width: 980, borderRadius: 26, background: "#f4f3f0", overflow: "hidden", opacity: k, boxShadow: "0 40px 120px rgba(0,0,0,0.9), -6px -4px 0 rgba(255,138,31,0.45)" }}>
-        <div style={{ height: 160, background: "#1d1d22", display: "flex", alignItems: "center", padding: "0 30px", gap: 16 }}>
-          {[NOIR_ROT, "#f5b400", NOIR_GRUEN].map((c) => <div key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}
-          <div style={{ flex: 1, marginLeft: 20, height: 100, borderRadius: 50, background: "#f4f3f0", display: "flex", alignItems: "center", padding: "0 30px", fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 56, color: "#1d1d22", gap: 14 }}>
+      <div style={{ position: "absolute", left: 50, top: 170 + (1 - k) * 60, width: B, borderRadius: 26, background: "#f2f2f2", overflow: "hidden", opacity: k, boxShadow: "0 40px 120px rgba(0,0,0,0.9), -6px -4px 0 rgba(255,138,31,0.45)" }}>
+        <div style={{ height: 150, background: "#1d1d22", display: "flex", alignItems: "center", padding: "0 28px", gap: 14 }}>
+          {[NOIR_ROT, "#f5b400", NOIR_GRUEN].map((c) => <div key={c} style={{ width: 20, height: 20, borderRadius: 10, background: c }} />)}
+          <div style={{ flex: 1, marginLeft: 16, height: 96, borderRadius: 48, background: "#f4f3f0", display: "flex", alignItems: "center", padding: "0 30px", fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 56, color: "#1d1d22", gap: 14, boxShadow: ok > 0.3 ? `0 0 0 5px ${NOIR_GRUEN}` : "none" }}>
             <span style={{ color: ok > 0.3 ? "#15803d" : "#999" }}>🔒︎</span>{url.slice(0, n)}<span style={{ opacity: Math.sin(s * 12) > 0 && n < url.length ? 1 : 0 }}>|</span>
           </div>
         </div>
-        <div style={{ padding: 50, fontFamily: TEXT_SCHRIFT }}>
-          <div style={{ fontWeight: 900, fontSize: 72, color: "#1d1d22" }}>Kundenportal</div>
-          <div style={{ marginTop: 20, fontWeight: 600, fontSize: 46, color: "#555", lineHeight: 1.3 }}>Adresse selbst eintippen –<br />nicht auf Links in Mails klicken.</div>
-          <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 22 }}>
-            {["Kundennummer", "Passwort"].map((f) => <div key={f} style={{ height: 96, borderRadius: 14, border: "4px solid #ccc", background: "#fff", display: "flex", alignItems: "center", padding: "0 28px", fontSize: 40, fontWeight: 600, color: "#999" }}>{f}</div>)}
-          </div>
-          <div style={{ marginTop: 40, borderRadius: 22, border: `5px solid ${ok > 0.5 ? NOIR_GRUEN : "#ccc"}`, padding: "26px 34px", opacity: 0.45 + 0.55 * c01(ok * 2), transform: `scale(${0.92 + 0.08 * Math.min(1.06, ok)})` }}>
-            <div style={{ fontWeight: 900, fontSize: 46, color: "#1d1d22" }}>Meine Rechnungen</div>
-            {["Nr. 2026-1184 · 4,90 €", "Nr. 2026-0921 · 4,90 €", "Nr. 2026-0657 · 4,90 €"].map((z, i) => {
-              const h = s >= Z.kundenportal + 0.8 + i * 0.18;
-              return <div key={z} style={{ marginTop: 16, display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 42, fontWeight: 700, color: "#333" }}>{z}<span style={{ color: NOIR_GRUEN, fontSize: 52, opacity: h ? 1 : 0 }}>✓</span></div>;
-            })}
-          </div>
+        <div style={{ position: "relative", height: HB, overflow: "hidden" }}>
+          <Img src={staticFile(`${R}/webgo-login.png`)} style={{ position: "absolute", left: 0, top: 0, width: B, height: 1920 * SK }} />
         </div>
       </div>
-      <Nachgestellt />
+          <div style={{ position: "absolute", left: 50, right: 50, top: 1255, padding: "22px 30px", borderRadius: 20, background: "rgba(5,5,6,0.88)", border: `5px solid ${NOIR_GRUEN}`, display: "flex", alignItems: "center", gap: 24, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 44, color: "#fff", opacity: c01(ok * 2), transform: `translateY(${(1 - Math.min(1, ok)) * 40}px)` }}>
+            <svg width={80} height={80}><circle cx={40} cy={40} r={34} fill="none" stroke={NOIR_GRUEN} strokeWidth={7} /><path d="M22 41 L35 54 L58 28" stroke={NOIR_GRUEN} strokeWidth={8} fill="none" strokeLinecap="round" /></svg>
+            <div>Echte Rechnungen findest du hier –<br /><span style={{ color: NOIR_GRUEN }}>Adresse selbst eintippen</span></div>
+          </div>
+      <div style={{ position: "absolute", left: 50, top: 100, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: "rgba(255,255,255,0.75)", opacity: k }}>Echte Login-Seite von webgo · login.webgo.de</div>
+    </AbsoluteFill>
+  );
+};
+
+/** Wer ist webgo? Echter Kopf der Startseite (Logo, Domain-Suche, aktueller Warnhinweis) */
+export const WebgoSeite: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
+  const k = rein(s, ab, 0.5);
+  const zoom = 1 + lauf(s, ab, ab + 3, 0, 0.04, SANFT);
+  const ort = schwung(s, Z.hamburger + 0.15);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#060607" }}>
+      <RauerGrund />
+      <div style={{ position: "absolute", left: 30, right: 30, top: 170 - (1 - k) * 30, display: "flex", alignItems: "center", gap: 18, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 38, color: "#f4f1ea", opacity: k }}>
+        <div style={{ width: 14, height: 52, borderRadius: 4, background: NOIR_ORANGE }} />webgo.de · Startseite
+      </div>
+      <div style={{ position: "absolute", left: 240, top: 270, width: 600, height: 212, borderRadius: 26, background: "#fff", opacity: k, transform: `scale(${0.8 + 0.2 * Math.min(1.04, schwung(s, ab))})`, boxShadow: `0 0 60px ${NOIR_ORANGE}55, 0 0 0 5px ${NOIR_ORANGE}` }}>
+        <Img src={staticFile(`${R}/webgo-logo.png`)} style={{ position: "absolute", left: 60, top: 35, width: 480, height: 170 }} />
+      </div>
+      <div style={{ position: "absolute", left: 45, top: 560 + (1 - k) * 70, width: 990, height: 515, overflow: "hidden", borderRadius: 20, opacity: k, transform: `scale(${zoom})`, boxShadow: "0 40px 120px rgba(0,0,0,0.9), 0 0 0 3px rgba(255,138,31,0.4)" }}>
+        <Img src={staticFile(`${R}/webgo-kopf.png`)} style={{ position: "absolute", left: 0, top: 0, width: 990, height: 513 }} />
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1160, display: "flex", justifyContent: "center", opacity: c01(ort * 2), transform: `scale(${0.7 + 0.3 * Math.min(1.06, ort)})` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "22px 40px", borderRadius: 60, background: "#111", border: `5px solid ${NOIR_ORANGE}`, fontFamily: ANTON_SCHRIFT, fontSize: 64, color: "#fff", letterSpacing: 2 }}>
+          <svg width={56} height={70}><path d="M28 4 C12 4 4 16 4 28 C4 46 28 66 28 66 C28 66 52 46 52 28 C52 16 44 4 28 4 Z" fill={NOIR_ORANGE} /><circle cx={28} cy={28} r={9} fill="#111" /></svg>
+          WEBHOSTER AUS HAMBURG
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -492,12 +528,13 @@ export const KommentarSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) =
       </div>
       <div style={{ position: "absolute", left: 50, right: 50, top: 1110, display: "flex", gap: 26, justifyContent: "center" }}>
         {dienste.map((d, i) => {
-          const an = schwung(s, Z.passwoerter + 0.5 + i * 0.15);
+          const an = schwung(s, ab + 0.5 + i * 0.15);
+          const r = s >= Z.passwoerter + 0.3 + i * 0.12;
           const g = s >= Z.dienst - 0.1 + i * 0.28;
           return (
-            <div key={d} style={{ width: 310, height: 340, borderRadius: 24, background: "#16161b", border: `7px solid ${g ? NOIR_GRUEN : NOIR_ROT}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, opacity: c01(an * 2), transform: `scale(${0.6 + 0.4 * Math.min(1.08, an)})`, boxShadow: `0 0 40px ${g ? NOIR_GRUEN : NOIR_ROT}66` }}>
+            <div key={d} style={{ width: 310, height: 340, borderRadius: 24, background: "#16161b", border: `7px solid ${g ? NOIR_GRUEN : r ? NOIR_ROT : "#55555c"}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, opacity: c01(an * 2), transform: `scale(${0.6 + 0.4 * Math.min(1.08, an)})`, boxShadow: `0 0 40px ${g ? NOIR_GRUEN : r ? NOIR_ROT : "#000000"}66` }}>
               <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 62, color: "#fff", letterSpacing: 3 }}>{d}</div>
-              <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: g ? NOIR_GRUEN : NOIR_ROT }}>{g ? "neu ✓" : "altes Passwort"}</div>
+              <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: g ? NOIR_GRUEN : r ? NOIR_ROT : "#9a9aa3" }}>{g ? "neu ✓" : r ? "altes Passwort" : "Zugang"}</div>
             </div>
           );
         })}
