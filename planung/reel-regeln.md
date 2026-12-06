@@ -4,6 +4,20 @@ Der technische Ablauf steht in `PRODUKTION.md`, diese Datei regelt Stil und Inha
 
 Gelernt aus dem Feedback zu Reel 02–04 und der Analyse von Hood Informatik (Outlook- und Nvidia-Short, 14.11.2026). Diese Datei gilt; ältere Notizen in den Reel-Dateien sind Geschichte.
 
+## Skript-Kopf (06.12.2026)
+Bevor der Sprechtext geschrieben wird, stehen oben in `skripte/<video>.md` vier Zeilen (nicht im Sprechtext, sonst liest die Stimme sie vor):
+```text
+# Thema:  die Sache, die im ersten Satz fällt (z. B. „QR-Code im Bankbrief“)
+# Regel:  der eine Satz, den der Zuschauer behalten soll – die Stimme sagt ihn wörtlich
+# Faden:  die Hook-Frage und ihre Auflösung in einem Satz
+# Held:   das Beweisstück, das durch den ganzen Fall läuft, und seine Zustände (z. B. Karte: neu → PIN → kopiert → gesperrt)
+```
+- **Ein Fall läuft durch** (ein Mann, ein Brief, ein Betrag) – wie eine Ermittlungsakte, nicht eine Liste von Beispielen.
+- **Erzählen statt aufzählen:** jeder Satz knüpft an den vorigen an, Ursache → Folge, ein Schritt pro Satz.
+- **Wendepunkte ansagen** („Und hier wird es teuer.“) – das ist zugleich ein neuer Zustand im Bild.
+- **Ein Satz = ein Gedanke = ein sichtbarer Zustand.** Zwei Aktionen im Satz → zwei Zustände.
+- Probe: Zeile für Zeile aufschreiben, welcher Zustand des Helden dazu sichtbar ist. Findet sich keiner, Satz umschreiben oder streichen.
+
 ## Aufbau
 1. **Hook (unter 7 s):** Neuigkeit + Grund in einem Satz, dann eine Frage. Keine gespielte Szene („Du öffnest Outlook …“). **Bild:** ab Frame 1 Bewegung und die Sache selbst (App, Gerät, Logo), nie ein stehendes Figur-Bild mit Titel. Die Figur kommt erst zur Frage als Reaktion (siehe „Motion-Standard 2.0“). **Prüfen:** `python3 tools/hook.py` misst die echte Hook-Dauer aus den Wortzeiten und die Bewegung im Hook. 7 s heißt gesprochen ≈ 18 Wörter (Tempo der Stimme ≈ 2,7 Wörter/s) – lieber 15.
    **Hook-Wettbewerb statt Zufall (04.12.2026):** Für jedes Video und jeden Short mindestens **5 Hook-Varianten** schreiben (verschiedene Einstiege: Betroffenheit „Wer … hat“, Zahl, Widerspruch, Ort/Person, Folge für dich) und mit `python3 tools/hook.py --varianten <datei>` bewerten. Ins Skript kommt die Variante mit den meisten Punkten, mindestens 8 von 10. Erreicht keine 8: neue schreiben. **Verboten**, weil schon zur Schablone geworden: Einstieg mit „Hacker …“ und die Frage „Wie geht das?“ (Reels 04–09). Die Frage ist konkret zum Fall („Wie kommen die an deine Bestellnummer?“). Der Prüfer vergleicht automatisch mit allen früheren Hooks.

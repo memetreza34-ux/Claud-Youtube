@@ -42,6 +42,13 @@ Gilt für **alle** Videos: lange Videos (16:9) und Reels/Shorts (9:16).
 
 Code: `animationen/src/regie/` (Typen, Renderer `Regie`, Prüfer), Bausteine `animationen/src/doku-bausteine*.tsx`, Pläne `animationen/src/plaene/<video>.ts`. Eigene Szenen werden der Regie über `eigeneSzenen` übergeben.
 
+## Held und Wort-Anker (06.12.2026)
+Handwerk, kein fremder Look: Unser Stil bleibt Noir (Dunkel, Orange als Licht, Belege, Figur). Was wir verbessern, ist das Timing. Ein Bild stand bei uns oft 15–20 s (Handy-Gespräch im Kurier-Short: 8 s ohne neuen Zustand).
+- **Held pro Video = das Beweisstück des Falls** (Brief, Karte, Handy, Tresor …), festgelegt im Skript-Kopf (`planung/reel-regeln.md`). Es kommt in mehreren Szenen wieder und **verändert sich** wie ein Beweisstück in der Akte, statt dass neue Bilder kommen. Keine Gesichter, keine Cartoons.
+- **Bausteine:** `animationen/src/requisiten.tsx` – `Brief` (öffnen, Zeilen markieren, Licht, Stempel, knüllen), `Handy` (klingeln, Gespräch mit Dauer und Tonwelle, Sprechblasen, Lüge durchstreichen, Warnung, auflegen), `Karte` (Glanz, PIN-Zettel, Doppel, GESPERRT, Bruch), `Stempel`, `Requisit` (platziert mit Noir-Schatten und orangem Kantenlicht), `zustand()`. Jeder Zustand bekommt eine Wortzeit (`T.wort`). Vorführung: Komposition `RequisitenDemo`. Fehlt ein Zustand oder Requisit: dort ergänzen. Kombinieren mit `Lichtkegel`, Fotos, Belegen und Figur – das Requisit ist ein Werkzeug, keine Pflicht-Optik.
+- **Wort-Anker:** jeder Satz mindestens ein Zustand auf sein Schlüsselwort. Kamera-Drift, Tonwelle, Flackern zählen **nicht** als neu.
+- **Messen:** `tools/szene.sh` ruft automatisch `tools/neuigkeit.py` auf → `…-zustaende.jpg` (erstes Bild jedes Zustands, rot = zu lang) und STEHT-Meldungen. Shorts: nichts über 3 s, lange Videos `--max 5`. Gute Erklärkanäle liegen bei ≈ 2–2,5 s pro Zustand.
+
 ## Tempo-Plan (seit 04.12.2026)
 Vor dem Bauen je Abschnitt ein Tempo festlegen – **ruhig / mittel / schnell** – mit dem Gefühl, das es tragen soll (in `notiz`, z. B. „schnell: Chaos des Angriffs“, „ruhig: Pointe sacken lassen“). Tempo entsteht aus Schnittfolge, Bewegung im Bild, Bildgröße (nah = schneller) und Kamerabewegung. Der wichtigste Moment eines Abschnitts bekommt **mehr** Zeit, nicht weniger. Tempo wechselt nur mit Grund.
 
@@ -70,6 +77,8 @@ Nur eigene Posen (`animationen/public/posen/`, 56 Stück, z. B. `b-kaffee-alles-
 - **Musik:** `python3 tools/musik.py <stück> <stimme audio.wav> animationen/public/<ordner>/musik.wav` → Musik passt sich der Länge an und wird unter der Stimme automatisch leiser; in der Komposition `<Regie … musik="<ordner>/musik.wav" />`. Stücke: `/Volumes/T7/strichermittler-musik/incompetech/` (8 dunkle Stücke von Kevin MacLeod, CC BY 4.0 – Nachweis kommt automatisch in `bildnachweise.txt` und muss in die Caption; neue Stücke mit freier Lizenz darf ich selbst dazuholen, mit `LIZENZ.txt`) oder eigener Teppich `tools/klang.py spannung --dauer 60`.
 
 ## Bewegung prüfen
+(Neue Information misst `tools/neuigkeit.py`, siehe „Held und Wort-Anker“; Bewegung allein reicht nicht.)
+
 `tools/szene.sh` erstellt neben dem Kontaktbogen automatisch `…-bewegung.jpg` (10 Bilder je Sekunde + Kurve der bewegten Fläche) und einen Bericht (`python3 tools/bewegung.py <video> [--von --bis]` geht auch für ganze Videos):
 - **STILL** – Bild steht > 2 s → Kamera-Drift, Akzent oder neues Bild.
 - **HARTSTART / HARTSTOPP** – Bewegung ohne Anlauf/Auslauf → `spring`/Easing.

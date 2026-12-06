@@ -27,3 +27,5 @@ echo "Video:        $OUT/$NAME.mp4"
 echo "Kontaktbogen: $OUT/$NAME-bogen.jpg"
 # Bewegungsprüfung: 10 Bilder je Sekunde + Kurve, Bericht über Stillstand, harte Starts, Sprünge, Ruckeln
 python3 "$REPO/tools/bewegung.py" "$OUT/$NAME.mp4" --offset "$VON"
+# Neuigkeits-Prüfung: Wo steht das Bild länger als 3 s ohne neuen Zustand? (Bogen …-zustaende.jpg)
+python3 "$REPO/tools/neuigkeit.py" "$OUT/$NAME.mp4" --offset "$VON"

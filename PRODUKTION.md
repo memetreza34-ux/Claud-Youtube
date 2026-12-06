@@ -74,7 +74,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   2. Hook-Gewinner aus ≥ 5 Varianten mit ≥ 8 Punkten; `tools/hook.py <sprechtext> --untertitel <json> --video <mp4>` ohne FEHLER (lang: `--lang`, Shorts: `--short`).
   3. `faktenpruefer` lief vor der Vertonung, alle FALSCH/UNGENAU-Sätze sind korrigiert.
   4. `tools/tonpruefung.py` ohne FALSCH/ÜBERDECKT; Lautheit −14 LUFS (`tools/endkontrolle.sh`).
-  5. `tools/bewegung.py` über das ganze Video: kein STILL ohne Absicht.
+  5. `tools/bewegung.py` über das ganze Video: kein STILL ohne Absicht. **Und** `python3 tools/neuigkeit.py <video>` (lang: `--max 5`): keine Stelle STEHT ohne Absicht, Ziel ein neuer Zustand pro ≤ 2,5 s (Shorts). Ergebnis in `planung/stil-register.md`.
   6. Jedes aufgenommene `beleg-*.png` kommt im Plan vor; Belege deutsch, kaum gezoomt, eine Markierung.
   7. `video-kritiker` ≥ 8/10 für Video **und** Cover (Briefmarken-Test bestanden).
   8. Caption mit Quellen, Bildnachweisen (`bildnachweise.txt`) und Musik-Nachweis.

@@ -14,7 +14,8 @@ Für die Szene schriftlich (im Plan als `notiz`) festhalten:
 - **Aussage:** Was soll der Zuschauer nach diesem Moment wissen oder fühlen? Ein Satz.
 - **Wörter:** Welche Schlüsselwörter fallen, wann (aus `<video>-zeiten.ts`)? Jedes wird ein sichtbares Ereignis.
 - **Stärkste Idee:** Wie würden Simplicissimus, Kurzgesagt, Johnny Harris, Barely Sociable oder ein Kinofilm genau das zeigen? Mindestens zwei Ideen, die bessere nehmen.
-- **Held:** Ein Objekt/Bild, das sich in der Szene verwandelt (statt vieler Kästen).
+- **Held:** Das Beweisstück aus dem Skript-Kopf (`# Held`), das durch das **ganze Video** läuft und sich auf Schlüsselwörter verwandelt (statt vieler Kästen). Bausteine: `animationen/src/requisiten.tsx` (Brief, Handy, Karte, Stempel) – fehlende Zustände dort ergänzen. Look bleibt unser Noir.
+- **Zustand pro Satz:** Zu jedem Satz der Szene aufschreiben, welcher neue Zustand auf welchem Wort sichtbar wird. Kein Satz ohne Zustand.
 - **Bildmetapher & Gewicht (Kurzgesagt):** Vor dem ersten Code für **alle** Szenen eine Bildmetapher in einer Zeile festlegen und die 2–3 wichtigsten Szenen markieren – die bekommen die meiste Arbeit.
 - **Tempo:** ruhig / mittel / schnell mit Grund (`planung/regie-system.md`, Tempo-Plan).
 
@@ -42,7 +43,7 @@ Für eine eigene Szene: Komponente schreiben (`animationen/src/szenen/<video>-<s
 - Figur immer on-model (weißer Kugelkopf, Fedora mit orangem Band, hoher Kragen, Handschuhe, oranges Kantenlicht, nie menschlich).
 
 ## 4. Bauen → ansehen → besser machen
-1. Szene einzeln rendern: `tools/szene.sh <Komposition> <von_s> <bis_s>` → Kontaktbogen **und** Bewegungsbild (`…-bewegung.jpg`, 10 Bilder/s) mit Read ansehen, Bewegungsbericht abarbeiten (STILL, HARTSTART, RUCKELN …). Ton als Bild prüfen: `python3 tools/klang.py --ansehen <ton.wav>`.
+1. Szene einzeln rendern: `tools/szene.sh <Komposition> <von_s> <bis_s>` → Kontaktbogen, Bewegungsbild (`…-bewegung.jpg`, 10 Bilder/s) **und** Zustandsbogen (`…-zustaende.jpg`) mit Read ansehen, Berichte abarbeiten (STILL, HARTSTART, RUCKELN …, **STEHT** = länger als 3 s nichts Neues: welches Wort bekommt hier einen Zustand?). Ton als Bild prüfen: `python3 tools/klang.py --ansehen <ton.wav>`.
 2. Disney-Check (planung/visuelle-techniken.md, Nachtrag 04.12.): Holt die Hauptbewegung aus (`ausholen`/`schwung`)? Ziehen Teile nach (`nachziehen`)? Gibt es genau **eine** helle Stelle (`Lichtkegel`/`licht`)? Hat jede sichtbare Bewegung ihren Klang?
 2. Selbstkritik gegen die Vorbilder: Ist das die stärkste mögliche Darstellung? **Passt jedes Bild genau zu dem Satz, der in dem Moment fällt?** Lebt jedes Schlüsselwort (Bild **und** Klang)? Ist die Fläche voll? Liest man alles auf dem Handy? Fließt die Bewegung?
 2c. **Vorbild-Nachbau, wenn die Szene nicht überzeugt:** einen passenden Moment bei einem Vorbild suchen (`tools/yt_liste.py`, `tools/yt_storyboard.py`), die **Machart** nachbauen (nie Inhalt/Bilder), Vorbild-Bogen und eigenen Bogen dem `video-kritiker` zusammen geben und benoten lassen; erst ab 9/10 weiter. Was dabei gelernt wird → Baustein oder Regel.
