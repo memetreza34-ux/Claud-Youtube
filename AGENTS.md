@@ -62,6 +62,7 @@ Danach `pausen_und_untertitel.py` für Pausen und Wortzeiten, Whisper-Abschrift 
 - **Bewegung prüfen:** `python3 tools/bewegung.py <video.mp4> [--von S --bis S]` (Stillstand, harte Starts, Sprünge, Ruckeln)
 - **Eigene Klänge:** `python3 tools/klang.py --liste` / `python3 tools/klang.py <art> [--name --dauer --hoehe --hall]` → `animationen/public/klang/`, im Szenenplan `klaenge`/`atmo`; Ton ansehen mit `--ansehen <wav>`
 - **Hook prüfen:** `python3 tools/hook.py <sprechtext.txt> [--untertitel <json>] [--video <mp4>] [--lang]` (Hook < 7 s mit Frage, kein weicher Einstieg, Stimme sofort, Begrüßung kurz, Bewegung ab Frame 1)
+- **Echtes Material prüfen:** `python3 tools/material.py <public-ordner> [--lang]` (ungenutzte Belege, fehlendes Logo/Webseite des Unternehmens, zu wenig echte Bilder)
 - **Kontaktbogen:** `tools/kontaktbogen.sh <video.mp4> [alle_s] [spalten]`
 - **Tonprüfung:** `python3 tools/tonpruefung.py <video.mp4> <sprechtext.txt> [--stimme audio.wav]` (Whisper-Abschrift gegen Skript: Aussprache, überdeckte Wörter)
 - **Fotos/Clips mit Lizenz:** `python3 tools/bilder.py suche "<begriff>" [--video] [--quelle wikimedia|pexels|pixabay]`, dann `hole <nr> --ziel …` (schreibt `bildnachweise.txt`)

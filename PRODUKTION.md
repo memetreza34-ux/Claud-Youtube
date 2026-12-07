@@ -75,7 +75,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   3. `faktenpruefer` lief vor der Vertonung, alle FALSCH/UNGENAU-Sätze sind korrigiert.
   4. `tools/tonpruefung.py` ohne FALSCH/ÜBERDECKT; Lautheit −14 LUFS (`tools/endkontrolle.sh`).
   5. `tools/bewegung.py` über das ganze Video: kein STILL ohne Absicht. **Und** `python3 tools/neuigkeit.py <video>` (lang: `--max 5`): keine Stelle STEHT ohne Absicht, Ziel ein neuer Zustand pro ≤ 2,5 s (Shorts). Ergebnis in `planung/stil-register.md`.
-  6. Jedes aufgenommene `beleg-*.png` kommt im Plan vor; Belege deutsch, kaum gezoomt, eine Markierung.
+  6. `python3 tools/material.py <public-ordner> [--lang]` ohne FEHLER/WARNUNG: jedes aufgenommene `beleg-*.png` wird benutzt, das betroffene Unternehmen ist mit eigenem Material zu sehen (Logo, Startseite, Login-/Produktseite, Foto), genug echte Bilder. Belege deutsch, kaum gezoomt, eine Markierung.
   7. `video-kritiker` ≥ 8/10 für Video **und** Cover (Briefmarken-Test bestanden).
   8. Caption mit Quellen, Bildnachweisen (`bildnachweise.txt`) und Musik-Nachweis.
   9. `python3 tools/randpruefung.py <Komposition>` ohne RAND/BAND-Stelle (außer begründet, z. B. Figur-Foto im Meme): nichts angeschnitten, nichts im Untertitelband.
