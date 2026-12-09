@@ -1,0 +1,13 @@
+Bei Weriwox flossen fünf Datenarten ab, teils auch die Iban. Wie buchen Betrüger von deinem Konto ab?
+---
+Willkommen beim Strichermittler.
+---
+Zwischen dem neunundzwanzigsten und einunddreißigsten Oktober griffen Unbekannte laut Weriwox über eine Lücke in einer Schnittstelle auf Kundendaten zu. Knapp fünf Wochen später, Anfang Dezember, informiert das Vergleichsportal aus Heidelberg Betroffene per E-Mail.
+---
+Abgeflossen sind Namen, Anschriften, E-Mail-Adressen, Telefonnummern und in manchen Fällen auch die Iban. Zugangsdaten und Passwörter waren laut Weriwox nicht betroffen.
+---
+Und hier wird es heikel. Mit einer Iban allein kann niemand einfach überweisen, dafür fehlen Bank-Zugang und Tan. Aber mit Name, Adresse und Iban versuchen Betrüger oft falsche Lastschriften oder Bestellungen auf Rechnung. Denn bei einer normalen Sepa-Lastschrift prüfen Banken vorab nicht, ob ein gültiges Mandat vorliegt. Das Geld wird erst einmal abgebucht.
+---
+Wie viele Menschen betroffen sind, lässt Weriwox offen. Hinweise auf Missbrauch gibt es laut Unternehmen bislang nicht. Die Lücke wurde geschlossen, Anzeige bei der Staatsanwaltschaft Heidelberg erstattet. Doch mit echten Daten wirken auch gefälschte Bank-Mails, also Phishing, täuschend echt.
+---
+Prüfe deshalb regelmäßig deine Kontoauszüge. Eine Lastschrift auf deinem Privatkonto holst du innerhalb von acht Wochen ohne Angabe von Gründen über deine Bank zurück. Fehlt deine Erlaubnis komplett, melde es deiner Bank sofort: bis zu dreizehn Monate nach der Abbuchung bekommst du das Geld zurück. Klicke nie auf Links in verdächtigen Mails und gib niemals eine Tan heraus. Ich bleibe dran.

@@ -1,6 +1,10 @@
 import { Composition, Folder } from "remotion";
 import { REEL_DM_SEK, ReelDm } from "./ReelDm";
 import { REEL_WEBGO_SEK, ReelWebgo } from "./ReelWebgo";
+import { REEL_VERIVOX_SEK, ReelVerivox } from "./ReelVerivox";
+import { CoverVerivox } from "./szenen/reel11-verivox";
+import { REEL_ELSTER_SEK, ReelElster } from "./ReelElster";
+import { CoverElster } from "./szenen/reel12-elster";
 import { CoverWebgo } from "./szenen/reel10-webgo";
 import { CoverDm } from "./szenen/reel09-dm";
 import { BkaZahlen } from "./BkaZahlen";
@@ -111,6 +115,10 @@ export const RemotionRoot: React.FC = () => {
         {/* Probe: Reel 08 neu (0–35 s) nach Vorbild-Regeln */}
         <Composition id="ReelWebgo" component={ReelWebgo} durationInFrames={Math.round(REEL_WEBGO_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverWebgo" component={CoverWebgo} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="ReelVerivox" component={ReelVerivox} durationInFrames={Math.round(REEL_VERIVOX_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverVerivox" component={CoverVerivox} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="ReelElster" component={ReelElster} durationInFrames={Math.round(REEL_ELSTER_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverElster" component={CoverElster} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelDm" component={ReelDm} durationInFrames={Math.round(REEL_DM_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverDm" component={CoverDm} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ProbeTodoist" component={ProbeTodoist} durationInFrames={Math.round(PROBE_TODOIST_SEK * 30)} fps={30} width={1080} height={1920} />
