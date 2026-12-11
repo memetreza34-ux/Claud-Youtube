@@ -29,6 +29,15 @@ Arman will den Kanal **breit** halten: alles, was gerade groß ist und viele Leu
 - **Nur belegbare Vorwürfe**, mindestens zwei seriöse deutsche Quellen oder eine Primärquelle (Gericht, Staatsanwaltschaft, Behörde). Der `faktenpruefer` achtet besonders auf übernommene Gerüchte.
 - **Personen des öffentlichen Lebens** dürfen genannt und gezeigt werden (nur Fotos mit freier Lizenz oder als Beleg-Screenshot). Privatpersonen weiter nicht.
 - **Börse:** erklären, was passiert ist und warum – nie Kauf- oder Verkaufsempfehlungen.
+- **Keine Tabus** (Arman, 11.12.2026), solange Arman nicht in rechtliche oder sonstige ernste Gefahr gerät: keine übernommenen Gerüchte, keine Beleidigungen, keine Identifizierung von Privatpersonen oder Opfern, keine Aufrufe zu irgendetwas.
+
+**Plattformen:** YouTube Shorts, Instagram Reels und TikTok – jedes Reel geht auf alle drei.
+
+**Zwei Tempi (entschieden 11.12.2026):**
+- **Eil-Reel** bei einer großen Schlagzeile: fertig innerhalb von 24 Stunden, damit wir unter den Ersten sind. Faktenprüfung und die Regeln oben bleiben Pflicht; Optik darf einfacher sein (`video-kritiker` ≥ 7/10, höchstens 2 Runden).
+- **Normales Reel** für alles andere: volle Qualität wie bisher (≥ 8/10).
+
+**Zuschauerdaten:** Arman gibt wöchentlich oder monatlich Screenshots aus YouTube Studio, Instagram und TikTok; Auswertung mit dem Skill `zuschauer-auswertung`, Ergebnisse in `kanal-lernen.md`. Sie zählen mehr als das Punkteraster.
 
 ## Formate
 | Format | Länge | Rhythmus | Beispiel |
