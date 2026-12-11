@@ -7,6 +7,8 @@ import { REEL_ELSTER_SEK, ReelElster } from "./ReelElster";
 import { CoverElster } from "./szenen/reel12-elster";
 import { REEL_GHOST_SEK, ReelGhost } from "./ReelGhost";
 import { CoverGhost } from "./szenen/reel13-ghost";
+import { REEL_SIEGMUND_SEK, ReelSiegmund } from "./ReelSiegmund";
+import { CoverSiegmund } from "./szenen/reel14-siegmund";
 import { CoverWebgo } from "./szenen/reel10-webgo";
 import { CoverDm } from "./szenen/reel09-dm";
 import { BkaZahlen } from "./BkaZahlen";
@@ -123,6 +125,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CoverElster" component={CoverElster} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelGhost" component={ReelGhost} durationInFrames={Math.round(REEL_GHOST_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverGhost" component={CoverGhost} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="ReelSiegmund" component={ReelSiegmund} durationInFrames={Math.round(REEL_SIEGMUND_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverSiegmund" component={CoverSiegmund} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelDm" component={ReelDm} durationInFrames={Math.round(REEL_DM_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverDm" component={CoverDm} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ProbeTodoist" component={ProbeTodoist} durationInFrames={Math.round(PROBE_TODOIST_SEK * 30)} fps={30} width={1080} height={1920} />

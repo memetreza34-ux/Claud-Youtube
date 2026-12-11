@@ -9,6 +9,9 @@ _Noch keine Auswertung. Sobald Arman im eingebauten Browser bei YouTube Studio/I
 Fehler, die beim Bauen schon einmal passiert sind – nicht wiederholen:
 - Reel 13: Handys zu klein gebaut (≈ 40 % der Fläche) → Handy-Szenen von Anfang an mit g ≥ 1,05 und bis ~1450 px planen; Chat-Schrift ≥ 30 px.
 - Reel 13: `BelegAusschnitt` mit `badge` begrenzt die Karte auf 860 px → für volle Fläche ohne Badge arbeiten, Aussage lieber als Schild in die nächste Szene.
+- Reel 14: Erste Fassung war reine Grafik (Kritiker 6) → bei Politik/Personen von Anfang an echte Fotos einplanen (Ort, Plenarsaal, je ein gleichwertiges, neutrales Porträt pro zitierter Person; kein grimmiges Foto für nur eine Seite).
+- Reel 14: Aussagen mehrerer Politiker als gestapelte Text-Karten = Text-Kasten-Wand → jede Person zuerst bildfüllend (großes Porträt + Satz ≥ 56 px), danach erst als kleine Karte; Gegenrede („infam“) als eigener Schlag, nie als Stempel über Kartentext.
+- Reel 14: Beleg-Satz muss genau zum gesprochenen Satz passen (BSW-Ankündigung ≠ BSW-Dementi) und frei von Player/Datenschutzkasten/fremdem Foto sein → vor dem Einbau den Ausschnitt ansehen.
 - Reel 13: Die Kern-Information (Code auf der Fake-Seite) stand nur 0,4 s → der logische Kern einer Masche braucht ≥ 1,2 s Standzeit, beim Planen gegen Wortzeiten prüfen.
 - Reel 13: `tools/szene.sh … bis` muss unter dem Kompositionsende liegen (82,8 statt 83), sonst bricht die Randprüfung ab; Remotion-Renders nie parallel (rspack-Cache-Sperre).
 - Langes Video 02: 5,8 s fast stehendes Bild ab 0:26 (Kapitel-Titel auf leerem Schwarz) → jedes Bild > 2 s braucht Bewegung oder ein neues Motiv (`tools/bewegung.py` meldet STILL).
