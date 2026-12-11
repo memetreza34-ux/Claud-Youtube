@@ -37,6 +37,34 @@ Reel 14 (Siegmund) war schlecht geschrieben: Zahlenaufzählung, Rechenvarianten 
 - **Höchstens zwei Stimmen von außen** (Zitat und Gegenrede), nicht vier hintereinander.
 - **Bilder:** lieber echte Fotos, Videos und Belege als abstrakte Punkte-, Balken- oder Textkarten-Grafiken. Motion Graphics nur, wenn sie etwas klarer machen als ein Foto, dann einfach, groß, eine Idee pro Bild. Der `video-kritiker` prüft das ab sofort mit: „Wirkt eine Grafik künstlich oder schwer verständlich?“
 
+### Selbstkritik Reel 14 – was genau schiefging (11.12.2026)
+**Skript (roter Faden gerissen):**
+- Es fehlte der Grund, **warum die Frage wichtig ist** (kamen die fünf Stimmen aus der CDU, wäre die Brandmauer gefallen). Ohne Fallhöhe ist „woher kamen die fünf?“ nur ein Rätsel.
+- Siegmund wurde **nie vorgestellt** (wer ist das?).
+- **Rund 17 Zahlen** (39, 44, 83, 42, 41, 90, 15, 8, 5, 34 …) – niemand kann folgen.
+- Der **Feueralarm** ist eine Nebengeschichte ohne Bezug zur Frage und reißt den Faden.
+- Die Rechnung kam **zweimal** (Sitze aufzählen, dann Stimmen aufzählen), die Varianten-Sätze waren nur mit Lesen verständlich, nicht mit Hören.
+- **Vier Zitate** als Liste, der Schluss ohne Antwort und ohne „was heißt das“.
+**Bilder und Motion Graphics:**
+- Derselbe Sitzplan **acht Mal** in anderer Größe und Lage (Hook, Ort, Wahlgang 1 und 2, Alarm, Rechnung, Varianten, Cover) – eintönig, das Auge findet keinen Halt.
+- **Metapher gewechselt** (Sitzplan → Balkenstapel → Karten) – der Zuschauer muss jedes Mal neu lernen, was ein Punkt bedeutet.
+- **Zu viele Ebenen gleichzeitig** (Varianten: Titel + kleiner Sitzplan + Chips + Stapel + Flieger).
+- **Falsche Zwischenstände** (Hook zeigt kurz „39 Sitze / 39 Stimmen“), unerklärte Zeichen (? -Punkte und roter Kreis im 1. Wahlgang, „EID“-Kasten).
+- **Größen ohne Maß:** Belege und Tabelle winzig mit leerem Rest, Porträt-Kreise riesig, „INFAM“ über dem Gesicht, leere Bilder nur mit fünf Punkten (1:08).
+- **Zu viele Farben** (sechs Parteifarben + Gelb + Orange + Rot).
+
+**Daraus ab sofort:**
+1. **Fallhöhe-Satz zuerst:** Vor dem Skript ein Satz „Worum geht es und warum ist das wichtig?“. Er muss in den ersten 15 s gesagt werden.
+2. **Eine Frage trägt alles:** Jeder Absatz bringt die Hook-Frage einen Schritt weiter. Was die Frage nicht beantwortet, fliegt raus, auch wenn es spannend ist.
+3. **Hauptperson vorstellen** (ein Halbsatz: wer ist das).
+4. **Hör-Test:** Den Sprechtext einmal nur hören (`say` oder TTS). Was man beim Hören nicht versteht, umschreiben.
+5. **Nacherzähl-Test:** Ein Agent bekommt nur den Sprechtext und erzählt ihn in drei Sätzen nach. Gelingt das nicht oder fehlt das Warum, ist das Skript nicht fertig.
+6. **Eine Bildwelt, ein Held:** Der Held kommt nur in den 3–4 Schlüsselmomenten, nicht als Hintergrund für alles. Die Metapher wechselt nicht.
+7. **Höchstens zwei Ebenen pro Bild:** ein Hauptobjekt + ein Text. Hauptobjekt 60–80 % der Breite, Text 48–90 px, nichts über Gesichtern.
+8. **Keine irreführenden Zwischenstände und keine unerklärten Zeichen.** Jedes Symbol wird beim ersten Auftauchen gesagt oder beschriftet.
+9. **Farben:** Grund + eine Signalfarbe + höchstens zwei Hilfsfarben.
+10. **Stumm-Test:** Den Kontaktbogen ohne Ton ansehen – kann man der Geschichte folgen? Sonst Bilder umbauen.
+
 ## Spannungsbogen im Skript (Shorts-Skript-Analyse, 04.12.2026)
 - In den ersten 5 s ist klar, **worum es geht** (Firma/Masche/Ort im Hook), ein Reizwort wie „Betrug“, „Datenleck“ früh.
 - **Die naheliegende Antwort ausschließen** („dm wurde gar nicht gehackt“) → der Zuschauer weiß, dass er etwas Neues erfährt.
