@@ -15,12 +15,12 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
 - **Themenwahl nach Punkten, nicht nach Gefühl (04.12.2026):** Mindestens 3 Kandidaten, jeder bekommt 0–2 Punkte in fünf Feldern:
   | Feld | 0 | 1 | 2 |
   |---|---|---|---|
-  | **Betroffenheit** | Nischen-Thema | eine Gruppe in DE | fast jeder in DE / „das kann dir passieren“ |
+  | **Reichweite** | Nischen-Thema | eine Gruppe in DE kennt es | fast jeder in DE redet darüber (Top-Schlagzeile, Trends) **oder** „das kann dir passieren“ |
   | **Aktualität** | älter als 30 Tage | 8–30 Tage | ≤ 7 Tage oder läuft gerade |
   | **Belegbarkeit** | nur eine Quelle | 2 Quellen | Primärquelle (Behörde, Firma) + deutsches Medium |
   | **Bildbarkeit** | nur Text | echte Belege | echte Belege + ein Held, der sich verwandeln kann |
   | **Neugier** | erwartbar | interessant | Widerspruch/Überraschung („nicht bei dm gehackt“) |
-  Gemacht wird der Kandidat mit den meisten Punkten (mindestens 7 von 10; bei Gleichstand der aktuellere). **Abwechslung:** nicht mehr als 2 Videos hintereinander aus derselben Themen-Säule (`planung/kanal.md`). Die Punkte stehen mit Begründung in `skripte/<video>.md`. Sobald Zuschauerdaten da sind, zählen sie mehr als dieses Raster (`planung/kanal-lernen.md`).
+  Gemacht wird der Kandidat mit den meisten Punkten (mindestens 7 von 10; bei Gleichstand der aktuellere). **Abwechslung:** nicht mehr als 2 Videos hintereinander aus derselben Themen-Säule (`planung/kanal.md`); Kandidaten aus mindestens 2 verschiedenen Säulen suchen, auch Politik, Promis vor Gericht und Börse. Politik/Promis/Prozesse nur mit den Regeln aus `planung/kanal.md` (neutral, Unschuldsvermutung, belegbar). Die Punkte stehen mit Begründung in `skripte/<video>.md`. Sobald Zuschauerdaten da sind, zählen sie mehr als dieses Raster (`planung/kanal-lernen.md`).
 - Fakten, Urteile, Primärquellen und Screenshots werden recherchiert und belegt (mindestens zwei unabhängige Quellen, Datum notieren).
 - Vor dem Schreiben stehen der klickstärkste YouTube-/Reel-Titel und das Thumbnail-Konzept fest.
 - Notizen und Quellen: `skripte/<video>.md`.
