@@ -1,0 +1,13 @@
+Mit acht Zeichen hängt ein fremdes Handy an deinem WhatsApp. Wie bekommen Betrüger diesen Code?
+---
+Willkommen beim Strichermittler.
+---
+Ein Fall aus dem Landkreis Osterholz: Unbekannte übernehmen das WhatsApp-Konto einer Mitarbeiterin aus der Gastronomie. Dann schreiben sie ihrer Chefin, mit einer erfundenen Geschichte. Die Chefin überweist einen hohen dreistelligen Betrag.
+---
+Wie die Täter an das Konto kamen, sagt die Polizei nicht. Sie warnt aber vor einer Masche namens Ghost Pairing. Die beginnt oft mit einer Nachricht von einem bekannten Kontakt: Bitte stimm kurz ab. Der Link führt auf eine gefälschte Seite. Dort sollst du deine Telefonnummer eingeben.
+---
+Und jetzt kommt der Trick: Im Hintergrund starten die Täter bei WhatsApp eine echte Geräteverknüpfung. Dafür gibt es einen achtstelligen Kopplungscode. Gibst du ihn ein oder bestätigst die Anfrage, hängt das Handy der Täter an deinem Konto.
+---
+Das Gemeine: Dein WhatsApp läuft ganz normal weiter. Die Täter lesen mit und schreiben in deinem Namen. Im Landkreis Rotenburg bekamen die Kontakte einer Frau so eine Zahlungsaufforderung über einen vierstelligen Betrag. Angeblich war ihr Überweisungslimit erreicht. Überwiesen hat dort nach Polizeiangaben niemand.
+---
+Prüf deshalb jetzt deine verknüpften Geräte: am iPhone unter Einstellungen, bei Android über die drei Punkte oben rechts. Steht da ein Gerät, das du nicht kennst, melde es sofort ab. Tipp nie einen WhatsApp-Code auf einer fremden Seite ein, und bestätige keine Verknüpfung, die du nicht selbst gestartet hast. Und bittet dich jemand per WhatsApp um Geld: ruf ihn an. Ich bleibe dran.

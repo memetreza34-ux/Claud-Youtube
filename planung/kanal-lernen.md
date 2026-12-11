@@ -7,6 +7,10 @@ _Noch keine Auswertung. Sobald Arman im eingebauten Browser bei YouTube Studio/I
 
 ## Aus der Produktion
 Fehler, die beim Bauen schon einmal passiert sind – nicht wiederholen:
+- Reel 13: Handys zu klein gebaut (≈ 40 % der Fläche) → Handy-Szenen von Anfang an mit g ≥ 1,05 und bis ~1450 px planen; Chat-Schrift ≥ 30 px.
+- Reel 13: `BelegAusschnitt` mit `badge` begrenzt die Karte auf 860 px → für volle Fläche ohne Badge arbeiten, Aussage lieber als Schild in die nächste Szene.
+- Reel 13: Die Kern-Information (Code auf der Fake-Seite) stand nur 0,4 s → der logische Kern einer Masche braucht ≥ 1,2 s Standzeit, beim Planen gegen Wortzeiten prüfen.
+- Reel 13: `tools/szene.sh … bis` muss unter dem Kompositionsende liegen (82,8 statt 83), sonst bricht die Randprüfung ab; Remotion-Renders nie parallel (rspack-Cache-Sperre).
 - Langes Video 02: 5,8 s fast stehendes Bild ab 0:26 (Kapitel-Titel auf leerem Schwarz) → jedes Bild > 2 s braucht Bewegung oder ein neues Motiv (`tools/bewegung.py` meldet STILL).
 - KI-Stimme sprach „Cloud“ wie „Klaufe“ (Reel 08) → englische Wörter lautgetreu schreiben („Klaud“), `tools/tonpruefung.py` nach jeder Vertonung.
 - Reel 08 alt: komischer Einstieg, zu einfache Animation → Hook zeigt die Sache selbst, jedes Schlüsselwort ist ein sichtbares Ereignis.

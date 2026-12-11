@@ -5,6 +5,8 @@ import { REEL_VERIVOX_SEK, ReelVerivox } from "./ReelVerivox";
 import { CoverVerivox } from "./szenen/reel11-verivox";
 import { REEL_ELSTER_SEK, ReelElster } from "./ReelElster";
 import { CoverElster } from "./szenen/reel12-elster";
+import { REEL_GHOST_SEK, ReelGhost } from "./ReelGhost";
+import { CoverGhost } from "./szenen/reel13-ghost";
 import { CoverWebgo } from "./szenen/reel10-webgo";
 import { CoverDm } from "./szenen/reel09-dm";
 import { BkaZahlen } from "./BkaZahlen";
@@ -119,6 +121,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CoverVerivox" component={CoverVerivox} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelElster" component={ReelElster} durationInFrames={Math.round(REEL_ELSTER_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverElster" component={CoverElster} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="ReelGhost" component={ReelGhost} durationInFrames={Math.round(REEL_GHOST_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="CoverGhost" component={CoverGhost} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ReelDm" component={ReelDm} durationInFrames={Math.round(REEL_DM_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverDm" component={CoverDm} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="ProbeTodoist" component={ProbeTodoist} durationInFrames={Math.round(PROBE_TODOIST_SEK * 30)} fps={30} width={1080} height={1920} />
