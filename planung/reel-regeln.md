@@ -29,6 +29,14 @@ Bevor der Sprechtext geschrieben wird, stehen oben in `skripte/<video>.md` vier 
 6. **Was heißt das für dich:** ein Satz direkt an den Zuschauer.
 7. **Schluss:** „Ich bleibe dran.“
 
+## Ein Text im Fluss (Armans Feedback zu Reel 14, 11.12.2026)
+Reel 14 (Siegmund) war schlecht geschrieben: Zahlenaufzählung, Rechenvarianten und vier Zitate hintereinander, und dazu „komische“ abstrakte Grafiken. Deshalb gilt ab jetzt:
+- **Erst als Fließtext schreiben**, in drei Teilen: **Einleitung** (was ist passiert, warum spannend), **Hauptteil** (ein Gedanke folgt aus dem vorigen), **Schluss** (was heißt das, offene Frage). Erst danach in Abschnitte mit `---` teilen.
+- **Laut-Lese-Test:** Der Text muss sich wie eine Erzählung anhören, die man einem Freund erzählt, nicht wie eine Liste. Übergänge mit „weil“, „deshalb“, „aber“, „und genau da …“.
+- **Höchstens drei Zahlen**, die man sich merken muss. Keine Aufzählung von Sitzen, Wahlgängen oder Rechenwegen; lieber das Ergebnis in einem Satz.
+- **Höchstens zwei Stimmen von außen** (Zitat und Gegenrede), nicht vier hintereinander.
+- **Bilder:** lieber echte Fotos, Videos und Belege als abstrakte Punkte-, Balken- oder Textkarten-Grafiken. Motion Graphics nur, wenn sie etwas klarer machen als ein Foto, dann einfach, groß, eine Idee pro Bild. Der `video-kritiker` prüft das ab sofort mit: „Wirkt eine Grafik künstlich oder schwer verständlich?“
+
 ## Spannungsbogen im Skript (Shorts-Skript-Analyse, 04.12.2026)
 - In den ersten 5 s ist klar, **worum es geht** (Firma/Masche/Ort im Hook), ein Reizwort wie „Betrug“, „Datenleck“ früh.
 - **Die naheliegende Antwort ausschließen** („dm wurde gar nicht gehackt“) → der Zuschauer weiß, dass er etwas Neues erfährt.

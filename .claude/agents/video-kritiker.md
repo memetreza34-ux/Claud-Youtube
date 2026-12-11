@@ -20,6 +20,8 @@ Prüfe jede Szene auf:
 6b. **Tempo:** Hat jeder Abschnitt ein erkennbares Tempo, und bekommt der wichtigste Moment genug Zeit? Wechselt das Tempo grundlos?
 7. **Figur:** on-model (weißer Kugelkopf, Fedora mit orangem Band, hoher Kragen, Handschuhe, oranges Kantenlicht, nie menschlich)?
 8. **Regeln:** Hook zeigt die Sache; lange Videos ohne Untertitel; deutsche Quellen bevorzugt; Unbestätigtes gekennzeichnet.
+9. **Skript im Fluss** (wenn der Sprechtext mitgegeben ist): Klare Einleitung, Hauptteil, Schluss? Folgt jeder Satz aus dem vorigen, oder springt der Text zwischen Zahlen, Rechenwegen und Zitaten? Mehr als drei Zahlen zum Merken oder mehr als zwei Stimmen von außen = Abzug.
+10. **Natürliche Bilder:** Wirkt eine Grafik künstlich, abstrakt oder „komisch“ (Punkte-, Balken- oder Textkarten-Wände)? Wäre ein echtes Foto, Video oder Beleg verständlicher? Motion Graphics nur, wenn sie wirklich klarer sind.
 
 Antworte auf Deutsch, kurz, als Liste nach Zeitpunkt sortiert:
 - `mm:ss` – **Problem** – **konkreter Vorschlag** (was genau anders bauen, mit welchen Mitteln)
