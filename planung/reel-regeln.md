@@ -11,11 +11,16 @@ Bevor der Sprechtext geschrieben wird, stehen oben in `skripte/<video>.md` vier 
 # Regel:  der eine Satz, den der Zuschauer behalten soll – die Stimme sagt ihn wörtlich
 # Faden:  die Hook-Frage und ihre Auflösung in einem Satz
 # Held:   das Beweisstück, das durch den ganzen Fall läuft, und seine Zustände (z. B. Karte: neu → PIN → kopiert → gesperrt)
+# Fallhöhe: warum die Frage wichtig ist, in einem Satz – fällt in den ersten 15 s
+# Person: die Hauptperson und wer sie ist (oder „keine“)
+# Bildwelt: die eine Bildwelt des Videos (z. B. echte Fotos vom Ort + Belege), die Metapher wechselt nicht
+# Held-Momente: höchstens 4 Schlüsselmomente, in denen der Held groß kommt, mit Semikolon getrennt
 ```
 - **Ein Fall läuft durch** (ein Mann, ein Brief, ein Betrag) – wie eine Ermittlungsakte, nicht eine Liste von Beispielen.
 - **Erzählen statt aufzählen:** jeder Satz knüpft an den vorigen an, Ursache → Folge, ein Schritt pro Satz.
 - **Wendepunkte ansagen** („Und hier wird es teuer.“) – das ist zugleich ein neuer Zustand im Bild.
 - **Ein Satz = ein Gedanke = ein sichtbarer Zustand.** Zwei Aktionen im Satz → zwei Zustände.
+- **Prüfen (Pflicht, seit Reel 14):** `python3 tools/skriptcheck.py skripte/sprechtexte/<video>.txt` ohne FEHLER, dann Agent `skript-pruefer` (nur der Sprechtext, Nacherzähl- und Hör-Test) mit ≥ 8/10 – erst dann `faktenpruefer` und Vertonung.
 - Probe: Zeile für Zeile aufschreiben, welcher Zustand des Helden dazu sichtbar ist. Findet sich keiner, Satz umschreiben oder streichen.
 
 ## Aufbau

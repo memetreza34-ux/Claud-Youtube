@@ -32,6 +32,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   - **Longform (16:9):** Ø 4–8 Sekunden pro Bild.
 - Trennung zwischen Detektiv-Posen, echten Beleg-Screenshots und illustrativen Szenen.
 - Sprechtext: `skripte/sprechtexte/<video>.txt`, Abschnitte mit `---` trennen.
+- **Roter Faden vor allem anderen:** `python3 tools/skriptcheck.py <sprechtext>` (Fallhöhe, Person, ≤ 3 Zahlen, ≤ 2 Stimmen, keine Aufzählung) und Agent `skript-pruefer` ≥ 8/10, bevor der `faktenpruefer` läuft.
 
 ### 3. Geklonte Master-Stimme zuerst (`tools/tts-qwen-mac/`)
 - Der Agent erzeugt **vor** der Bildproduktion das finale Voiceover über die lokale MLX Qwen3-TTS Engine (Anleitung `tools/tts-qwen-mac/LIES-MICH.txt`):
@@ -72,7 +73,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
 - **Abnahme-Liste – jeder Punkt Ja, sonst keine Abgabe** (Ergebnis kurz in `_intern/abnahme.txt`):
   1. Thema hatte ≥ 7/10 im Punkteraster (Schritt 1), Punkte stehen in `skripte/<video>.md`.
   2. Hook-Gewinner aus ≥ 5 Varianten mit ≥ 8 Punkten; `tools/hook.py <sprechtext> --untertitel <json> --video <mp4>` ohne FEHLER (lang: `--lang`, Shorts: `--short`).
-  3. `faktenpruefer` lief vor der Vertonung, alle FALSCH/UNGENAU-Sätze sind korrigiert.
+  3. `tools/skriptcheck.py` ohne FEHLER und `skript-pruefer` ≥ 8/10 (roter Faden, Fallhöhe in 15 s, Nacherzählen gelingt); danach `faktenpruefer` vor der Vertonung, alle FALSCH/UNGENAU-Sätze korrigiert.
   4. `tools/tonpruefung.py` ohne FALSCH/ÜBERDECKT; Lautheit −14 LUFS (`tools/endkontrolle.sh`).
   5. `tools/bewegung.py` über das ganze Video: kein STILL ohne Absicht. **Und** `python3 tools/neuigkeit.py <video>` (lang: `--max 5`): keine Stelle STEHT ohne Absicht, Ziel ein neuer Zustand pro ≤ 2,5 s (Shorts). Ergebnis in `planung/stil-register.md`.
   6. `python3 tools/material.py <public-ordner> [--lang]` ohne FEHLER/WARNUNG: jedes aufgenommene `beleg-*.png` wird benutzt, das betroffene Unternehmen ist mit eigenem Material zu sehen (Logo, Startseite, Login-/Produktseite, Foto), genug echte Bilder. Belege deutsch, kaum gezoomt, eine Markierung.
