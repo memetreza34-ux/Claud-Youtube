@@ -3,6 +3,7 @@
   shot.py URL ZIEL.png [--text "Satz zum Hinscrollen und Markieren"] [--breite 1920 --hoehe 1080] [--voll]
 
 Für Reels: --breite 540 --hoehe 960 ergibt 1080x1920 (Faktor 2).
+Größere Schrift im Beleg: --breite 400 --hoehe 711 --faktor 2.7 ergibt ebenfalls 1080x1920.
 Cookie-Banner werden nur abgelehnt oder mit allen Schaltern auf "aus" gespeichert, nie akzeptiert.
 Seiten mit "Zustimmen oder Abo" oder Bot-Sperre (403) liefern kein brauchbares Bild: Bild prüfen und dann verwerfen.
 """
@@ -63,6 +64,21 @@ MARKIEREN = """(t) => {
   } return false; }"""
 
 
+# Was über dem markierten Absatz liegt (Galerie-Pfeile, schwebende Knöpfe), wird ausgeblendet – nur kleine
+# Elemente, nie der Text selbst und nie Banner/Zustimmung (die werden vorher abgelehnt). Seit Reel 15.
+FREIRAEUMEN = """() => {
+  const m = document.querySelector('mark'); if (!m) return 0;
+  let block = m; while (block.parentElement && getComputedStyle(block).display === 'inline') block = block.parentElement;
+  const r = block.getBoundingClientRect(); let n = 0;
+  for (let y = r.top + 4; y < r.bottom; y += 12) for (let x = 2; x < innerWidth; x += 12) {
+    let e = document.elementFromPoint(x, y);
+    if (!e || block.contains(e) || e.contains(block)) continue;
+    while (e.parentElement && !e.parentElement.contains(block) && e.parentElement.getBoundingClientRect().width < 160) e = e.parentElement;
+    const b = e.getBoundingClientRect();
+    if (b.width < 160 && b.height < 160) { e.style.visibility = 'hidden'; n++; }
+  }
+  return n; }"""
+
 VERPIXELN = """(begriffe) => {
   let n = 0;
   for (const b of begriffe) {
@@ -106,13 +122,14 @@ def main():
     p.add_argument("--text")
     p.add_argument("--voll", action="store_true")
     p.add_argument("--breite", type=int, default=1920)
+    p.add_argument("--faktor", type=float, default=2, help="Pixeldichte; 2.7 mit --breite 400 = größere Schrift bei 1080 px")
     p.add_argument("--hoehe", type=int, default=1080)
     p.add_argument("--verpixeln", action="append", default=[], help="Begriff unkenntlich machen (mehrfach möglich)")
     p.add_argument("--overlays-weg", action="store_true", help="Übrig gebliebene Banner/Pop-ups nur ausblenden (keine Zustimmung)")
     a = p.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
-        ctx = browser.new_context(viewport={"width": a.breite, "height": a.hoehe}, device_scale_factor=2, locale="de-DE")
+        ctx = browser.new_context(viewport={"width": a.breite, "height": a.hoehe}, device_scale_factor=a.faktor, locale="de-DE")
         page = ctx.new_page()
         antwort = page.goto(a.url, wait_until="domcontentloaded", timeout=60000)
         print("HTTP", antwort.status if antwort else "?", page.title()[:80])
@@ -125,6 +142,7 @@ def main():
         if a.text:
             print("Text gefunden:", page.evaluate(MARKIEREN, a.text))
             time.sleep(1)
+            print("Über dem Absatz ausgeblendet:", page.evaluate(FREIRAEUMEN))
         banner_ablehnen(page)  # letzte Prüfung direkt vor dem Bild
         if a.overlays_weg:
             print("Ausgeblendet:", page.evaluate(OVERLAYS_WEG), "Overlays")

@@ -71,8 +71,17 @@ def rendern(k, von, bis):
         cmd.append(f"--frames={round(von * 30)}-{round(bis * 30) - 1}")
     print(f"rendere {k} klein und ohne Untertitel …", flush=True)
     # Chrome antwortet beim Start manchmal nicht rechtzeitig: einmal neu versuchen
-    if subprocess.run(cmd, cwd=REPO / "animationen").returncode != 0:
-        print("zweiter Versuch …", flush=True)
+    # „bis“ länger als die Komposition: auf deren Länge kürzen statt abzubrechen
+    r = subprocess.run(cmd, cwd=REPO / "animationen", capture_output=True, text=True)
+    if r.returncode != 0:
+        import re
+        m = re.search(r"evaluated to be (\d+)", r.stdout + r.stderr)
+        if m and von is not None:
+            cmd[-1] = f"--frames={round(von * 30)}-{int(m.group(1)) - 1}"
+            print(f"Ende auf {int(m.group(1)) / 30:.2f} s gekürzt (Länge der Komposition)", flush=True)
+        else:
+            print((r.stdout + r.stderr)[-1500:], flush=True)
+            print("zweiter Versuch …", flush=True)
         subprocess.run(cmd, cwd=REPO / "animationen", check=True)
     return ziel, name
 

@@ -14,6 +14,7 @@ Geprüft wird:
   Aufzählung   kein Satz mit 3 oder mehr Zahlen, kein Abschnitt mit 4 oder mehr
   Stimmen      höchstens 2 Stimmen von außen (sagt/wirft vor/nennt …), mehr als 3 = FEHLER
   Satzlänge    Sätze über 20 Wörter sind beim Hören schwer
+  Länge        Reel höchstens ≈ 230 Wörter (≈ 85 s), über 250 = FEHLER
 Ausgabe: FEHLER (muss geändert werden) und WARNUNG (prüfen). Exit-Code 1 bei Fehlern.
 """
 import argparse
@@ -55,7 +56,7 @@ def saetze(text: str):
 
 
 def woerter(s: str):
-    return re.findall(r"[\wÄÖÜäöüß-]+", s)
+    return [w for w in re.findall(r"[\wÄÖÜäöüß-]+", s) if re.search(r"\w", w)]
 
 
 def main():
@@ -132,6 +133,14 @@ def main():
         nz = len(ZAHL_RE.findall(block))
         if nz >= 4:
             fehler.append(f"Abschnitt {i + 1} hat {nz} Zahlen – das ist eine Aufzählung, kein Erzählen: „{block.strip()[:70]}…“")
+
+    # 5b. Länge (Reel 60–90 s bei ≈ 2,7 Wörtern/s)
+    n_w = len(alle_woerter)
+    if not a.lang:
+        if n_w > 250:
+            fehler.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Reel höchstens ≈ 90 s (230 Wörter); Nebenspuren streichen")
+        elif n_w > 230:
+            warnungen.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Ziel ≤ 230 Wörter")
 
     # 6. Stimmen von außen
     stimmen = [s for s in saetze(text) if STIMME_RE.search(s)]

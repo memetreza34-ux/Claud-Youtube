@@ -6,6 +6,9 @@ Regeln aus echten Zuschauerdaten (Skill `zuschauer-auswertung`). Nur Erkenntniss
 _Noch keine Auswertung. Sobald Arman im eingebauten Browser bei YouTube Studio/Instagram angemeldet ist, hier ergänzen._
 
 ## Aus der Produktion
+- 12.12.2026 · Reel 15: Arman will **wenig Schrift** (keine „KI-Slop-Schrift“). Weniger Text erzeugt sofort STEHT-Stellen → Bewegung kommt aus dem Bild (Ranfahr-Stufen auf Wörter, Farbe weg/zurück, Türen, Lichtkegel), nicht aus Text. Regel in reel-regeln.md und video-kritiker (Punkt 12).
+- 12.12.2026 · Symbolbilder von Personen immer auf ungewollte Aussagen prüfen (erstes Silhouetten-Foto wirkte schwanger → in Affären-Story irreführend, verworfen). Gezeichnete Silhouetten wirken wie Piktogramme → echtes Gegenlicht-Foto nehmen.
+- 12.12.2026 · Belege: `shot.py --breite 400 --hoehe 711 --faktor 2.7` gibt größere Schrift; BelegAusschnitt mit zoomFaktor 0.92 (1.0 schneidet links/rechts ab). Markierter Satz darf dem Sprechtext nicht widersprechen („sechs“ vs. „elf Tage“).
 Fehler, die beim Bauen schon einmal passiert sind – nicht wiederholen:
 - Reel 13: Handys zu klein gebaut (≈ 40 % der Fläche) → Handy-Szenen von Anfang an mit g ≥ 1,05 und bis ~1450 px planen; Chat-Schrift ≥ 30 px.
 - Reel 13: `BelegAusschnitt` mit `badge` begrenzt die Karte auf 860 px → für volle Fläche ohne Badge arbeiten, Aussage lieber als Schild in die nächste Szene.

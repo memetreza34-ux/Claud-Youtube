@@ -25,6 +25,7 @@ import json
 import sys
 import urllib.parse
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 TMP = Path("/Volumes/T7/strichermittler-tmp/bilder")
@@ -106,6 +107,30 @@ def pixabay(begriff, anzahl, video):
              "seite": h.get("pageURL"), "video": False} for h in d.get("hits", [])]
 
 
+def lade(t):
+    """Bild laden. Wikimedia: zuerst Vorschaubild in 2560/1280 px (Wikimedia bittet darum, drosselt Originale mit 429),
+    bei 429 kurz warten und erneut versuchen."""
+    import re, time
+    urls = []
+    if t["quelle"] == "Wikimedia Commons" and t.get("vorschau") and not t.get("video") and re.search(r"/\d+px-", t["vorschau"]):
+        for w in (2560, 1920, 1280):
+            if (t.get("breite") or 0) > w:
+                urls.append(re.sub(r"/\d+px-", f"/{w}px-", t["vorschau"], count=1))
+    urls.append(t["voll"])
+    letzter = None
+    for url in urls:
+        for versuch in range(4):
+            try:
+                return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120).read()
+            except urllib.error.HTTPError as e:
+                letzter = e
+                if e.code == 429:
+                    time.sleep(5 * (versuch + 1))
+                    continue
+                break
+    raise letzter
+
+
 def vorschau_bogen(treffer):
     from PIL import Image, ImageDraw, ImageFont
     kb, kh, sp = 360, 240, 4
@@ -166,8 +191,7 @@ def main():
         sys.exit("--ziel fehlt (z. B. animationen/public/video-03/foto-serverraum.jpg)")
     ziel = Path(a.ziel)
     ziel.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(t["voll"], headers=UA)
-    ziel.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    ziel.write_bytes(lade(t))
     nachweis = f"{ziel.name}: „{t['titel']}“ von {t['urheber']}, {t['lizenz']}, {t['quelle']} – {t['seite']}\n"
     with open(ziel.parent / "bildnachweise.txt", "a", encoding="utf-8") as f:
         f.write(nachweis)

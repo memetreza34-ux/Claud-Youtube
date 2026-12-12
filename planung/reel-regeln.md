@@ -113,6 +113,12 @@ Reel 14 (Siegmund) war schlecht geschrieben: Zahlenaufzählung, Rechenvarianten 
 - **Nachgestellt** (z. B. Fehlerseite im Browser) nur, wenn es nichts Echtes gibt – in der Beschreibung so benennen.
 - **KI-Bilder (Google Flow):** für Posen, Cover und illustrative Szenen ohne echtes Material, immer mit `figur/master.jpg` als Referenz (siehe `PRODUKTION.md`, Schritt 4–5). Fakten und Belege bleiben echt.
 
+## Wenig Schrift im Bild (Armans Feedback, 12.12.2026)
+Die Untertitel tragen den Text. Keine „KI-Slop-Schrift“: keine großen Großbuchstaben-Zeilen, die den Sprechtext wiederholen, keine zweifarbigen Schlagzeilen-Zeilen zu jedem Satz.
+- Im Bild nur: **Namen/Rollen und Orte** als schlichte Bauchbinde (Inter, Satzschreibung, schmaler Balken), **eine** Schlüsselzahl, die **Quelle** am Beleg.
+- Höchstens **ein Stempel** pro Video. Aussagen zeigt das Bild (Farbe weg, Schranke, Bewegung), nicht ein Wort.
+- Großbuchstaben/Anton nur fürs Cover und die eine Zahl.
+
 ## Untertitel
 - Klein (60 px), schlichte Schrift (Inter), 1–3 Wörter pro Seite, gesprochenes Wort gelb.
 - Während der Begrüßung ausblenden.
