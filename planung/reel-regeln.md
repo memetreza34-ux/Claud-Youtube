@@ -119,6 +119,15 @@ Die Untertitel tragen den Text. Keine „KI-Slop-Schrift“: keine großen Groß
 - Höchstens **ein Stempel** pro Video. Aussagen zeigt das Bild (Farbe weg, Schranke, Bewegung), nicht ein Wort.
 - Großbuchstaben/Anton nur fürs Cover und die eine Zahl.
 
+## Bilder individuell rahmen, nicht immer Vollbild (Armans Feedback, 12.12.2026)
+Reel 15 zeigte fast jedes Foto randlos bildfüllend – das wirkt eintönig („doof“). Winzige Bilder wirken aber verloren. Deshalb:
+- **Vollbild nur für starke Momente** (Begrüßung, Figur am Schluss, höchstens ein Höhepunkt).
+- **Sonst pro Szene eine eigene Rahmung:** freigestelltes Objekt vor unscharfem Raum · Beleg als schräge Karte · Polaroid · Split mit Verbindungslinie · Karte, die sich umdreht · Kreis-Maske · Lupe · Bild-in-Bild.
+- **Größe:** Hauptbild 55–90 % der Breite, nie kleiner; das Wichtige (Gesicht, Logo, Zeile) gut lesbar.
+- **Keine zwei Szenen hintereinander mit derselben Rahmung.**
+- **Motion Graphics verbinden die Bilder** (Linie vom Datum zum Hotel, Datenkarten fliegen vom Foto in den Kreis, Riss, Uhr) – sie erklären, wie A mit B zusammenhängt, statt allein zu stehen.
+- Vorlage: Reel 16 (`animationen/src/szenen/reel16-hotel.tsx`: `Gerahmt`, `BelegKarte`, `Raum`, `Linie`, `Paket`).
+
 ## Untertitel
 - Klein (60 px), schlichte Schrift (Inter), 1–3 Wörter pro Seite, gesprochenes Wort gelb.
 - Während der Begrüßung ausblenden.

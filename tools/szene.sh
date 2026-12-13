@@ -6,6 +6,8 @@
 #           und …-bewegung.jpg (Bewegung, 10 Bilder/s) plus Bewegungsbericht
 # Gedacht für die Schleife „bauen → ansehen → besser machen“ pro Szene (planung/regie-system.md).
 set -eu
+# Zwischenbilder auf die T7 (Mac-Speicher ist knapp, sonst ENOSPC)
+if [ -d /Volumes/T7 ]; then export TMPDIR=/Volumes/T7/strichermittler-tmp/remotion-tmp; mkdir -p "$TMPDIR"; fi
 K=${1:?Komposition fehlt}; VON=${2:?von fehlt}; BIS=${3:?bis fehlt}; SCALE=${4:-0.5}
 REPO=$(cd "$(dirname "$0")/.." && pwd -P)
 OUT=/Volumes/T7/strichermittler-tmp/szenen

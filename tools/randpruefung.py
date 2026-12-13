@@ -19,6 +19,11 @@ import argparse
 import json
 import os
 import subprocess
+import os
+# Zwischenbilder auf die T7 (Mac-Speicher ist knapp, sonst ENOSPC)
+if os.path.isdir("/Volumes/T7"):
+    os.environ["TMPDIR"] = "/Volumes/T7/strichermittler-tmp/remotion-tmp"
+    os.makedirs(os.environ["TMPDIR"], exist_ok=True)
 import sys
 from pathlib import Path
 
