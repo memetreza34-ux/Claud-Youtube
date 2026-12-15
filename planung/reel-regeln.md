@@ -126,6 +126,7 @@ Reel 15 zeigte fast jedes Foto randlos bildfüllend – das wirkt eintönig („
 - **Größe:** Hauptbild 55–90 % der Breite, nie kleiner; das Wichtige (Gesicht, Logo, Zeile) gut lesbar.
 - **Keine zwei Szenen hintereinander mit derselben Rahmung.**
 - **Motion Graphics verbinden die Bilder** (Linie vom Datum zum Hotel, Datenkarten fliegen vom Foto in den Kreis, Riss, Uhr) – sie erklären, wie A mit B zusammenhängt, statt allein zu stehen.
+- **Messen:** `python3 tools/rahmung.py <video>` (läuft in `tools/szene.sh` mit) meldet zu viel Vollbild, zu kleine Bilder und leere untere Hälften. Maßstab: Reel 15 fällt durch, Reel 16 besteht bis auf zwei kurze Stellen.
 - Vorlage: Reel 16 (`animationen/src/szenen/reel16-hotel.tsx`: `Gerahmt`, `BelegKarte`, `Raum`, `Linie`, `Paket`).
 
 ## Untertitel

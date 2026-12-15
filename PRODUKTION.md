@@ -80,6 +80,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   7. `video-kritiker` ≥ 8/10 für Video **und** Cover (Briefmarken-Test bestanden).
   8. Caption mit Quellen, Bildnachweisen (`bildnachweise.txt`) und Musik-Nachweis.
   9. `python3 tools/randpruefung.py <Komposition>` ohne RAND/BAND-Stelle (außer begründet, z. B. Figur-Foto im Meme): nichts angeschnitten, nichts im Untertitelband.
+  10. `python3 tools/rahmung.py <video>` (Reels): VOLL ≤ 35 % und nie länger als 6 s am Stück, keine KLEIN/OBEN/LEER-Stelle außer begründet. Vor dem ersten `video-kritiker`-Lauf ausführen.
 - **Verbindliche visuelle Selbstverbesserung:** Den Kontaktbogen aktiv gegen die Qualität der vorigen Videos vergleichen (volle Flächennutzung bis über die Untertitel, keine abgeschnittene Hintergrund-Figur, Motion Graphics aus `noir-kit.tsx` / `@remotion/three` / `@iconify-json/logos` / `lucide-react` / `@remotion/paths`, kein AI-Slop). Schwache Szenen sofort selbst verbessern und neu rendern, bevor übergeben wird.
 - Saubere Dateiablage im Zielordner (**nur lokal**, `reels/` und `video-*/` sind in `.gitignore`, weil das Repo öffentlich ist):
 ```text
