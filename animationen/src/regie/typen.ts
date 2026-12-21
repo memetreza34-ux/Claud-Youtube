@@ -13,12 +13,16 @@ type Basis = {
   kapitel?: Kapitel; // Kapitel-Titel am Szenenanfang (nur lange Videos)
   reaktion?: Reaktion; // Figur springt kurz rein (ReaktionsPop)
   notiz?: string; // warum diese Szene (für den Prüfer/Menschen)
+  zeigt?: Inhalt[]; // was im Bild ist (Figur, Beleg, Foto, Held, Höhepunkt); fehlt es, liest der Prüfer es aus Typ und notiz
   klaenge?: Klang[]; // eigene Klänge genau auf Wortzeiten/Ereignisse (Dateien in public/klang/, siehe tools/klang.py)
   atmo?: { name: string; laut?: number }; // Klangteppich unter der ganzen Szene, läuft in Schleife (brummen, spannung, raum)
   stumm?: boolean; // alle automatischen Klänge dieser Szene weglassen (Szenenwechsel und pro Element)
   autoKlang?: boolean; // false = keine automatischen Klänge pro Element (Knoten, Zettel, Nachrichten …)
   licht?: { ab: number; x: number; y: number; r?: number }[] | "aus"; // Lichtkegel: wohin das Auge soll (x/y 0 … 1); Zahl und Bauplan haben automatisches Licht
 };
+
+// Was eine Szene zeigt – vor allem für „eigen“-Szenen, deren Typ allein nichts verrät (tools/regie-pruefen.mjs).
+export type Inhalt = "figur" | "beleg" | "foto" | "held" | "hoehepunkt";
 
 export type Klang = { name: string; ab: number; laut?: number };
 

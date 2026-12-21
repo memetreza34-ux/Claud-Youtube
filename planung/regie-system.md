@@ -90,7 +90,9 @@ Das sind Hinweise: Jede Stelle im Bewegungsbild ansehen und entscheiden.
 ## Technische Prüfung
 `node tools/regie-pruefen.mjs animationen/src/plaene/<video>.ts`
 - **FEHLER** (muss behoben werden): Lücken oder Überlappungen, Plan endet vor dem Ton, Klang-Datei fehlt.
-- **HINWEISE** (nur zum Nachdenken, keine Grenze): sehr lange oder sehr kurze Szenen, gleiche Darstellung oft hintereinander, lange ohne Figur oder Beleg, Video beginnt mit stehender Figur.
+- **HINWEISE** (nur zum Nachdenken, keine Grenze): sehr lange oder sehr kurze Szenen, gleiche Darstellung oft hintereinander, lange ohne Figur (Shorts > 25 s) oder Beleg, kein echtes Foto, kein oder mehrere Höhepunkte, Höhepunkt zu kurz oder im ersten Drittel, Held in mehr als 4 Szenen, Video beginnt mit stehender Figur.
+- **Eigene Szenen versteht der Prüfer über `zeigt` oder die `notiz`** (seit 21.12.2026; vorher meldete er für Reel 18 „88 s ohne Figur“, obwohl die Figur 4× vorkam, und übersah dabei die echte Lücke von 30–40 s). Die Spalte F·B·O·H·! zeigt, was er erkannt hat. Darum jede `notiz` so schreiben, dass sie nennt, was im Bild ist: „Figur …“, „Beleg …“ (oder Quelle wie `justiz.nrw`, `VZ`), „Foto/Polaroid/Porträt …“, „Held …“ und genau einmal „Höhepunkt: …“. Wo die notiz nicht reicht: `zeigt: ["figur", "beleg", "foto", "held", "hoehepunkt"]`.
+- Den Prüfer **vor dem Bauen** laufen lassen, nicht erst vor dem Rendern: Figur-Abstand, fehlende Fotos und fehlender Höhepunkt waren in den Reels 10–18 die Abzüge, die erst der Kritiker nach 2–3 Runden fand.
 
 ## Format
 - Alles passt sich über `useFlaeche()` (`animationen/src/format.ts`) an 16:9 oder 9:16 an.

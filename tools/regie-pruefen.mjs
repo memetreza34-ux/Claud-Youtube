@@ -18,7 +18,7 @@ if (!process.argv[2]) {
 const pruefer = path.join(anim, "src", "regie", "pruefen.ts");
 const ergebnis = esbuild.buildSync({
   stdin: {
-    contents: `import { PLAN, INFO } from ${JSON.stringify(datei)}; import { pruefePlan } from ${JSON.stringify(pruefer)}; export const out = { info: INFO, plan: PLAN, befunde: pruefePlan(PLAN, INFO) };`,
+    contents: `import { PLAN, INFO } from ${JSON.stringify(datei)}; import { pruefePlan, inhalte } from ${JSON.stringify(pruefer)}; export const out = { info: INFO, plan: PLAN, befunde: pruefePlan(PLAN, INFO), zeigt: PLAN.map((s) => [...inhalte(s)]) };`,
     resolveDir: anim,
     loader: "ts",
   },
@@ -30,7 +30,7 @@ const ergebnis = esbuild.buildSync({
 });
 const mod = { exports: {} };
 new Function("module", "exports", "require", ergebnis.outputFiles[0].text)(mod, mod.exports, require);
-const { info, plan, befunde } = mod.exports.out;
+const { info, plan, befunde, zeigt } = mod.exports.out;
 
 // Klang-Dateien müssen existieren, sonst bricht das Rendern ab
 const fs = require("node:fs");
@@ -52,7 +52,9 @@ const typen = {};
 plan.forEach((s) => (typen[s.typ] = (typen[s.typ] ?? 0) + 1));
 console.log("Bausteine:", Object.entries(typen).map(([t, n]) => `${t} ×${n}`).join(", "));
 console.log("");
-plan.forEach((s) => console.log(`  ${zeit(s.ab)}–${zeit(s.bis)}  ${s.typ.padEnd(9)} ${s.kapitel ? `[Kapitel ${s.kapitel.nr}] ` : ""}${s.reaktion ? "[+Reaktion] " : ""}${s.notiz ?? ""}`));
+const kuerzel = { figur: "F", beleg: "B", foto: "O", held: "H", hoehepunkt: "!" };
+console.log("Spalte „zeigt“: F Figur · B Beleg · O echtes Foto · H Held · ! Höhepunkt (aus zeigt oder notiz gelesen)\n");
+plan.forEach((s, i) => console.log(`  ${zeit(s.ab)}–${zeit(s.bis)}  ${s.typ.padEnd(9)} ${["figur", "beleg", "foto", "held", "hoehepunkt"].map((k) => (zeigt[i].includes(k) ? kuerzel[k] : "·")).join("")}  ${s.kapitel ? `[Kapitel ${s.kapitel.nr}] ` : ""}${s.reaktion ? "[+Reaktion] " : ""}${s.notiz ?? ""}`));
 console.log("");
 if (!befunde.length) console.log("✅ Keine Befunde – der Plan hält alle Regie-Regeln ein.");
 befunde.forEach((b) => console.log(`${b.stufe === "FEHLER" ? "❌" : "⚠️ "} ${zeit(b.zeit)}  ${b.text}`));
