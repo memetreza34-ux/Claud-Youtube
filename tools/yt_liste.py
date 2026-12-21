@@ -18,6 +18,13 @@ out=[]
 def walk(o):
     if isinstance(o,dict):
         lv=o.get("lockupViewModel") or o.get("shortsLockupViewModel")
+        sl=o.get("shortsLockupViewModel")
+        if isinstance(sl,dict):
+            vid=(re.findall(r'"videoId": "([\w-]{11})"',json.dumps(sl)) or [None])[0]
+            acc=sl.get("accessibilityText","")
+            if vid:
+                views=(re.findall(r"([\d.,]+ (?:Aufrufe|views))",acc) or ["?"])[0]
+                out.append((vid,"Short",views,"",acc.split(",")[0]))
         if isinstance(lv,dict) and lv.get("contentId"):
             md=lv.get("metadata",{}).get("lockupMetadataViewModel",{})
             rows=json.dumps(md.get("metadata",{}),ensure_ascii=False)
