@@ -40,6 +40,11 @@ STIMME_RE = re.compile(
     r"\b(sagt|sagte|sagen|wirft|nennt|erklärt|betont|weist|schließt|vermutet|kritisiert|fordert|behauptet|spricht von)\b",
     re.IGNORECASE,
 )
+FUELL_RE = re.compile(
+    r"^(klingt (harmlos|erstmal|zunächst)|aber genau hier wird es|und es wird (noch )?(schlimmer|besser)|bleibt die frage|"
+    r"und genau da(s)? (ist|wird)|doch das ist (noch )?nicht alles|jetzt wird es spannend|hier wird es interessant)",
+    re.IGNORECASE,
+)
 STOPP = {"nicht", "warum", "wichtig", "diese", "dieser", "dieses", "einen", "einem", "einer", "wenn", "wäre", "würde",
          "haben", "hätte", "werden", "worden", "durch", "gegen", "unter", "zwischen", "darum", "deshalb", "weil", "dass",
          "sind", "eine", "wird", "kann", "können", "ihre", "seine", "dann", "auch", "noch", "schon", "über", "nach", "oder"}
@@ -137,10 +142,19 @@ def main():
     # 5b. Länge (Reel 60–90 s bei ≈ 2,7 Wörtern/s)
     n_w = len(alle_woerter)
     if not a.lang:
-        if n_w > 250:
-            fehler.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Reel höchstens ≈ 90 s (230 Wörter); Nebenspuren streichen")
-        elif n_w > 230:
-            warnungen.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Ziel ≤ 230 Wörter")
+        # Hood-Maßstab (21.12.2026): 210–260 Wörter bei ≈ 3,1 Wörtern/s
+        if n_w > 290:
+            fehler.append(f"{n_w} Wörter ≈ {n_w / 3.1:.0f} s – Reel höchstens ≈ 90 s (260 Wörter); Nebenspuren streichen")
+        elif n_w > 260:
+            warnungen.append(f"{n_w} Wörter ≈ {n_w / 3.1:.0f} s – Ziel 210–260 Wörter")
+        elif n_w < 190:
+            warnungen.append(f"nur {n_w} Wörter – Hood erklärt in 75–110 s 250–380 Wörter; fehlt der Mechanismus (wie genau?), "
+                             "ein Präzedenzfall oder eine Gegenposition? (reel-regeln.md, Hood-Maßstab)")
+
+    # 5c. Füllsätze (Hood-Vergleich 21.12.2026): Wendung ohne Inhalt
+    for s in saetze(text):
+        if FUELL_RE.search(s):
+            warnungen.append(f"Füllsatz ohne Inhalt: „{s[:80]}“ – streichen oder durch den Schritt ersetzen, der die Wendung trägt")
 
     # 6. Stimmen von außen
     stimmen = [s for s in saetze(text) if STIMME_RE.search(s)]

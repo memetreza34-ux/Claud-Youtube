@@ -70,6 +70,23 @@ Reel 14 (Siegmund) war schlecht geschrieben: Zahlenaufzählung, Rechenvarianten 
 9. **Farben:** Grund + eine Signalfarbe + höchstens zwei Hilfsfarben.
 10. **Stumm-Test:** Den Kontaktbogen ohne Ton ansehen – kann man der Geschichte folgen? Sonst Bilder umbauen.
 
+## Hood-Maßstab (Armans Kritik 21.12.2026: „Skripte und Visuals nicht gut genug, Hood macht es viel besser“)
+Vergleich in `planung/visuelle-techniken.md` (Nachtrag 21.12.2026). Ab sofort vor jedem Skript **zwei aktuelle Hood-Shorts als Text lesen** (`tools/yt_liste.py @HoodInformatik/shorts`, `tools/yt_text.py`), am liebsten zu einem ähnlichen Thema, und das eigene Skript daneben legen.
+
+**Skript:**
+- **Mechanismus statt Ergebnis:** Der Hauptteil erklärt, *wie genau* es funktioniert – Schritt für Schritt, jeder Schritt eine Ursache für den nächsten. Test: Kann der Zuschauer danach jemand anderem erklären, *warum* es gefährlich ist (nicht nur *dass*)?
+- **Ein echter Präzedenzfall** mit Folge („Bei Firma X lief genau das so ab – danach …“), mit Quelle. Er macht aus „könnte“ ein „ist schon passiert“.
+- **Eine Gegenposition oder Einschränkung** („Trotzdem …“, „Technisch war das kein Hack“). Das macht den Text klug statt alarmistisch.
+- **Keine Füllsätze:** „Klingt harmlos.“, „Aber genau hier wird es gefährlich.“, „Und es wird noch schlimmer.“, „Bleibt die Frage …“ – die Wendung („genau da liegt der Knackpunkt“) nur direkt nach dem Satz, der sie trägt. `tools/skriptcheck.py` meldet Füllsätze.
+- **Dichte:** 210–260 Wörter für 70–85 s; Stimme dafür etwas schneller (Ziel ≈ 3,1 Wörter/s). Die Regel „höchstens drei Zahlen zum Merken“ bleibt – zusätzliche Zahlen dürfen vorkommen, wenn sie im Bild als Vorgang laufen.
+- Fachwort **sofort** erklären („…, also …“), auch englische Begriffe – Hood scheut sie nicht.
+
+**Bild:**
+- **Eine Bühne pro Video:** ein Mechanismus-Objekt im Noir-Bauplan-Stil, das sich verwandelt (Datensatz → Liste → Mail …). Echte Fotos und Belege sind kurze Einschübe (≤ 3 s) und kehren zur Bühne zurück.
+- **Neuer Zustand pro ≤ 1,5 s** (`tools/neuigkeit.py`), am selben Objekt.
+- Zahlen **laufen** (Zähler, Ring, wachsende Liste).
+- Hauptobjekt mittig, ≥ 70 % Breite, nie leere untere Hälfte.
+
 ## Spannungsbogen im Skript (Shorts-Skript-Analyse, 04.12.2026)
 - In den ersten 5 s ist klar, **worum es geht** (Firma/Masche/Ort im Hook), ein Reizwort wie „Betrug“, „Datenleck“ früh.
 - **Die naheliegende Antwort ausschließen** („dm wurde gar nicht gehackt“) → der Zuschauer weiß, dass er etwas Neues erfährt.

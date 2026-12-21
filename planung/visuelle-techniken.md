@@ -130,3 +130,24 @@ Gelesen: Vox-Stil mit Claude + Remotion (MoSidd), Ben Marriott (Vorwegnahme), En
 17. `WortSchnitt` – Match-Cut auf ein markiertes Wort über viele Belege, beschleunigt, Schlusswort.
 
 **Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (Wikimedia/Pexels/Pixabay ohne Nachfrage, andere Quellen nur nach OK).
+
+## Nachtrag 21.12.2026: Hood-Shorts gegen unser Reel 18 (Armans Kritik: „Skripte und Visuals nicht gut genug“)
+Fünf aktuelle Hood-Shorts als Text (`tools/yt_text.py`) und drei als 1-s-Bogen (`tools/yt_storyboard.py`), daneben Reel 18 im 1-s-Takt. Die Unterschiede sind messbar:
+
+| | Hood (Shorts Dez. 2026) | Wir (Reel 18) |
+|---|---|---|
+| Tempo Text | 250–380 Wörter in 75–110 s ≈ **3,3–3,6 Wörter/s** | ≈ 190 Wörter in 70 s ≈ 2,7 W/s |
+| Inhalt | erklärt den **Mechanismus**: wie genau, Schritt für Schritt (Zero-Knowledge → Hash 600.000× → alte Konten nur 5.000× → geknackt), Fachwort sofort mit „also …“ erklärt | erzählt das **Ergebnis** („Daten weg, sei vorsichtig“), Mechanismus fehlt oder bleibt ein Satz |
+| Wendung | „Genau da lag das Problem“ / „genau da liegt der Knackpunkt“ – kommt **nach** einer Erklärung, die sie trägt | „Klingt harmlos. Aber genau hier wird es gefährlich.“ – Füllsatz ohne Inhalt |
+| Beleg im Text | Präzedenzfall mit Folge („US-Ermittler bringen 150 Mio. Krypto-Diebstahl damit in Verbindung“), Gegenposition („Trotzdem sind Passwort-Manager sicherer“) | Quelle genannt, aber kein Fall, der zeigt, was passieren kann |
+| Bildsprache | **eine** Bildsprache pro Video: dünne Linien-Symbole (Tresor, Handy, Schlüssel, Nutzer) auf dunklem Grund, mittig, groß | Mischung aus Papier-Nachbau, Polaroid, Artikel, Zeitleiste, Klebezettel, Foto mit Bauchbinde – jedes Bild eine andere Welt |
+| Takt | **jede Sekunde** ändert sich etwas am **selben** Objekt (Tresor bekommt Schloss, Zähler läuft 270× → 600.000×, Liste wird durchsucht) | ein Bild steht 4–8 s (Ausschuss-Foto ≈ 8 s), Wechsel = neues Bild statt neuer Zustand |
+| Zahlen | Zahlen **laufen** als Vorgang (Nutzerzähler bis 25 Mio., Ring füllt sich mit Durchläufen) | Zahl als stehendes Schild („6 MONATE“) |
+| Fläche | Objekt in der Bildmitte, groß; Untertitel groß (gelb, schmal, fett) direkt darunter als Teil der Gestaltung | Inhalt oben, untere Hälfte leer, kleine Untertitel ganz unten |
+| Figur | Hook, „Willkommen“, ein Reaktions-Meme in der Mitte, Abo-Aufruf am Ende | ähnlich – passt |
+
+**Was daraus folgt (Regeln in `reel-regeln.md`, Abschnitt „Hood-Maßstab“):**
+1. Jedes Video hat eine **Mechanismus-Grafik** als Bühne: ein Objekt im Noir-Bauplan-Stil (dünne orange Linien), das sich Satz für Satz verändert. Fotos und Belege sind Einschübe, nicht die Bühne.
+2. **Ein neuer Zustand pro ≤ 1,5 s** am selben Objekt (statt ≤ 2,5 s mit Bildwechseln).
+3. **Zahlen als Vorgang** (Zähler, Ring, Liste, die wächst) statt als Schild.
+4. Objekt **mittig im Bereich 25–70 % der Höhe**, ≥ 70 % der Breite; keine leere untere Hälfte.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Listet Videos eines Kanals oder einer Suche (ID | Länge | Aufrufe | Kanal | Titel).
 Nutzung: python3 tools/yt_liste.py @handle
+         python3 tools/yt_liste.py @handle/shorts      (Shorts des Kanals)
          python3 tools/yt_liste.py "suche:hood informatik lösegeld"
 Danach Kontaktbögen: python3 tools/yt_storyboard.py VIDEO_ID
 """
@@ -10,7 +11,7 @@ a=sys.argv[1]
 if a.startswith("suche:"):
     url="https://www.youtube.com/results?search_query="+urllib.parse.quote(a[6:])
 else:
-    url=f"https://www.youtube.com/{a}/videos"
+    url=f"https://www.youtube.com/{a}" if "/" in a else f"https://www.youtube.com/{a}/videos"
 html=urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=30).read().decode()
 d=json.loads(re.search(r"ytInitialData\s*=\s*(\{.+?\});</script>",html,re.S).group(1))
 out=[]
