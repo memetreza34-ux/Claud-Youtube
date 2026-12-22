@@ -1,14 +1,14 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 01/01a technisch abgenommen. Phase 02 offen.** Ausgangspunkt [1a6e2be](https://github.com/memetreza34-ux/Claud-Youtube/commit/1a6e2be) auf qualitaet-phase-01. Kein Merge, keine Produktionsfreigabe. [Gestaltungsanalyse](https://github.com/memetreza34-ux/Claud-Youtube/blob/1a6e2be/docs/qualitaetsueberarbeitung/phase-01a-gestaltung.md).
+**22.12.2026 · Phase 02 für die Weiterarbeit abgenommen. Phase 03 offen.** Ausgangspunkt [1036b60](https://github.com/memetreza34-ux/Claud-Youtube/commit/1036b60cca49f57caf1898cfb1770d3a958ced5b) auf qualitaet-phase-02. Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
 
-**Nächster Auftrag an Claude** – qualitaet-phase-02 separat ab 1a6e2be. Regeln entflechten, Widersprüche beseitigen, Arbeitsmodus und Produktionsmodus trennen. Bild pro Gedanke, Beleg und Nachbau unterscheiden, Reel 11 vor Veröffentlichung korrigieren. An Reel 16, 11 und 14 ohne Medienproduktion gegenprüfen. Lokale Arbeit 17/19 unangetastet lassen. Wochenrunde 21 bereits enthalten, zwei Commits der Runde 15 separat bewerten. Zuschaueranalyse vor Phase 05 einplanen.
+**Nächster Auftrag an Claude** – qualitaet-phase-03 separat ab 1036b60. Zuerst feste lokale Pfade der Prüfer durch projektbezogene Verweise ersetzen und Bildidee vor Vertonung kurz prüfen. Kanalprofil und Vergleich mit drei Vorbildern anhand vorhandenen Materials. Keine neuen Medien. Reel 17/19 unangetastet lassen. Wochenrunde 15 separat halten.
 
 ## Hier weiterarbeiten
 
 1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-01.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 03 erst nach Review von Phase 02.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 04 erst nach Review von Phase 03.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -36,3 +36,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 01 · Claude meldet 53 Python- und 14 Node-Tests bestanden. ChatGPT hat 24 Python-Tests für Hooks und Zeitmarken selbst ausgeführt, alle bestanden. Fehlende Marke schützt Altdatei. Vier eigene Szenenplanfälle korrekt (gültig, Lücke, Überlappung, unbekannte Komponente). Zwei weitere Gegenproben siehe Auftrag 01a. T7, vollständige Tests und Render hier nicht geprüft. Branch enthält zusätzliche ältere Arbeiten gegenüber main. Vor Integration gesondert prüfen.
 
 - 22.12.2026 · Review 01a · 1faea20 bis 1a6e2be. ChatGPT hat 22 Python-Tests bestanden, Haus/Tür mit Exit 2 und erhaltener Altdatei sowie Teilprüfung mit Exit 0 ohne Freigabe bestätigt. Claude berichtet 68 Python- und 14 Node-Tests, 32 T7-Wortlisten. T7 und Render hier ungeprüft. 500 ms Überlappungsgrenze ist eine Annahme. Reel 17 fehlt laut Claude die Markenliste. Keine Veröffentlichung der bisherigen Reel-11-Fassung empfohlen.
+
+- 22.12.2026 · Review 02 · ChatGPT hat 14 Hook- und Materialtests erfolgreich ausgeführt. Arbeitsmodi, zweite Faktenprüfung und Entfernung der Akte im Quellcode bestätigt. Der Video-Kritiker verweist noch auf einen festen lokalen Ordner. Vollständige Tests und T7 nur laut Claude. Geänderte Szenen ungeprüft im Bild, keine Aussage zur Zuschauerwirkung.
