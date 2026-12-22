@@ -1,8 +1,14 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 02 für die Weiterarbeit abgenommen. Phase 03 offen.** Ausgangspunkt [1036b60](https://github.com/memetreza34-ux/Claud-Youtube/commit/1036b60cca49f57caf1898cfb1770d3a958ced5b) auf qualitaet-phase-02. Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
+**22.12.2026 · Phase 03 liegt auf qualitaet-phase-03 zum Review vor.** [Bericht und Hood-Referenzen](https://github.com/memetreza34-ux/Claud-Youtube/blob/qualitaet-phase-03/docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
 
-**Nächster Auftrag an Claude** – qualitaet-phase-03 separat ab 1036b60. Zuerst feste lokale Pfade der Prüfer durch projektbezogene Verweise ersetzen und Bildidee vor Vertonung kurz prüfen. Kanalprofil und Vergleich mit drei Vorbildern anhand vorhandenen Materials. Keine neuen Medien. Reel 17/19 unangetastet lassen. Wochenrunde 15 separat halten.
+## Armans Kanalziel vom 22.12.2026
+
+Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert und wie es dazu kommt. Themen offen halten – Politik, Skandale, neue Entwicklungen, KI, Wirtschaft, Gesellschaft und überraschende Nischengeschichten mit Reichweitenpotenzial. Zuerst Shorts, später auch längere YouTube-Videos. Hood Informatik ist Hauptvorbild für die Vermittlung. Weitere passende Vorbilder einbeziehen. „Die entscheidende Spur“ ist eine mögliche Erzählform. Ein einzelnes Beweisstück ist keine Voraussetzung für die Themenwahl.
+
+**Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
+
+**Nächster Schritt** – Phase 03 gegen dieses Ziel prüfen und die Ausrichtung im Arbeitsbranch in planung/kanal.md übernehmen. Für jede weitere Phase aktuelle relevante Methoden und Vorbilder prüfen, Quellen und Datum nennen und nur Verbesserungen mit erkennbarem Nutzen empfehlen. Bestehende Donnerstagsauswertung einbeziehen. Keine neuen Medien. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
