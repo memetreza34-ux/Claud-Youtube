@@ -1,6 +1,8 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 01 von 12 läuft.** Laut Arman arbeitet Claude am Auftrag. Ausgangspunkt der Analyse ist [d3f48b1](https://github.com/memetreza34-ux/Claud-Youtube/commit/d3f48b17749beb61a78176eaee65a31d3841b726). Arbeitsbranch und Umsetzung sind noch nicht bestätigt. Die unabhängige Abnahme steht aus.
+**22.12.2026 · Phase 01 – Korrekturrunde 01a offen.** Claude arbeitet auf `qualitaet-phase-01` weiter. Geprüfter Stand `1faea20`, Code `cebad43` auf Basis `37d80cb`. [Bericht auf dem Branch](https://github.com/memetreza34-ux/Claud-Youtube/blob/1faea20/docs/qualitaetsueberarbeitung/phase-01.md). Kein Merge. Phase 02 wartet auf Nachprüfung.
+
+**Nächster Auftrag an Claude** – Rückläufige Wortenden absichern (Haus 0–1800 ms, Tür 200–400 ms ergibt fälschlich ende 0,4 s). Ungültige Eingaben vor dem Schreiben ablehnen, normale Überlappungen erhalten. Teilprüfungen mit --nur deutlich als Teilprüfung ohne Produktionsfreigabe ausgeben, auch maschinenlesbar. Regressionstests und Bericht auf demselben Branch ergänzen. Bei Abweichungen zwischen main und Branch beide Verläufe bewahren.
 
 ## Hier weiterarbeiten
 
@@ -30,3 +32,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 ## Verlauf
 
 - 22.12.2026 · ChatGPT hat bei d3f48b1 mit synthetischen Daten reproduziert, dass eine fehlende Wortmarke die Ausgabe überschreibt und Exit-Code 0 liefert. Prompt 01 übergeben. Nächster Schritt ist Claudes Umsetzung mit Testbericht, danach unabhängiges Review.
+
+- 22.12.2026 · Review 01 · Claude meldet 53 Python- und 14 Node-Tests bestanden. ChatGPT hat 24 Python-Tests für Hooks und Zeitmarken selbst ausgeführt, alle bestanden. Fehlende Marke schützt Altdatei. Vier eigene Szenenplanfälle korrekt (gültig, Lücke, Überlappung, unbekannte Komponente). Zwei weitere Gegenproben siehe Auftrag 01a. T7, vollständige Tests und Render hier nicht geprüft. Branch enthält zusätzliche ältere Arbeiten gegenüber main. Vor Integration gesondert prüfen.
