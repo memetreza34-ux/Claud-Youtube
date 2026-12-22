@@ -25,5 +25,5 @@ Themen und Cover vergleichen: welche Themen/Cover-Texte haben die höchste CTR u
 
 ## Ergebnis festhalten
 - **Zahlen** (privat, nicht ins öffentliche Repo): `/Volumes/T7/strichermittler-auswertung/<datum>.md`.
-- **Gelernte Regeln ohne Zahlen** (z. B. „Begrüßung nach dem Hook unter 2 s“, „Memes nach Sekunde 20 halten die Bindung“): `planung/kanal-lernen.md` – dort liest der Skill `video-produzieren` vor jedem neuen Video nach.
+- **Gelernte Regeln ohne Zahlen** (z. B. „Begrüßung nach dem Hook unter 2 s“, „Memes nach Sekunde 20 halten die Bindung“): `planung/kanal-lernen.md` – mit Zahl der Videos, auf denen sie beruht. Ein einzelnes Video ergibt nur eine Beobachtung; Regel wird sie, wenn mindestens drei Videos dasselbe zeigen.
 - Arman kurz berichten: die 3 wichtigsten Erkenntnisse und was sich am nächsten Video ändert.

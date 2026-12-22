@@ -5,7 +5,8 @@
     python3 tools/material.py video-03 --lang
 
 Meldet:
-  FEHLER   ein aufgenommenes beleg-*.png wird nirgends im Code benutzt
+  FEHLER   ein aufgenommenes beleg-*.png wird nirgends im Code benutzt und ist nicht begründet weggelassen
+           (Zeile „beleg-x.png: Grund“ in <ordner>/nicht-verwendet.txt – ein Beleg, der keinen Satz stützt, bleibt draußen)
   HINWEIS  sonstiges Bild/Clip im Ordner ungenutzt
   WARNUNG  kein eigenes Material des betroffenen Unternehmens/Orts (Logo, Startseite,
            Login-, Produktseite, Foto) – Belege allein reichen nicht
@@ -42,6 +43,14 @@ def grundname(name: str) -> str:
     return re.sub(r"-(hoch|quer)$", "", stamm) + "." + endung
 
 
+def weggelassen(ordner):
+    """{Motiv: Grund} aus nicht-verwendet.txt. Ohne Grund zählt die Zeile nicht."""
+    datei = ordner / "nicht-verwendet.txt"
+    zeilen = datei.read_text(encoding="utf-8").splitlines() if datei.exists() else []
+    paare = [z.split(":", 1) for z in zeilen if ":" in z and not z.strip().startswith("#")]
+    return {grundname(n.strip()): g.strip() for n, g in paare if "." in n and g.strip()}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ordner", help="Ordner unter animationen/public/, z. B. reel-webgo")
@@ -59,12 +68,16 @@ def main():
         motive.setdefault(grundname(p.name), []).append(p)
 
     benutzt_beleg, benutzt_echt, befunde = [], [], []
+    ohne = weggelassen(ordner)
     for motiv, gruppe in motive.items():
         genutzt = any(p.name in code for p in gruppe)
         ist_beleg = motiv.startswith("beleg-")
         echt = not NICHT_ECHT.match(motiv)
         if not genutzt and motiv.startswith("cover"):
             continue  # Cover ist Abgabe-Datei, kein Videomaterial
+        if not genutzt and motiv in ohne:
+            print(f"  bewusst weggelassen: {motiv} – {ohne[motiv]}")
+            continue
         if not genutzt:
             stufe = "FEHLER " if ist_beleg else "HINWEIS"
             befunde.append((stufe, f"{' / '.join(p.name for p in gruppe)} wird nirgends benutzt"))

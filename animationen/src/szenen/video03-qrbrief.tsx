@@ -22,7 +22,7 @@ const useMass = () => {
 };
 
 const Nachgestellt: React.FC<{ u: number }> = ({ u }) => (
-  <div style={{ position: "absolute", left: 40 * u, top: 36 * u, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 20 * u, letterSpacing: 3 * u, color: "rgba(255,255,255,0.55)", border: `1.5px solid rgba(255,255,255,0.35)`, padding: `${4 * u}px ${10 * u}px`, borderRadius: 4 * u }}>
+  <div style={{ position: "absolute", left: 40 * u, top: 36 * u, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 28 * u, letterSpacing: 3 * u, color: "rgba(255,255,255,0.85)", border: `1.5px solid rgba(255,255,255,0.35)`, padding: `${4 * u}px ${10 * u}px`, borderRadius: 4 * u }}>
     NACHGESTELLT
   </div>
 );

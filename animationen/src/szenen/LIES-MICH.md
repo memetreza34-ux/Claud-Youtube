@@ -1,7 +1,6 @@
 # Eigene Szenen
 
-Hier liegen Szenen, die eigens für ein Video gebaut werden, weil sie so besser sind als jeder fertige Baustein
-(Grundsatz „ohne Grenzen“, `planung/regie-system.md`, Skill `szene-gestalten`).
+Hier liegen Szenen, die eigens für ein Video gebaut werden. Wann sich das lohnt: `planung/regie-system.md`, Abschnitt 5.
 
 - Dateiname: `<video>-<szene>.tsx`, z. B. `video03-tresor.tsx`
 - Export: eine Komponente `(props: { s: number; ab: number; bis: number }) => JSX`

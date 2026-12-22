@@ -63,3 +63,10 @@ class Wettbewerb(Fall):
     def test_einzelner_hook(self):
         self.erwarte(self.lauf(H, self.datei("t.txt", GUT[0] + "\n---\nWillkommen beim Strichermittler.\n---\nText.")), 0)
         self.erwarte(self.lauf(H, self.datei("t.txt", "Hallo Leute, schön.\n---\nText.")), 1, "endet ohne Frage")
+
+    def test_begruessung_ist_freiwillig(self):
+        mit = self.lauf(H, self.datei("a.txt", GUT[0] + "\n---\nWillkommen beim Strichermittler.\n---\nText."))
+        ohne = self.lauf(H, self.datei("b.txt", GUT[0] + "\n---\nDie Antwort beginnt sofort."))
+        self.erwarte(ohne, 0, "direkt weiter")
+        self.assertEqual(mit.aus.count("HINWEIS"), ohne.aus.count("HINWEIS"))
+        self.assertIn("keine Prognose", self.lauf_h(GUT).aus)

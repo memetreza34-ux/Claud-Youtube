@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, staticFile } from "remotion";
 import { BauplanGrund, RauerGrund } from "../doku-bausteine";
 import { NoirBegruessung } from "../intro-noir";
+import { Kennzeichnung } from "../kennzeichnung";
 import { ausholen, c01, klemm, lauf, mix, nachziehen, NOIR_GRUEN, NOIR_ORANGE, NOIR_ROT, rein, SANFT, schwung } from "../noir-buehne";
 import { Brief, Stempel } from "../requisiten";
 import { ANTON_SCHRIFT, TEXT_SCHRIFT, ZAHLEN_SCHRIFT } from "../stil";
@@ -72,6 +73,9 @@ export const Kontoauszug: React.FC<{
       <rect x={-440} y={-340} width={880} height={135} rx={24} fill="#18181f" {...K} />
       <rect x={-440} y={-235} width={880} height={30} fill="#18181f" />
       <text x={-395} y={-280} fontFamily={ANTON_SCHRIFT} fontSize={48} fill="#fff" letterSpacing={3}>KONTOAUSZUG</text>
+      {/* Musterkonto: Kennzeichnung sitzt im Requisit, damit sie in keiner Szene und auf dem Cover fehlt */}
+      <rect x={-85} y={-324} width={186} height={48} rx={8} fill="none" stroke="#fff" strokeWidth={3} />
+      <text x={8} y={-289} textAnchor="middle" fontFamily={TEXT_SCHRIFT} fontWeight={800} fontSize={32} fill="#fff" letterSpacing={1}>BEISPIEL</text>
       <text x={-395} y={-230} fontFamily={ZAHLEN_SCHRIFT} fontSize={36} fill={NOIR_ORANGE} letterSpacing={3}>IBAN DE89 3704 •••• 4821</text>
       <text x={395} y={-258} textAnchor="end" fontFamily={ZAHLEN_SCHRIFT} fontSize={54} fill={hellKopf ? "#ffffff" : gerettet && rett > 0.5 ? NOIR_GRUEN : alarmZeile ? signalfarbe : "#e5e7eb"}>
         {gerettet && rett > 0.5 ? "1.473,32 €" : alarmZeile ? "1.124,32 €" : "1.473,32 €"}
@@ -331,6 +335,7 @@ export const VerivoxWikiSzene: React.FC<{ s: number; ab: number }> = ({ s, ab })
         <div style={{ position: "absolute", left: 60, top: 585, width: 690, height: 72, border: `6px solid ${NOIR_ORANGE}`, borderRadius: 12, background: "rgba(255,138,31,0.16)" }} />
       </div>
 
+      {mailDa && <Kennzeichnung style={{ position: "absolute", left: 60, top: 225, opacity: c01(mailK * 2) }} />}
       {/* Große zentrale Warn-E-Mail (> 1,2 s klar lesbar) */}
       {mailDa && (
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -421,10 +426,10 @@ export const PasswortSchutzSzene: React.FC<{ s: number; ab: number }> = ({ s, ab
           </svg>
           <div style={{ fontFamily: ZAHLEN_SCHRIFT, fontSize: 68, letterSpacing: 14, color: sicherDa ? "#86efac" : "#fed7aa" }}>••••••••••••</div>
           <div style={{ padding: "22px 50px", borderRadius: 18, background: akzent, fontFamily: ANTON_SCHRIFT, fontSize: 64, color: "#09090c", letterSpacing: 3, transform: `scale(${sicherDa ? 0.84 + 0.16 * sicher : 0.96})`, boxShadow: `0 12px 36px ${akzent}55` }}>
-            {sicherDa ? "NICHT BETROFFEN ✓" : "TRESOR VERSCHLÜSSELT …"}
+            {sicherDa ? "NICHT BETROFFEN ✓" : "BETROFFEN?"}
           </div>
           <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: "#d1d5db" }}>
-            {sicherDa ? "Login-Daten blieben beim Anbieter geschützt" : "Prüfung der Benutzerkonten"}
+            laut Verivox
           </div>
         </div>
       </div>
@@ -462,7 +467,10 @@ export const UeberweisungBlockiertSzene: React.FC<{ s: number; ab: number }> = (
       <div style={{ position: "absolute", left: 55, right: 55, top: 140, display: "flex", flexDirection: "column", gap: 36, transform: `scale(${0.88 + 0.12 * k})` }}>
         {/* Obere Hälfte: Bank-Überweisungsmaske (klare Farbumkehr bei BLOCKIERT) */}
         <div style={{ position: "relative", padding: "46px 40px", borderRadius: 28, background: schloss ? "#0d1f16" : "#1a1410", border: `6px solid ${schloss ? NOIR_GRUEN : NOIR_ORANGE}`, boxShadow: schloss ? `0 30px 90px ${NOIR_GRUEN}33` : "0 30px 90px rgba(0,0,0,0.8)" }}>
-          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 60, color: "#fff", letterSpacing: 2 }}>ONLINE-ÜBERWEISUNG</div>
+          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 60, color: "#fff", letterSpacing: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            ONLINE-ÜBERWEISUNG
+            <Kennzeichnung art="beispiel" />
+          </div>
           <div style={{ marginTop: 24, padding: "22px 26px", borderRadius: 16, background: "#090c14", border: "3px solid #2b3448" }}>
             <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 28, color: "#94a3b8" }}>EMPFÄNGER-IBAN</div>
             <div style={{ marginTop: 8, fontFamily: ZAHLEN_SCHRIFT, fontSize: 44, color: NOIR_ORANGE, letterSpacing: 3 }}>DE89 3704 •••• 4821</div>
@@ -525,8 +533,9 @@ export const DreiDatenSchluesselSzene: React.FC<{ s: number; ab: number }> = ({ 
 
         {/* Unteres Bestell-/Lastschriftformular füllt sich live bis y ~ 1320 */}
         <div style={{ marginTop: 10, padding: "36px 38px", borderRadius: 26, background: PAPIER, border: `6px solid ${NOIR_ROT}`, boxShadow: "0 30px 90px rgba(0,0,0,0.8)" }}>
-          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 46, color: "#18181f", letterSpacing: 2 }}>
+          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 46, color: "#18181f", letterSpacing: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             BESTELL- &amp; SEPA-FORMULAR
+            <Kennzeichnung art="beispiel" hell />
           </div>
           <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 14, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: "#18181f" }}>
             <div>Kunde: <span style={{ color: s >= T.name2 - 0.1 ? "#b91c1c" : "#9ca3af" }}>{s >= T.name2 - 0.1 ? "Max Mustermann ✓" : "…"}</span></div>
@@ -594,7 +603,7 @@ export const AbbuchungSzene: React.FC<{ s: number }> = ({ s }) => (
   </AbsoluteFill>
 );
 
-/* ───────────── 9. ERMITTLUNGSSTAND (49.38 – 59.36 s): 4 vollflächige Szenen ohne angeschnittene Boxen ───────────── */
+/* ───────────── 9. ERMITTLUNGSSTAND (49.38 – 59.36 s): nur belegte Angaben, keine nachgebaute Akte ───────────── */
 export const ErmittlungsStandSzene: React.FC<{ s: number; ab: number }> = ({ s }) => {
   const phase =
     s < T.missbrauch - 0.1 ? 0 : s < T.geschlossen - 0.2 ? 1 : s < T.anzeige - 0.1 ? 2 : 3;
@@ -623,29 +632,19 @@ export const ErmittlungsStandSzene: React.FC<{ s: number; ab: number }> = ({ s }
   }
 
   if (phase === 1) {
+    // Nur wiedergeben, was Verivox sagt: keine „0“ und keine erfundene Suche – „keine Hinweise“ heißt nicht „kein Fall“.
     const k = Math.min(1.06, schwung(s, T.missbrauch - 0.1));
-    const bestaetigt = s >= T.bislangNicht - 0.25;
+    const antwortDa = s >= T.bislangNicht - 0.25;
     const gK = ausholen(s, T.bislangNicht - 0.25, 0.45);
-    const scanPos = lauf(s, T.missbrauch - 0.1, T.geschlossen - 0.2, 0, 100, SANFT);
-    const akzent = bestaetigt ? NOIR_GRUEN : NOIR_ORANGE;
     return (
       <AbsoluteFill style={{ backgroundColor: "#060608", overflow: "hidden" }}>
         <RauerGrund />
-        <div style={{ position: "absolute", left: 60, right: 60, top: 160, display: "flex", flexDirection: "column", alignItems: "center", gap: 46, transform: `scale(${0.86 + 0.14 * k})` }}>
-          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 64, color: "#fff", letterSpacing: 2 }}>HINWEISE AUF MISSBRAUCH?</div>
-          <div style={{ fontFamily: ZAHLEN_SCHRIFT, fontSize: 410, lineHeight: 0.85, color: akzent, textShadow: `0 0 90px ${akzent}55` }}>
-            {bestaetigt ? "0" : "…"}
-          </div>
-          <div style={{ width: "100%", padding: "48px 38px", borderRadius: 26, background: bestaetigt ? "#0d1f16" : "#1c140d", border: `5px solid ${akzent}`, textAlign: "center", transform: `scale(${bestaetigt ? 0.86 + 0.14 * gK : 0.96})` }}>
-            <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 58, color: akzent }}>
-              {bestaetigt ? "BISLANG KEINE HINWEISE ✓" : "SUCHE IN DATENBANKEN …"}
-            </div>
-            <div style={{ marginTop: 10, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 34, color: bestaetigt ? "#d1fae5" : "#fed7aa" }}>
-              {bestaetigt ? "Stand laut Verivox · laufende Prüfung" : "Abgleich bekannter Handels- & Leak-Plattformen"}
-            </div>
-            <div style={{ marginTop: 26, height: 18, borderRadius: 9, background: "#090a0d", overflow: "hidden", border: `2px solid ${akzent}66` }}>
-              <div style={{ width: `${bestaetigt ? 100 : Math.max(18, scanPos)}%`, height: "100%", background: akzent }} />
-            </div>
+        <div style={{ position: "absolute", left: 60, right: 60, top: 420, display: "flex", flexDirection: "column", alignItems: "center", gap: 60, transform: `scale(${0.86 + 0.14 * k})` }}>
+          <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 72, color: "#fff", letterSpacing: 2 }}>HINWEISE AUF MISSBRAUCH?</div>
+          <VerivoxLogo breite={420} />
+          <div style={{ textAlign: "center", opacity: antwortDa ? c01(gK * 2) : 0, transform: `scale(${0.86 + 0.14 * gK})` }}>
+            <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 116, color: NOIR_ORANGE, letterSpacing: 2 }}>BISLANG KEINE</div>
+            <div style={{ marginTop: 14, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 42, color: "#d1d5db" }}>Angabe des Unternehmens</div>
           </div>
         </div>
       </AbsoluteFill>
@@ -670,55 +669,31 @@ export const ErmittlungsStandSzene: React.FC<{ s: number; ab: number }> = ({ s }
             LÜCKE GESCHLOSSEN ✓
           </div>
           <div style={{ padding: "26px 40px", borderRadius: 20, background: "#0d1f16", border: `4px solid ${NOIR_GRUEN}`, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 36, color: "#d1fae5" }}>
-            Sicherheitslücke am 31. Oktober gestopft
+            laut Verivox inzwischen geschlossen
           </div>
         </div>
       </AbsoluteFill>
     );
   }
 
-  // Phase 3: Hohes 9:16 Dossier ohne schmale 16:9-Pappmappe (keine schwarzen Lücken)
-  const dossK = Math.min(1.04, schwung(s, T.anzeige - 0.1));
-  const schwK = rein(s, T.staatsanwaltschaft, 0.35);
+  // Phase 3: Wer zeigt bei wem an? Sachlich, ohne nachgebaute Behördenakte.
+  const wegK = lauf(s, T.anzeige - 0.1, T.staatsanwaltschaft, 0, 1, SANFT);
+  const zielK = ausholen(s, T.staatsanwaltschaft - 0.1, 0.45);
   return (
     <AbsoluteFill style={{ backgroundColor: "#060608", overflow: "hidden" }}>
       <RauerGrund />
-      <div style={{ position: "absolute", left: 60, right: 60, top: 155, height: 1165, borderRadius: 26, background: PAPIER, border: `8px solid #c9a86a`, padding: "48px 46px", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 40px 120px rgba(0,0,0,0.9)", transform: `scale(${0.9 + 0.1 * dossK})` }}>
-        <div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: ZAHLEN_SCHRIFT, fontSize: 30, color: "#78350f", borderBottom: "3px solid #d6cbb5", paddingBottom: 16 }}>
-            <span>AKTE ST.A. HEIDELBERG</span>
-            <span>STRAFVERFAHREN</span>
-          </div>
-          <div style={{ marginTop: 28, fontFamily: ANTON_SCHRIFT, fontSize: 64, lineHeight: 1.04, color: "#111827", letterSpacing: 1 }}>
-            STRAFANZEIGE WEGEN DATENDIEBSTAHL
-          </div>
-          <div style={{ marginTop: 34, display: "flex", flexDirection: "column", gap: 22 }}>
-            {[
-              { label: "TATZEIT", wert: "29. – 31. Oktober 2026" },
-              { label: "TATORT", wert: "Verivox-Schnittstelle · Heidelberg" },
-              { label: "BESCHULDIGTE", wert: "Unbekannt", schwaerzen: true },
-              { label: "BEHÖRDE", wert: "Datenschutzbeauftragter informiert" },
-            ].map((z) => (
-              <div key={z.label} style={{ padding: "20px 24px", borderRadius: 14, background: "#e7e0cf", borderLeft: `8px solid ${NOIR_ORANGE}` }}>
-                <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 26, color: "#6b5d43" }}>{z.label}</div>
-                <div style={{ position: "relative", marginTop: 6, fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 38, color: "#111827", display: "inline-block" }}>
-                  {z.wert}
-                  {z.schwaerzen && schwK > 0 && (
-                    <div style={{ position: "absolute", left: -4, top: 4, bottom: 4, width: `${schwK * 105}%`, background: "#09090c", borderRadius: 4 }} />
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div style={{ position: "relative", height: 170, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {s >= T.staatsanwaltschaft && (
-            <svg width={760} height={220} viewBox="-380 -110 760 220" style={{ overflow: "visible" }}>
-              <Stempel s={s} ab={T.staatsanwaltschaft} text="ERSTATTET" farbe={NOIR_ROT} dreh={-8} breite={620} />
-            </svg>
-          )}
-        </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 260, display: "flex", justifyContent: "center" }}>
+        <VerivoxLogo breite={460} />
       </div>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <line x1={540} y1={470} x2={540} y2={mix(470, 800, wegK)} stroke={NOIR_ORANGE} strokeWidth={12} strokeLinecap="round" />
+        <path d="M505 775 L540 815 L575 775" fill="none" stroke={NOIR_ORANGE} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" opacity={rein(s, T.staatsanwaltschaft - 0.1, 0.2)} />
+      </svg>
+      <div style={{ position: "absolute", left: 580, top: 600, fontFamily: ANTON_SCHRIFT, fontSize: 68, color: "#fff", letterSpacing: 2, opacity: rein(s, T.anzeige - 0.1, 0.3) }}>STRAFANZEIGE</div>
+      <div style={{ position: "absolute", left: 90, right: 90, top: 850, padding: "54px 40px", borderRadius: 26, background: "#15151d", border: `5px solid ${NOIR_ORANGE}`, textAlign: "center", opacity: c01(zielK * 2), transform: `scale(${0.88 + 0.12 * zielK})` }}>
+        <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 76, lineHeight: 1.12, color: "#fff", letterSpacing: 2 }}>STAATSANWALTSCHAFT HEIDELBERG</div>
+      </div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 1240, textAlign: "center", fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 36, color: "#d1d5db" }}>Quelle: GameStar, 04.12.2026</div>
     </AbsoluteFill>
   );
 };

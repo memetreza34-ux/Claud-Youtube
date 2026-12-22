@@ -555,7 +555,8 @@ export const SchlussSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => 
           <Gerahmt bild="hotel-de.jpg" s={s} ab={rufAb} bis={bankAb} x={640} y={460} b={620} h={450} art="polaroid" dreh={5} k={ausholen(s, rufAb, 0.5)} pos="45% 60%" unterschrift="Dein Hotel (Symbolbild)" />
           {/* Buchungsbestätigung (nachgestellt) */}
           <div style={{ position: "absolute", left: 90, top: 900, width: 520, height: 470, borderRadius: 10, background: "#f6f3ec", transform: `rotate(-5deg) scale(${Math.min(1, ausholen(s, T.hotel4 - 0.1, 0.5))})`, boxShadow: "0 30px 80px rgba(0,0,0,0.9)", padding: 34, boxSizing: "border-box", fontFamily: TEXT_SCHRIFT, color: "#222" }}>
-            <div style={{ fontWeight: 800, fontSize: 40, marginBottom: 20 }}>Buchungsbestätigung</div>
+            <div style={{ fontWeight: 800, fontSize: 40 }}>Buchungsbestätigung</div>
+            <div style={{ fontWeight: 700, fontSize: 28, color: "#6b6557", marginBottom: 14 }}>nachgestellt</div>
             {[0.9, 0.7, 0.8, 0.5].map((w, i) => <div key={i} style={{ height: 16, width: `${w * 100}%`, borderRadius: 8, background: "#c9c3b6", marginBottom: 18 }} />)}
             <div style={{ marginTop: 16, fontSize: 38, fontWeight: 700, padding: "6px 10px", borderRadius: 10, display: "inline-block", background: `rgba(34,197,94,${0.3 * gruen})`, boxShadow: gruen > 0 ? `0 0 0 ${4 * gruen}px ${NOIR_GRUEN}` : "none" }}>☎ Tel. +49 ••• ••••</div>
           </div>

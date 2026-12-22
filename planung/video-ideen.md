@@ -1,6 +1,8 @@
 # 20 Video-Ideen – Betrug, Hacks & Skandale
 
-Bewertung: 🔥 = großes Potenzial · Fakten vor dem Skript immer prüfen.
+> **Ideenspeicher von Oktober 2026, teils überholt.** Längen und Empfehlung gelten nicht mehr. Auswahl nach `PRODUKTION.md`, Schritt 1.
+
+Bewertung: 🔥 = erste Einschätzung · Fakten vor dem Skript immer prüfen.
 
 ## Fall-Storys (Hauptformat, 10–15 Min.)
 1. 🔥 **Wirecard: Wie 1,9 Milliarden einfach „verschwunden“ sind**

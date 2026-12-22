@@ -5,6 +5,8 @@
 # Faden:  Wie buchen Betrüger mit deiner gestohlenen IBAN Geld von deinem Konto ab? – Banken prüfen bei SEPA-Lastschriften vorab kein Mandat, deshalb geht das Geld erst ab; du holst es aber über deine Bank zurück.
 # Held:   der Kontoauszug mit IBAN (DE•• •••• 4821). Zustände: Kontodaten liegen im Vergleichsportal → fünf Datenarten fließen über die Website-Schnittstelle ab → Überweisung scheitert am TAN-Schloss (grün) → Lastschrift umgeht das Schloss und bucht −349,00 € ab (rot) → Phishing-Nachricht mit echten Kundendaten → Kontoauszug-Prüfung mit Fristen (8 Wochen / 13 Monate) und Stempel ZURÜCKGEHOLT (grün).
 
+> **⛔ NICHT VERÖFFENTLICHEN – offen (22.12.2026).** Die vorhandene `FINAL-VIDEO.mp4` zeigt eine erfundene Behördenakte „St.A. Heidelberg“ (0:56–0:59), eine unbelegte „Suche in Datenbanken“ mit „0“ (0:52–0:55) und ein unbelegtes Schließdatum „31. Oktober“ (0:55). Die Szenen sind im Code korrigiert und gekennzeichnet, aber **nicht neu gerendert**. Vor einer Veröffentlichung: neu rendern und die Abnahme nach `PRODUKTION.md`, Schritt 7, wiederholen.
+
 **Format:** Reel 9:16, ca. 65–75 s · **Stand der Fakten:** 07.12.2026 · **Sprechtext:** `sprechtexte/reel-11-verivox-iban.txt` · **Video:** `reels/2026-KW50/reel-11-verivox-iban/FINAL-VIDEO.mp4`
 
 **Titel:** Verivox-Datenleck: Warum eine gestohlene IBAN teuer werden kann

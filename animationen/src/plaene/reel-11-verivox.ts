@@ -175,12 +175,12 @@ export const PLAN: Szene[] = [
     komponente: "ermittlung",
     ab: T.wieViele,
     bis: T.doch,
-    notiz: "4 vollflächige Ermittlungs-Schritte (?, 0 Hinweise, Schloss zu, Fallakte StA Heidelberg)",
+    notiz: "Stand der Dinge in 4 Schritten: Zahl offen, laut Verivox bislang keine Hinweise, Lücke zu, Verivox → Strafanzeige → StA Heidelberg",
     klaenge: [
       { name: "tick", ab: T.offen, laut: 0.28 },
       { name: "ding", ab: T.bislangNicht, laut: 0.3 },
       { name: "ding", ab: T.geschlossen, laut: 0.32 },
-      { name: "stempel", ab: T.staatsanwaltschaft, laut: 0.36 },
+      { name: "whoosh", ab: T.staatsanwaltschaft - 0.1, laut: 0.3 },
     ],
   },
   {

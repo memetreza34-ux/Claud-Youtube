@@ -2,7 +2,7 @@
 
 Analyse vom 28.11.2026: Standbilder aus je einem Video von Hood Informatik („Der GTA 6 HACKER kommt aus Deutschland?!“), Simplicissimus („Der schlimmste Hack in der Geschichte der USA“), Barely Sociable („Inside The Illicit World Of iPhone Trafficking“) und Johnny Harris („Why Egypt Guards This River With an Army“). Nur die **Machart** übernehmen, nie Bilder, Sätze, Logos oder Namen.
 
-Ergänzt `reel-regeln.md` (Motion-Standard 2.0) und `langvideo-regeln.md`.
+> **Nachschlagewerk, keine Vorschrift.** Aufschlagen, wenn für eine Szene die Machart fehlt. Zahlen zu Tempo und Schnitt sind Beobachtungen an Vorbildern, keine Zielwerte. Verbindlich ist `regie-system.md`; der frühere „Motion-Standard 2.0“ steht im Archiv.
 
 ## Was die Kanäle machen
 

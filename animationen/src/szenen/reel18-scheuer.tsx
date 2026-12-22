@@ -311,6 +311,7 @@ const Zettel: React.FC<{ s: number; x: number; y: number; ab: number; blass?: nu
     >
       <div style={{ fontSize: 30, fontWeight: 800, color: "#7a5b00" }}>Angebot der Betreiber · 29.11.2018</div>
       <div style={{ marginTop: 10, fontSize: 48, fontWeight: 800, lineHeight: 1.12 }}>Erst nach dem EuGH-Urteil unterschreiben?</div>
+      <div style={{ marginTop: 10, fontSize: 28, fontWeight: 700, color: "#7a5b00" }}>nachgestellt, sinngemäß</div>
       <div style={{ position: "absolute", left: "50%", top: -18, width: 34, height: 34, borderRadius: 17, background: NOIR_ROT, boxShadow: "0 4px 10px rgba(0,0,0,0.6)" }} />
     </div>
   );

@@ -1,55 +1,36 @@
-# Der Strichermittler – Kanal
+# Kanal
 
-## Was der Kanal ist
-YouTube- und Social-Media-Kanal (Shorts/Reels, dazu lange Videos): **News, Skandale, Politik, Prominente vor Gericht, Börse, KI und Tech – alles, was gerade groß ist, seriös erklärt** von einer anonymen Detektiv-Figur.
-- **Roter Faden:** „Was steckt wirklich dahinter?“
-- **Vorbild-Prinzip:** Hood Informatik – anonyme Figur, aktuelle Fälle, klare Erklärung. Was wir von ihm gelernt haben: `reel-regeln.md`.
-- **Haltung:** einheitlich und seriös, keine albernen Themen – aber breit: große Schlagzeilen aus jedem Bereich. Bei laufenden Fällen immer trennen: Was wir wissen, was nicht. Verdächtige Privatpersonen werden nicht genannt und nicht gezeigt.
+Maßgeblich für Identität, Themen und Haltung.
 
-## Name und Figur (entschieden 31.10.2026)
-- **Name:** Der Strichermittler (@Strichermittler) – Wortspiel aus Strich + Ermittler. Frühere Ideen (Rabenakte, Durchblicker, Glitch …) sind verworfen.
-- **Figur:** Stickman-Detektiv in 3D – weißer Kugelkopf, schwarze Augen, Fedora mit orangem Band, hoher Mantelkragen bis unter die Augen, schwarze Handschuhe. Details und Posen: `figur/MASTER.md`.
-- **Farben:** Schwarz + Orange, Akzent Gelb.
-- **Stimme:** eigene Stimme, lokal nachgebaut (`stimme.md`).
+## Identität
+**Der Strichermittler** (@Strichermittler): Nachrichten, Skandale, Politik, Prozesse, Börse, KI, Tech und Betrug, seriös erklärt von einer anonymen Detektivfigur. Leitfrage: **„Was steckt wirklich dahinter?“** Schwarz und Orange, Akzent Gelb, ruhige eigene Stimme. Figur: [figur/MASTER.md](../figur/MASTER.md), Stimme: [stimme.md](stimme.md). Hood Informatik ist Vorbild für Klarheit und Aufbau, nicht für den Look.
 
-## Themen-Säulen (erweitert 11.12.2026)
-Arman will den Kanal **breit** halten: alles, was gerade groß ist und viele Leute bewegt – nicht immer dieselben Themen.
-1. **Politik & Personen** – Skandale, Affären, Rücktritte, Wahlen, was ein Politiker gesagt oder getan hat
-2. **Prominente & Prozesse** – bekannte Fälle vor Gericht, Anklagen, Urteile, Enthüllungen über Promis und Influencer
-3. **Wirtschaft & Börse** – Aktien-Abstürze, Pleiten, Konzern-Skandale, Preise
-4. **Tech & KI** – Hacks, Datenlecks, KI, Datenschutz
+## Themen-Säulen
+1. **Politik & Personen** – Skandale, Rücktritte, Wahlen
+2. **Prominente & Prozesse** – Anklagen, Urteile, Enthüllungen
+3. **Wirtschaft & Börse** – Abstürze, Pleiten, Konzerne, Preise
+4. **Tech & KI** – Hacks, Datenlecks, Datenschutz
 5. **Betrug & Geld** – Maschen, Krypto
-6. **Gesellschaft & Psychologie** – Behörden, Gesetze, Spionage, Manipulation, warum Menschen reinfallen
+6. **Gesellschaft & Psychologie** – Behörden, Gesetze, Spionage, Manipulation
 
-**Wichtigster Maßstab bei der Themenwahl:** Worüber reden gerade viele Leute? (Top-Schlagzeilen, Google Trends, YouTube-Trends, X/TikTok.) Ein Thema muss nicht „dich betreffen“ – es reicht, dass es alle wissen wollen.
+Breit bleiben: höchstens 2 Videos hintereinander aus einer Säule. Ein Thema muss nicht „dich betreffen“, es reicht, dass viele es wissen wollen.
 
-**Regeln für Politik, Promis und Prozesse:**
-- **Neutral bleiben:** keine Partei- oder Meinungsmache. Wir erklären, was passiert ist, was belegt ist und was nicht. Beide Seiten zu Wort kommen lassen (Stellungnahme, Anwalt, Partei).
-- **Unschuldsvermutung:** Bis zum Urteil heißt es „soll“, „wird vorgeworfen“, „laut Anklage“. Nie als Tatsache darstellen, was nur behauptet wird.
-- **Nur belegbare Vorwürfe**, mindestens zwei seriöse deutsche Quellen oder eine Primärquelle (Gericht, Staatsanwaltschaft, Behörde). Der `faktenpruefer` achtet besonders auf übernommene Gerüchte.
-- **Personen des öffentlichen Lebens** dürfen genannt und gezeigt werden (nur Fotos mit freier Lizenz oder als Beleg-Screenshot). Privatpersonen weiter nicht.
-- **Börse:** erklären, was passiert ist und warum – nie Kauf- oder Verkaufsempfehlungen.
-- **Keine Tabus** (Arman, 11.12.2026), solange Arman nicht in rechtliche oder sonstige ernste Gefahr gerät: keine übernommenen Gerüchte, keine Beleidigungen, keine Identifizierung von Privatpersonen oder Opfern, keine Aufrufe zu irgendetwas.
-
-**Plattformen:** YouTube Shorts, Instagram Reels und TikTok – jedes Reel geht auf alle drei.
-
-**Zwei Tempi (entschieden 11.12.2026):**
-- **Eil-Reel** bei einer großen Schlagzeile: fertig innerhalb von 24 Stunden, damit wir unter den Ersten sind. Faktenprüfung und die Regeln oben bleiben Pflicht; Optik darf einfacher sein (`video-kritiker` ≥ 7/10, höchstens 2 Runden).
-- **Normales Reel** für alles andere: volle Qualität wie bisher (≥ 8/10).
-
-**Zuschauerdaten:** Arman gibt wöchentlich oder monatlich Screenshots aus YouTube Studio, Instagram und TikTok; Auswertung mit dem Skill `zuschauer-auswertung`, Ergebnisse in `kanal-lernen.md`. Sie zählen mehr als das Punkteraster.
+## Haltung (verbindlich)
+- **Neutral:** was passiert ist, was belegt ist, was offen ist. Beide Seiten kommen vor.
+- **Unschuldsvermutung:** bis zum Urteil „soll“, „wird vorgeworfen“, „laut Anklage“.
+- **Belegbar:** Vorwürfe nur mit zwei seriösen deutschen Quellen oder einer Primärquelle.
+- **Personen:** Personen des öffentlichen Lebens dürfen genannt und gezeigt werden. Privatpersonen, Verdächtige und Opfer nicht.
+- **Börse:** erklären, nie Kauf- oder Verkaufsempfehlung.
+- Keine Tabus bei Themen, aber keine Gerüchte, Beleidigungen oder Aufrufe.
 
 ## Formate
-| Format | Länge | Rhythmus | Beispiel |
-|---|---|---|---|
-| **Reel / Short** (Hauptformat zum Start) | 60–90 s | 3–5 pro Woche | Outlook-Ausfall, Fireworks-Hack |
-| **Langes Video** (Fall-Story, Masche erklärt) | 8–15 Min. | 1 pro Woche, sobald die Reels laufen | Video 01 „Enkeltrick 2.0“ |
+| Format | Länge | Abnahme |
+|---|---|---|
+| Reel / Short (Hauptformat) | 60–90 s | Gestaltung ab 8/10 |
+| Eil-Reel bei großer Schlagzeile | 60–90 s, fertig in 24 Stunden | ab 7/10, alles Verbindliche bleibt |
+| Langes Video | 7–10 Min. | ab 8/10 |
 
-Themen-Liste: `video-ideen.md`.
+Die Längen sind Arbeitswerte, kein bewiesenes Optimum. Reels gehen auf YouTube Shorts, Instagram und TikTok.
 
-## Aufgabenteilung
-- **Claude, Codex oder Antigravity** (Anleitung `AGENTS.md`): Themen, Recherche, Skript, Stimme erzeugen, Belege, Bilder, Animationen, Schnitt in Remotion, Beschreibung mit Quellen.
-- **Arman:** Thema und Fassung freigeben, anhören, hochladen, Community.
-
-## Geld verdienen (später)
-YouTube-Werbung (ab 1.000 Abos + 4.000 Std. oder 10 Mio. Shorts-Aufrufe), Sponsoren (VPN, Passwort-Manager, Datenschutz-Tools), Affiliate-Links.
+## Aufgaben
+**Agenten:** Recherche bis Ablage. **Arman:** beauftragt, hört und sieht das fertige Video, lädt hoch, liefert Zuschauerdaten. Ohne sein Wort wird nichts veröffentlicht.

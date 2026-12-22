@@ -1,10 +1,8 @@
 # Stil-Register
 
-Gilt für alle Videos und Shorts (seit 06.12.2026). Ziel: eine eigene, wiedererkennbare Noir-Handschrift – aber kein Video wie das vorige.
+Nachschlagewerk: Was haben die letzten Videos benutzt? Vor einem neuen Video kurz auf die letzten 3 Zeilen sehen.
 
-**Vor jedem neuen Video** die letzten 5 Zeilen lesen. Von den 6 Handschrift-Punkten (Held, Grund, Signatur-Animation, Übergänge, Text, Klang) müssen **mindestens 4 anders** sein. Der feste Kern bleibt: Noir, Figur, Orange als Licht, Belege, „Ich bleibe dran.“
-
-**Nach jeder Ablage** eine Zeile eintragen (Skill `video-produzieren`, Schritt 11). Zusammen mit `python3 tools/neuigkeit.py` notieren: ein Zustand pro X s und längste Stelle ohne neuen Zustand.
+**Regel:** Was funktioniert, darf wiederkommen, denn Wiedererkennung ist gewollt. Zu vermeiden ist nur die **grundlose** Wiederholung: gleicher Ablauf aus Gewohnheit, obwohl der Fall etwas anderes braucht. Eine Quote gibt es nicht mehr. Nach jeder Ablage eine kurze Zeile ergänzen: Held, stärkste Szene, was man behalten und was man lassen sollte.
 
 | Datum | Video | Held (Requisit) | Grund / Bühne | Signatur-Animation | Übergänge | Text-Behandlung | Klang | Neuigkeit |
 |---|---|---|---|---|---|---|---|---|

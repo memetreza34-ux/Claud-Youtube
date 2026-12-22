@@ -58,7 +58,7 @@ fi
 pruefe bewegung python3 "$REPO/tools/bewegung.py" "$OUT/$NAME.mp4" --offset "$VON"
 # Neuigkeits-Prüfung: Wo steht das Bild länger als 3 s ohne neuen Zustand? (Bogen …-zustaende.jpg)
 pruefe neuigkeit python3 "$REPO/tools/neuigkeit.py" "$OUT/$NAME.mp4" --offset "$VON"
-# Rahmungs-Prüfung: zu klein, untere Hälfte leer, zu lange randlos? (Anteil VOLL zählt nur im ganzen Video)
+# Rahmungs-Prüfung: klein, untere Hälfte leer oder lange randlos ohne Grund? (Anteil VOLL zählt nur im ganzen Video)
 pruefe rahmung python3 "$REPO/tools/rahmung.py" "$OUT/$NAME.mp4" --offset "$VON" --voll 100
 # Rand-Prüfung: Text/Schild/Karte am Bildrand angeschnitten oder im Untertitelband? (rendert klein ohne Untertitel)
 pruefe randpruefung python3 "$REPO/tools/randpruefung.py" "$K" "$VON" "$BIS"

@@ -9,14 +9,14 @@
             --short (Short aus einem langen Video: darf nicht mitten im Satz beginnen)
 
 Hook-Wettbewerb (planung/reel-regeln.md): mindestens 5 Varianten in eine Datei, getrennt durch
-Leerzeilen, dann --varianten (lang: --lang dazu). Jede bekommt Punkte nach festen Regeln; die beste
-kommt ins Skript. Nicht nach Gefühl wählen. Weniger als 5 verschiedene, leere oder doppelte Varianten
+Leerzeilen, dann --varianten (lang: --lang dazu). Die Punkte prüfen nur die Form (Länge, Frage, Schablone),
+sie sagen keine Zuschauerbindung voraus: Jede Variante ab 8 ist zulässig, die klarste gewinnt. Weniger als 5 verschiedene, leere oder doppelte Varianten
 oder kein Hook mit 8 Punkten: Exit 1, kein Gewinner. Einzelne Ideen nur bewerten: --diagnose dazu.
 
-Prüft die Regeln aus planung/reel-regeln.md (Punkt 1 und 2) und planung/kanal-lernen.md:
+Prüft die Regeln aus planung/reel-regeln.md („Hook“, „Begrüßung“):
 - Hook (erster Block vor „---“) unter 7 s, Neuigkeit + Grund, endet mit einer Frage
 - keine gespielte Szene („Du öffnest …“), kein „Hallo/Heute“-Einstieg
-- erstes Wort spätestens nach 0,5 s, Begrüßung direkt nach dem Hook und kurz
+- erstes Wort spätestens nach 0,5 s; eine gesprochene Begrüßung ist freiwillig, wenn sie da ist, bleibt sie kurz
 - Video: ab Frame 1 Bewegung, kein schwarzes Startbild, kein Stillstand im Hook
 
 FEHLER = Regel verletzt, HINWEIS = ansehen und entscheiden.
@@ -104,7 +104,7 @@ def text_pruefen(hook, zweiter, grenze, befunde, gemessen, lang=False):
     if not re.search(r"\d|zahl|million|milliard|prozent|tausend|hundert|\b(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\b|zig\b|ßig\b", klein):
         befunde.append(("HINWEIS", "keine Zahl im Hook – eine konkrete Zahl macht ihn oft stärker"))
     if zweiter is None or "willkommen" not in zweiter.lower():
-        befunde.append(("HINWEIS", "kein „Willkommen beim Strichermittler.“ als zweiter Block"))
+        print("Begrüßung: keine gesprochene als zweiter Block (erlaubt: in der Handlung, kurze Signatur, direkt weiter)")
     elif len(woerter(zweiter)) > 6:
         befunde.append(("HINWEIS", f"Begrüßung hat {len(woerter(zweiter))} Wörter – kurz halten"))
     return len(w)
@@ -247,6 +247,9 @@ def varianten_wettbewerb(pfad, grenze, lang=False, short=False, diagnose=False, 
         print("Kein Gewinner: Der Wettbewerb ist ungültig.")
     else:
         print(f"Gewinner (bei Gleichstand: weniger Fehler, dann kürzer): „{ergebnis[0][2]}“")
+        weitere = sum(p >= MIN_PUNKTE for p, *_ in ergebnis) - 1
+        if weitere:
+            print(f"Nur Formprüfung, keine Prognose: {weitere} weitere ab {MIN_PUNKTE} Punkten – nimm die, die den Fall am klarsten macht.")
     return e
 
 

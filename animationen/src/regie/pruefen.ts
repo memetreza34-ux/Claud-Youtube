@@ -22,7 +22,7 @@ export const inhalte = (s: Szene): Set<Inhalt> => {
 
 // Prüft einen Szenenplan auf die Regie-Regeln (planung/regie-system.md).
 // FEHLER = nur technische Probleme (Lücken, Überlappung, zu früh zu Ende).
-// HINWEIS = Denkanstoß, keine Grenze: Jede Szene soll so gut wie möglich sein (Arman, 28.11.2026).
+// HINWEIS = Frage an die Szene, keine Grenze: ändern oder in der notiz begründen.
 export type Befund = { stufe: "FEHLER" | "HINWEIS"; zeit: number; text: string };
 
 export const pruefePlan = (plan: Szene[], info: PlanInfo, umfang: Partial<PlanUmfang> = {}): Befund[] => {
@@ -37,7 +37,7 @@ export const pruefePlan = (plan: Szene[], info: PlanInfo, umfang: Partial<PlanUm
   if (!p.length) return b;
   p.forEach((sz) => {
     if (sz.bis - sz.ab > 6 && !sz.klaenge?.length && !sz.atmo)
-      add("HINWEIS", sz.ab, `${(sz.bis - sz.ab).toFixed(1)} s ohne eigenen Klang – gibt es ein Ereignis/Wort, das man hören sollte (klaenge/atmo)?`);
+      add("HINWEIS", sz.ab, `${(sz.bis - sz.ab).toFixed(1)} s ohne eigenen Klang – gibt es ein Ereignis, das man hören sollte, oder ist die Stille gewollt?`);
   });
 
   // 2. Dauer pro Szene
@@ -48,8 +48,8 @@ export const pruefePlan = (plan: Szene[], info: PlanInfo, umfang: Partial<PlanUm
     const begruessung = /Begrüßung/i.test(s.notiz ?? "") || (s.typ === "eigen" && s.komponente === "begruessung"); // soll kurz sein
     if (d < min && !begruessung) add("HINWEIS", s.ab, `${s.typ}: nur ${d.toFixed(1)} s – zu kurz zum Erfassen`);
     if (s.typ === "eigen") {
-      if (d > maxEigen) add("HINWEIS", s.ab, `eigen „${s.komponente}“: ${d.toFixed(1)} s – teilen? Mindestens einen Zustand pro ${kurz ? "2,5" : "4"} s einplanen (neuigkeit.py)`);
-    } else if (d > max) add("HINWEIS", s.ab, `${s.typ}: ${d.toFixed(1)} s – zu lang, teilen oder zweite Szene einbauen`);
+      if (d > maxEigen) add("HINWEIS", s.ab, `eigen „${s.komponente}“: ${d.toFixed(1)} s – trägt ein Gedanke so lange? Sonst teilen`);
+    } else if (d > max) add("HINWEIS", s.ab, `${s.typ}: ${d.toFixed(1)} s – trägt der Gedanke so lange? Sonst teilen`);
   });
 
   // 3. Abwechslung
@@ -60,13 +60,13 @@ export const pruefePlan = (plan: Szene[], info: PlanInfo, umfang: Partial<PlanUm
     const zaehl: Record<string, number> = {};
     p.slice(i, i + 5).forEach((s) => (zaehl[s.typ] = (zaehl[s.typ] ?? 0) + 1));
     Object.entries(zaehl).forEach(([t, n]) => {
-      if (n >= 3 && t !== "eigen") add("HINWEIS", p[i].ab, `„${t}“ ${n}× in fünf Szenen – mehr mischen`);
+      if (n >= 3 && t !== "eigen") add("HINWEIS", p[i].ab, `„${t}“ ${n}× in fünf Szenen – Absicht oder Gewohnheit?`);
     });
   }
   let belegFolge = 0;
   p.forEach((s) => {
     belegFolge = BELEG.includes(s.typ) ? belegFolge + 1 : 0;
-    if (belegFolge === 3) add("HINWEIS", s.ab, "drei Belege hintereinander – Erklärung oder Figur dazwischen");
+    if (belegFolge === 3) add("HINWEIS", s.ab, "drei Belege hintereinander – versteht man den Zusammenhang ohne Erklärung dazwischen?");
   });
   const typen = new Set(p.map((s) => s.typ));
   const minTypen = kurz ? 5 : 8;

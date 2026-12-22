@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, staticFile } from "remotion";
 import { RauerGrund } from "./doku-bausteine";
+import { Kennzeichnung } from "./kennzeichnung";
 import { EXPO, klemm, nachziehen, NOIR_ORANGE, NOIR_ROT, rein, SANFT, schwung } from "./noir-buehne";
 import { ANTON_SCHRIFT, TEXT_SCHRIFT } from "./stil";
 import { useFlaeche } from "./format";
@@ -218,7 +219,7 @@ export const MemeZoom: React.FC<{ s: number; ab: number; pose: string; text?: st
 
 /* ───────── Chat-Verlauf (nachgestellt) ───────── */
 export type ChatNachricht = { ab: number; text: string; ich?: boolean; name?: string };
-export const ChatVerlauf: React.FC<{ s: number; ab: number; titel: string; nachrichten: ChatNachricht[]; hinweis?: string }> = ({ s, ab, titel, nachrichten, hinweis = "nachgestellt" }) => {
+export const ChatVerlauf: React.FC<{ s: number; ab: number; titel: string; nachrichten: ChatNachricht[]; hinweis?: string }> = ({ s, ab, titel, nachrichten, hinweis = "NACHGESTELLT" }) => {
   const sichtbar = nachrichten.filter((n) => s >= n.ab);
   const naechste = nachrichten.find((n) => s < n.ab && s > n.ab - 1.2);
   const { W, H, hoch } = useFlaeche();
@@ -251,7 +252,7 @@ export const ChatVerlauf: React.FC<{ s: number; ab: number; titel: string; nachr
           ) : null}
         </div>
       </div>
-      <div style={{ position: "absolute", left: 40, top: 30, fontFamily: TEXT_SCHRIFT, fontSize: 22, color: "rgba(255,255,255,0.5)" }}>{hinweis}</div>
+      <Kennzeichnung text={hinweis} style={{ position: "absolute", left: 40, top: hoch ? 95 : 30 }} />
     </AbsoluteFill>
   );
 };
@@ -286,11 +287,14 @@ export const Terminal: React.FC<{ s: number; ab: number; titel?: string; zeilen:
           })}
         </div>
       </div>
+      <Kennzeichnung style={{ position: "absolute", left: 40, top: hoch ? 130 : 24 }} />
     </AbsoluteFill>
   );
 };
 
-/* ───────── Fallakte: Mappe öffnet sich, Text wird geschwärzt, Stempel, Lupe ───────── */
+/* ───────── Fallakte: Mappe öffnet sich, Text wird geschwärzt, Stempel, Lupe ─────────
+   Eigene Zusammenfassung, kein Behördendokument: deshalb immer gekennzeichnet und nie „VERTRAULICH“. */
+const KENN_AKTE = "VEREINFACHT DARGESTELLT";
 export type AktenZeile = { text: string; schwaerzen?: [von: number, bis: number, ab: number][] };
 export const Fallakte: React.FC<{
   s: number;
@@ -309,9 +313,9 @@ export const Fallakte: React.FC<{
   const zeileH = 62;
   const inhalt = (
     <div style={{ width: blattB, padding: "60px 70px", boxSizing: "border-box", fontFamily: "'Courier New', monospace", color: "#1d1a14" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontWeight: 700, color: "#6b5d43" }}>
-        <span>AKTE {aktenzeichen}</span>
-        <span>VERTRAULICH</span>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, fontWeight: 700, color: "#6b5d43" }}>
+        <span>Az. {aktenzeichen}</span>
+        <span>{KENN_AKTE}</span>
       </div>
       <div style={{ fontSize: 44, fontWeight: 800, margin: "26px 0 30px", fontFamily: TEXT_SCHRIFT }}>{titel}</div>
       {zeilen.map((z, i) => (

@@ -1,5 +1,7 @@
 # Der Strichermittler – Figur
 
+Maßgeblich für das Aussehen der Figur.
+
 **Aussehen:** Stickman-Detektiv in 3D – glatter weißer Kugelkopf, schwarze ovale Augen, schwarzer Fedora mit glänzendem orangem Band, hoher schwarzer Mantelkragen bis unter die Augen, schwarze Handschuhe, schwarzer Hintergrund mit orangem Kantenlicht. Nie ein Mensch, nie Kinder-Cartoon.
 
 ## Dateien
@@ -9,10 +11,10 @@
 - `posen/` – 56 fertige Posen (14.11.2026, nur lokal, nicht im öffentlichen Repo):
   - `b-…` (32 Bilder) = **Stil B**, passt zur Master-Figur → bevorzugen
   - `a-…` (24 Bilder) = Stil A, Kragen tiefer und Mund sichtbar → nur Bilder mit Requisiten, wo es kaum auffällt; `a-4-schockiert` (mit Brille) nicht verwenden
-  - Einsatz und Beispiele: `planung/reel-regeln.md`, Abschnitt Bilder
+  - Einsatz: `planung/regie-system.md`, Abschnitt 6
 
 ## Neue Posen erzeugen (Google Flow, `figur/master.jpg` als Referenz)
-Immer kompletter Prompt. Format 1:1 für Posen, 16:9 bzw. 9:16 für Szenen und Cover. Ablauf: `PRODUKTION.md`, Schritt 4–5.
+Immer kompletter Prompt. Format 1:1 für Posen, 16:9 bzw. 9:16 für Szenen und Cover. Nur mit Produktionsauftrag, Befehle: `tools/LIES-MICH.md`, Abschnitt Flow. Vorher in `posen/` suchen. Jedes Bild ansehen: menschliches Gesicht, falscher Hut oder fehlendes Kantenlicht heißt verwerfen.
 
 ### Schockiert
 ```

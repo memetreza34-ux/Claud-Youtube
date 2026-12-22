@@ -8,15 +8,17 @@ neu, wenn sich nach Ausgleich von Zoom und Verschiebung ein großer Teil der Fl�
 
   python3 tools/neuigkeit.py <video.mp4> [--max 3.0] [--neu 5] [--ohne 0.80-0.95] [--offset S]
 
-  --max    längste erlaubte Zeit ohne neuen Zustand (Shorts 3 s, lange Videos eher 5 s)
+  --max    ab dieser Zeit ohne neuen Zustand melden (Shorts 3 s, lange Videos eher 5 s)
   --neu    geänderte Fläche in %, ab der ein Bild als neuer Zustand zählt
   --ohne   Bildstreifen (Anteil der Höhe), die nicht zählen, z. B. Untertitel: 0.80-0.95.
            Mehrere mit Komma. Standard: Hochformat 0.80-0.95 (Untertitel), Querformat keiner.
 
 Ergebnis: Liste der Zustände, Warnung STEHT für jede Stelle über --max und
 <video>-zustaende.jpg (erstes Bild jedes Zustands mit Zeit; rot = zu lang). Mit Read ansehen.
-Maßstab (06.12.2026): gute Erklär-Shorts ≈ ein stehender Zustand pro 2–2,5 s; unser Kurier-Short
-einer pro 3,1 s, längste Stelle 8 s (Handy-Gespräch). Ziel: ≤ 2,5 s, nichts über 3 s.
+STEHT ist eine Stelle zum Ansehen, kein Verbot (planung/regie-system.md, Abschnitt 3): Gut ist Stehen, solange
+der Zuschauer liest, eine Pointe wirkt oder der Gedanke noch läuft. Schlecht ist es, wenn die Stimme schon beim
+nächsten Gedanken ist. Das Werkzeug misst Bildänderung, nicht Verständnis – nie nur wegen der Meldung animieren.
+Zum Einordnen: gemessene Erklär-Shorts ≈ ein Zustand pro 2–2,5 s; ob das Zuschauer hält, ist nicht belegt.
 """
 import argparse
 import json
@@ -123,12 +125,12 @@ def main():
     # Übergänge (Einfahren, Überblenden) erzeugen Zustände von 0,2–0,4 s: zählen nicht, kommen nicht in den Bogen
     echt = [(z, s, d) for z, s, d in zip(zustaende, starts, dauern) if d >= 0.6]
     print(f"{len(echt)} stehende Zustände in {ende:.1f} s = einer pro {ende / max(1, len(echt)):.1f} s "
-          f"(Ziel ≤ 2,5 s, Kurier-Short 3,1 s; ohne Streifen: {ohne or 'keine'})")
+          f"(ohne Streifen: {ohne or 'keine'})")
     lange = [(s, d) for s, d in zip(starts, dauern) if d > a.max]
     e = Ergebnis()
     for s, d in lange:
         e.hinweis(f"STEHT {d:.1f} s ohne neuen Zustand", a.offset + s)
-        print(f"  STEHT  {T(s)}–{T(s + d)}  {d:.1f} s ohne neuen Zustand – welches Wort im Satz bekommt hier ein Bild?")
+        print(f"  STEHT  {T(s)}–{T(s + d)}  {d:.1f} s ohne neuen Zustand – liest oder fühlt der Zuschauer hier etwas, oder ist die Stimme schon weiter?")
     if not lange:
         print(f"  ok: nirgends länger als {a.max:.1f} s ohne neuen Zustand")
 

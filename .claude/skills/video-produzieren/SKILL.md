@@ -1,37 +1,23 @@
 ---
 name: video-produzieren
-description: Produziert ein komplettes Video für Der Strichermittler von der Themenwahl bis zur fertigen Ablage – Reel/Short (9:16) oder langes YouTube-Video (16:9). Verwenden bei „mach ein Reel/Short/Video“, „neues Video über …“, „such ein Thema und mach …“ oder beim Überarbeiten eines ganzen Videos.
+description: Produziert ein komplettes Video für Der Strichermittler bis zur fertigen Ablage – Reel/Short (9:16) oder langes Video (16:9). Nur verwenden, wenn Arman ausdrücklich ein neues Video oder die Neufassung eines Videos beauftragt („mach ein Reel über …“, „produzier das Video neu“). Nicht für Analyse, Review, Kritik, Ideen, Skript allein, Reparaturen am Code oder Änderungen an Regeln.
 ---
 
-# Video produzieren (Reel/Short oder lang)
+# Video produzieren
 
-Verbindlich: `PRODUKTION.md`, `planung/reel-regeln.md`, `planung/langvideo-regeln.md` (lang), `planung/regie-system.md`, `planung/kanal.md`, `figur/MASTER.md`, `planung/stimme.md`. Mit Arman auf Deutsch, kurz und klar. Alles auf der SSD T7 (Zwischendateien `/Volumes/T7/strichermittler-tmp/`). Fehlt `/Volumes/Mac-Projekte`: `hdiutil attach /Volumes/T7/Mac-Projekte.sparsebundle`.
+**Vor dem ersten Schritt:** Hat Arman eine Produktion beauftragt, und ruht sie laut `PROJEKTSTAND.md` nicht? Sonst stoppen und nur den kleineren Modus aus `AGENTS.md` ausführen. Neue Stimme, Flow-Bilder und Render nur im beauftragten Umfang.
 
-## Ablauf
-0. **Lernen:** `planung/kanal-lernen.md` lesen (Regeln aus echten Zuschauerdaten, Skill `zuschauer-auswertung`).
-1. **Thema** (wenn nicht vorgegeben): mindestens 3 Kandidaten nach dem **Punkteraster** in `PRODUKTION.md` (Schritt 1) bewerten, den mit den meisten Punkten nehmen (≥ 7/10), Punkte in `skripte/<video>.md` festhalten. Recherche mit WebSearch + eingebautem Browser, mind. 2 unabhängige Quellen, deutsche zuerst. Fakten und Quellen → `skripte/<video>.md`.
-2. **Skript-Kopf zuerst:** `# Thema`, `# Regel`, `# Faden`, `# Held` oben in `skripte/<video>.md` (`planung/reel-regeln.md`, „Skript-Kopf“). Vorher `planung/stil-register.md` lesen: Held und Handschrift müssen sich von den letzten 5 Videos unterscheiden. **Skript** → `skripte/sprechtexte/<video>.txt` (Abschnitte mit `---`), ein Fall läuft durch, Wendepunkte angesagt, ein Satz = ein sichtbarer Zustand. Reel: Hook < 7 s, dann „Willkommen beim Strichermittler.“ – sofort `python3 tools/hook.py <sprechtext>` (lang: `--lang`), nach der Vertonung erneut mit `--untertitel`, nach dem Rendern mit `--video`. Lang: Aufbau nach `langvideo-regeln.md` (Frage-Kette, Brückensätze, Wendung, Appell). **Hook:** mindestens 5 Varianten, `python3 tools/hook.py --varianten <datei>`, Gewinner (≥ 8 Punkte) ins Skript (`planung/reel-regeln.md`, Hook-Wettbewerb); langes Video `--lang`, Short `--short` dazu, einzelne Ideen nur mit `--diagnose`. Zahlen und Ordnungszahlen ausschreiben, schwierige Namen lautgetreu schreiben. **Roter Faden prüfen:** Kopf auch mit `# Fallhöhe`, `# Person`, `# Bildwelt`, `# Held-Momente`; `python3 tools/skriptcheck.py <sprechtext>` (lang `--lang`) ohne FEHLER, dann Agent `skript-pruefer` mit nur dem Sprechtext, Note ≥ 8 (sonst umschreiben, erneut prüfen). **Dann Agent `faktenpruefer`** mit Sprechtext + Recherche starten und alle FALSCH/UNGENAU/heiklen Sätze korrigieren, bevor vertont wird.
-3. **Stimme** (im Hintergrund, 5–20 Min.): `tools/tts-qwen-mac/qwen_mlx.py` laut `LIES-MICH.txt`, dann `pausen_und_untertitel.py` → `animationen/public/<ordner>/audio.wav` + `untertitel.json`. Abschrift auf Hörfehler prüfen und in der JSON korrigieren.
-4. **Zeitmarken:** Liste `skripte/sprechtexte/<video>-marken.txt` → `python3 tools/zeitmarken.py <untertitel.json> <marken.txt> animationen/src/<video>-zeiten.ts`. Exit 1 = Marke fehlt, es wurde nichts geschrieben. Trifft Whisper ein Wort nicht: `name: @zeit <s>` in die Liste, nie die `.ts` von Hand ändern.
-5. **Material:** Belege mit `tools/screenshots/shot.py` (Reels im Hochformat), Flow-Bilder mit `figur/master.jpg` (jedes Bild selbst prüfen), Posen aus `animationen/public/posen/`, echte Fotos/Clips mit `tools/bilder.py` (Nachweis automatisch), Musik mit `tools/musik.py` (duckt unter der Stimme), Klänge mit `tools/klang.py`.
-6. **Szenenplan:** `animationen/src/plaene/<video>.ts` – jede Szene nach Skill `szene-gestalten` so gut wie möglich (eigene Komponenten unter `animationen/src/szenen/`). Prüfen: `node tools/regie-pruefen.mjs animationen/src/plaene/<video>.ts` (0 Fehler) – schon direkt nach dem Planen, bevor Szenen gebaut werden; jede `notiz` nennt Figur/Beleg/Foto/Held und genau einmal „Höhepunkt: …“, die Hinweise zu Figur-Abstand, Fotos und Höhepunkt vor dem Bauen klären.
-7. **Komposition** mit `<Regie plan={PLAN} audio=… untertitel=…/>` (Untertitel nur Reels) in `animationen/src/Root.tsx` eintragen. Dann `python3 tools/pruefen.py --produktion --komposition <Komposition>` (TypeScript, Plan, Zeitmarken, Dateien, Werkzeuge – kostet nichts, vor dem ersten Rendern; am Ende muss „Produktionsfreigabe: JA“ stehen).
-8. **Szene für Szene** mit `tools/szene.sh` prüfen und verbessern (Kontaktbogen, Bewegungsbild + Bericht, Ton als Bild), Klänge mit `tools/klang.py` auf die Wortzeiten legen, **Stumm-Test:** Kontaktbogen ohne Ton ansehen – lässt sich die Geschichte folgen, eine Bildwelt, höchstens zwei Ebenen pro Bild, kein Objekt öfter als in den Held-Momenten? Dann `video-kritiker` (mit Sprechtext) über die **Vorschau** (`tools/szene.sh … 0.5`) des ganzen Videos laufen lassen und seine Punkte umsetzen, **bevor** final gerendert wird. **Mindestnote 8/10:** darunter nachbessern und den Kritiker erneut laufen lassen (höchstens 3 Runden; bleibt es darunter, Arman die Gründe nennen statt still abzugeben). Prüfen, ob jedes aufgenommene `beleg-*.png` im Plan vorkommt. Arman sieht nur das fertige Video – Zwischenstände nicht vorlegen.
-8a. **Rand-Prüfung (vor jedem Kritiker-Lauf):** `python3 tools/randpruefung.py <Komposition>` rendert klein ohne Untertitel und meldet jede Stelle, an der Text/Schild/Karte den Rand berührt (RAND) oder im Untertitelband liegt (BAND), mit Bogen `…-rand.jpg`. Erst alle Stellen beheben, dann den Kritiker – so reicht meist eine Runde. Figur-Fotos (Intro, Meme, Abspann) dürfen gemeldet werden; mit `--ohne von-bis` ausnehmen.
-   **Tempo:** nach einer Korrektur nur die geänderten Abschnitte neu prüfen (`tools/szene.sh … von bis`, `randpruefung.py <K> von bis`), nicht das ganze Video. `tonpruefung.py` nur, wenn Stimme, Klänge oder Musik geändert wurden (dauert > 10 Min.).
-8b. **Neuigkeit:** `python3 tools/neuigkeit.py <vorschau.mp4>` (lang `--max 5`) über das ganze Video; jede STEHT-Stelle bekommt einen neuen Zustand auf ein Wort des Satzes oder eine schriftliche Begründung (z. B. Pointe sacken lassen).
-9. **Rendern:** `npx remotion render <Komposition> /Volumes/T7/strichermittler-tmp/<video>.mp4 --concurrency=3 --timeout=400000` (Timeouts kommen von langsamen Bildern auf der SSD), dann `tools/endkontrolle.sh` (−14 LUFS, keine schwarzen Stellen) und `python3 tools/tonpruefung.py <video> <sprechtext> --stimme <audio.wav>` (jedes Wort verständlich? FALSCH = Aussprache, ÜBERDECKT = Klang/Musik leiser).
-10. **Cover:** genau EIN Cover, Flow-Bild + erklärender Text (wer/was, warum es mich betrifft). **Briefmarken-Test:** `python3 tools/cover_test.py <cover.png>` ansehen und dem `video-kritiker` geben – in der kleinsten Feed-Größe Schlagzeile lesbar, eine Signalfarbe, Story in 2 s; sonst Text kürzen/größer statt kleiner Zusatzzeilen. Danach die **Abnahme-Liste** in `PRODUKTION.md` (Schritt 7) abhaken. **Caption:** Titel, was passiert ist, was es für dich heißt + Tipps, Frage an die Community, (lang: Kapitel-Zeitmarken), Quellen, Bildnachweise, Hashtags.
-10b. **Shorts aus dem langen Video (lang immer):** 2–3 Shorts nach `planung/langvideo-regeln.md` („Shorts aus jedem langen Video“): `tools/short_aus_video.py` → `<ShortAusVideo>`; Belege zusätzlich im Hochformat; je Short ein Cover (`CoverShort…`), `caption.txt`, `tools/srt.py` für die Untertitel; Ablage `reels/<Jahr>-KW<WW>/short-0Xa/`.
-11. **Stil-Register:** Zeile in `planung/stil-register.md` (Held, Grund, Signatur-Animation, Übergänge, Text, Klang, Neuigkeits-Messung).
-11b. **Ablage:** Reel `reels/<Jahr>-KW<WW>/<name>/`, lang `video-<n>/`: `FINAL-VIDEO.mp4`, `cover.png`, `caption.txt`, `untertitel.srt`, Altes nach `_intern/`. Ordner im Finder öffnen (`open <ordner>`) und Arman zeigen.
+Ablauf und Abnahme stehen in `PRODUKTION.md` (Schritte 1–8), hier nur, was je Schritt zu lesen ist:
 
-12. **Lernen (immer, nach jeder Ablage):** Alles einsammeln, was bei diesem Video aufgefallen ist – Bewegungsberichte, Tonprüfung, Faktenprüfer, `video-kritiker`, Armans Rückmeldung, was lange gedauert oder nicht geklappt hat. Daraus:
-    - Fehler, die schon einmal vorkamen → als feste Regel in `planung/kanal-lernen.md` (Abschnitt „Aus der Produktion“) bzw. `reel-regeln.md`/`langvideo-regeln.md`.
-    - Wiederkehrende Handarbeit → Werkzeug oder Baustein verbessern (`tools/`, `animationen/src/`).
-    - Armans Rückmeldungen → zusätzlich als Erinnerung (Memory) speichern.
-    - Eine Zeile ins Produktionstagebuch `/Volumes/T7/strichermittler-auswertung/tagebuch.md`: Datum, Video, was gut lief, was beim nächsten Mal anders.
+| Schritt | Lesen | Ergebnis |
+|---|---|---|
+| 1 Thema | `planung/kanal.md`, `planung/kanal-lernen.md` | `skripte/<video>.md` mit Quellen und Punkten |
+| 2 Skript | `planung/reel-regeln.md`, lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, beide Prüf-Agenten sauber |
+| 3 Stimme | `planung/stimme.md` | `audio.wav`, `untertitel.json`, `<video>-zeiten.ts` |
+| 4–5 Szenen | Skill `szene-gestalten`, `figur/MASTER.md` nur für neue Posen | Plan, Komposition in `Root.tsx`, geprüfte Vorschau |
+| 6–8 Abgabe | `PRODUKTION.md` | Video, Cover, Caption, `_intern/abnahme.txt`, Ablage |
 
-## Grenzen, die bleiben
-- Flow-Videoclips, Downloads fremder Dateien, Hochladen/Posten nur nach Armans ausdrücklichem OK.
-- Öffentliches Repo: nie Stimme, Videos, Posen, Screenshots committen (`.gitignore` prüfen).
+- Befehle: `tools/LIES-MICH.md`, nur den passenden Abschnitt.
+- `video-kritiker` über die **Vorschau**, mit Sprechtext, bevor final gerendert wird. K.-o.-Punkte zuerst beheben.
+- Lang: danach 2–3 Shorts nach `planung/langvideo-regeln.md`.
+- Zum Schluss Ordner öffnen und Arman zeigen. Eine Zeile ins Tagebuch `/Volumes/T7/strichermittler-auswertung/tagebuch.md`. Neue Regel nur nach `AGENTS.md`, Abschnitt 3.

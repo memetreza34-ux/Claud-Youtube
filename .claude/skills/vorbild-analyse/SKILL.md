@@ -28,5 +28,5 @@ Nur für Transkript oder echte Bewegung (Animationstempo) den Browser-Weg unten 
 ## Ergebnis festhalten
 - **Erst lesen, was schon da ist** (`visuelle-techniken.md`, `doku-bausteine*.tsx`), nur Neues ergänzen, nichts doppelt anlegen.
 - Neue Techniken → `planung/visuelle-techniken.md` (Tabelle „Was die Kanäle machen“ + Umsetzung bei uns).
-- Neue Regeln für Aufbau → `planung/langvideo-regeln.md` bzw. `planung/reel-regeln.md`.
-- Lohnende Techniken gleich als Baustein bauen (`animationen/src/doku-bausteine*.tsx`) und mit einem kurzen Demo zeigen.
+- Was ein Vorbild macht, ist eine **Hypothese**, keine Regel. Neue Regeln nur nach `AGENTS.md`, Abschnitt 3.
+- Lohnende Technik als Baustein vorschlagen; bauen und rendern nur, wenn der Auftrag das umfasst.

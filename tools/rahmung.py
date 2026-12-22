@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rahmungs-Prüfung: Wie groß ist das Bild im Bild, und ist zu viel randlos?
 
-Arman, 12.12.2026: Bilder nicht immer Vollbild, aber auch nicht winzig (reel-regeln.md,
-„Bilder individuell rahmen“). Misst 4-mal je Sekunde, welche Fläche der Inhalt einnimmt
+Arman, 12.12.2026: Bilder nicht immer Vollbild, aber auch nicht winzig. Der richtige Rahmen hängt vom
+Szenentyp ab (planung/regie-system.md, Abschnitt 4). Misst 4-mal je Sekunde, welche Fläche der Inhalt einnimmt
 (ohne dunklen Grund und ohne Untertitelband), und meldet mit Zeit:
   VOLL    randlose Bilder: zusammen mehr als --voll % des Videos oder am Stück länger als --stueck s
   KLEIN   Inhalt schmaler als 55 % der Breite (nur Hochformat)
@@ -13,7 +13,7 @@ Arman, 12.12.2026: Bilder nicht immer Vollbild, aber auch nicht winzig (reel-reg
 
 Ergebnis: Liste der Stellen und <video>-rahmung.jpg (ein Bild je Sekunde mit gemessenem Rahmen;
 rot = VOLL, gelb = KLEIN/OBEN, grau = LEER, grün = gerahmt). Mit Read ansehen: Die Messung ist ein
-Hinweis. Grenzen: Sehr dunkle randlose Fotos zählen als gerahmt, dunkle Geräte (Handy) werden
+Hinweis, keine Vorgabe: Raum-, Detail- und Pausen-Szenen dürfen bewusst abweichen. Grenzen: Sehr dunkle randlose Fotos zählen als gerahmt, dunkle Geräte (Handy) werden
 schmaler gemessen, als sie sind. Begrüßung, Schlussfigur und ein Höhepunkt dürfen randlos sein.
 """
 import argparse
@@ -117,13 +117,13 @@ def main():
     e = Ergebnis()
     if anteil["VOLL"] > a.voll:
         e.hinweis(f"VOLL: {anteil['VOLL']:.0f} % randlos")
-        print(f"  VOLL   {anteil['VOLL']:.0f} % randlos (Ziel ≤ {a.voll:.0f} %) – Bilder einzeln rahmen: Karte, Polaroid, Kreis, Split")
+        print(f"  VOLL   {anteil['VOLL']:.0f} % randlos (Meldung ab {a.voll:.0f} %) – Absicht oder Gewohnheit? Sonst rahmen: Karte, Polaroid, Kreis, Split")
     for art, s, b in abschnitte(arten):
         grenze = a.stueck if art == "VOLL" else a.min
         if art == "GERAHMT" or b - s < grenze:
             continue
-        text = {"VOLL": "am Stück randlos – Rahmung wechseln", "KLEIN": "schmaler als 55 % – größer bauen",
-                "OBEN": "untere Bildhälfte leer – höher ausschneiden oder zweites Element", "LEER": "kein Inhalt zu sehen"}[art]
+        text = {"VOLL": "am Stück randlos – trägt der Gedanke so lange?", "KLEIN": "schmaler als 55 % – ist die Kleinheit die Aussage? Sonst größer bauen",
+                "OBEN": "untere Bildhälfte leer – führt die freie Fläche den Blick? Sonst höher ausschneiden", "LEER": "kein Inhalt zu sehen"}[art]
         e.hinweis(f"{art}: {b - s:.1f} s {text}", a.offset + s)
         print(f"  {art:<6} {zeit(a.offset + s)}–{zeit(a.offset + b)}  {b - s:.1f} s  {text}")
     if not e.befunde:
