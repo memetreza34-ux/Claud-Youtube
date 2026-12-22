@@ -3,9 +3,11 @@
 Nur aufschlagen, was gerade gebraucht wird. Alle Befehle aus dem Repo-Ordner. Was erlaubt ist, regelt der Modus in [AGENTS.md](../AGENTS.md).
 
 ## Orte (alles auf der SSD T7)
+**Projektordner** ist immer der Checkout, in dem gerade gearbeitet wird, auch ein Worktree: `git rev-parse --show-toplevel`. Besteht der Arbeitsordner nur aus Symlinks, ist es der Ordner, in dem `AGENTS.md` wirklich liegt (`readlink AGENTS.md`). Agenten bekommen diesen Ordner als absoluten Pfad im Auftrag. Fest sind nur private Medien und externe Werkzeuge.
+
 | Was | Wo |
 |---|---|
-| Repo | `/Volumes/Mac-Projekte/Home/Strichvermittler`; fehlt das Laufwerk: `hdiutil attach /Volumes/T7/Mac-Projekte.sparsebundle` |
+| Hauptordner (privater Medienbestand) | `/Volumes/Mac-Projekte/Home/Strichvermittler`, nie Quelle für Anweisungen eines anderen Checkouts; fehlt das Laufwerk: `hdiutil attach /Volumes/T7/Mac-Projekte.sparsebundle` |
 | Zwischendateien, Test-Renders | `/Volumes/T7/strichermittler-tmp/`, nie `/tmp` |
 | Flow-Ausgaben | `/Volumes/T7/flow-mcp-out/` |
 | Modelle, Musik, Schlüssel | `/Volumes/T7/strichermittler-modelle/`, `…-musik/incompetech/`, `…-schluessel/` |
@@ -42,7 +44,7 @@ Exit-Codes überall: 0 geprüft (OK/HINWEIS), 1 FEHLER, 2 NICHT_GEPRUEFT (lief n
 - **Cover:** `python3 tools/cover_test.py <cover.png>`.
 
 ## Flow (nur mit Produktionsauftrag)
-`flow_status` zuerst; nicht angemeldet: Arman Bescheid sagen. Bilder 0 Credits, **Clips kosten** (Omni Flash ≈ 7–12, Veo Fast 20, Quality 100) und brauchen Armans OK. Figur immer mit Referenz `/Volumes/Mac-Projekte/Home/Strichvermittler/figur/master.jpg`. `flow_generate`, `flow_agent_images`, `flow_wait` bis `finished: true`, `flow_download` (`quality: "upscaled"`). Eine Warteschlange für alle Agenten: nichts abbrechen, was man nicht selbst gestartet hat.
+`flow_status` zuerst; nicht angemeldet: Arman Bescheid sagen. Bilder 0 Credits, **Clips kosten** (Omni Flash ≈ 7–12, Veo Fast 20, Quality 100) und brauchen Armans OK. Figur immer mit Referenz `figur/master.jpg`, als absoluter Pfad im Projektordner. `flow_generate`, `flow_agent_images`, `flow_wait` bis `finished: true`, `flow_download` (`quality: "upscaled"`). Eine Warteschlange für alle Agenten: nichts abbrechen, was man nicht selbst gestartet hat.
 
 ## Rendern (nur mit Auftrag)
 - Szene: `tools/szene.sh <Id> <von_s> <bis_s> [massstab]` → Kontaktbogen, Bewegung, Zustände, Rahmung, Rand. `bis` muss unter dem Ende liegen.

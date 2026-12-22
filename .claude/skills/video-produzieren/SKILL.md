@@ -12,12 +12,12 @@ Ablauf und Abnahme stehen in `PRODUKTION.md` (Schritte 1–8), hier nur, was je 
 | Schritt | Lesen | Ergebnis |
 |---|---|---|
 | 1 Thema | `planung/kanal.md`, `planung/kanal-lernen.md` | `skripte/<video>.md` mit Quellen und Punkten |
-| 2 Skript | `planung/reel-regeln.md`, lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, beide Prüf-Agenten sauber |
+| 2 Skript und Bildidee | `planung/reel-regeln.md`, lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, Bildidee in `skripte/<video>.md`, beide Prüf-Agenten sauber |
 | 3 Stimme | `planung/stimme.md` | `audio.wav`, `untertitel.json`, `<video>-zeiten.ts` |
 | 4–5 Szenen | Skill `szene-gestalten`, `figur/MASTER.md` nur für neue Posen | Plan, Komposition in `Root.tsx`, geprüfte Vorschau |
 | 6–8 Abgabe | `PRODUKTION.md` | Video, Cover, Caption, `_intern/abnahme.txt`, Ablage |
 
-- Befehle: `tools/LIES-MICH.md`, nur den passenden Abschnitt.
+- Befehle: `tools/LIES-MICH.md`, nur den passenden Abschnitt. Prüf-Agenten immer mit dem absoluten Pfad des aktuellen Projektordners beauftragen.
 - `video-kritiker` über die **Vorschau**, mit Sprechtext, bevor final gerendert wird. K.-o.-Punkte zuerst beheben.
 - Lang: danach 2–3 Shorts nach `planung/langvideo-regeln.md`.
 - Zum Schluss Ordner öffnen und Arman zeigen. Eine Zeile ins Tagebuch `/Volumes/T7/strichermittler-auswertung/tagebuch.md`. Neue Regel nur nach `AGENTS.md`, Abschnitt 3.

@@ -34,6 +34,15 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 # Held-Momente: höchstens 4, mit Semikolon getrennt
 ```
 
+## Bildidee (vor der Vertonung)
+Sechs kurze Sätze unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erzeugen, keine Sekunden, keine Koordinaten. Held und Held-Momente aus dem Kopf reichen als Antwort auf 3 und 4.
+1. Was ist der zentrale Vorgang?
+2. Wie kann man ihn verständlich zeigen?
+3. Was ist das wichtigste Beweisstück?
+4. Was verändert sich sichtbar?
+5. Welcher Moment trägt die Geschichte?
+6. Welche Aussage ist kaum zeigbar? Kürzen, streichen oder bewusst der Stimme überlassen.
+
 ## Verständlichkeit (verbindlich)
 1. In den ersten 15 s ist klar, worum es geht und warum es wichtig ist.
 2. Eine Frage trägt alles. Was sie nicht weiterbringt, fliegt raus, auch wenn es spannend ist.

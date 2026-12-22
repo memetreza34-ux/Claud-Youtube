@@ -15,17 +15,17 @@ Mindestens 3 Kandidaten aus 2 Säulen ([planung/kanal.md](planung/kanal.md)), je
 
 Das Raster ordnet Kandidaten, es sagt keine Aufrufe voraus. Recherche, Quellen mit Datum und Punkte nach `skripte/<video>.md`.
 
-## 2. Skript
-Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Hook-Wettbewerb, Fließtext. Dann in dieser Reihenfolge, bevor etwas vertont wird:
+## 2. Skript und Bildidee
+Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Hook-Wettbewerb, Fließtext, dann die grobe Bildidee (Abschnitt „Bildidee“). Dann in dieser Reihenfolge, bevor etwas vertont wird:
 1. `tools/skriptcheck.py` und `tools/hook.py` ohne FEHLER
-2. Agent `skript-pruefer`: „VERTONEN“
+2. Agent `skript-pruefer`, erst nur der Sprechtext, danach Text und Bildidee zusammen: „VERTONEN“. Trägt das Bild den Kern nicht, wird jetzt der **Text** geändert, nicht später die Animation.
 3. Agent `faktenpruefer`: nichts FALSCH/UNGENAU offen, auch nicht bei geplanten Belegen und Nachbauten
 
 ## 3. Stimme und Wortzeiten
 Stimme erzeugen ([planung/stimme.md](planung/stimme.md)), Abschrift auf Hörfehler prüfen, Zeitmarken schreiben. Betrifft der Auftrag nur Bild oder Schnitt, bleibt die vorhandene Tonspur.
 
 ## 4. Szenenplan und Material
-Plan nach [planung/regie-system.md](planung/regie-system.md), zuerst `tools/regie-pruefen.mjs`, dann erst Material holen und bauen: vorhandene Posen und Bausteine, echte Fotos und Belege, zuletzt Flow. Jedes erzeugte Bild ansehen; weicht die Figur von [figur/MASTER.md](figur/MASTER.md) ab, verwerfen.
+Aus der Bildidee und den echten Wortzeiten wird der Plan nach [planung/regie-system.md](planung/regie-system.md), zuerst `tools/regie-pruefen.mjs`, dann erst Material holen und bauen: vorhandene Posen und Bausteine, echte Fotos und Belege, zuletzt Flow. Jedes erzeugte Bild ansehen; weicht die Figur von [figur/MASTER.md](figur/MASTER.md) ab, verwerfen.
 
 ## 5. Bauen und prüfen
 Szenen einzeln mit `tools/szene.sh`. Nach Korrekturen nur die geänderten Abschnitte prüfen. Texte, Zahlen und Nachbauten im Bild entstehen erst hier: Deshalb läuft der `faktenpruefer` **ein zweites Mal, nur für die Bilder** (Plan, Szenencode, Kontaktbogen), bevor final gerendert wird. Vor dem Rendern muss `python3 tools/pruefen.py --produktion --komposition <Id>` mit „Produktionsfreigabe: JA (<Id>)“ enden. Exit 0 allein reicht nicht, Exit 2 heißt „nicht geprüft“.

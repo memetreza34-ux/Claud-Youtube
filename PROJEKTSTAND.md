@@ -1,16 +1,16 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 02 umgesetzt, Review durch ChatGPT steht aus.** Branch `qualitaet-phase-02`, Ausgangspunkt `1a6e2be`. Phase 01/01a technisch abgenommen. Bericht: [phase-02.md](docs/qualitaetsueberarbeitung/phase-02.md). Kein Merge, keine Medien erzeugt.
+**22.12.2026 · Phase 03 umgesetzt, Review durch ChatGPT steht aus.** Branch `qualitaet-phase-03`, Ausgangspunkt `1036b60` (Phase 02 abgenommen). Bericht: [phase-03.md](docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge, keine Medien erzeugt.
 
 **Die Produktion ruht** bis Phase 12. **Reel 11 nicht veröffentlichen:** Der Code ist korrigiert, der Export nicht.
 
-**Nächster Schritt:** ChatGPT prüft `1a6e2be..qualitaet-phase-02`. Danach entscheidet Arman über die Integration in den Hauptordner. Erst dann wirken die neuen Anweisungen. Phase 03 nicht begonnen.
+**Nächster Schritt:** ChatGPT prüft `1036b60..qualitaet-phase-03`. Danach wählt Arman eine der drei Positionierungen (Bericht, Abschnitt 5). Bis dahin gilt `planung/kanal.md` unverändert. Phase 04 nicht begonnen.
 
 ## Hier weiterarbeiten
 
 1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-01.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 03 erst nach Review von Phase 02.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 04 erst nach Review von Phase 03.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -36,3 +36,7 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 01a · 1faea20 bis 1a6e2be. ChatGPT hat 22 Python-Tests bestanden, Haus/Tür mit Exit 2 und erhaltener Altdatei sowie Teilprüfung mit Exit 0 ohne Freigabe bestätigt. Claude berichtet 68 Python- und 14 Node-Tests, 32 T7-Wortlisten. T7 und Render hier ungeprüft. 500 ms Überlappungsgrenze ist eine Annahme. Reel 17 fehlt laut Claude die Markenliste. Keine Veröffentlichung der bisherigen Reel-11-Fassung empfohlen.
 
 - 22.12.2026 · Phase 02 · Claude · Branch `qualitaet-phase-02`. Anweisungen neu geordnet und gekürzt, drei Regelarten, sechs Modi, K.-o.-Punkte vor der Note, zweiter Faktencheck für Bilder, Kennzeichnung von Nachgestelltem, erfundene Akte in Reel 11 aus dem Code entfernt. 83 Python- und 14 Node-Tests bestanden, öffentliche und Produktionsprüfung bestanden (4 bekannte Hinweise). Ungeprüft: Render der geänderten Szenen, Lauf der neuen Agenten, Wirkung auf Zuschauer. Zuständig: ChatGPT (Review).
+
+- 22.12.2026 · Review 02 · ChatGPT hat 14 Hook- und Materialtests erfolgreich ausgeführt. Arbeitsmodi, zweite Faktenprüfung und Entfernung der Akte im Quellcode bestätigt. Der Video-Kritiker verweist noch auf einen festen lokalen Ordner. Vollständige Tests und T7 nur laut Claude. Geänderte Szenen ungeprüft im Bild, keine Aussage zur Zuschauerwirkung.
+
+- 22.12.2026 · Phase 03 · Claude · Branch `qualitaet-phase-03`. Feste Projektpfade aus allen Prüf-Agenten entfernt, Bildidee und gemeinsame Prüfung vor die Vertonung gesetzt, Regressionstests ergänzt. Eigene Videos und fünf Vergleichskanäle ausgewertet, drei Positionierungen als Entscheidungsvorlage, Empfehlung „Die entscheidende Spur“. 89 Python- und 14 Node-Tests bestanden, öffentliche und Produktionsprüfung bestanden (4 bekannte Hinweise). Ungeprüft: Lauf der geänderten Agenten, Ton und Bewegung der Vorbilder, jede Zuschauerwirkung. Zuständig: ChatGPT (Review), danach Arman (Positionierung).

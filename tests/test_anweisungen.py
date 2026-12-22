@@ -44,7 +44,7 @@ class Links(unittest.TestCase):
     def test_abschnitte(self):
         """Verweise auf benannte Abschnitte treffen eine Überschrift."""
         for datei, titel in (("planung/reel-regeln.md", "## Belege und Nachgestelltes"), ("planung/reel-regeln.md", "## Skript-Kopf"),
-                             ("planung/reel-regeln.md", "## Hook"), ("planung/reel-regeln.md", "## Begrüßung"),
+                             ("planung/reel-regeln.md", "## Bildidee"), ("planung/reel-regeln.md", "## Hook"), ("planung/reel-regeln.md", "## Begrüßung"),
                              ("planung/regie-system.md", "## 3."), ("planung/regie-system.md", "## 4."), ("planung/regie-system.md", "## 5."),
                              ("planung/regie-system.md", "## 6."), ("AGENTS.md", "## 1."), ("AGENTS.md", "## 3.")):
             self.assertIn("\n" + titel, lies(REPO / datei), datei)
@@ -100,6 +100,49 @@ class Skills(unittest.TestCase):
         for w in ("Kontext fehlt", "Unklare Aussage", "Irreführender Beleg", "Unlesbar", "Überladen", "Bild und Aussage"):
             self.assertIn(w, t)
         self.assertIn("nicht beurteilbar", t)
+
+
+class Projektordner(unittest.TestCase):
+    """Anweisungen gelten im aktuellen Checkout. Fest sein dürfen nur T7-Medien und externe Werkzeuge."""
+    FEST = re.compile(r"/Volumes/Mac-Projekte|/Users/|~/Strichermittler|Home/Strichvermittler")
+
+    def test_skills_und_agenten_ohne_festen_projektpfad(self):
+        dateien = [p for o in (".claude", ".agents") for p in (REPO / o).rglob("*")
+                   if p.is_file() and p.suffix in (".md", ".sh", ".py", ".mjs", ".json", ".yaml", ".yml")
+                   and not p.name.startswith("._") and p.name != "settings.local.json"]
+        self.assertGreater(len(dateien), 6)
+        self.assertEqual([f"{p.relative_to(REPO)}: {m}" for p in dateien for m in self.FEST.findall(lies(p))], [])
+
+    def test_uebrige_anweisungen(self):
+        """Der Hauptordner steht nur einmal, als Ort der privaten Medien."""
+        funde = [(str(p.relative_to(REPO)), z) for p in AKTIV for z in lies(p).splitlines() if self.FEST.search(z)]
+        self.assertEqual([d for d, _ in funde], ["tools/LIES-MICH.md"], funde)
+        self.assertIn("privater Medienbestand", funde[0][1])
+        self.assertIn("git rev-parse --show-toplevel", lies(REPO / "tools/LIES-MICH.md"))
+
+    def test_t7_medien_bleiben_fest(self):
+        self.assertIn("/Volumes/T7/strichermittler-tmp/", lies(REPO / "tools/LIES-MICH.md"))
+        self.assertIn("ssd_dir=/Volumes/T7", lies(REPO / ".agents/skills/strichermittler-video/scripts/preflight.sh"))
+
+
+class Bildidee(unittest.TestCase):
+    """Skript und Bildidee werden zusammen geprüft, bevor die Stimme entsteht."""
+
+    def test_reihenfolge(self):
+        t = lies(REPO / "PRODUKTION.md")
+        orte = [t.index(w) for w in ("## 1. Thema", "Recherche, Quellen", "Fließtext, dann die grobe Bildidee", "Text und Bildidee zusammen",
+                                     "## 3. Stimme und Wortzeiten", "## 4. Szenenplan", "## 5. Bauen")]
+        self.assertEqual(orte, sorted(orte))
+
+    def test_kurz_und_ohne_technik(self):
+        abschnitt = lies(REPO / "planung/reel-regeln.md").split("## Bildidee", 1)[1].split("\n## ", 1)[0]
+        self.assertEqual(len(re.findall(r"^\d\. ", abschnitt, re.M)), 6)
+        self.assertLessEqual(len(abschnitt.split()), 110)
+
+    def test_pruefer_hoert_zuerst_nur_den_text(self):
+        t = lies(REPO / ".claude/agents/skript-pruefer.md")
+        self.assertLess(t.index("**Nacherzählen:**"), t.index("## Zweite Nachricht: Bildidee"))
+        self.assertIn("Gemeinsames Urteil", t)
 
 
 class Kennzeichnung(unittest.TestCase):

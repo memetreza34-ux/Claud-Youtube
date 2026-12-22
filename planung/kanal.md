@@ -5,6 +5,8 @@ Maßgeblich für Identität, Themen und Haltung.
 ## Identität
 **Der Strichermittler** (@Strichermittler): Nachrichten, Skandale, Politik, Prozesse, Börse, KI, Tech und Betrug, seriös erklärt von einer anonymen Detektivfigur. Leitfrage: **„Was steckt wirklich dahinter?“** Schwarz und Orange, Akzent Gelb, ruhige eigene Stimme. Figur: [figur/MASTER.md](../figur/MASTER.md), Stimme: [stimme.md](stimme.md). Hood Informatik ist Vorbild für Klarheit und Aufbau, nicht für den Look.
 
+> **Offen:** Die Positionierung wird überprüft. Drei Richtungen liegen als Entscheidungsvorlage in [phase-03.md](../docs/qualitaetsueberarbeitung/phase-03.md), Abschnitt 5. Bis Arman entscheidet, gilt diese Datei unverändert.
+
 ## Themen-Säulen
 1. **Politik & Personen** – Skandale, Rücktritte, Wahlen
 2. **Prominente & Prozesse** – Anklagen, Urteile, Enthüllungen

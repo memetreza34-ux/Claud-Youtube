@@ -130,3 +130,9 @@ Gelesen: Vox-Stil mit Claude + Remotion (MoSidd), Ben Marriott (Vorwegnahme), En
 17. `WortSchnitt` – Match-Cut auf ein markiertes Wort über viele Belege, beschleunigt, Schlusswort.
 
 **Noch offen:** Parallaxe aus getrennten Flow-Ebenen (Figur und Hintergrund getrennt erzeugen), kurze echte Videoclips (Wikimedia/Pexels/Pixabay ohne Nachfrage, andere Quellen nur nach OK).
+
+## Nachtrag 22.12.2026: Hood-Shorts und Korrekturen
+Grundlage: Standbilder je 1 s, erste 90 s, von „LastPass“ (WCNkEYqB-MY) und „IBM-Weihnachtswurm“ (R4tMPtIPT-s). Beobachtung, keine Regel.
+- In diesen **Shorts** steht das Maskottchen nur am Anfang und Ende. Die Erklärung läuft ohne Figur. Die Notiz vom 01.12. („das ganze Video über“) gilt nur für die damals gesehenen langen Videos.
+- Ein Linienstil, ein Objekt je Abschnitt, ein laufender Zustand (Zähler, Ring, Kopien). Die untere Fläche bleibt oft leer.
+- Das Simplicissimus-Video 1YBf36c77aA heißt inzwischen „Die Hacker in Trumps Handy“ und ist mit 36:18 statt 44:02 gelistet. Alte Zeitangaben sind ungenau.
