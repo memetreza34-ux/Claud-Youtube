@@ -439,7 +439,7 @@ const GeistBildschirm: React.FC<{ s: number; nummerAb: number; codeAb?: number; 
   );
 };
 
-export const TrickSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
+export const TrickSzene: React.FC<{ s: number }> = ({ s }) => {
   const trickK = ausholen(s, T.trick - 0.05, 0.45);
   const hint = rein(s, T.hintergrund, 0.5);
   const vor = rein(s, T.trick, 0.4);
@@ -862,7 +862,7 @@ export const RegelSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
 };
 
 /* ───────────── 17. GELD-BITTE → ANRUFEN ───────────── */
-export const GeldSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
+export const GeldSzene: React.FC<{ s: number }> = ({ s }) => {
   const blaseK = ausholen(s, T.bittet - 0.05, 0.4);
   const geldK = rein(s, T.geld - 0.05, 0.3);
   const rufK = ausholen(s, T.ruf - 0.05, 0.45);

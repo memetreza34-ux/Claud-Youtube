@@ -11,25 +11,19 @@ Ergebnis neben dem Video:
 --offset: Zeit, ab der das Video im Gesamtvideo beginnt (szene.sh setzt sie), damit die
 Zeitangaben zum Szenenplan passen.
 """
-import sys as _sys, pathlib as _pl
-_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
-from pyumgebung import brauche as _brauche
-_brauche("PIL")
 import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-try:
-    import numpy as np
-except ImportError:  # NumPy liegt in der Screenshot-Umgebung (System-Python hat es nicht)
-    import os
-    _py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
-    if __name__ == "__main__":
-        os.execv(_py, [str(_py), "-I", *sys.argv])
-    raise
-from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
+from pyumgebung import brauche  # noqa: E402
+
+brauche("PIL", "numpy")
+import numpy as np  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 KLEIN = 192  # Breite für die Messung (Weichzeichner nimmt das Filmkorn raus)
 SCHWELLE = 4  # Grauwert-Änderung, ab der ein Pixel als „bewegt“ zählt
@@ -40,7 +34,10 @@ def probe(v):
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
          "stream=width,height,r_frame_rate", "-of", "json", v],
         capture_output=True, text=True, check=True).stdout
-    s = json.loads(out)["streams"][0]
+    spuren = json.loads(out).get("streams")
+    if not spuren:
+        raise NichtGeprueft(f"{v} hat keine Bildspur")
+    s = spuren[0]
     a, b = s["r_frame_rate"].split("/")
     return s["width"], s["height"], float(a) / float(b)
 
@@ -91,7 +88,7 @@ def main():
     w, h, fps = probe(a.video)
     g = frames(a.video, w, h, KLEIN, a.von, a.bis, True).astype(np.float32)
     if len(g) < 3:
-        sys.exit("Zu wenige Bilder.")
+        raise NichtGeprueft(f"{a.video}: zu wenige Bilder ({len(g)})")
     d = np.zeros(len(g))  # mittlere Änderung zum Vorbild in % (für Sprünge/Ruckeln)
     d[1:] = np.abs(np.diff(g, axis=0)).mean(axis=(1, 2)) / 255 * 100
     f1 = np.zeros(len(g))  # bewegte Fläche zum Vorbild in %
@@ -148,8 +145,10 @@ def main():
     print(f"Video {a.video}: {len(g)} Bilder, {fps:.0f} fps, bewegte Fläche im Mittel {f5.mean():.1f} %")
     if not funde:
         print("Keine Auffälligkeiten.")
+    e = Ergebnis()
     for i, k, txt in funde:
         print(f"  {zeit(T(i))}  {k:<9} {txt}")
+        e.hinweis(f"{k}: {txt}", T(i))
 
     # Bild: je Sekunde eine Zeile mit 10 Bildern + Kurve
     hoch = h > w
@@ -200,7 +199,8 @@ def main():
     ziel = str(Path(a.video).with_suffix("")) + "-bewegung.jpg"
     img.save(ziel, quality=85)
     print(f"Bewegungsbild: {ziel}")
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("bewegung", main)

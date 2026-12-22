@@ -22,6 +22,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
+
 EINER = ["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
 ZEHNER = ["zwanzig", "dreißig", "dreissig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"]
 EINZELN = ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
@@ -68,6 +71,8 @@ def main():
 
     pfad = Path(a.sprechtext)
     text = pfad.read_text(encoding="utf-8")
+    if not woerter(text):
+        raise NichtGeprueft(f"{pfad} enthält keinen Text")
     kopf_pfad = Path(a.kopf) if a.kopf else pfad.parent.parent / (pfad.stem + ".md")
     md = kopf_pfad.read_text(encoding="utf-8") if kopf_pfad.exists() else ""
 
@@ -157,8 +162,13 @@ def main():
         print("WARNUNG ", w)
     print(f"\n{len(fehler)} Fehler, {len(warnungen)} Warnungen")
     print("Danach: Agent `skript-pruefer` (Nacherzähl- und Hör-Test, Ziel ≥ 8/10), dann `faktenpruefer`.")
-    sys.exit(1 if fehler else 0)
+    e = Ergebnis()
+    for f in fehler:
+        e.fehler(f)
+    for w in warnungen:
+        e.hinweis(w)
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("skriptcheck", main)

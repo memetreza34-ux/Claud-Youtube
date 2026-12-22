@@ -17,6 +17,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 ANIM = REPO / "animationen"
 MEDIEN = {".png", ".jpg", ".jpeg", ".webp", ".mp4", ".mov", ".webm"}
@@ -47,7 +50,7 @@ def main():
 
     ordner = ANIM / "public" / a.ordner
     if not ordner.is_dir():
-        sys.exit(f"Ordner fehlt: {ordner}")
+        raise NichtGeprueft(f"Ordner fehlt: {ordner}")
     code = code_texte()
     dateien = sorted(p for p in ordner.rglob("*") if p.suffix.lower() in MEDIEN and not p.name.startswith("._"))
 
@@ -88,9 +91,11 @@ def main():
         print(f"{zeichen} {stufe} {text}")
     if not befunde:
         print("✅ Alles Material wird benutzt, genug echte Bilder.")
-    fehler = sum(1 for s, _ in befunde if s.startswith("FEHLER"))
-    sys.exit(1 if fehler else 0)
+    e = Ergebnis()
+    for stufe, text in befunde:
+        (e.fehler if stufe.startswith("FEHLER") else e.hinweis)(text)
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("material", main)

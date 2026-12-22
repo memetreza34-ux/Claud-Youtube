@@ -18,16 +18,13 @@ umrandet). Mit Read ansehen; jede Stelle beheben oder begründen (z. B. Figur-Fo
 import argparse
 import json
 import os
+import re
 import subprocess
-import os
-# Zwischenbilder auf die T7 (Mac-Speicher ist knapp, sonst ENOSPC)
-if os.path.isdir("/Volumes/T7"):
-    os.environ["TMPDIR"] = "/Volumes/T7/strichermittler-tmp/remotion-tmp"
-    os.makedirs(os.environ["TMPDIR"], exist_ok=True)
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, tmp_ordner  # noqa: E402
 from pyumgebung import brauche  # noqa: E402
 
 brauche("PIL", "numpy")
@@ -35,7 +32,6 @@ import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = Path("/Volumes/T7/strichermittler-tmp/rand")
 FPS = 5
 BREITE = 270          # Messbreite (1080 / 4)
 STREIFEN = 4          # Randstreifen in Messpixeln (= 16 px bei 1080)
@@ -55,7 +51,10 @@ def inhalt(rgb):
 def probe(v):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                           "stream=width,height", "-of", "json", v], capture_output=True, text=True, check=True).stdout
-    s = json.loads(out)["streams"][0]
+    spuren = json.loads(out).get("streams")
+    if not spuren:
+        raise NichtGeprueft(f"{v} hat keine Bildspur")
+    s = spuren[0]
     return s["width"], s["height"]
 
 
@@ -67,9 +66,14 @@ def lesen(v, w, h):
 
 
 def rendern(k, von, bis):
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = tmp_ordner() / "rand"
+    out.mkdir(parents=True, exist_ok=True)
+    # Zwischenbilder auf die T7 (Mac-Speicher ist knapp, sonst ENOSPC)
+    os.environ["TMPDIR"] = str(tmp_ordner() / "remotion-tmp")
+    os.makedirs(os.environ["TMPDIR"], exist_ok=True)
     name = f"{k}" + (f"-{von:g}-{bis:g}" if von is not None else "")
-    ziel = OUT / f"{name}-ohne-ut.mp4"
+    ziel = out / f"{name}-ohne-ut.mp4"
+    ziel.unlink(missing_ok=True)  # nie ein altes Video prüfen, wenn das Rendern scheitert
     cmd = ["npx", "remotion", "render", k, str(ziel), "--scale=0.25", "--concurrency=4",
            "--timeout=300000", "--log=error", "--muted", "--props", json.dumps({"ohneUntertitel": True})]
     if von is not None:
@@ -79,7 +83,6 @@ def rendern(k, von, bis):
     # „bis“ länger als die Komposition: auf deren Länge kürzen statt abzubrechen
     r = subprocess.run(cmd, cwd=REPO / "animationen", capture_output=True, text=True)
     if r.returncode != 0:
-        import re
         m = re.search(r"evaluated to be (\d+)", r.stdout + r.stderr)
         if m and von is not None:
             cmd[-1] = f"--frames={round(von * 30)}-{int(m.group(1)) - 1}"
@@ -88,6 +91,8 @@ def rendern(k, von, bis):
             print((r.stdout + r.stderr)[-1500:], flush=True)
             print("zweiter Versuch …", flush=True)
         subprocess.run(cmd, cwd=REPO / "animationen", check=True)
+    if not ziel.exists():
+        raise NichtGeprueft(f"Rendern von {k} hat kein Video erzeugt")
     return ziel, name
 
 
@@ -110,7 +115,9 @@ def main():
         video, name, offset = a.video, Path(a.video).stem, 0.0
     else:
         if not a.komposition:
-            sys.exit(__doc__)
+            ap.error("Komposition oder --video fehlt")
+        if (a.von is None) != (a.bis is None):
+            ap.error("von und bis nur zusammen angeben")
         video, name = rendern(a.komposition, a.von, a.bis)
         video, offset = str(video), a.von or 0.0
     ohne = [tuple(float(x) for x in b.split("-")) for b in a.ohne.split(",") if b]
@@ -118,6 +125,8 @@ def main():
     w, h = probe(video)
     hh = int(round(h * BREITE / w))
     bilder = lesen(video, BREITE, hh)
+    if not len(bilder):
+        raise NichtGeprueft(f"{video}: keine Bilder gelesen")
     hoch = h > w
     # Untertitelband im Hochformat: Regie setzt die Untertitel bei H-420 (≈ 0,78) bis etwa 0,90
     b0, b1 = (int(hh * 0.765), int(hh * 0.90)) if hoch else (None, None)
@@ -166,12 +175,14 @@ def main():
 
     text = {"RAND": "berührt den Rand", "BAND": "liegt im Untertitelband"}
     print(f"{len(echt)} Stellen ({kurz} kurze Durchflüge unter {a.min:g} s nicht gemeldet)")
+    e = Ergebnis()
     for von, art, seite, s in echt:
+        e.hinweis(f"{art} {seite}: Inhalt {text[art]}", offset + von / FPS)
         d = (s["bis"] - s["von"] + 1) / FPS
         print(f"  {art:4}  {zeit(offset + von / FPS)}–{zeit(offset + (s['bis'] + 1) / FPS)}  {d:.1f} s  {seite}: Inhalt {text[art]}")
     if not echt:
         print("  ok: nichts angeschnitten, Untertitelband frei")
-        return
+        return e
     print("  Hinweis: Figur-Fotos (Intro, Meme, Abspann) werden oft mitgemeldet – dort gewollt; mit --ohne von-bis ausnehmen.")
 
     # Bogen: erstes Bild jeder Stelle, Fundstelle rot
@@ -193,11 +204,13 @@ def main():
             d.line([x, y + 22 + b0, x + BREITE, y + 22 + b0], fill=(255, 220, 0), width=1)
         d.rectangle([x, y, x + BREITE - 1, y + 21], fill=(170, 20, 30))
         d.text((x + 4, y + 4), f"{zeit(offset + von / FPS)} {art} {seite}", font=schrift, fill="white")
-    OUT.mkdir(parents=True, exist_ok=True)
-    ziel = OUT / f"{name}-rand.jpg"
+    out = tmp_ordner() / "rand"
+    out.mkdir(parents=True, exist_ok=True)
+    ziel = out / f"{name}-rand.jpg"
     bogen.save(ziel, quality=85)
     print(f"Bogen: {ziel}")
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("randpruefung", main)

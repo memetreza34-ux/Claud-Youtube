@@ -35,7 +35,7 @@ netz: netz
 neuen: neuen
 anbieter1: anbieter
 holt: holt
-punkt: punkt
+punkt: punkt|de-domains
 denic: denic|dennic|denik
 sofort1: sofort
 domainHat: domain

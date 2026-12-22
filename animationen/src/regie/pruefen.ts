@@ -1,4 +1,5 @@
 import { BELEG, FIGUR, type Inhalt, type PlanInfo, type Szene } from "./typen";
+import { validierePlan, type PlanUmfang } from "./validierung";
 
 // Was zeigt eine Szene? Erst `zeigt`, sonst aus dem Baustein-Typ und – bei „eigen“ – aus der notiz gelesen.
 // Seit Reel 12 sind fast alle Szenen „eigen“; ohne das hier sah der Prüfer weder Figur noch Belege (Reel 18: „88 s ohne Figur“).
@@ -24,21 +25,16 @@ export const inhalte = (s: Szene): Set<Inhalt> => {
 // HINWEIS = Denkanstoß, keine Grenze: Jede Szene soll so gut wie möglich sein (Arman, 28.11.2026).
 export type Befund = { stufe: "FEHLER" | "HINWEIS"; zeit: number; text: string };
 
-export const pruefePlan = (plan: Szene[], info: PlanInfo): Befund[] => {
+export const pruefePlan = (plan: Szene[], info: PlanInfo, umfang: Partial<PlanUmfang> = {}): Befund[] => {
   const b: Befund[] = [];
   const kurz = info.format === "9:16";
   const p = [...plan].sort((x, y) => x.ab - y.ab);
   const add = (stufe: Befund["stufe"], zeit: number, text: string) => b.push({ stufe, zeit: Math.round(zeit * 10) / 10, text });
-  if (!p.length) return [{ stufe: "FEHLER", zeit: 0, text: "Plan ist leer" }];
 
-  // 1. Lücken und Überlappungen
-  if (p[0].ab > 0.05) add("FEHLER", 0, `Lücke am Anfang bis ${p[0].ab} s`);
-  for (let i = 1; i < p.length; i++) {
-    const d = p[i].ab - p[i - 1].bis;
-    if (d > 0.05) add("FEHLER", p[i - 1].bis, `Lücke von ${d.toFixed(2)} s`);
-    if (d < -0.05) add("FEHLER", p[i].ab, `Szenen überlappen (${(-d).toFixed(2)} s)`);
-  }
-  if (p[p.length - 1].bis < info.ende - 0.05) add("FEHLER", p[p.length - 1].bis, `Plan endet vor dem Ton (${info.ende} s)`);
+  // 1. Technik: Lücken, Überschneidungen, Zeiten, Pflichtangaben, Länge (dieselbe Prüfung wie beim Rendern)
+  const fps = umfang.fps ?? info.fps ?? 30;
+  validierePlan(plan, { ...umfang, fps, bilder: umfang.bilder ?? Math.round(info.ende * fps) }).forEach((f) => add("FEHLER", f.zeit, f.text));
+  if (!p.length) return b;
   p.forEach((sz) => {
     if (sz.bis - sz.ab > 6 && !sz.klaenge?.length && !sz.atmo)
       add("HINWEIS", sz.ab, `${(sz.bis - sz.ab).toFixed(1)} s ohne eigenen Klang – gibt es ein Ereignis/Wort, das man hören sollte (klaenge/atmo)?`);

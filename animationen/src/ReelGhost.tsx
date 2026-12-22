@@ -37,7 +37,7 @@ export const ReelGhost: React.FC = () => (
           fokus={[1100, 1160]} fokusAb={T.stimm - 0.2} quelle="Verbraucherzentrale Niedersachsen · Ghost Pairing" />
       ),
       fakeSeite: (s, sz) => <FakeSeiteSzene s={s} ab={sz.ab} />,
-      trick: (s, sz) => <TrickSzene s={s} ab={sz.ab} />,
+      trick: (s) => <TrickSzene s={s} />,
       belegCode: (s, sz) => (
         <BelegAusschnitt s={s} ab={sz.ab} bild={`${R}/beleg-polizei-code.png`} von={300} oben={400} bis={1500} xVersatz={3} zoomFaktor={1.014}
           fokus={[935, 985]} fokusAb={T.achtstelligen - 0.15} quelle={PP} />
@@ -48,7 +48,7 @@ export const ReelGhost: React.FC = () => (
       niemand: (s, sz) => <NiemandSzene s={s} ab={sz.ab} />,
       pruef: (s, sz) => <PruefSzene s={s} ab={sz.ab} />,
       regel: (s, sz) => <RegelSzene s={s} ab={sz.ab} />,
-      geld: (s, sz) => <GeldSzene s={s} ab={sz.ab} />,
+      geld: (s) => <GeldSzene s={s} />,
       schluss: (s, sz) => <SchlussSzene s={s} ab={sz.ab} />,
     }}
   />

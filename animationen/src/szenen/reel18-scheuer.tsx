@@ -516,7 +516,7 @@ export const AussageSzene: React.FC<{ s: number; ab: number; bis: number }> = ({
 );
 
 /* ───────────── 9. DIE MANAGER: Aussage gegen Aussage + Zeitleiste ───────────── */
-export const ManagerSzene: React.FC<{ s: number; ab: number; bis: number }> = ({ s, ab, bis }) => {
+export const ManagerSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
   const phaseB = T.treffen - 0.15;
   const kA = rein(s, ab, 0.4) * (1 - weg(s, phaseB, 0.3));
   const kRechts = ausholen(s, T.manager - 0.05, 0.45);

@@ -9,3 +9,19 @@ figur/posen/
 # Skill-Ordner trotz video-*/ aufnehmen
 !.claude/skills/video-produzieren/
 animationen/public/short-*/
+
+# Öffentliches Repo: in public/ ist alles privat, außer den drei freigegebenen Ordnern.
+# So ist auch ein neuer Medienordner von Anfang an geschützt (Prüfung: tools/pruefen.py --nur schutz)
+animationen/public/*
+!animationen/public/figur/
+!animationen/public/karten/
+!animationen/public/klang/
+.env
+.env.*
+*.mp4
+*.mov
+*.m4a
+*.mp3
+
+# Wegwerf-Ordner der Tests
+tests/.tmp/

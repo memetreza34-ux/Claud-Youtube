@@ -24,15 +24,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-try:
-    import numpy as np
-except ImportError:  # NumPy liegt in der Screenshot-Umgebung (System-Python hat es nicht)
-    import os
-    _py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
-    if __name__ == "__main__":
-        os.execv(_py, [str(_py), "-I", *sys.argv])
-    raise
-from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
+from pyumgebung import brauche  # noqa: E402
+
+brauche("PIL", "numpy")
+import numpy as np  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 FPS = 5          # Messbilder je Sekunde
 BREITE = 72      # Messbreite: grob genug, dass Korn und kleine Wackler nicht zählen
@@ -43,7 +41,10 @@ RAND = 4         # Randpixel, die beim Vergleich wegfallen (Verschiebung)
 def probe(v):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                           "stream=width,height", "-of", "json", v], capture_output=True, text=True, check=True).stdout
-    s = json.loads(out)["streams"][0]
+    spuren = json.loads(out).get("streams")
+    if not spuren:
+        raise NichtGeprueft(f"{v} hat keine Bildspur")
+    s = spuren[0]
     return s["width"], s["height"]
 
 
@@ -96,7 +97,7 @@ def main():
     hh = int(round(h * BREITE / w))
     g = lesen(a.video, BREITE, hh, True).astype(np.float32)
     if len(g) < 2:
-        sys.exit("Zu wenige Bilder.")
+        raise NichtGeprueft(f"{a.video}: zu wenige Bilder ({len(g)})")
     ohne = a.ohne if a.ohne is not None else ("0.80-0.95" if h > w else "")
     maske = np.ones((hh, BREITE), bool)
     for teil in filter(None, ohne.split(",")):
@@ -124,7 +125,9 @@ def main():
     print(f"{len(echt)} stehende Zustände in {ende:.1f} s = einer pro {ende / max(1, len(echt)):.1f} s "
           f"(Ziel ≤ 2,5 s, Kurier-Short 3,1 s; ohne Streifen: {ohne or 'keine'})")
     lange = [(s, d) for s, d in zip(starts, dauern) if d > a.max]
+    e = Ergebnis()
     for s, d in lange:
+        e.hinweis(f"STEHT {d:.1f} s ohne neuen Zustand", a.offset + s)
         print(f"  STEHT  {T(s)}–{T(s + d)}  {d:.1f} s ohne neuen Zustand – welches Wort im Satz bekommt hier ein Bild?")
     if not lange:
         print(f"  ok: nirgends länger als {a.max:.1f} s ohne neuen Zustand")
@@ -149,7 +152,8 @@ def main():
     ziel = Path(a.video).with_name(Path(a.video).stem + "-zustaende.jpg")
     bogen.save(ziel, quality=85)
     print(f"Bogen: {ziel}")
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("neuigkeit", main)

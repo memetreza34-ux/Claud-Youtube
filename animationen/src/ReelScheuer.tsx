@@ -23,7 +23,7 @@ export const ReelScheuer: React.FC = () => (
       wende: (s, sz) => <WendeSzene s={s} ab={sz.ab} bis={sz.bis} />,
       frage: (s, sz) => <FrageSzene s={s} ab={sz.ab} bis={sz.bis} />,
       aussage: (s, sz) => <AussageSzene s={s} ab={sz.ab} bis={sz.bis} />,
-      manager: (s, sz) => <ManagerSzene s={s} ab={sz.ab} bis={sz.bis} />,
+      manager: (s, sz) => <ManagerSzene s={s} ab={sz.ab} />,
       urteil: (s, sz) => <UrteilSzene s={s} ab={sz.ab} bis={sz.bis} />,
       stand: (s, sz) => <StandSzene s={s} ab={sz.ab} bis={sz.bis} />,
       schluss: (s, sz) => <SchlussSzene s={s} ab={sz.ab} bis={sz.bis} />,

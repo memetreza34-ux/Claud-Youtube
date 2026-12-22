@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -eu
 
-project_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)
+# STRICHERMITTLER_PROJEKT: anderer Checkout mit Stimme und Medien (tools/pruefen.py --medien aus einem Worktree)
+project_dir=${STRICHERMITTLER_PROJEKT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)}
 ssd_dir=/Volumes/T7
 model_dir="$ssd_dir/strichermittler-modelle"
 tts_dir="$project_dir/tools/tts-qwen-mac"

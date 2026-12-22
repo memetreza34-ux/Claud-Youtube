@@ -22,7 +22,7 @@ export const ReelHotel: React.FC = () => (
       warnung: (s, sz) => <WarnungSzene s={s} ab={sz.ab} bis={sz.bis} />,
       echt: (s, sz) => <EchtSzene s={s} ab={sz.ab} bis={sz.bis} />,
       technik: (s, sz) => <TechnikSzene s={s} ab={sz.ab} bis={sz.bis} />,
-      masche: (s, sz) => <MascheSzene s={s} ab={sz.ab} bis={sz.bis} />,
+      masche: (s, sz) => <MascheSzene s={s} ab={sz.ab} />,
       absender: (s, sz) => <AbsenderSzene s={s} ab={sz.ab} bis={sz.bis} />,
       schluss: (s, sz) => <SchlussSzene s={s} ab={sz.ab} />,
     }}

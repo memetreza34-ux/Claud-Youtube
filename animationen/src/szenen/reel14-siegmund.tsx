@@ -498,7 +498,7 @@ export const StapelSzene: React.FC<{ s: number; ab: number; modus: "stapel" | "v
 
 /* ───────────── 10. AUSSAGEN: wer sagt was ───────────── */
 type Karte = { wer: string; rolle: string; farbe: string; satz: string; ab: number; x: number; y: number; foto?: { datei: string; w: number; l: number; o: number }; credit?: string };
-export const AussagenSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
+export const AussagenSzene: React.FC<{ s: number }> = ({ s }) => {
   const karten: Karte[] = [
     { wer: "MERZ", rolle: "Kanzler, CDU", farbe: FARBE.cdu, satz: "„Alle 15 haben Zieschang gewählt.“ Vermutung: BSW", ab: T.kandidatin - 0.05, x: 40, y: 230, foto: { datei: "foto-merz.jpg", w: 753, l: -186, o: -248 }, credit: "Foto: Dati Bendo/EU, CC BY 4.0" },
     { wer: "BSW", rolle: "Generalsekretär Ruhnert", farbe: FARBE.bsw, satz: "Verdacht „abenteuerlich“ – das BSW habe sich enthalten", ab: T.bsw6 - 0.1, x: 40, y: 520 },

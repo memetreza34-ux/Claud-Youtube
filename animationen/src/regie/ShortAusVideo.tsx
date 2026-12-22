@@ -13,7 +13,7 @@ export type Stueck = [von: number, bis: number, start: number];
 
 export const shortDauer = (stuecke: Stueck[]) => stuecke.reduce((a, [v, b]) => a + (b - v), 0);
 
-const langeZeit = (t: number, stuecke: Stueck[]) => {
+export const langeZeit = (t: number, stuecke: Stueck[]) => {
   for (const [v, b, st] of stuecke) if (t >= st && t < st + (b - v)) return v + (t - st);
   const [v, b] = stuecke[stuecke.length - 1];
   return Math.min(b, v + (t - stuecke[stuecke.length - 1][2]));
@@ -34,6 +34,7 @@ export const ShortAusVideo: React.FC<{
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const lang = langeZeit(t, stuecke);
+  const hochPlan = React.useMemo(() => planFuerHochformat(plan), [plan]); // gleiches Objekt für alle Bilder: Regie prüft den Plan nur einmal
   // Klänge des langen Videos, die in ein Stück fallen, auf die Short-Zeit umrechnen
   const klaenge: { ab: number; name: string; laut: number }[] = [];
   for (const p of plan)
@@ -50,7 +51,7 @@ export const ShortAusVideo: React.FC<{
           <Audio src={klang(k.name)} volume={k.laut} />
         </Sequence>
       ))}
-      <Regie plan={planFuerHochformat(plan)} eigeneSzenen={eigeneSzenen} zeit={lang} />
+      <Regie plan={hochPlan} eigeneSzenen={eigeneSzenen} zeit={lang} />
       <Untertitel datei={`${ordner}/untertitel.json`} top={1920 - 420} wechselMs={1080} groesse={60} saetze ohne={ohne} />
     </AbsoluteFill>
   );

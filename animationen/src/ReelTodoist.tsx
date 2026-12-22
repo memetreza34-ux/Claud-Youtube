@@ -72,7 +72,7 @@ export const ReelTodoist: React.FC<{
       <Sequence from={f(T.schluss)} durationInFrames={30}><Audio src={sfx("ding")} volume={0.35} /></Sequence>
 
       {/* 1. Hook (0.00 - 8.02 s): Strichermittler am Smartphone + Todoist Alarmkarte */}
-      <Sequence from={0} durationInFrames={f(T.willkommen)} layout="none">
+      <Sequence durationInFrames={f(T.willkommen)} layout="none">
         <TodoistHookSzene poseBild={hookPose} variante={coverPose} schluesselAb={2.5} />
       </Sequence>
 

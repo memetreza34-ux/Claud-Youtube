@@ -469,7 +469,7 @@ export const TechnikSzene: React.FC<{ s: number; ab: number; bis: number }> = ({
 };
 
 /* ───────────── 5. MASCHE – Handy schräg, Tipp auf den Link, Seite will die Karte ───────────── */
-export const MascheSzene: React.FC<{ s: number; ab: number; bis: number }> = ({ s, ab, bis }) => {
+export const MascheSzene: React.FC<{ s: number; ab: number }> = ({ s, ab }) => {
   const karteAb = T.kreditkarte - 0.25;
   const kk = rein(s, karteAb, 0.4);
   return (

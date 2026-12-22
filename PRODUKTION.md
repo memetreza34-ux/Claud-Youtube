@@ -65,18 +65,19 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   `tools/screenshots/.venv/bin/python tools/screenshots/shot.py URL ZIEL.png --breite 540 --hoehe 960 --text "Kernsatz"`. Seiten mit Bot-Sperre, Login oder Zustimm-Wand verwerfen.
 - Freie Fotos von Wikimedia Commons (Urheber und Lizenz notieren).
 - Animationen und Szenen werden in Remotion montiert (`animationen/`, Szenenplan in `src/plaene/<video>.ts` mit dem Renderer `<Regie>` aus `src/regie/`, eigene Szenen in `src/szenen/`, Bausteine in `src/doku-bausteine*.tsx` – siehe `planung/regie-system.md`).
+- **Vor dem Rendern:** `python3 tools/pruefen.py --produktion --komposition <Composition>` muss bestehen (Exit 0). Exit 2 heißt „nicht geprüft“, nicht „bestanden“.
 - Render-Befehl ausführen (`cd animationen && npx remotion render <Composition> <Ziel.mp4> --concurrency=2`).
 
 ### 7. Endkontrolle & Saubere Übergabe
 - Der Agent prüft das fertige MP4: Kontaktbogen alle 2–4 s, Lautstärke um -14 LUFS, Bild-Ton-Synchronität, Lesbarkeit der Belege.
 - **Unabhängiger Blick:** Den Kontaktbogen der Vorschau und den Cover-Test durch den Agenten `video-kritiker` prüfen lassen. **Abgabe erst ab Note 8/10**, sonst nachbessern (höchstens 3 Runden, danach Arman die Gründe nennen).
-- **Abnahme-Liste – jeder Punkt Ja, sonst keine Abgabe** (Ergebnis kurz in `_intern/abnahme.txt`):
+- **Abnahme-Liste – jeder Punkt Ja, sonst keine Abgabe** (Ergebnis kurz in `_intern/abnahme.txt`). Endet ein Prüfer mit `NICHT_GEPRUEFT` (Exit 2), ist der Punkt offen, nicht Ja:
   1. Thema hatte ≥ 7/10 im Punkteraster (Schritt 1), Punkte stehen in `skripte/<video>.md`.
   2. Hook-Gewinner aus ≥ 5 Varianten mit ≥ 8 Punkten; `tools/hook.py <sprechtext> --untertitel <json> --video <mp4>` ohne FEHLER (lang: `--lang`, Shorts: `--short`).
   3. `tools/skriptcheck.py` ohne FEHLER und `skript-pruefer` ≥ 8/10 (roter Faden, Fallhöhe in 15 s, Nacherzählen gelingt); danach `faktenpruefer` vor der Vertonung, alle FALSCH/UNGENAU-Sätze korrigiert.
   4. `tools/tonpruefung.py` ohne FALSCH/ÜBERDECKT; Lautheit −14 LUFS (`tools/endkontrolle.sh`).
   5. `tools/bewegung.py` über das ganze Video: kein STILL ohne Absicht. **Und** `python3 tools/neuigkeit.py <video>` (lang: `--max 5`): keine Stelle STEHT ohne Absicht, Ziel ein neuer Zustand pro ≤ 2,5 s (Shorts). Ergebnis in `planung/stil-register.md`.
-  6. `python3 tools/material.py <public-ordner> [--lang]` ohne FEHLER/WARNUNG: jedes aufgenommene `beleg-*.png` wird benutzt, das betroffene Unternehmen ist mit eigenem Material zu sehen (Logo, Startseite, Login-/Produktseite, Foto), genug echte Bilder. Belege deutsch, kaum gezoomt, eine Markierung.
+  6. `python3 tools/material.py <public-ordner> [--lang]` ohne FEHLER und ohne unbegründeten HINWEIS: jedes aufgenommene `beleg-*.png` wird benutzt, das betroffene Unternehmen ist mit eigenem Material zu sehen (Logo, Startseite, Login-/Produktseite, Foto), genug echte Bilder. Belege deutsch, kaum gezoomt, eine Markierung.
   7. `video-kritiker` ≥ 8/10 für Video **und** Cover (Briefmarken-Test bestanden).
   8. Caption mit Quellen, Bildnachweisen (`bildnachweise.txt`) und Musik-Nachweis.
   9. `python3 tools/randpruefung.py <Komposition>` ohne RAND/BAND-Stelle (außer begründet, z. B. Figur-Foto im Meme): nichts angeschnitten, nichts im Untertitelband.

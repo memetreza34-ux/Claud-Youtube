@@ -48,7 +48,7 @@ kreditkarte: kreditkarte
 falle: falle
 absender: absender
 deutsches: deutsches
-mantra: mymoneymantra|mantra
+mantra: @zeit 60.96
 indischer: indischer
 haken: haken
 kaufen: kaufen
@@ -63,4 +63,3 @@ sperren: sperren
 bleibe: bleibe
 du: du
 kommentare: kommentare
-ende: kommentare

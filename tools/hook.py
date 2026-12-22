@@ -9,8 +9,9 @@
             --short (Short aus einem langen Video: darf nicht mitten im Satz beginnen)
 
 Hook-Wettbewerb (planung/reel-regeln.md): mindestens 5 Varianten in eine Datei, getrennt durch
-Leerzeilen, dann --varianten. Jede bekommt Punkte nach festen Regeln; die beste kommt ins Skript.
-Nicht nach Gefühl wählen.
+Leerzeilen, dann --varianten (lang: --lang dazu). Jede bekommt Punkte nach festen Regeln; die beste
+kommt ins Skript. Nicht nach Gefühl wählen. Weniger als 5 verschiedene, leere oder doppelte Varianten
+oder kein Hook mit 8 Punkten: Exit 1, kein Gewinner. Einzelne Ideen nur bewerten: --diagnose dazu.
 
 Prüft die Regeln aus planung/reel-regeln.md (Punkt 1 und 2) und planung/kanal-lernen.md:
 - Hook (erster Block vor „---“) unter 7 s, Neuigkeit + Grund, endet mit einer Frage
@@ -21,10 +22,15 @@ Prüft die Regeln aus planung/reel-regeln.md (Punkt 1 und 2) und planung/kanal-l
 FEHLER = Regel verletzt, HINWEIS = ansehen und entscheiden.
 """
 import argparse
-import json
+import contextlib
+import difflib
+import io
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, wortliste_lesen  # noqa: E402
 
 TEMPO = 2.7  # Wörter pro Sekunde, gemessen an den Reels 02–08 (2,5–2,8)
 WEICHER_START = ("hallo", "hi ", "heute ", "in diesem video", "willkommen", "na, ", "leute")
@@ -105,7 +111,7 @@ def text_pruefen(hook, zweiter, grenze, befunde, gemessen, lang=False):
 
 
 def wortzeiten_pruefen(pfad, n_hook, grenze, befunde):
-    ws = json.load(open(pfad))
+    ws = wortliste_lesen(pfad)
     t = lambda x: x / 1000
     start = t(ws[0]["startMs"])
     if start > 0.5:
@@ -145,7 +151,6 @@ def wortzeiten_pruefen(pfad, n_hook, grenze, befunde):
 
 
 def video_pruefen(pfad, hook_ende, befunde):
-    sys.path.insert(0, str(Path(__file__).parent))
     import numpy as np
     from bewegung import KLEIN, SCHWELLE, frames, probe
 
@@ -153,8 +158,7 @@ def video_pruefen(pfad, hook_ende, befunde):
     bis = max(hook_ende or 0, 3.0)
     f = frames(pfad, w, h, KLEIN, 0, bis, True).astype(np.int16)
     if len(f) < 3:
-        befunde.append(("FEHLER", "Video zu kurz zum Prüfen"))
-        return
+        raise NichtGeprueft(f"{pfad}: zu wenige Bilder ({len(f)})")
     hell0 = f[0].mean()
     if hell0 < 12:
         befunde.append(("FEHLER", f"Frame 1 ist fast schwarz (Helligkeit {hell0:.0f}) – ab dem ersten Bild die Sache zeigen"))
@@ -177,65 +181,111 @@ def video_pruefen(pfad, hook_ende, befunde):
             break
 
 
-def varianten_wettbewerb(pfad, grenze):
-    """Bewertet Hook-Varianten nach festen Regeln: 10 Punkte, je FEHLER −3, je HINWEIS −1."""
-    roh = Path(pfad).read_text(encoding="utf-8")
-    var = [v.strip() for v in re.split(r"\n\s*\n", roh) if v.strip() and not v.strip().startswith("#")]
-    if len(var) < 5:
-        print(f"HINWEIS  nur {len(var)} Varianten – mindestens 5 schreiben, sonst entscheidet der Zufall")
+MIN_VARIANTEN = 5
+MIN_PUNKTE = 8
+GLEICH_AB = 0.85  # so ähnlich (Wort für Wort) gelten zwei Varianten als dieselbe
+
+
+def varianten_lesen(roh):
+    """Varianten einer Datei: getrennt durch Leerzeilen oder „---“, Kommentarzeilen (#) zählen nicht.
+    Eine Nummerierung „1.“, „2)“ … oder „-“ davor gehört nicht zum Hook (sie zählte sonst als Zahl im Hook)."""
+    roh = "\n".join(z for z in roh.splitlines() if not z.strip().startswith("#"))
+    var = [v.strip() for v in re.split(r"\n\s*\n|^\s*---\s*$", roh, flags=re.M) if v.strip()]
+    nummern = [re.match(r"(\d+)[.):]\s*", v) for v in var]
+    if len(var) > 1 and all(m and int(m[1]) == i for i, m in enumerate(nummern, 1)):
+        var = [v[m.end():].strip() for v, m in zip(var, nummern)]
+    return [re.sub(r"^[-*•]\s+", "", v) for v in var]
+
+
+def gleiche_variante(a, b):
+    a, b = ([re.sub(r"\W", "", w.lower()) for w in woerter(x)] for x in (a, b))
+    return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio() >= GLEICH_AB
+
+
+def varianten_wettbewerb(pfad, grenze, lang=False, short=False, diagnose=False, ausser=None):
+    """Bewertet Hook-Varianten nach festen Regeln: 10 Punkte, je FEHLER −3, je HINWEIS −1.
+
+    Gewinner nur bei gültigem Wettbewerb: ≥ 5 verschiedene, keine leeren, Bester ≥ 8 Punkte.
+    diagnose=True bewertet beliebig viele Varianten, nennt aber keinen Gewinner."""
+    e = Ergebnis()
+    melden = e.hinweis if diagnose else e.fehler
+    verschieden = []
+    for i, v in enumerate(varianten_lesen(Path(pfad).read_text(encoding="utf-8")), 1):
+        if not woerter(v):
+            melden(f"Variante {i} ist leer („{v}“)")
+            continue
+        doppelt = next((n for n, w in verschieden if gleiche_variante(v, w)), None)
+        if doppelt:
+            melden(f"Variante {i} ist (fast) gleich wie Variante {doppelt}: „{v}“")
+            continue
+        verschieden.append((i, v))
+    if len(verschieden) < MIN_VARIANTEN:
+        melden(f"nur {len(verschieden)} verschiedene Varianten – mindestens {MIN_VARIANTEN} schreiben, sonst entscheidet der Zufall")
     ergebnis = []
-    for v in var:
+    for _, v in verschieden:
         b = []
-        import io, contextlib
         with contextlib.redirect_stdout(io.StringIO()):
-            text_pruefen(v, "Willkommen beim Strichermittler.", grenze, b, False)
-        schablone_pruefen(v, b)
+            text_pruefen(v, "Willkommen beim Strichermittler.", grenze, b, False, lang)
+        einstieg_pruefen(v, b, short, ausser)
         punkte = 10 - 3 * sum(s == "FEHLER" for s, _ in b) - sum(s == "HINWEIS" for s, _ in b)
         ergebnis.append((punkte, len(woerter(v)), v, b))
-    fehler = lambda e: sum(s == "FEHLER" for s, _ in e[3])
-    ergebnis.sort(key=lambda e: (-e[0], fehler(e), e[1]))
+    fehler = lambda x: sum(s == "FEHLER" for s, _ in x[3])
+    ergebnis.sort(key=lambda x: (-x[0], fehler(x), x[1]))
     for i, (p, n, v, b) in enumerate(ergebnis, 1):
         print(f"{i}. {p:3d} Punkte · {n} Wörter ≈ {n / TEMPO:.1f} s\n   „{v}“")
         for st, t in b:
             print(f"     {st}: {t}")
-    print("\nGewinner (bei Gleichstand: weniger Fehler, dann kürzer):", f"„{ergebnis[0][2]}“" if ergebnis else "–")
-    if not ergebnis or ergebnis[0][0] < 8:
-        print("Keine Variante erreicht 8 Punkte → neue Varianten schreiben, nicht die beste schlechte nehmen.")
-        sys.exit(1)
-    sys.exit(0)
+    if ergebnis and ergebnis[0][0] < MIN_PUNKTE:
+        melden(f"keine Variante erreicht {MIN_PUNKTE} Punkte → neue Varianten schreiben, nicht die beste schlechte nehmen")
+    print()
+    for b in e.befunde:
+        print(f"{b['stufe']:8s} {b['text']}")
+    if diagnose:
+        print("Diagnose: kein Gewinner, zählt nicht als Hook-Wettbewerb.")
+        e.hinweis("nur Diagnose, kein gültiger Wettbewerb")
+    elif e.status == "FEHLER":
+        print("Kein Gewinner: Der Wettbewerb ist ungültig.")
+    else:
+        print(f"Gewinner (bei Gleichstand: weniger Fehler, dann kürzer): „{ergebnis[0][2]}“")
+    return e
+
+
+def einstieg_pruefen(hook, befunde, short, ausser=None):
+    """Short aus langem Video: darf nicht mitten im Satz beginnen. Sonst: kein Anfang/keine Frage wie früher."""
+    if not short:
+        schablone_pruefen(hook, befunde, ausser)
+    elif hook.lower().startswith(SATZ_ANSCHLUSS):
+        befunde.append(("FEHLER", "Short beginnt mitten im Gedanken („Und/Aber/Das …“) – Stück davor mitnehmen oder eigenen Hook-Satz vertonen"))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sprechtext", nargs="?")
     ap.add_argument("--varianten", help="Datei mit Hook-Varianten (durch Leerzeilen getrennt)")
-    ap.add_argument("--short", action="store_true", help="Short aus langem Video: Einstieg darf nicht an einen Satz davor anschließen")
+    ap.add_argument("--diagnose", action="store_true", help="mit --varianten: beliebig viele nur bewerten, kein Gewinner")
     ap.add_argument("--untertitel")
     ap.add_argument("--video")
-    ap.add_argument("--lang", action="store_true", help="langes Video: Titelfrage bis 10 s, Einstieg danach frei")
+    art = ap.add_mutually_exclusive_group()
+    art.add_argument("--short", action="store_true", help="Short aus langem Video: Einstieg darf nicht an einen Satz davor anschließen")
+    art.add_argument("--lang", action="store_true", help="langes Video: Titelfrage bis 10 s, Einstieg danach frei")
     a = ap.parse_args()
 
     if a.video:
-        try:
-            import numpy  # noqa: F401
-        except ImportError:  # Videoprüfung braucht NumPy/Pillow aus der Screenshot-Umgebung
-            import os
-            py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
-            os.execv(py, [str(py), "-I", *sys.argv])
+        from pyumgebung import brauche
+        brauche("PIL", "numpy")
     grenze = 10.0 if a.lang else 7.0
     if a.varianten:
-        varianten_wettbewerb(a.varianten, grenze)
+        return varianten_wettbewerb(a.varianten, grenze, a.lang, a.short, a.diagnose, a.sprechtext)
+    if a.diagnose:
+        ap.error("--diagnose gehört zu --varianten")
     if not a.sprechtext:
         ap.error("Sprechtext fehlt")
     bl = bloecke(Path(a.sprechtext).read_text(encoding="utf-8"))
-    if not bl:
-        sys.exit("Sprechtext ist leer")
+    if not bl or not woerter(bl[0]):
+        raise NichtGeprueft(f"{a.sprechtext} enthält keinen Hook")
     befunde = []
     n = text_pruefen(bl[0], bl[1] if len(bl) > 1 else None, grenze, befunde, bool(a.untertitel), a.lang)
-    if not a.short:
-        schablone_pruefen(bl[0], befunde, a.sprechtext)
-    if a.short and bl[0].lower().startswith(SATZ_ANSCHLUSS):
-        befunde.append(("FEHLER", "Short beginnt mitten im Gedanken („Und/Aber/Das …“) – Stück davor mitnehmen oder eigenen Hook-Satz vertonen"))
+    einstieg_pruefen(bl[0], befunde, a.short, a.sprechtext)
     hook_ende = None
     if a.untertitel:
         hook_ende = wortzeiten_pruefen(a.untertitel, n, grenze, befunde)
@@ -243,12 +293,14 @@ def main():
         video_pruefen(a.video, hook_ende, befunde)
 
     print()
+    e = Ergebnis()
     for stufe, text in befunde:
         print(f"{stufe:8s} {text}")
+        (e.fehler if stufe == "FEHLER" else e.hinweis)(text)
     fehler = sum(1 for s, _ in befunde if s == "FEHLER")
     print(f"\n{fehler} Fehler, {len(befunde) - fehler} Hinweise")
-    sys.exit(1 if fehler else 0)
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("hook", main)

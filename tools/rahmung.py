@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
 from pyumgebung import brauche  # noqa: E402
 
 brauche("PIL", "numpy")
@@ -42,7 +43,10 @@ FARBEN = {"VOLL": (225, 40, 50), "KLEIN": (250, 200, 0), "OBEN": (250, 200, 0),
 def probe(v):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                           "stream=width,height", "-of", "json", v], capture_output=True, text=True, check=True).stdout
-    s = json.loads(out)["streams"][0]
+    spuren = json.loads(out).get("streams")
+    if not spuren:
+        raise NichtGeprueft(f"{v} hat keine Bildspur")
+    s = spuren[0]
     return s["width"], s["height"]
 
 
@@ -104,25 +108,25 @@ def main():
     hoch = h > w
     bilder = lesen(a.video, BREITE, round(h * BREITE / w / 2) * 2)
     if not len(bilder):
-        sys.exit("Keine Bilder gelesen.")
+        raise NichtGeprueft(f"{a.video}: keine Bilder gelesen")
     werte = [messen(b, hoch) for b in bilder]
     arten = [x[0] for x in werte]
 
     anteil = {k: 100 * arten.count(k) / len(arten) for k in FARBEN}
     print("Rahmung: " + ", ".join(f"{k.lower()} {v:.0f} %" for k, v in anteil.items() if v))
-    meldungen = 0
+    e = Ergebnis()
     if anteil["VOLL"] > a.voll:
-        meldungen += 1
+        e.hinweis(f"VOLL: {anteil['VOLL']:.0f} % randlos")
         print(f"  VOLL   {anteil['VOLL']:.0f} % randlos (Ziel ≤ {a.voll:.0f} %) – Bilder einzeln rahmen: Karte, Polaroid, Kreis, Split")
-    for art, s, e in abschnitte(arten):
+    for art, s, b in abschnitte(arten):
         grenze = a.stueck if art == "VOLL" else a.min
-        if art == "GERAHMT" or e - s < grenze:
+        if art == "GERAHMT" or b - s < grenze:
             continue
-        meldungen += 1
         text = {"VOLL": "am Stück randlos – Rahmung wechseln", "KLEIN": "schmaler als 55 % – größer bauen",
                 "OBEN": "untere Bildhälfte leer – höher ausschneiden oder zweites Element", "LEER": "kein Inhalt zu sehen"}[art]
-        print(f"  {art:<6} {zeit(a.offset + s)}–{zeit(a.offset + e)}  {e - s:.1f} s  {text}")
-    if not meldungen:
+        e.hinweis(f"{art}: {b - s:.1f} s {text}", a.offset + s)
+        print(f"  {art:<6} {zeit(a.offset + s)}–{zeit(a.offset + b)}  {b - s:.1f} s  {text}")
+    if not e.befunde:
         print("  ok: keine Auffälligkeit")
 
     auswahl = list(range(0, len(bilder), FPS))
@@ -140,7 +144,8 @@ def main():
     ziel = Path(a.video).with_name(Path(a.video).stem + "-rahmung.jpg")
     bogen.save(ziel, quality=82)
     print(f"Bogen: {ziel}")
+    return e
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("rahmung", main)

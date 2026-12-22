@@ -56,7 +56,7 @@ export type Szene = Basis &
 
 export type SzenenTyp = Szene["typ"];
 
-export type PlanInfo = { titel: string; format: Format; ende: number };
+export type PlanInfo = { titel: string; format: Format; ende: number; fps?: number }; // fps: Standard 30
 
 // Kategorien für die Abwechslungsregeln
 export const BELEG: SzenenTyp[] = ["artikel", "browser", "pinnwand"];

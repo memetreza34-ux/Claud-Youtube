@@ -58,6 +58,8 @@ Danach `pausen_und_untertitel.py` für Pausen und Wortzeiten, Whisper-Abschrift 
 - Prüfen: `cd animationen && npx tsc --noEmit`
 - Rendern: `npx remotion render <Composition> ../video-<n>/FINAL-VIDEO.mp4 --concurrency=2`
 - Einzelbild: `npx remotion still <Composition> /Volumes/T7/strichermittler-tmp/bild.png --frame=<n>`
+- **Vor jeder Produktion und jedem Commit:** `python3 tools/pruefen.py` (Code, Tests, Pläne, Zeitmarken, Versionen, Schutz privater Dateien; ohne Rendern, unter 1 Minute). Vor dem Rendern auf der T7 zusätzlich `--produktion [--komposition <Id>]` (Medien, Ton, Werkzeuge). Nur die zweite ist eine Freigabe.
+- **Exit-Codes aller Prüfer:** 0 = geprüft (`OK` oder `HINWEIS`), 1 = `FEHLER`, 2 = `NICHT_GEPRUEFT` (lief nicht – nie als bestanden werten). Letzte Zeile `ERGEBNIS <werkzeug>: …`, maschinenlesbar mit `--json <datei>` (`tools/pruefergebnis.py`; `szene.sh` und `endkontrolle.sh` nur Zeile und Exit-Code).
 - **Eine Szene schnell prüfen:** `tools/szene.sh <Composition> <von_s> <bis_s>` (Video + Kontaktbogen + Bewegungsbild/-bericht)
 - **Bewegung prüfen:** `python3 tools/bewegung.py <video.mp4> [--von S --bis S]` (Stillstand, harte Starts, Sprünge, Ruckeln)
 - **Rahmung prüfen:** `python3 tools/rahmung.py <video.mp4>` (zu viel randlos, Bild < 55 % breit, untere Hälfte leer; Bogen mit gemessenem Rahmen)
@@ -72,7 +74,7 @@ Danach `pausen_und_untertitel.py` für Pausen und Wortzeiten, Whisper-Abschrift 
 - **Musik unter die Stimme:** `python3 tools/musik.py <stück> <audio.wav> <ziel.wav> [--laut -24]` (automatisches Ducking), in `<Regie musik=…>`
 - **Faktencheck:** Agent `faktenpruefer` (Claude) – jede Behauptung des Skripts gegen Quellen, vor der Vertonung
 - **Endkontrolle:** `tools/endkontrolle.sh <video.mp4>` (Auflösung, Länge, −14 LUFS, schwarze/stille Stellen)
-- **Zeitmarken:** `python3 tools/zeitmarken.py <untertitel.json> <marken.txt> <zeiten.ts>`
+- **Zeitmarken:** `python3 tools/zeitmarken.py <untertitel.json> <marken.txt> <zeiten.ts> [--pruefen]` (fehlt eine Marke, wird nichts geschrieben; feste Zeit `name: @zeit 60.96`, ganzes Wort `name: =wort`; die `.ts` nie von Hand ändern)
 - Rendern bricht mit Zeitüberschreitung ab? `--concurrency=3 --timeout=400000` (Bilder laden langsam von der SSD).
 
 ### Belege: Screenshots (`tools/screenshots/shot.py`)

@@ -40,12 +40,12 @@ export const ReelSiegmund: React.FC = () => (
           fokus={[935, 990]} fokusAb={sz.ab + 0.1} quelle="Landeswahlleiterin Sachsen-Anhalt · Sitzverteilung" />
       ),
       stapel: (s, sz) => <StapelSzene s={s} ab={sz.ab} modus="stapel" />,
-      varianten: (s, sz) => <StapelSzene s={s} ab={T.heikel - 0.15} modus="varianten" />,
+      varianten: (s) => <StapelSzene s={s} ab={T.heikel - 0.15} modus="varianten" />,
       belegMerz: (s, sz) => (
         <BelegAusschnitt s={s} ab={sz.ab} bild={`${R}/beleg-zdf-merz.png`} von={400} oben={430} bis={1190} xVersatz={0} zoomFaktor={1.0}
           fokus={[1018, 1060]} fokusAb={T.fuenfzehn - 0.2} quelle={ZDF} />
       ),
-      aussagen: (s, sz) => <AussagenSzene s={s} ab={sz.ab} />,
+      aussagen: (s) => <AussagenSzene s={s} />,
       geheim: (s, sz) => <GeheimSzene s={s} ab={sz.ab} />,
       schluss: (s, sz) => <SchlussSzene s={s} ab={sz.ab} />,
     }}

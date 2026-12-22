@@ -58,4 +58,3 @@ kaempfen: kämpfen
 bleibe: bleibe
 du: du
 kommentare: kommentare
-ende: kommentare

@@ -68,7 +68,7 @@ export const ReelKiPrompts: React.FC<{ coverOhneUntertitel?: boolean }> = ({
     <Sequence from={f(T.raus)} durationInFrames={30}><Audio src={sfx("stempel")} volume={0.4} /></Sequence>
 
     {/* 1. Hook (0.00 - 5.92 s): Individuelle Flow-Szene + knackige Hook-Überschrift ganz oben */}
-    <Sequence from={0} durationInFrames={f(T.willkommen)} layout="none">
+    <Sequence durationInFrames={f(T.willkommen)} layout="none">
       <BildBuehne bild={`${R}/flow-hook.png`} fokus={[50, 48]} />
       <div
         style={{

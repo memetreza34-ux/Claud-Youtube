@@ -1,7 +1,7 @@
 import React from "react";
 import * as Icons from "lucide-react";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, getInputProps, Img, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, Img, interpolate, Sequence, staticFile, useCurrentFrame, useDelayRender, useVideoConfig } from "remotion";
 import { ArtikelSchraeg, BauplanBox, BauplanGrund, DatenPaket, FilmLook, GluehLinie, Pinnwand } from "../doku-bausteine";
 import { BrowserFenster, ChatVerlauf, Fallakte, KarteRaum, ladeLand, MemeChaos, MemeErwartung, MemeKlassisch, MemeStufen, MemeZoom, MemeZweiFelder, ReaktionsPop, Terminal } from "../doku-bausteine2";
 import { useFlaeche } from "../format";
@@ -12,12 +12,15 @@ import { TEXT_SCHRIFT, ZAHLEN_SCHRIFT } from "../stil";
 import { Untertitel } from "../Untertitel";
 import { KapitelTitel } from "../video02-bausteine";
 import type { Klang, Szene } from "./typen";
+import { planOderAbbruch, szeneBei } from "./validierung";
 
 // Regie: rendert einen Szenenplan. Jede Szene bekommt automatisch Film-Look, Lichtschein beim Wechsel,
 // einen passenden Klang und optional Kapitel-Titel und Figur-Reaktion.
 
+const ICONS = Icons as unknown as Record<string, React.FC<{ size?: number; strokeWidth?: number }> | undefined>;
+const istIcon = (name: string) => ICONS[name] !== undefined;
 const Icon: React.FC<{ name: string; size: number }> = ({ name, size }) => {
-  const K = (Icons as unknown as Record<string, React.FC<{ size?: number; strokeWidth?: number }>>)[name] ?? Icons.Circle;
+  const K = ICONS[name]!; // planOderAbbruch hat den Namen geprüft
   return <K size={size} strokeWidth={1.4} />;
 };
 
@@ -182,17 +185,34 @@ export const Regie: React.FC<{
   zeit?: number; // fremde Zeit in Sekunden (Short aus langem Video): nur Bild, Ton kommt von außen
 }> = ({ plan, audio, musik, untertitel, eigeneSzenen = {}, zeit }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const { H, hoch } = useFlaeche();
   const s = zeit ?? frame / fps;
   const nurBild = zeit !== undefined;
+  // Einmal je Plan, nicht je Bild. Mit fremder Zeit (Short) sagt die Kompositionslänge nichts über den Plan.
+  const eigeneNamen = Object.keys(eigeneSzenen).join("|");
+  React.useMemo(
+    () => planOderAbbruch(plan, { fps, bilder: nurBild ? undefined : durationInFrames, eigene: eigeneNamen.split("|"), istIcon }),
+    [plan, fps, durationInFrames, nurBild, eigeneNamen],
+  );
   const [land, setLand] = React.useState<[number, number][][] | null>(null);
   const brauchtKarte = plan.some((p) => p.typ === "karte");
+  const { delayRender, continueRender, cancelRender } = useDelayRender();
   React.useEffect(() => {
-    if (brauchtKarte) fetch(staticFile("karten/land-110m.json")).then((r) => r.json()).then((t) => setLand(ladeLand(t)));
-  }, [brauchtKarte]);
+    if (!brauchtKarte) return;
+    // Rendern anhalten, bis die Landumrisse da sind – sonst fehlen sie in den ersten Bildern jedes Render-Tabs
+    const sperre = delayRender("Regie: Landkarte laden");
+    fetch(staticFile("karten/land-110m.json"))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`karten/land-110m.json: HTTP ${r.status}`))))
+      .then((t) => {
+        setLand(ladeLand(t));
+        continueRender(sperre);
+      })
+      .catch((e) => cancelRender(e));
+  }, [brauchtKarte, delayRender, continueRender, cancelRender]);
 
-  const sz = plan.find((p) => s >= p.ab && s < p.bis) ?? plan[plan.length - 1];
+  const sz = szeneBei(plan, s);
+  if (!sz) throw new Error(`Szenenplan: keine Szene bei ${s.toFixed(3)} s`); // nur mit fremder Zeit (Short) möglich
   const rel = <T extends { x: number; y: number; breite: number }>(e: T, W: number, Hh: number) => ({ ...e, x: e.x * W, y: e.y * Hh, breite: e.breite * W });
 
   const render = (): React.ReactNode => {
@@ -243,7 +263,7 @@ export const Regie: React.FC<{
       case "wortSchnitt":
         return <WortSchnitt s={s} ab={sz.ab} belege={sz.belege} wort={sz.wort} />;
       case "eigen":
-        return eigeneSzenen[sz.komponente]?.(s, sz) ?? null;
+        return eigeneSzenen[sz.komponente](s, sz);
     }
   };
 
