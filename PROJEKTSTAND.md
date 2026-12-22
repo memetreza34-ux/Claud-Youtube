@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 04 geprüft, Korrektur 04a offen.** [Stand 8a455a0](https://github.com/memetreza34-ux/Claud-Youtube/commit/8a455a0284929dd1b6f16501c8cb5d3409412b23) auf qualitaet-phase-04. [Bericht und Hood-Referenzen](https://github.com/memetreza34-ux/Claud-Youtube/blob/qualitaet-phase-03/docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
+**22.12.2026 · Phase 04/04a für die Weiterarbeit abgenommen. Phase 05 offen.** [Stand cbc1075](https://github.com/memetreza34-ux/Claud-Youtube/commit/cbc1075b05c958e479aa2b213c6f9649d933f191) auf qualitaet-phase-04. Kein Merge. Produktion ruht. Reel 11 im bisherigen Export gesperrt.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,13 +8,13 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Claude korrigiert auf qualitaet-phase-04 die Tore in tools/themen.py. Pro Pflichtfrage genau eine vollständige Antwort ja, nein oder offen, Duplikate und Teiltreffer ablehnen. Mit Regressionstests belegen. Bei Kandidat 1 Gewinnsumme als unsicher behandeln und Gesetzesstand offen lassen, solange Primärbeleg fehlt. Nachprüfung vor Phase 05. Keine Medien. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Claude erstellt qualitaet-phase-05 ab cbc1075. Hook und erstes Bild gemeinsam entwickeln, unterschiedliche Einstiegsformen zulassen. Formprüfung und redaktionelle Wahl trennen. Gegenprobe an vorhandenen Fällen, ohne Medienproduktion. Quellen vor Vertonung erneut prüfen. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
-1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-01.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
+1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-04.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 05 erst nach Review von Phase 04.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 06 erst nach Review von Phase 05.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -48,3 +48,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 03 · 12 Dateien im Vergleich zu 1036b60. Drei Bildidee-Tests selbst bestanden, Projektpfade der drei Agenten geprüft. 89 Python- und 14 Node-Tests laut Claude. Keine Aussage über echte Agentenläufe oder Zuschauerwirkung. Empfehlung C als eine von mehreren Erzählformen nutzen. Kein Slogan beschlossen.
 
 - 22.12.2026 · Review 04 · 19 Tests aus test_themen.py lokal bestanden. Erste Themenkarte mit „Frage nein; Frage ja“ bzw. „Frage jaaaa“ liefert jeweils OK (0 Fehler, 0 Hinweise). Nur Formprüfung, keine Produktionsfreigabe. 109 Python- und 14 Node-Tests laut Claude. Keine eigenen Zuschauerdaten. 
+
+- 22.12.2026 · Review 04a · 33 Tests in test_themen.py selbst bestanden. Beide früheren Fehlfälle abgelehnt, Kontrollkarte OK. 123 Python- und 14 Node-Tests laut Claude. Offene Quellenfragen in Karten dokumentiert. Keine Faktenfreigabe, keine gemessene Zuschauerwirkung. Hook-Prüfer gibt trotz redaktioneller Auswahlregel automatisch einen Gewinner aus.
