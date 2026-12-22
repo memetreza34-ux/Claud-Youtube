@@ -1,5 +1,7 @@
 # Der Strichermittler — Verbindlicher Arbeitsvertrag
 
+> Bei der Qualitätsüberarbeitung zuerst [PROJEKTSTAND.md](PROJEKTSTAND.md) lesen und bei jeder Übergabe aktualisieren. Bis zur finalen Testphase bleibt der Produktionsautopilot für diese Arbeit aus.
+
 > Gemeinsame Anleitung für alle Agenten (Claude und Codex): [AGENTS.md](AGENTS.md). Ablauf: [PRODUKTION.md](PRODUKTION.md).
 
 ## Kanal & Ausrichtung
