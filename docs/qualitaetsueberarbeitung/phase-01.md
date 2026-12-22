@@ -1,6 +1,6 @@
 # Phase 01 – Technische Produktionssicherheit
 
-Stand 22.12.2026 · Branch `qualitaet-phase-01` · umgesetzt von Claude, unabhängiges Review durch ChatGPT steht aus.
+Stand 22.12.2026 · Branch `qualitaet-phase-01` · umgesetzt von Claude, Review 01 durch ChatGPT erfolgt, Korrekturrunde 01a in Abschnitt 7, Nachprüfung steht aus.
 Keine neuen Medien, keine Render, keine Voiceovers, keine Flow-Credits, keine Downloads, keine Veröffentlichung.
 
 ## 1. Ausgangszustand
@@ -113,3 +113,94 @@ Die öffentliche Prüfung sagt am Ende ausdrücklich, dass sie keine Produktions
 - 12 Phasen mit nur einem Test-Short am Ende sind zu spät. Bei neun gleichzeitig geänderten Bereichen lässt sich nicht sagen, was gewirkt hat. Besser nach Phase 06 (Skript) und nach Phase 10 je ein Vergleich, zunächst mit vorhandenen Videos.
 - Zuschauerdaten von Phase 11 nach vorn ziehen, vor Hook und Skript.
 - Die webgo-Fragen (Begrüßung ab 6,16 s, Erklärung ab 28,46 s) sind gute Hypothesen. Sie gehören an die Haltekurve, nicht an ein weiteres Regelwerk.
+
+## 7. Korrekturrunde 01a (22.12.2026)
+
+Zahlen und Texte in den Abschnitten 1–6 beschreiben den Stand `1faea20`. Hier steht, was sich danach geändert hat. Die Antworten zur Gestaltung (A–E) stehen in [phase-01a-gestaltung.md](phase-01a-gestaltung.md).
+
+### 7.1 Widersprüchliche Wortzeiten
+
+**Bestätigt.** Haus 0–1800 ms, Tür 200–400 ms ergab Exit 0 und `ende: 0.4`. Ursache: `wortliste_lesen` prüfte nur rückläufige Anfänge, und alle Verbraucher nehmen das Ende des letzten Wortes als Gesamtdauer.
+
+**Lösung** in `tools/pruefergebnis.py` (`wortliste_pruefen`), an einer Stelle für alle:
+- Ein Wort darf nicht vor dem vorigen enden. Damit ist das letzte Ende sicher die Gesamtdauer.
+- Kurze Überlappungen bleiben erlaubt, höchstens 500 ms. Der Wert ist gesetzt, nicht gemessen: In den echten Daten kommt keine Überlappung vor.
+- Listen, in denen alles bei 0 ms liegt, werden abgelehnt. Nulldauer, 1-ms-Wörter und gleiche Zeiten bleiben erlaubt (kommen real vor).
+- Nichts wird automatisch repariert. Welches Wort falsch liegt, ist aus der Liste nicht erkennbar.
+
+Ich habe das Maximum aller Endzeiten bewusst **nicht** als Gesamtdauer genommen. Das hätte nur diese Zahl gerettet, Untertitel und Marken wären falsch geblieben.
+
+| Verbraucher | Vorher | Jetzt |
+|---|---|---|
+| `zeitmarken.py`, `hook.py`, `pruefen.py` | geprüft, aber ohne Endzeiten | vollständig geprüft |
+| `srt.py` | ungeprüft, schrieb direkt | Exit 2, alte Datei bleibt |
+| `short_aus_video.py` | ungeprüft, Ton wurde zuerst ersetzt | Wortzeiten zuerst, dann Ton. **Eigener Fund:** Ein kurzes Wort knapp hinter dem Schnitt ergab „Ende vor Anfang“. Es meldete FEHLER mit Exit 0, jetzt Exit 1 |
+| `pausen_und_untertitel.py` (Erzeuger) | überschrieb Ton und Liste sofort | ersetzt beide erst, wenn beides stimmt; die verworfene Abschrift bleibt im Arbeitsordner |
+| `Untertitel.tsx` | liest ungeprüft | unverändert, `pruefen.py --produktion` prüft jede Liste vorher |
+
+Neu in `pruefen.py --produktion`: Jede Wortliste wird mit der Länge ihrer `audio.wav` verglichen. Über das Tonende hinaus = Fehler, mehr als 2 s kürzer = Hinweis.
+
+**Echte Daten:** 32 Wortlisten geprüft (24 in `public/`, 5 im Archiv, 3 Zwischenstände auf der T7). 0 rückläufige Enden, 0 Überlappungen, 5 Wörter mit Nulldauer in 4 Listen. Die 24 aktuellen enden 0,12–0,72 s vor dem Tonende. Keine Liste wird durch die neue Regel abgelehnt, keine wurde verändert.
+
+### 7.2 Teilprüfung und Freigabe
+
+**Bestätigt.** Dazu drei weitere Wege, auf denen „bestanden“ zu viel versprach: übersprungene Tests waren nur ein Hinweis, `--nur werkzeuge` ohne `--produktion` meldete OK, obwohl nichts lief, und ein Medienordner ohne Wortlisten galt als in Ordnung.
+
+| `ergebnisart` | Exit | Freigabe |
+|---|---|---|
+| `TEILPRUEFUNG_BESTANDEN` (`--nur`, oder `--komposition` ohne `--produktion`) | 0 | nein |
+| `OEFFENTLICH_BESTANDEN` | 0 | nein |
+| `PRODUKTION_BESTANDEN` (alle 11 Schritte) | 0 | ja, mit `--komposition` nur für dieses Video |
+| `UNVOLLSTAENDIG` (auch übersprungene Tests, fehlende Pakete, nichts zu prüfen) | 2 | nein |
+| `FEHLGESCHLAGEN` | 1 | nein |
+
+Schlusszeile: `ERGEBNIS pruefen: OK (0 Fehler, 0 Hinweise) · TEILPRUEFUNG_BESTANDEN · Produktionsfreigabe: NEIN`.
+JSON: `umfang`, `pflichtpruefungen`, `ausgefuehrt`, `ausgelassen` (mit Grund), `freigabe`, `freigabe_fuer`. `freigabe` steht auch nach einem Abbruch auf `false`. Hinweise verhindern die Freigabe nicht. Sie ist rein technisch.
+
+Folge: Ohne Pillow/NumPy endet auch die öffentliche Prüfung jetzt mit Exit 2 statt 0. Das ist gewollt.
+
+### 7.3 Testergebnisse
+
+| Prüfung | Ergebnis |
+|---|---|
+| Python-Tests | 68 von 68 (15 neu), 0 übersprungen |
+| Node-Tests | 14 von 14, 0 übersprungen |
+| Öffentliche Prüfung | Exit 0, `OEFFENTLICH_BESTANDEN` |
+| Produktionsprüfung mit den Medien des Haupt-Checkouts | Exit 0, `PRODUKTION_BESTANDEN`, dieselben 4 Hinweise wie zuvor |
+| Gegenprobe: neue Tests am Stand `1faea20` | `test_zeitmarken`, `test_wortlisten` und `test_pruefen` fallen durch; `test_pruefergebnis` lässt sich dort nicht laden (neue Konstante fehlt) |
+
+Nicht ausgeführt: echter Whisper-Lauf, echter Schnitt eines Shorts, Render. `pausen_und_untertitel.py` und `short_aus_video.py` liefen nur mit Attrappen.
+
+### 7.4 Branches und Integration (kein Merge erfolgt)
+
+**Aus Phase 01/01a:** alles ab `37d80cb`: Prüfwerkzeuge, Tests, `validierung.ts`, `Regie.tsx`, `.gitignore`, feste Remotion-Versionen, diese Dokumentation. main wurde zweimal in den Branch geholt, nur Dokumentation.
+
+**Schon vorher da, aber nicht auf main:** 14 Commits bis `37d80cb` (71 Dateien, rund 8.600 Zeilen): Reels 11–16 und 18, Skript- und Rahmungsprüfer, viele Regeln. Wer Phase 01 nach main übernimmt, übernimmt sie mit. Sie waren nicht Teil dieses Reviews.
+
+| Branch | Stand | Bedeutung |
+|---|---|---|
+| `main` | nur Doku neuer | Ziel, vollständig eingeholt |
+| `wochenrunde-2026-12-21` (`37d80cb`) | vollständig enthalten | Basis von Phase 01 |
+| `wochenrunde-2026-12-15` (`f945afe`) | 2 Commits fehlen hier | Hood-Maßstab, `yt_liste.py`; ändert auch `reel-regeln.md` und `skriptcheck.py` |
+| offene Arbeit im Haupt-Checkout | **nicht committet**, 15 Einträge | Reel 17/19, liegt nur lokal |
+| `wochenrunde-2026-12-07`, `-11-30`, `regie-system-skills`, `stimme-uebergabe` | vollständig enthalten | später löschbar, nur auf Armans Wunsch |
+
+**Integrationsprobe** (Dateikopie, kein Merge): Phase 01a + `f945afe` + offene Reel-17/19-Arbeit lässt sich ohne Konflikt zusammenlegen. 68 + 14 Tests, TypeScript, ESLint und alle 23 Szenenpläne bestehen. **Ein echter Fehler bleibt:** Zu `reel17-zeiten.ts` fehlt die Markenliste `skripte/sprechtexte/reel-17-ki-klagt-marken.txt`. Die Zeiten sind so nicht nachprüfbar.
+
+**Risiken:** (1) Die nicht committete Arbeit existiert nur einmal. (2) Der Merge nach main wirkt viel größer als Phase 01. (3) Nach dem Merge verlangt die Prüfung die fehlende Liste von Reel 17. (4) Auf der T7 (exFAT) legt macOS `._`-Begleitdateien an. In einem Checkout dort scheitern Syntax-, JSON- und ESLint-Prüfung daran. Checkouts gehören auf das Volume `Mac-Projekte`.
+
+**Vorschlag, nach Abnahme und Armans Ja:**
+1. Reel-17/19-Arbeit im Haupt-Checkout committen und sichern, Markenliste ergänzen.
+2. `wochenrunde-2026-12-21` als eigenen Schritt nach main (die ältere Arbeit, getrennt sichtbar).
+3. `qualitaet-phase-01` nach main. Der Unterschied zeigt dann nur Phase 01/01a.
+4. `wochenrunde-2026-12-15` samt Reel 17/19 nach main.
+5. `pruefen.py --produktion` ausführen, erst danach Phase 02 von main abzweigen.
+
+Jeweils normaler Merge, kein Squash, kein Force-Push.
+
+### 7.5 Offene Risiken
+
+1. Eine plausible, aber falsche Zeit (Wort 300 ms zu spät) erkennt keine Prüfung.
+2. Die Freigabe gilt für den Zeitpunkt der Prüfung. Wer danach etwas ändert, muss neu prüfen. Kein Werkzeug erzwingt das.
+3. 38 der 59 Kompositionen haben keinen lesbaren Szenenplan. Die Freigabe „alle Kompositionen“ prüft bei ihnen nur Eintrag und Dateien. Mit `--komposition` enden sie als unvollständig.
+4. Die nachgebaute Akte in Reel 11 (0:56) ist nicht als Nachbau gekennzeichnet. Arman sollte das vor einer Veröffentlichung entscheiden.

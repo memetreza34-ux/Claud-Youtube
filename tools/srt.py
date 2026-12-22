@@ -5,8 +5,11 @@
 
 Zeilen enden am Satzende oder spätestens bei max_zeichen; höchstens 2 Zeilen je Untertitel.
 """
-import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pruefergebnis import Ergebnis, NichtGeprueft, atomar_schreiben, ausfuehren, wortliste_lesen  # noqa: E402
 
 
 def zeit(ms: int) -> str:
@@ -17,7 +20,9 @@ def zeit(ms: int) -> str:
 
 
 def main():
-    worte = json.load(open(sys.argv[1]))
+    if len(sys.argv) < 3:
+        raise NichtGeprueft("Aufruf: srt.py <untertitel.json> <ziel.srt> [max_zeichen]")
+    worte = wortliste_lesen(sys.argv[1])
     maxz = int(sys.argv[3]) if len(sys.argv) > 3 else 42
     bloecke, akt = [], []
     for w in worte:
@@ -29,20 +34,22 @@ def main():
             akt = []
     if akt:
         bloecke.append(akt)
-    with open(sys.argv[2], "w") as f:
-        for i, b in enumerate(bloecke, 1):
-            woerter = [x["text"].strip() for x in b]
-            zeilen, z = [], ""
-            for wort in woerter:
-                if len(z) + len(wort) + 1 > maxz and z:
-                    zeilen.append(z)
-                    z = wort
-                else:
-                    z = f"{z} {wort}".strip()
-            zeilen.append(z)
-            f.write(f"{i}\n{zeit(b[0]['startMs'])} --> {zeit(b[-1]['endMs'])}\n" + "\n".join(zeilen[:2] if len(zeilen) <= 2 else [" ".join(zeilen[: len(zeilen) // 2]), " ".join(zeilen[len(zeilen) // 2 :])]) + "\n\n")
+    aus = []
+    for i, b in enumerate(bloecke, 1):
+        woerter = [x["text"].strip() for x in b]
+        zeilen, z = [], ""
+        for wort in woerter:
+            if len(z) + len(wort) + 1 > maxz and z:
+                zeilen.append(z)
+                z = wort
+            else:
+                z = f"{z} {wort}".strip()
+        zeilen.append(z)
+        aus.append(f"{i}\n{zeit(b[0]['startMs'])} --> {zeit(b[-1]['endMs'])}\n" + "\n".join(zeilen[:2] if len(zeilen) <= 2 else [" ".join(zeilen[: len(zeilen) // 2]), " ".join(zeilen[len(zeilen) // 2 :])]) + "\n\n")
+    atomar_schreiben(sys.argv[2], "".join(aus))
     print(f"{sys.argv[2]}: {len(bloecke)} Untertitel")
+    return Ergebnis()
 
 
 if __name__ == "__main__":
-    main()
+    ausfuehren("srt", main)

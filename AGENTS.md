@@ -60,7 +60,7 @@ Danach `pausen_und_untertitel.py` für Pausen und Wortzeiten, Whisper-Abschrift 
 - Prüfen: `cd animationen && npx tsc --noEmit`
 - Rendern: `npx remotion render <Composition> ../video-<n>/FINAL-VIDEO.mp4 --concurrency=2`
 - Einzelbild: `npx remotion still <Composition> /Volumes/T7/strichermittler-tmp/bild.png --frame=<n>`
-- **Vor jeder Produktion und jedem Commit:** `python3 tools/pruefen.py` (Code, Tests, Pläne, Zeitmarken, Versionen, Schutz privater Dateien; ohne Rendern, unter 1 Minute). Vor dem Rendern auf der T7 zusätzlich `--produktion [--komposition <Id>]` (Medien, Ton, Werkzeuge). Nur die zweite ist eine Freigabe.
+- **Vor jeder Produktion und jedem Commit:** `python3 tools/pruefen.py` (Code, Tests, Pläne, Zeitmarken, Versionen, Schutz privater Dateien; ohne Rendern, unter 1 Minute). Vor dem Rendern auf der T7 zusätzlich `--produktion [--komposition <Id>]` (Medien, Ton, Werkzeuge). Eine Freigabe ist nur `PRODUKTION_BESTANDEN` (Schlusszeile „Produktionsfreigabe: JA“, JSON `freigabe: true`). Mit `--nur` ist es immer eine Teilprüfung ohne Freigabe, auch bei Exit 0.
 - **Exit-Codes aller Prüfer:** 0 = geprüft (`OK` oder `HINWEIS`), 1 = `FEHLER`, 2 = `NICHT_GEPRUEFT` (lief nicht – nie als bestanden werten). Letzte Zeile `ERGEBNIS <werkzeug>: …`, maschinenlesbar mit `--json <datei>` (`tools/pruefergebnis.py`; `szene.sh` und `endkontrolle.sh` nur Zeile und Exit-Code).
 - **Eine Szene schnell prüfen:** `tools/szene.sh <Composition> <von_s> <bis_s>` (Video + Kontaktbogen + Bewegungsbild/-bericht)
 - **Bewegung prüfen:** `python3 tools/bewegung.py <video.mp4> [--von S --bis S]` (Stillstand, harte Starts, Sprünge, Ruckeln)

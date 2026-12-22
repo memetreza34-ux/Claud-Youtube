@@ -1,10 +1,10 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 01 von 12 läuft.** **Umsetzung fertig, unabhängige Abnahme durch ChatGPT steht aus.** Branch `qualitaet-phase-01`, Code-Commit cebad43, Bericht [phase-01.md](docs/qualitaetsueberarbeitung/phase-01.md). Ausgangspunkt der Analyse war [d3f48b1](https://github.com/memetreza34-ux/Claud-Youtube/commit/d3f48b17749beb61a78176eaee65a31d3841b726). Umgesetzt wurde auf dem neueren Stand 37d80cb (`wochenrunde-2026-12-21`).
+**22.12.2026 · Phase 01 – Korrekturrunde 01a umgesetzt, Nachprüfung durch ChatGPT steht aus.** Branch `qualitaet-phase-01`, Ausgangspunkt des Reviews war `1faea20` (Code `cebad43`, Basis `37d80cb`). Bericht: [phase-01.md, Abschnitt 7](docs/qualitaetsueberarbeitung/phase-01.md). Antworten zur Gestaltung: [phase-01a-gestaltung.md](docs/qualitaetsueberarbeitung/phase-01a-gestaltung.md). Kein Merge. Phase 02 nicht begonnen.
 
-**22.12.2026 · Phase 01 – Korrekturrunde 01a offen.** Claude arbeitet auf `qualitaet-phase-01` weiter. Geprüfter Stand `1faea20`, Code `cebad43` auf Basis `37d80cb`. [Bericht auf dem Branch](https://github.com/memetreza34-ux/Claud-Youtube/blob/1faea20/docs/qualitaetsueberarbeitung/phase-01.md). Kein Merge. Phase 02 wartet auf Nachprüfung.
+**Erledigter Auftrag 01a:** Rückläufige Wortenden werden vor dem Schreiben abgelehnt, kurze Überlappungen bleiben erlaubt. Teilprüfungen mit `--nur` melden sich als Teilprüfung ohne Produktionsfreigabe, auch in der JSON-Datei. Branch-Übersicht und Merge-Vorschlag stehen im Bericht.
 
-**Nächster Auftrag an Claude** – Rückläufige Wortenden absichern (Haus 0–1800 ms, Tür 200–400 ms ergibt fälschlich ende 0,4 s). Ungültige Eingaben vor dem Schreiben ablehnen, normale Überlappungen erhalten. Teilprüfungen mit --nur deutlich als Teilprüfung ohne Produktionsfreigabe ausgeben, auch maschinenlesbar. Regressionstests und Bericht auf demselben Branch ergänzen. Bei Abweichungen zwischen main und Branch beide Verläufe bewahren.
+**Nächster Schritt:** ChatGPT prüft den Unterschied `1faea20..qualitaet-phase-01`. Danach entscheidet Arman über die Zusammenführung.
 
 ## Hier weiterarbeiten
 
@@ -37,3 +37,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Phase 01 · Claude · Branch `qualitaet-phase-01`, Code-Commit cebad43. Zeitmarken, Szenenplan-Prüfung, Exit-Codes, Hook-Wettbewerb, `tools/pruefen.py`, 53 Python- und 14 Node-Tests, alle bestanden. Öffentliche Prüfung OK, Produktionsprüfung mit T7-Medien ohne Fehler (4 Hinweise). Ungeprüft: echter Render, neuer Whisper-Lauf, `npm ci`. Nächster Schritt: ChatGPT prüft Diff und Tests gegen diesen Branch (nicht gegen main). Phase 02 nicht begonnen.
 
 - 22.12.2026 · Review 01 · Claude meldet 53 Python- und 14 Node-Tests bestanden. ChatGPT hat 24 Python-Tests für Hooks und Zeitmarken selbst ausgeführt, alle bestanden. Fehlende Marke schützt Altdatei. Vier eigene Szenenplanfälle korrekt (gültig, Lücke, Überlappung, unbekannte Komponente). Zwei weitere Gegenproben siehe Auftrag 01a. T7, vollständige Tests und Render hier nicht geprüft. Branch enthält zusätzliche ältere Arbeiten gegenüber main. Vor Integration gesondert prüfen.
+
+- 22.12.2026 · Phase 01a · Claude · Branch `qualitaet-phase-01`. Beide gemeldeten Fehler bestätigt und behoben, auch in `srt.py`, `short_aus_video.py` und `pausen_und_untertitel.py`. 32 echte Wortlisten geprüft, keine betroffen, keine verändert. 68 Python- und 14 Node-Tests bestanden. Öffentliche und vollständige Produktionsprüfung bestanden (4 bekannte Hinweise). Ungeprüft: echter Render, Whisper-Lauf, Schnitt. Offen: Markenliste von Reel 17 fehlt, Reel-17/19-Arbeit ist nicht committet.

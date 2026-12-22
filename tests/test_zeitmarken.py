@@ -81,6 +81,19 @@ class Zeitmarken(Fall):
             with self.subTest(name):
                 self.abgelehnt(self.lauf_z("a: a\n", inhalt), 2, "NICHT_GEPRUEFT")
 
+    def test_widersprueche_schreiben_nichts(self):
+        w = lambda *p: [{"text": t, "startMs": a, "endMs": b} for t, a, b in p]
+        # der gemeldete Fall: „Haus“ reicht bis 1,8 s, geschrieben wurde ende = 0.4
+        self.abgelehnt(self.lauf_z("haus: Haus\n", w(("Haus", 0, 1800), ("Tür", 200, 400))), 2, "endet vor dem vorigen Wort (400 < 1800 ms)")
+        self.abgelehnt(self.lauf_z("haus: Haus\n", w(("Haus", 0, 1800), ("Tür", 200, 1900))), 2, "überlappt das vorige Wort um 1600 ms")
+        self.ziel.unlink()
+        self.erwarte(self.lauf_z("haus: Haus\n", w(("Haus", 0, 1800), ("Tür", 200, 400)), None), 2)
+        self.assertFalse(self.ziel.exists())
+
+    def test_kurze_ueberlappung_bleibt_erlaubt(self):
+        self.erwarte(self.lauf_z("haus: Haus\ntuer: Tür\n", [{"text": "Haus", "startMs": 0, "endMs": 480}, {"text": "Tür", "startMs": 400, "endMs": 900}]), 0, "OK")
+        self.assertIn("  haus: 0.0,\n  tuer: 0.4,\n  ende: 0.9,", self.ziel.read_text())
+
     def test_leere_oder_fehlende_marken(self):
         self.abgelehnt(self.lauf_z("# nur Kommentar\n"), 2, "keine Marken")
         self.erwarte(self.lauf(Z, self.worte(("a", 0)), self.tmp / "fehlt.txt", self.ziel), 2)

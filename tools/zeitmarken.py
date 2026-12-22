@@ -16,14 +16,12 @@ Exit 0 = geschrieben bzw. gleich, 1 = Marken falsch, 2 = Eingabe fehlt/beschädi
 """
 import argparse
 import math
-import os
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, wortliste_lesen  # noqa: E402
+from pruefergebnis import Ergebnis, NichtGeprueft, atomar_schreiben, ausfuehren, wortliste_lesen  # noqa: E402
 
 
 def norm(w: str) -> str:
@@ -104,20 +102,6 @@ def als_ts(zeiten, ende):
     zeilen = "".join(f"  {k}: {v},\n" for k, v in zeiten.items())
     return ("// Automatisch erzeugt mit tools/zeitmarken.py – nicht von Hand ändern\n"
             f"export const Z = {{\n{zeilen}  ende: {ende},\n}};\n")
-
-
-def atomar_schreiben(ziel, text):
-    """Erst vollständig in eine Nachbardatei, dann umbenennen: nie eine halbe Zeitdatei."""
-    ziel = Path(ziel)
-    fd, tmp = tempfile.mkstemp(prefix=f".{ziel.name}.", dir=ziel.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(text)
-        os.chmod(tmp, ziel.stat().st_mode & 0o777 if ziel.exists() else 0o644)
-        os.replace(tmp, ziel)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
 
 
 def ts_marken(text):

@@ -1,6 +1,8 @@
 import json
 
-from hilfe import TOOLS, Fall
+from hilfe import TOOLS, Fall  # zuerst: setzt den Suchpfad auf tools/
+
+from pruefergebnis import MAX_UEBERLAPPUNG_MS, NichtGeprueft, wortliste_lesen
 
 
 class Exitcodes(Fall):
@@ -38,3 +40,32 @@ class Exitcodes(Fall):
     def test_fehlendes_modul_ist_kein_fehlerbefund(self):
         p = self.datei("m.py", f"import sys; sys.path.insert(0, {str(TOOLS)!r})\nfrom pyumgebung import brauche\nbrauche('modul_das_es_nie_gibt')\n")
         self.erwarte(self.lauf(p), 2, "NICHT_GEPRUEFT", "modul_das_es_nie_gibt")
+
+    def test_zusatz_steht_auch_nach_abbruch_in_der_json(self):
+        for rumpf, erwartet in (("pass", True), ("raise NichtGeprueft('g')", False), ("1/0", False)):
+            p = self.datei("z.py", f"import sys; sys.path.insert(0, {str(TOOLS)!r})\nfrom pruefergebnis import *\nZ = {{'frei': False, 'kurz': 'nein'}}\ndef main():\n {rumpf}\n Z['frei'] = True\n return Ergebnis()\nausfuehren('z', main, Z)\n")
+            r = self.lauf(p, "--json", self.tmp / "z.json")
+            self.assertIs(json.loads((self.tmp / "z.json").read_text())["frei"], erwartet, r.aus)
+            self.assertIn("· nein", r.stdout)
+
+
+class Wortliste(Fall):
+    def lies(self, *zeiten):
+        return wortliste_lesen(self.datei("w.json", [{"text": f"w{i}", "startMs": a, "endMs": b} for i, (a, b) in enumerate(zeiten)]))
+
+    def test_zulaessig(self):
+        for name, zeiten in {"lückenlos": [(0, 300), (300, 600)], "kurze Überlappung": [(0, 300), (260, 600)],
+                             "Grenzwert": [(0, 1000), (1000 - MAX_UEBERLAPPUNG_MS, 1200)], "extrem kurz": [(0, 1), (1, 2), (2, 300)],
+                             "Nulldauer": [(0, 300), (300, 300), (300, 500)], "gleicher Anfang": [(100, 100), (100, 400)],
+                             "identisch": [(100, 300), (100, 300)], "Kommazahlen": [(0.5, 300.25), (300.25, 400)]}.items():
+            with self.subTest(name):
+                self.assertEqual(max(w["endMs"] for w in self.lies(*zeiten)), zeiten[-1][1])  # letztes Wort = Ende des Tons
+
+    def test_widerspruechlich(self):
+        for name, zeiten, text in (("gemeldeter Fall", [(0, 1800), (200, 400)], "endet vor"), ("1 ms zurück", [(0, 301), (300, 300)], "endet vor"),
+                                   ("mitten in der Liste", [(0, 100), (100, 900), (500, 600), (900, 1000)], "Wort 3"),
+                                   ("Anfang zurück", [(200, 300), (100, 400)], "beginnt vor"), ("lange Überlappung", [(0, 1000), (499, 1200)], "501 ms"),
+                                   ("alles bei null", [(0, 0), (0, 0)], "0 ms"), ("negative Dauer", [(300, 200)], "ungültige Zeit")):
+            with self.subTest(name), self.assertRaises(NichtGeprueft) as f:
+                self.lies(*zeiten)
+            self.assertIn(text, str(f.exception))

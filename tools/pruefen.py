@@ -7,8 +7,14 @@
   python3 tools/pruefen.py --nur schutz                     # einzelne Schritte (Komma-Liste), z. B. vor dem Commit
   Optionen: --medien <public-ordner> (Worktree: Medien des Haupt-Checkouts), --json <datei>
 
-Die öffentliche Prüfung läuft in jedem Checkout. Sie ist KEINE Produktionsfreigabe: Was private Medien
-braucht, steht dort als „nicht Teil dieser Prüfung“. Exit 0 = bestanden, 1 = Fehler, 2 = etwas lief nicht.
+Fünf Ausgänge (JSON-Feld „ergebnisart“):
+  TEILPRUEFUNG_BESTANDEN   Exit 0  nur ausgewählte Schritte (--nur, oder --komposition ohne --produktion)
+  OEFFENTLICH_BESTANDEN    Exit 0  alle öffentlichen Schritte
+  PRODUKTION_BESTANDEN     Exit 0  alle Schritte mit --produktion; mit --komposition gilt sie nur für dieses Video
+  UNVOLLSTAENDIG           Exit 2  etwas lief nicht (Datei/Programm/Paket fehlt, Tests übersprungen, nichts zu prüfen)
+  FEHLGESCHLAGEN           Exit 1  bestätigter Fehler
+Eine Produktionsfreigabe gibt nur PRODUKTION_BESTANDEN. Skripte lesen dafür „freigabe“ aus der JSON-Datei,
+nicht den Exit-Code: Auch eine bestandene Teilprüfung endet mit 0. Die Freigabe ist rein technisch.
 """
 import argparse
 import json
@@ -16,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -82,10 +89,12 @@ def tests_python(e, a):
         ausgaben = list(pool.map(lauf, dateien))
     zahl = lambda muster: sum(int(m) for aus in ausgaben for m in re.findall(muster, aus))
     n, uebersprungen = zahl(r"Ran (\d+) tests?"), zahl(r"skipped=(\d+)")
+    if leer := [d.name for d, aus in zip(dateien, ausgaben) if not re.search(r"Ran [1-9]\d* tests?", aus)]:
+        raise NichtGeprueft(f"keine Tests gelaufen in: {', '.join(leer)}")
     if not n:
         raise NichtGeprueft("keine Python-Tests gefunden")
     if uebersprungen:
-        e.hinweis(f"{uebersprungen} von {n} Tests übersprungen (Pillow/NumPy fehlt?)")
+        raise NichtGeprueft(f"{uebersprungen} von {n} Tests übersprungen (Pillow/NumPy fehlt?)")
     return f"{n} Tests"
 
 
@@ -99,6 +108,8 @@ def tests_node(e, a):
     m = re.search(r"^# tests (\d+)", aus, re.M)
     if not m or m[1] == "0":
         raise NichtGeprueft("keine Node-Tests gelaufen")
+    if ausgelassen := sum(int(x) for x in re.findall(r"^# (?:skipped|todo|cancelled) (\d+)", aus, re.M)):
+        raise NichtGeprueft(f"{ausgelassen} von {m[1]} Node-Tests übersprungen")
     return f"{m[1]} Tests"
 
 
@@ -160,13 +171,34 @@ def zeitmarken(e, a):
             (e.fehler if b["stufe"] == FEHLER else e.hinweis)(f"{ts.name}: {b['text']}")
         if einzeln.status != FEHLER and neu != text:
             e.fehler(f"{ts.name} ist veraltet oder von Hand geändert (tools/zeitmarken.py … --pruefen zeigt die Marken)")
+    if not n and e.status != FEHLER:
+        raise NichtGeprueft("keine Zeitdatei gefunden")
     return f"{n} Zeitdateien gegen Markenlisten, {ton} davon gegen den Ton"
+
+
+def ton_passt(e, liste, worte):
+    """Die Wortliste darf nicht über den Ton hinausgehen; endet sie viel früher, fehlt vermutlich ein Teil."""
+    ton = liste.with_name("audio.wav")
+    if not ton.exists():
+        return e.fehler(f"{ton} fehlt, Länge der Wortliste nicht vergleichbar")
+    try:
+        with wave.open(str(ton)) as w:
+            dauer = w.getnframes() / w.getframerate()
+    except (wave.Error, EOFError, ZeroDivisionError) as ex:
+        return e.fehler(f"{ton} ist keine lesbare WAV-Datei: {ex}")
+    ende = worte[-1]["endMs"] / 1000
+    if ende > dauer + 0.1:
+        e.fehler(f"{liste}: letztes Wort endet bei {ende:.2f} s, der Ton schon bei {dauer:.2f} s")
+    elif dauer - ende > 2:
+        e.hinweis(f"{liste}: letztes Wort endet bei {ende:.2f} s, der Ton läuft bis {dauer:.2f} s – fehlen Wörter?")
 
 
 def json_dateien(e, a):
     pfade = [REPO / d for d in git_dateien() if d.endswith(".json")]
     wortlisten = [p for p in a.medien.glob("*/untertitel.json")] if a.produktion else []
-    for p, lesen in [(p, json_lesen) for p in pfade] + [(p, wortliste_lesen) for p in wortlisten]:
+    if a.produktion and not wortlisten:
+        raise NichtGeprueft(f"keine Wortliste unter {a.medien}/*/untertitel.json")
+    for p, lesen in [(p, json_lesen) for p in pfade] + [(p, lambda p: ton_passt(e, p, wortliste_lesen(p))) for p in wortlisten]:
         try:
             lesen(p)
         except NichtGeprueft as ex:  # hier ist die Datei selbst der Prüfgegenstand
@@ -280,6 +312,29 @@ def schritt(name, a):
     return name, FEHLER if e.status == FEHLER else NICHT_GEPRUEFT, grund, e.befunde
 
 
+# Steht auch nach einem Abbruch in der JSON-Datei: ohne ausdrückliches Ja nie eine Freigabe
+BERICHT = {"ergebnisart": "UNVOLLSTAENDIG", "freigabe": False, "freigabe_fuer": None, "kurz": "Produktionsfreigabe: NEIN"}
+
+
+def einordnen(a, ergebnisse, status):
+    """Umfang und Freigabe aus dem, was wirklich gelaufen ist. ergebnisse: [(name, status, info, befunde)]"""
+    gelaufen = {n: s for n, s, *_ in ergebnisse if s not in (NICHT_GEPRUEFT, "NUR_PRODUKTION")}
+    warum = {n: "nicht ausgewählt (--nur)" for n in SCHRITTE} | {n: ("nur mit --produktion" if s == "NUR_PRODUKTION" else "lief nicht: " + i) for n, s, i, _ in ergebnisse if n not in gelaufen}
+    ausgelassen = {n: warum[n] for n in SCHRITTE if n not in gelaufen}
+    teil = {n for n, *_ in ergebnisse} != set(SCHRITTE) or bool(a.komposition and not a.produktion)
+    if status == FEHLER:
+        art = "FEHLGESCHLAGEN"
+    elif status == NICHT_GEPRUEFT:
+        art = "UNVOLLSTAENDIG"
+    else:
+        art = "TEILPRUEFUNG_BESTANDEN" if teil else "PRODUKTION_BESTANDEN" if a.produktion else "OEFFENTLICH_BESTANDEN"
+    frei = art == "PRODUKTION_BESTANDEN" and not ausgelassen
+    fuer = (a.komposition or "alle Kompositionen") if frei else None
+    return {"ergebnisart": art, "freigabe": frei, "freigabe_fuer": fuer, "modus": "produktion" if a.produktion else "oeffentlich",
+            "umfang": "teil" if teil else "vollstaendig", "komposition": a.komposition, "pflichtpruefungen": list(SCHRITTE),
+            "ausgefuehrt": gelaufen, "ausgelassen": ausgelassen, "kurz": f"{art} · Produktionsfreigabe: {'JA (' + fuer + ')' if frei else 'NEIN'}"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--produktion", action="store_true")
@@ -288,7 +343,7 @@ def main():
     ap.add_argument("--nur", help=f"Komma-Liste aus: {', '.join(SCHRITTE)}")
     a = ap.parse_args()
     a.medien = a.medien.resolve()
-    namen = a.nur.split(",") if a.nur else list(SCHRITTE)
+    namen = list(dict.fromkeys(a.nur.split(","))) if a.nur else list(SCHRITTE)
     if unbekannt := [n for n in namen if n not in SCHRITTE]:
         ap.error(f"unbekannter Schritt: {', '.join(unbekannt)}")
     if a.produktion and not a.medien.is_dir():
@@ -308,15 +363,22 @@ def main():
         if status == NICHT_GEPRUEFT:
             offen.append(name)
     print()
-    if offen and e.status != FEHLER:
-        raise NichtGeprueft(f"nicht gelaufen: {', '.join(offen)}")
-    if offen:
+    if offen and e.status == FEHLER:
         e.fehler(f"außerdem nicht gelaufen: {', '.join(offen)}")
-    teil = f" (nur {a.nur})" if a.nur else ""
-    if e.status != FEHLER:
-        print(f"Produktionsprüfung bestanden{teil}." if a.produktion else f"Öffentliche Prüfung bestanden{teil} – das ist keine Produktionsfreigabe (dafür --produktion).")
+    elif offen:
+        e.grund = f"nicht gelaufen: {', '.join(offen)}"
+    elif all(s == "NUR_PRODUKTION" for _, s, *_ in ergebnisse):
+        e.grund = "kein Schritt gelaufen, die Auswahl braucht --produktion"
+    BERICHT.update(einordnen(a, ergebnisse, e.status))
+    fehlt = ", ".join(BERICHT["ausgelassen"])
+    print({"TEILPRUEFUNG_BESTANDEN": f"Teilprüfung in Ordnung: {', '.join(BERICHT['ausgefuehrt'])}" + (f" (Pläne nur {a.komposition})" if a.komposition else "")
+                                     + (f". Nicht geprüft: {fehlt}" if fehlt else "") + ". KEINE Produktionsfreigabe.",
+           "OEFFENTLICH_BESTANDEN": "Vollständige öffentliche Prüfung bestanden. KEINE Produktionsfreigabe (dafür --produktion).",
+           "PRODUKTION_BESTANDEN": f"Vollständige Produktionsprüfung bestanden. Technische Produktionsfreigabe für: {BERICHT['freigabe_fuer']}.",
+           "UNVOLLSTAENDIG": "Prüfung unvollständig. KEINE Produktionsfreigabe.",
+           "FEHLGESCHLAGEN": "Prüfung fehlgeschlagen. KEINE Produktionsfreigabe."}[BERICHT["ergebnisart"]])
     return e
 
 
 if __name__ == "__main__":
-    ausfuehren("pruefen", main)
+    ausfuehren("pruefen", main, BERICHT)

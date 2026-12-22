@@ -65,7 +65,7 @@ Es gibt **keine getrennten Nutzer-Phasen, keine manuellen Zwischenfragen und kei
   `tools/screenshots/.venv/bin/python tools/screenshots/shot.py URL ZIEL.png --breite 540 --hoehe 960 --text "Kernsatz"`. Seiten mit Bot-Sperre, Login oder Zustimm-Wand verwerfen.
 - Freie Fotos von Wikimedia Commons (Urheber und Lizenz notieren).
 - Animationen und Szenen werden in Remotion montiert (`animationen/`, Szenenplan in `src/plaene/<video>.ts` mit dem Renderer `<Regie>` aus `src/regie/`, eigene Szenen in `src/szenen/`, Bausteine in `src/doku-bausteine*.tsx` – siehe `planung/regie-system.md`).
-- **Vor dem Rendern:** `python3 tools/pruefen.py --produktion --komposition <Composition>` muss bestehen (Exit 0). Exit 2 heißt „nicht geprüft“, nicht „bestanden“.
+- **Vor dem Rendern:** `python3 tools/pruefen.py --produktion --komposition <Composition>` muss mit „Produktionsfreigabe: JA (<Composition>)“ enden. Exit 0 allein reicht nicht, denn auch eine Teilprüfung (`--nur`) endet so. Exit 2 heißt „nicht geprüft“, nicht „bestanden“.
 - Render-Befehl ausführen (`cd animationen && npx remotion render <Composition> <Ziel.mp4> --concurrency=2`).
 
 ### 7. Endkontrolle & Saubere Übergabe

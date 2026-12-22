@@ -14,8 +14,14 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pruefergebnis import NichtGeprueft, atomar_schreiben, wortliste_pruefen  # noqa: E402
 
 quelle, ziel_wav, ziel_json, arbeits = sys.argv[1:5]
+# Erst wenn Ton UND Wortzeiten stimmen, werden die alten Dateien ersetzt – nie nur eine von beiden
+neu_wav = os.path.join(os.path.dirname(os.path.abspath(ziel_wav)), f"_neu-{os.path.basename(ziel_wav)}")
 os.makedirs(arbeits, exist_ok=True)
 
 aus = subprocess.run(
@@ -43,7 +49,7 @@ if schnitte:
     filter_ = f"aselect='not({ausdruck})',asetpts=N/SR/TB"
 else:
     filter_ = "anull"
-subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", quelle, "-af", filter_, ziel_wav], check=True)
+subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", quelle, "-af", filter_, neu_wav], check=True)
 print("Pausen gekürzt:", len(schnitte), "· gespart:", round(sum(b - a for a, b in schnitte), 2), "s")
 
 def whisper_aufruf():
@@ -57,7 +63,7 @@ def whisper_aufruf():
 
 
 whisper_befehl = [
-    *whisper_aufruf(), ziel_wav, "--model", "small", "--language", "de", "--word_timestamps", "True",
+    *whisper_aufruf(), neu_wav, "--model", "small", "--language", "de", "--word_timestamps", "True",
     "--output_format", "json", "--output_dir", arbeits, "--fp16", "False", "--verbose", "False",
 ]
 modellordner = "/Volumes/T7/strichermittler-modelle/whisper"
@@ -69,7 +75,7 @@ subprocess.run(
     check=True,
     capture_output=True,
 )
-daten = json.load(open(os.path.join(arbeits, os.path.splitext(os.path.basename(ziel_wav))[0] + ".json")))
+daten = json.load(open(os.path.join(arbeits, os.path.splitext(os.path.basename(neu_wav))[0] + ".json")))
 woerter = [w for seg in daten["segments"] for w in seg.get("words", [])]
 caps = [
     {
@@ -81,7 +87,16 @@ caps = [
     }
     for w in woerter
 ]
-json.dump(caps, open(ziel_json, "w"), ensure_ascii=False)
+try:
+    wortliste_pruefen(caps, "Whisper-Abschrift")
+except NichtGeprueft as ex:
+    roh = os.path.join(arbeits, "untertitel-verworfen.json")
+    atomar_schreiben(roh, json.dumps(caps, ensure_ascii=False))
+    os.remove(neu_wav)
+    print(f"Nichts ersetzt: {ex}\nAbschrift zum Ansehen: {roh}", file=sys.stderr)
+    sys.exit(2)
+atomar_schreiben(ziel_json, json.dumps(caps, ensure_ascii=False))
+os.replace(neu_wav, ziel_wav)
 for i, c in enumerate(caps):
     print(f"{i:3d} {c['startMs'] / 1000:6.2f} {c['text']}")
 neu = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ziel_wav], capture_output=True, text=True)
