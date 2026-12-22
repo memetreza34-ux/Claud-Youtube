@@ -55,8 +55,10 @@ def text(datei):
 
 
 def datum(s):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", s.strip()):
+        return None
     try:
-        return dt.date.fromisoformat(s.strip()[:10])
+        return dt.date.fromisoformat(s.strip())
     except ValueError:
         return None
 
@@ -70,9 +72,35 @@ def karten(t):
         titel, _, rest = block.partition("\n")
         rest = re.split(r"^## ", rest, flags=re.M)[0]
         felder, quellen = {}, []
-        for name, wert in re.findall(r"^- ([^:\n]+): *(.*)$", rest, re.M):
-            quellen.append([x.strip() for x in wert.split("|")]) if name == "Quelle" else felder.__setitem__(name.strip(), wert.strip())
+        for name, wert in re.findall(r"^- ([^:\n]+):[ \t]*(.*)$", rest, re.M):
+            name = name.strip()
+            if name == "Quelle":
+                quellen.append([x.strip() for x in wert.split("|")])
+            elif name in felder:
+                felder.setdefault("_mehrfach", []).append(name)
+            else:
+                felder[name] = wert.strip()
         yield titel.strip(), felder, quellen
+
+
+def lies_tore(zeile):
+    """Gibt (eindeutige Antworten, Fehlertexte) zurück. Jede Pflichtfrage genau einmal: ja, nein oder offen."""
+    antworten, fehler = {}, []
+    for teil in filter(None, (x.strip() for x in zeile.split(";"))):
+        tor, _, antwort = teil.partition(" ")
+        if tor not in TORE:
+            fehler.append(f"Unbekannter Teil in „Tore“: „{teil}“")
+            continue
+        antworten.setdefault(tor, []).append(antwort)
+        if antwort not in ("ja", "nein", "offen"):
+            fehler.append(f"Tor „{tor}“ hat keine gültige Antwort: „{antwort}“ (erlaubt ist nur ja, nein oder offen)")
+    for tor in TORE:
+        a = antworten.get(tor, [])
+        if not a:
+            fehler.append(f"Tor „{tor}“ nicht beantwortet")
+        elif len(a) > 1:
+            fehler.append(f"Tor „{tor}“ {'doppelt' if len(set(a)) == 1 else 'widersprüchlich'} beantwortet ({', '.join(a)})")
+    return {tor: a[0] for tor, a in antworten.items() if len(a) == 1 and a[0] in ("ja", "nein", "offen")}, fehler
 
 
 def pruefe_quellen(e, k, quellen):
@@ -105,12 +133,14 @@ def pruefe_karte(e, titel, f, quellen, heute):
     for name in PFLICHT:
         if not f.get(name) or f[name].startswith("<"):
             e.fehler(f"{k}: Feld „{name}“ fehlt")
-    tore = dict(re.findall(r"(\w+) (ja|nein|offen)", f.get("Tore", "")))
-    for t in TORE:
-        if t not in tore:
-            e.fehler(f"{k}: Tor „{t}“ nicht beantwortet")
-        elif tore[t] != "ja":
-            e.hinweis(f"{k}: Tor „{t}“ steht auf {tore[t]}, so nicht produzieren")
+    for name in f.get("_mehrfach", []):
+        e.fehler(f"{k}: Feld „{name}“ steht mehrfach")
+    tore, torfehler = lies_tore(f.get("Tore", ""))
+    for x in torfehler:
+        e.fehler(f"{k}: {x}")
+    for t, antwort in tore.items():
+        if antwort != "ja":
+            e.hinweis(f"{k}: Tor „{t}“ steht auf {antwort}, so nicht produzieren")
     for m in MERKMALE:
         if not f.get(m):
             continue
@@ -126,7 +156,7 @@ def pruefe_karte(e, titel, f, quellen, heute):
     ursprung, primaer = pruefe_quellen(e, k, quellen)
     if tore.get("Beleg") == "ja" and not primaer and len(ursprung) < 2:
         e.fehler(f"{k}: Tor „Beleg“ ohne Primärquelle und ohne zweiten Ursprung")
-    fenster = f.get("Fenster", "")[:1]
+    fenster = f.get("Fenster", "")
     if fenster and fenster not in FRIST:
         e.fehler(f"{k}: Fenster muss A bis E sein")
     for name in ("Ereignis", "Geprüft"):
@@ -167,6 +197,8 @@ def pruefe_behauptungen(e, t, heute, frist):
         d = datum(geprueft)
         if not d:
             e.fehler(f"{k}: Prüfdatum fehlt (JJJJ-MM-TT)")
+        elif d > heute:
+            e.fehler(f"{k}: Prüfdatum liegt in der Zukunft")
         elif (heute - d).days > frist:
             e.hinweis(f"{k}: zuletzt vor {(heute - d).days} Tagen geprüft")
     return len(zeilen)
@@ -180,7 +212,7 @@ def pruefen(a, e):
     ks = list(karten(t))
     for k in ks:
         pruefe_karte(e, *k, heute)
-    fristen = [FRIST[f["Fenster"][0]] for _, f, _ in ks if f.get("Fenster", "")[:1] in FRIST]
+    fristen = [FRIST[f["Fenster"]] for _, f, _ in ks if f.get("Fenster") in FRIST]
     n = pruefe_behauptungen(e, t, heute, min(fristen, default=14))
     if not ks and not n:
         raise NichtGeprueft("keine Themenkarte und keine Behauptungen (ältere Dateien haben dieses Format nicht)")
@@ -192,9 +224,13 @@ def liste(a, e):
     if not ks:
         raise NichtGeprueft("keine Themenkarte gefunden")
     stufe = lambda f, m: (f.get(m, "?").split() or ["?"])[0]
-    print("Thema | Bereich | Fenster | " + " | ".join(MERKMALE) + " | Aufwand | Format | Ursprünge")
+
+    def tore(f):
+        a, fehler = lies_tore(f.get("Tore", ""))
+        return "fehlerhaft" if fehler or "Tore" in f.get("_mehrfach", []) else ", ".join(f"{t} {x}" for t, x in a.items() if x != "ja") or "alle ja"
+    print("Thema | Bereich | Fenster | Tore | " + " | ".join(MERKMALE) + " | Aufwand | Format | Ursprünge")
     for titel, f, q in ks:
-        print(" | ".join([titel, f.get("Bereich", "?"), f.get("Fenster", "?")[:1], *(stufe(f, m) for m in MERKMALE), f.get("Aufwand", "?"), f.get("Format", "?"), str(len({norm(x[0]) for x in q}))]))
+        print(" | ".join([titel, f.get("Bereich", "?"), f.get("Fenster", "?"), tore(f), *(stufe(f, m) for m in MERKMALE), f.get("Aufwand", "?"), f.get("Format", "?"), str(len({norm(x[0]) for x in q}))]))
 
 
 def behandelt():

@@ -1,5 +1,7 @@
 # Phase 04 – Themenfindung, Recherche, Zuschauerinteresse
 
+**Nachtrag 04a in Abschnitt 12:** Prüfung der Tore korrigiert, zwölf Karten redaktionell nachgeprüft.
+
 Stand 22.12.2026 · Claude · Branch `qualitaet-phase-04` ab `ac8be74` · für ChatGPT und Arman. Keine Medien erzeugt, nichts veröffentlicht, nichts installiert.
 
 **Kennzeichen:** [B] gezählt oder gemessen · [E] Einschätzung · [H] Hypothese.
@@ -32,7 +34,7 @@ Der `skript-pruefer` gibt jetzt genau eines von vier gemeinsamen Urteilen: TEXT 
 | `planung/kanal.md` | Armans Ausrichtung, offene Themenbereiche, vier Erzählformen, Beweisstück keine Voraussetzung, Quellen in jeder Sprache |
 | `planung/themen.md` (neu) | eine Fundstelle für Suche, Auswahl, Belegen und Formatwahl; ersetzt das Raster in `PRODUKTION.md` |
 | `tools/themen.py` (neu) | liest 14 öffentliche Feeds, erkennt behandelte Themen, prüft Themenkarten und Behauptungen auf Lücken, doppelte Ursprünge und Alter. Entscheidet nichts |
-| `tools/zuschauer.py` (neu) | findet in einer abgelesenen Bindungskurve die steilsten Stellen und das Wort dort |
+| `tools/zuschauer.py` (neu) | findet in einer abgelesenen Bindungskurve die größten Verluste (Punkte und pro Sekunde) und das Wort dort |
 | Prüfer, Skills, `reel-regeln.md`, `langvideo-regeln.md` | an die Regeln oben angepasst; Titel, Cover und Caption werden mitgeprüft |
 
 **Verkleinert gegenüber dem Auftrag:** Aus 14 Kriterien wurden vier Tore und fünf Merkmale. Diskussionspotenzial, Haltbarkeit und persönliche Relevanz stecken in „Publikum“ und „Fenster“. Einzeln wären es drei weitere Bauchwerte ohne Messung.
@@ -86,9 +88,9 @@ Zwei weitere eigene Fehler: Bei zwei Themen hatte ich denselben Link als zwei Ur
 - **Künftig nötig je Video:** Kurve der Zuschauerbindung · „angesehen oder weggewischt“ · Traffic-Quelle · neue Abonnenten · Veröffentlichungsdatum und Länge.
 
 ## 8. Die drei besten Themen
-1. **Der Soldat, der auf seinen eigenen Einsatz wettete** (Short). Überraschung und Vorgang stark, Phänomen interessiert nachweislich, Urteil und Gesetz sind frisch. Vor Platz 2, weil eine einzige Frage trägt und die Unterschrift des Präsidenten einen Folgetermin liefert.
-2. **Milliarden bezahlt, kein Schiff** (Langvideo). Mehrere Ursachen, zwei Parteien, viel Geld aus Steuern. Braucht die meiste Recherche.
-3. **Mücken gegen Mücken** (Short, zeitlos). Hier weiche ich von der Rangfolge ab: Beim Eisbohrkern gibt es ein Indiz für Interesse, bei den Mücken nicht. Dafür stützen zwei getrennte Studien das Thema, und den Fachartikel zum Eisbohrkern habe ich noch nicht gelesen.
+1. **Der Soldat und die Maduro-Wette** (Short). Überraschung und Vorgang stark, es gibt ein Indiz für Interesse, Urteil und Kongressbeschluss sind frisch. Das Gesetz gilt noch nicht, die Gewinnsumme schwankt je nach Quelle. Vor Platz 2, weil eine einzige Frage trägt und die Unterschrift des Präsidenten einen Folgetermin liefert.
+2. **Die Fregatten, die nie fertig wurden** (Langvideo). Mehrere Ursachen, zwei Parteien, viel Geld aus Steuern. Braucht die meiste Recherche.
+3. **Mücken gegen Mücken** (Short, zeitlos). Hier weiche ich von der Rangfolge ab: Beim Eisbohrkern gibt es ein Indiz für Interesse, bei den Mücken nicht. Dafür stützen zwei Studien das Thema, allerdings beide unter Beteiligung des World Mosquito Program. Vom Fachartikel zum Eisbohrkern habe ich nur die Zusammenfassung gelesen.
 
 **Bewusst nicht dabei:** der Spritpreisdeckel. Er hat das größte Publikum, aber BILD beantwortet dieselbe Frage bereits in 1:12 Minuten. Wer nur schnelle Reichweite will, würde ihn vor dem 6.1. machen.
 
@@ -107,8 +109,8 @@ Zwei weitere eigene Fehler: Bei zwei Themen hatte ich denselben Link als zwei Ur
 **Widerspruch:** Meine Empfehlung aus Phase 03, jedes Video brauche eine belegte Spur, war als Filter zu eng. Mücken und Spritpreis hätten sie nicht bestanden. Ebenso widerspreche ich der Annahme, eine bessere Themenwahl löse das Reichweitenproblem: Reel 10 bis 16 sind auf YouTube gar nicht öffentlich.
 
 ## 10. Offen
-- **Wochenrunde:** Die geplante Aufgabe läuft montags (nächster Lauf 28.12.2026), eine Donnerstagsaufgabe gibt es nicht. Ihr Text liegt außerhalb des Repos und verengt die Suche weiter. Ohne Armans Zustimmung nicht geändert. Ersatz für den Suchteil: „Suche nach `planung/themen.md`: fünf bis acht Kandidaten aus mindestens drei Bereichen, höchstens zwei Hacks, Lecks oder Betrug, mindestens einer aus dem Ausland.“
-- Bei vier der zwölf Kandidaten steht das Tor „Beleg“ auf offen. Bei Platz 1 fehlt der Gesetzestext im Original, congress.gov lieferte keinen Text.
+- **Wochenrunde:** Die geplante Aufgabe läuft montags (nächster Lauf 28.12.2026), eine Donnerstagsaufgabe gibt es nicht. Ihr Text liegt außerhalb des Repos. Mit Armans Zustimmung sucht sie jetzt nach `planung/themen.md`. Änderungen am Repo und Render pausieren bis Phase 12, ein Lauf damit steht noch aus.
+- Bei vier der zwölf Kandidaten steht das Tor „Beleg“ auf offen. Bei Platz 1 ist die Senatsfassung des Gesetzes gelesen, die Endfassung nicht.
 - Kandidaten und Konkurrenz stammen aus je ein bis zwei Suchen. Das ist eine Stichprobe.
 - `themen.py` prüft die Form. Falsche Inhalte in richtiger Form erkennt es nicht, und Ähnlichkeit findet es nur bei gleichen Wörtern.
 - Vier Agenten- und Skill-Texte sind geändert, aber nicht in einem echten Durchlauf erprobt.
@@ -119,3 +121,44 @@ Zwei weitere eigene Fehler: Bei zwei Themen hatte ich denselben Link als zwei Ur
 - Mit `--produktion` und privatem Medienbestand: 0 Fehler, dieselben 4 bekannten Hinweise zu Wortmarken wie in Phase 03.
 - Zwei bestehende Tests wurden umgestellt, weil sie Wörter des alten Rasters suchten. Sie prüfen dasselbe an der neuen Fundstelle.
 - `themen.py signale` einmal live: 14 von 14 Quellen gelesen. In den Tests läuft es ohne Netz.
+
+## 12. Nachtrag 04a: Korrektur der Themenprüfung
+Anlass: ChatGPT zeigte, dass „Frage nein; Frage ja“ und „Frage jaaaa“ als OK durchgingen. Beides nachgestellt und bestätigt. Ursache: Die Prüfung suchte Textstücke und behielt bei Doppelungen die letzte Antwort.
+
+**Tore, vorher (8a455a0) und nachher:**
+
+| Eingabe | vorher | nachher |
+|---|---|---|
+| Frage jaaaa | OK | FEHLER |
+| Frage nein; Frage ja | OK | FEHLER, widersprüchlich |
+| Frage ja; Frage nein | HINWEIS | FEHLER, widersprüchlich |
+| Frage ja; Frage ja | OK | FEHLER, doppelt |
+| Beleg offen; Beleg ja | OK | FEHLER, widersprüchlich |
+| Verantwortbar vielleicht | FEHLER | FEHLER, mit genauer Meldung |
+| Pflichtfrage fehlt | FEHLER | FEHLER |
+| zusätzliche Frage „Spannung ja“ | OK | FEHLER, unbekannter Teil |
+| korrekte Karte | OK | OK |
+
+`nein` und `offen` bleiben zulässig, ergeben HINWEIS „so nicht produzieren“ und stehen jetzt auch in `themen.py liste`.
+
+**Gleicher Fehlertyp an anderen Stellen, ebenfalls behoben:** Ein doppeltes Feld überschrieb still das erste. „Fenster: Aktuell“ galt als A. „2026-12-2199“ galt als Datum. Ein Prüfdatum in der Zukunft blieb bei Behauptungen unbemerkt.
+
+**`zuschauer.py`:** Die Liste war nur nach Verlust pro Sekunde sortiert. In einer synthetischen Kurve stand deshalb ein Punkt Verlust in 0,1 Sekunden vor 38 Punkten in 20 Sekunden. Jetzt wird nach verlorenen Punkten sortiert, pro Sekunde steht daneben. Die steilste Stelle wird zusätzlich genannt, wenn sie sonst herausfiele. Dazu: „keine Verluste“ statt leerer Liste, fehlender Anfang und geschätzte Zwischenwerte werden benannt, „letzter Messpunkt“ statt „am Ende“. Grenze: Lange Messabstände sammeln mehr Verlust, deshalb möglichst gleichmäßig ablesen. Alles nur mit synthetischen Daten geprüft.
+
+**Redaktionell geändert:**
+
+| Karte | Korrektur |
+|---|---|
+| Soldat | Summe aus der Frage entfernt: AP 400.000, BBC über 400.000, CNBC fast 410.000 Dollar. Gesetz beschlossen, aber nicht in Kraft. Senatsfassung jetzt [im Original gelesen](https://www.govinfo.gov/content/pkg/BILLS-119s4035es/html/BILLS-119s4035es.htm). Der Boston Globe druckte AP, Ursprung berichtigt |
+| Rundfunk | **Karte war veraltet:** Der Landtag stimmte schon am 16.12. zu. Gekündigt ist noch nichts, Frage im Konjunktiv |
+| USA und Chipmaschinen | Kongressbeschluss laut EU-Kommission ergänzt, noch nicht in Kraft, ASML als zweiter Ursprung. Abstimmungstag und offene Unterschrift nur aus Suchergebnissen, „bestimmen mit“ → „wollen mitbestimmen“ |
+| Fregatten | „kein Schiff“ → „nie fertig“: Teile waren gebaut. Schuldfrage offen |
+| Mücken | „Millionen“ und „stoppen“ waren nicht belegt. Gemeinsame Beteiligung an beiden Studien vermerkt |
+| Eisbasis | „Klimabeweis“, „Zukunft“ und „geheime Basis“ zu stark. Messspanne ± 3,2 Grad ergänzt |
+| App-Entwickler | „Darf Google“ war eine Rechtsfrage ohne Beleg |
+| Pflegeanträge | „geplante Verschärfung“ war falsch, sie ist beschlossen. Grund ist die Deutung des Medizinischen Dienstes |
+| Kanada, Rechenzentren, Spritpreis, Elternunterhalt | Zuspitzung entfernt, Startdatum 6.1.2027 ergänzt, „Städte“ → „Städte und Kreise“ |
+
+**Tests:** 14 neue Tests, alle 14 schlugen am alten Stand fehl und bestehen jetzt. Die vorhandenen 19 Tests dieser Datei blieben unverändert. Gesamt: 123 Python- und 14 Node-Tests, TypeScript, ESLint, 59 Kompositionen und Schutzprüfung ohne Fehler. Produktionsprüfung mit privaten Medien: 0 Fehler, dieselben 4 bekannten Hinweise.
+
+**Bleibt unsicher:** Die Prüfung erkennt falsche Form, keine falschen Inhalte: Die veraltete Rundfunk-Karte war formal fehlerfrei. Nicht gelesen sind die Endfassungen beider US-Gesetze und der Beschluss zum Elternunterhalt im Original. Strafmaß und Rechtskraft beim Soldaten sind offen. Vor jeder Vertonung ist deshalb eine neue Prüfung am selben Tag nötig, wie in `planung/themen.md` verlangt.

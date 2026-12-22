@@ -56,7 +56,7 @@ Für den Gewinner in `skripte/<video>.md`, für die übrigen reicht sie im Theme
 - Unsicher: <was offen ist, was zu viel wäre>
 - Quelle: <Ursprung> | primär | 2026-12-21 | <Link>
 ```
-Nennt die Seite kein Datum: `abgerufen 2026-12-22`, nie schätzen.
+Jedes Tor genau einmal, nur `ja`, `nein` oder `offen`. Nennt die Seite kein Datum: `abgerufen 2026-12-22`, nie schätzen. Schwankende Zahlen, offene Verfahren und nicht unterschriebene Gesetze gehören unter „Unsicher“, nicht als Tatsache in Arbeitstitel oder Frage.
 
 ## 4. Belegen (verbindlich)
 Quellenart: `primär` (Behörde, Gericht, Gesetz, Unternehmen über sich, Studie, Klageschrift), `eigen` (Medium hat selbst recherchiert), `übernimmt` (gibt andere wieder). **Ursprung** ist, wer die Information zuerst hatte, nicht wer sie druckt: Zehn Artikel nach einer dpa-Meldung sind **ein** Ursprung. Steht im Artikel „laut“, „wie … berichtet“ oder ein Agenturkürzel, dort weitersuchen. Eine Partei ist für ihre eigene Sicht primär, aber keine unabhängige Bestätigung.

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Findet die steilsten Stellen einer abgelesenen Zuschauerkurve und das Wort, das dort gesprochen wird.
+"""Findet die größten Verluste einer abgelesenen Zuschauerkurve und das Wort, das dort gesprochen wird.
 
   python3 tools/zuschauer.py <kurve.csv> [--untertitel <untertitel.json>] [--stellen 3]
 
 kurve.csv: „sekunde,anteil“ je Zeile (Anteil in Prozent, über 100 möglich). Zeilen mit # davor sind Notizen,
-„# SYNTHETISCH“ kennzeichnet Testdaten. Die Kurve sagt WO Zuschauer gehen, nie WARUM. Echte Zahlen bleiben
+„# SYNTHETISCH“ kennzeichnet Testdaten. Sortiert nach verlorenen Punkten, die
+Verluste pro Sekunde stehen daneben: Sehr kurze Abschnitte wirken sonst steil, obwohl kaum jemand geht. Wie groß ein
+Abschnitt ist, hängt von den abgelesenen Punkten ab. Die Kurve sagt WO Zuschauer gehen, nie WARUM. Echte Zahlen bleiben
 privat unter /Volumes/T7/strichermittler-auswertung/.
 """
 import argparse
@@ -54,23 +56,36 @@ def main():
     punkte, synthetisch = lies_kurve(a.kurve)
     worte = wortliste_lesen(a.untertitel) if a.untertitel else []
 
-    def satz(von, bis):
-        return " ".join(w["text"].strip() for w in worte if w["endMs"] / 1000 > von and w["startMs"] / 1000 < bis)[:160] or "–"
+    def zeile(s1, s2, v1, v2):
+        text = f"{abs(v2 - v1):.1f} Punkte · {s1:.1f}–{s2:.1f} s: {v1:.0f} → {v2:.0f} % ({(v2 - v1) / (s2 - s1):.1f}/s)"
+        if worte:
+            text += " · gesprochen: " + (" ".join(w["text"].strip() for w in worte if w["endMs"] / 1000 > s1 and w["startMs"] / 1000 < s2)[:160] or "–")
+        return text
     if synthetisch:
         print("*** SYNTHETISCHE TESTDATEN – sagen nichts über Zuschauer aus ***")
+    if punkte[0][0] > 0:
+        print(f"Anfang fehlt: erste Messung bei {punkte[0][0]:.1f} s, frühere Verluste sind unbekannt")
     for s in (3, 15, 30):
         v = wert(punkte, s)
-        print(f"nach {s:>2} s: " + (f"{v:.0f} %" if v is not None else "nicht gemessen"))
-    print(f"am Ende ({punkte[-1][0]:.0f} s): {punkte[-1][1]:.0f} %")
-    stufen = [((v2 - v1) / (s2 - s1), s1, s2, v1, v2) for (s1, v1), (s2, v2) in zip(punkte, punkte[1:])]
-    print("\nSteilste Verluste (Punkte je Sekunde):")
-    for t, s1, s2, v1, v2 in sorted(x for x in stufen if x[0] < 0)[:a.stellen]:
-        print(f"  {s1:.1f}–{s2:.1f} s: {v1:.0f} → {v2:.0f} % ({t:.1f}/s) · gesprochen: {satz(s1, s2)}")
-    hoch = sorted((x for x in stufen if x[0] > 0), reverse=True)[:a.stellen]
+        nachbarn = next(((s1, s2) for (s1, _), (s2, _) in zip(punkte, punkte[1:]) if s1 < s < s2), None)
+        print(f"nach {s:>2} s: " + ("nicht gemessen" if v is None else f"{v:.0f} %" + (f" (geschätzt zwischen {nachbarn[0]:g} und {nachbarn[1]:g} s)" if nachbarn else "")))
+    print(f"letzter Messpunkt ({punkte[-1][0]:.0f} s): {punkte[-1][1]:.0f} %")
+    stufen = [(s1, s2, v1, v2) for (s1, v1), (s2, v2) in zip(punkte, punkte[1:])]
+    verluste = sorted((x for x in stufen if x[3] < x[2]), key=lambda x: x[3] - x[2])
+    if verluste:
+        print("\nGrößte Verluste (in Klammern pro Sekunde):")
+        for x in verluste[:a.stellen]:
+            print("  " + zeile(*x))
+        steil = min(verluste, key=lambda x: (x[3] - x[2]) / (x[1] - x[0]))
+        if steil not in verluste[:a.stellen]:
+            print("Am steilsten, aber insgesamt kleiner:\n  " + zeile(*steil))
+    else:
+        print("\nIn den Messpunkten keine Verluste.")
+    hoch = sorted((x for x in stufen if x[3] > x[2]), key=lambda x: x[2] - x[3])[:a.stellen]
     if hoch:
         print("Anstiege (mögliche Wiederholungen):")
-        for t, s1, s2, v1, v2 in hoch:
-            print(f"  {s1:.1f}–{s2:.1f} s: {v1:.0f} → {v2:.0f} % · gesprochen: {satz(s1, s2)}")
+        for x in hoch:
+            print("  " + zeile(*x))
     print("\nEin Video ergibt eine Beobachtung, keine Regel. Ursache im Video ansehen, Regel erst ab drei Videos.")
     return Ergebnis()
 

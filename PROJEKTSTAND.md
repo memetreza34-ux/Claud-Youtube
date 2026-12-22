@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 04 umgesetzt auf `qualitaet-phase-04`, wartet auf Review durch ChatGPT. Basis [ac8be74](https://github.com/memetreza34-ux/Claud-Youtube/commit/ac8be748092262c80fe23dc99275cff57b688b4a).** [Bericht](docs/qualitaetsueberarbeitung/phase-04.md) · [Themenkandidaten](docs/qualitaetsueberarbeitung/phase-04-themen.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
+**22.12.2026 · Korrektur 04a umgesetzt, Nachprüfung durch ChatGPT offen.** Branch qualitaet-phase-04 ab [8a455a0](https://github.com/memetreza34-ux/Claud-Youtube/commit/8a455a0284929dd1b6f16501c8cb5d3409412b23). [Bericht 04 mit Nachtrag 04a](docs/qualitaetsueberarbeitung/phase-04.md), [Bericht 03 und Hood-Referenzen](https://github.com/memetreza34-ux/Claud-Youtube/blob/qualitaet-phase-03/docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – ChatGPT prüft Phase 04. Danach Phase 05 (Hook und Neugier). Arman entscheidet, ob die Wochenrunde (läuft montags, eine Donnerstagsaufgabe gibt es nicht) an `planung/themen.md` angepasst wird. Für jede weitere Phase aktuelle Methoden und Vorbilder prüfen, Quellen und Datum nennen. Keine neuen Medien. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – ChatGPT prüft 04a: Tore in `tools/themen.py`, Sortierung in `tools/zuschauer.py`, zwölf nachgeprüfte Karten. Phase 05 erst nach dieser Abnahme. Keine Medien. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
@@ -48,3 +48,7 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 03 · 12 Dateien im Vergleich zu 1036b60. Drei Bildidee-Tests selbst bestanden, Projektpfade der drei Agenten geprüft. 89 Python- und 14 Node-Tests laut Claude. Keine Aussage über echte Agentenläufe oder Zuschauerwirkung. Empfehlung C als eine von mehreren Erzählformen nutzen. Kein Slogan beschlossen.
 
 - 22.12.2026 · Phase 04 · Claude · Branch `qualitaet-phase-04` ab ac8be74. Kanalziel in `planung/kanal.md`, Themenverfahren in `planung/themen.md` statt Punkteraster, vier eindeutige Urteile vor der Vertonung, `tools/themen.py` und `tools/zuschauer.py`, Gegenprobe an zehn Produktionen, zwölf aktuelle Kandidaten. 109 Python- und 14 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 ohne Fehler und mit 4 bekannten Hinweisen. Ungeprüft: echte Agentenläufe, Zuschauerwirkung, Bindungsdaten. Nächste Aufgabe: Review durch ChatGPT.
+
+- 22.12.2026 · Review 04 · 19 Tests aus test_themen.py lokal bestanden. Erste Themenkarte mit „Frage nein; Frage ja“ bzw. „Frage jaaaa“ liefert jeweils OK (0 Fehler, 0 Hinweise). Nur Formprüfung, keine Produktionsfreigabe. 109 Python- und 14 Node-Tests laut Claude. Keine eigenen Zuschauerdaten.
+
+- 22.12.2026 · Phase 04a · Claude · Tore nur noch als genau eine vollständige Antwort, Doppelungen und Widersprüche sind Fehler; gleicher Fehlertyp bei Feldern, Fenster und Datum behoben. `zuschauer.py` sortiert nach verlorenen Punkten. Alle zwölf Karten nachgeprüft: Gewinnsumme und Gesetzesstand bei Kandidat 1 vorsichtig, Rundfunk-Karte war veraltet (Landtagsbeschluss 16.12.). 14 neue Tests, am alten Stand alle fehlgeschlagen. 123 Python- und 14 Node-Tests bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Zuschauerwirkung, echte Bindungsdaten, Endfassungen der US-Gesetze.

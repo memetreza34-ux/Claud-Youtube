@@ -38,6 +38,45 @@ class Pruefen(Fall):
         self.erwarte(self.p(KARTE.replace("- Unsicher: nichts Wesentliches\n", "")), 1, "„Unsicher“ fehlt")
         self.erwarte(self.p(KARTE.replace("; Verantwortbar ja", "")), 1, "„Verantwortbar“ nicht beantwortet")
 
+    def tore(self, zeile):
+        return self.p(KARTE.replace("Frage ja; Antwort ja; Beleg ja; Verantwortbar ja", zeile))
+
+    def test_tore_nur_ganze_antworten(self):
+        for falsch in ("jaaaa", "ja!", "Ja", "ja vielleicht", "vielleicht", "ja, Antwort ja", ""):
+            self.erwarte(self.tore(f"Frage {falsch}; Antwort ja; Beleg ja; Verantwortbar ja"), 1, "„Frage“", "erlaubt ist nur ja, nein oder offen")
+        self.erwarte(self.tore("Frage ja; Antwort ja; Beleg ja; Verantwortbar vielleicht"), 1, "„Verantwortbar“ hat keine gültige Antwort")
+
+    def test_tore_widerspruch(self):
+        for falsch in ("Frage nein; Frage ja; Antwort ja; Beleg ja", "Frage ja; Frage nein; Antwort ja; Beleg ja"):
+            self.erwarte(self.tore(falsch + "; Verantwortbar ja"), 1, "„Frage“ widersprüchlich beantwortet")
+        self.erwarte(self.tore("Frage ja; Antwort ja; Beleg offen; Beleg ja; Verantwortbar ja"), 1, "„Beleg“ widersprüchlich beantwortet (offen, ja)")
+
+    def test_tore_doppelt(self):
+        self.erwarte(self.tore("Frage ja; Frage ja; Antwort ja; Beleg ja; Verantwortbar ja"), 1, "„Frage“ doppelt beantwortet")
+
+    def test_tore_unbekannt_und_zusatz(self):
+        self.erwarte(self.tore("Frage ja; Antwort ja; Beleg ja; Verantwortbar ja; Spannung ja"), 1, "Unbekannter Teil in „Tore“: „Spannung ja“")
+        self.erwarte(self.tore("eigentlich Frage ja; Antwort ja; Beleg ja; Verantwortbar ja"), 1, "Unbekannter Teil in „Tore“", "„Frage“ nicht beantwortet")
+        self.erwarte(self.tore("Frage ja; Antwort ja; Beleg ja"), 1, "„Verantwortbar“ nicht beantwortet")
+
+    def test_tore_nein_und_offen_sind_keine_zusage(self):
+        for x in ("nein", "offen"):
+            r = self.tore(f"Frage ja; Antwort {x}; Beleg ja; Verantwortbar ja")
+            self.erwarte(r, 0, f"„Antwort“ steht auf {x}, so nicht produzieren", "ERGEBNIS themen: HINWEIS")
+            r = self.lauf(TOOLS / "themen.py", "liste", self.datei("t.md", KARTE.replace("Antwort ja", f"Antwort {x}")))
+            self.erwarte(r, 0, f"Antwort {x}")
+
+    def test_feld_doppelt(self):
+        self.erwarte(self.p(KARTE.replace("- Tore:", "- Tore: Frage nein; Antwort ja; Beleg ja; Verantwortbar ja\n- Tore:")), 1, "„Tore“ steht mehrfach")
+
+    def test_fenster_und_datum_vollstaendig(self):
+        self.erwarte(self.p(KARTE.replace("Fenster: A", "Fenster: Aktuell")), 1, "Fenster muss A bis E sein")
+        self.erwarte(self.p(KARTE.replace("Geprüft: 2026-12-22", "Geprüft: 2026-12-2199")), 1, "„Geprüft“ ist kein Datum")
+        self.erwarte(self.p(KARTE.replace("primär | 2026-12-21", "primär | 2026-12-21 oder früher")), 1, "gültiges Datum")
+
+    def test_behauptung_aus_der_zukunft(self):
+        self.erwarte(self.p(KOPF + "| X gilt | bestätigt | Gericht (primär) | – | 2027-12-22 | X gilt | X gilt immer |\n"), 1, "in der Zukunft")
+
     def test_zehn_artikel_ein_ursprung(self):
         zehn = "".join(f"- Quelle: dpa | übernimmt | 2026-12-21 | https://example.org/{i}\n" for i in range(10))
         ohne = KARTE[:KARTE.index("- Quelle:")]
@@ -128,6 +167,30 @@ class Zuschauer(Fall):
 
     def test_nicht_gemessen_statt_geraten(self):
         self.erwarte(self.z("0,100\n1,90\n2,80\n3,70\n4,60\n"), 0, "nach 15 s: nicht gemessen")
+
+    def test_ohne_verlust(self):
+        for k in ("0,80\n5,80\n10,80\n20,80\n40,80\n", "0,100\n5,104\n10,110\n20,125\n40,130\n"):
+            self.erwarte(self.z("# SYNTHETISCH\n" + k), 0, "keine Verluste")
+
+    def test_kurze_strecke_kleiner_verlust_nicht_zuerst(self):
+        r = self.z("# SYNTHETISCH\n0,100\n0.1,99\n10,98\n30,60\n40,59\n")
+        self.erwarte(r, 0, "38.0 Punkte", "(-1.9/s)", "1.0 Punkte", "(-10.0/s)")
+        self.assertLess(r.aus.index("10.0–30.0 s"), r.aus.index("0.0–0.1 s"))
+
+    def test_steilste_stelle_faellt_nicht_weg(self):
+        r = self.z("# SYNTHETISCH\n0,100\n20,85\n40,70\n60,55\n61,45\n80,44\n")
+        self.erwarte(r, 0, "Am steilsten", "60.0–61.0 s: 55 → 45 % (-10.0/s)")
+
+    def test_ueber_hundert_prozent(self):
+        self.erwarte(self.z("# SYNTHETISCH\n0,100\n3,120\n10,110\n20,90\n40,80\n"), 0, "nach  3 s: 120 %", "20.0 Punkte · 10.0–20.0 s: 110 → 90 %")
+
+    def test_ohne_untertitel_kein_gesprochenes(self):
+        self.assertNotIn("gesprochen", self.z(self.KURVE).aus)
+
+    def test_unvollstaendig_wird_benannt(self):
+        r = self.z("# SYNTHETISCH\n5,80\n10,70\n25,60\n40,50\n60,40\n")
+        self.erwarte(r, 0, "nach  3 s: nicht gemessen", "Anfang fehlt", "nach 15 s: 67 % (geschätzt zwischen 10 und 25 s)", "letzter Messpunkt (60 s)")
+        self.erwarte(self.z("0,100\n5,\n10,70\n20,60\n30,50\n40,40\n"), 2, "nicht lesbar")
 
     def test_unbrauchbar(self):
         for k in ("", "0,100\n1,90\n", "0,100\n1,90\n1,80\n2,70\n3,60\n", "0,100\n1,neunzig\n2,80\n3,70\n4,60\n"):
