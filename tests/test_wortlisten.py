@@ -29,7 +29,7 @@ class Srt(Fall):
 
 class Short(Fall):
     def short(self, worte, *stuecke):
-        self.fake(ffmpeg=[{"datei": ".wav"}])
+        self.fake(ffmpeg=[{"wenn": f"_teil{i}.wav", "datei": f"_teil{i}.wav"} for i in range(3)] + [{"datei": "audio.wav"}])
         self.datei("lang/untertitel.json", liste(worte))
         self.ziel = self.tmp / "short"
         for n in ("audio.wav", "untertitel.json", "stuecke.json"):
@@ -49,6 +49,15 @@ class Short(Fall):
         neu, karte, laenge = worte_umrechnen(worte, [(0, 1), (2, 3)])
         self.assertEqual([(w["text"], w["startMs"], w["endMs"]) for w in neu], [("a", 0, 900), ("b", 1000, 1500)])
         self.assertEqual((karte, laenge), ([[0, 1, 0.0], [2, 3, 1.0]], 2.0))
+
+
+    def test_einstieg_und_nahtstellen(self):
+        """Short 03a begann mit „Und …“ und ging nach der Begrüßung mit „erzählt, es gebe …“ ohne Subjekt weiter."""
+        satz = [("Er", 0, 200), ("lügt.", 200, 500), ("Der", 1000, 1200), ("Anrufer", 1200, 1500), ("erzählt", 1600, 1900), ("viel.", 1900, 2200)]
+        self.erwarte(self.short(satz, "1-2.3"), 0, "ERGEBNIS short_aus_video: OK")  # keine Frage nötig
+        self.erwarte(self.short(satz, "0-0.6", "1-2.3"), 0, "ohne das lange Video klar")
+        self.erwarte(self.short(satz, "1-2.3", "1.6-2.3"), 1, "beginnt mitten im Satz")
+        self.erwarte(self.short([("Und", 0, 200), ("dann.", 200, 500)], "0-0.6"), 1, "mitten im Gedanken")
 
 
 class PausenUndUntertitel(Fall):

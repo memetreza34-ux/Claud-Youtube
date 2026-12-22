@@ -8,7 +8,8 @@ _Noch keine Bindungsdaten (Stand 22.12.2026), nur öffentliche Aufrufe weniger V
 ## Offene Hypothesen
 | Hypothese | Woran messen |
 |---|---|
-| Hook mit ≥ 8 Formpunkten hält besser | Weiterschauen statt Wegwischen, erste 3 s |
+| Direkte Folge oder Widerspruch hält besser als eine angehängte Frage | Anteil „Stayed to watch“, ähnliche Themen |
+| Erste Teilantwort bis 15 s hält besser als nach 25 s | Kurve zwischen 8 und 30 s |
 | Klassische Begrüßung kostet oder bindet Zuschauer | Kurve in den 3 s danach, gegen eine andere Form |
 | Mehr Bildwechsel halten länger | Bindung gegen Zustände pro Sekunde aus `neuigkeit.py` |
 | 60–90 s ist die beste Länge | angesehener Anteil je Länge |
@@ -22,7 +23,7 @@ _Noch keine Bindungsdaten (Stand 22.12.2026), nur öffentliche Aufrufe weniger V
 - **21.12.2026:** Skript und Bilder schwächer als Hood Informatik. Der Unterschied liegt vor allem in erklärten Vorgängen, nicht in mehr Effekten.
 
 ## Aus der Produktion (an mehreren Videos gesehen)
-- Der Moment, der die Hook-Frage auflöst, war oft der schwächste oder kürzeste (Reel 10, 12, 13). Zuerst planen, mindestens 1,2 s klar lesbar.
+- Der Moment, der den Einstieg auflöst, war oft der schwächste oder kürzeste (Reel 10, 12, 13). Zuerst planen, mindestens 1,2 s klar lesbar.
 - Ausschmückungen ohne Quelle rutschen über Bild und Adjektive ins Video (Video 03, Reel 11). Auch Bilder faktenprüfen.
 - Foto-Kontext prüfen: Ort, Anlass und Logo müssen zum Satz passen (Reel 15, 18).
 - Späte Kritik ist teuer: Skript, Plan und Vorschau prüfen, nicht erst das fertige Video (Reel 10, 14, 18, Video 03).

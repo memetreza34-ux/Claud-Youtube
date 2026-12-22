@@ -27,7 +27,7 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 ```text
 # Thema:       die Sache, die im ersten Satz fällt
 # Regel:       der eine Satz, den der Zuschauer behalten soll
-# Faden:       die Hook-Frage und ihre Auflösung in einem Satz
+# Faden:       Frage oder Versprechen des Einstiegs und die Auflösung
 # Held:        das wiederkehrende Bildelement und seine Zustände, oder „keiner“
 # Fallhöhe:    warum die Frage wichtig ist – fällt in den ersten 15 s
 # Person:      die Hauptperson und wer sie ist, oder „keine“
@@ -46,10 +46,10 @@ Sechs kurze Sätze unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erz
 
 ## Verständlichkeit (verbindlich)
 1. In den ersten 15 s ist klar, worum es geht und warum es wichtig ist.
-2. Eine Frage trägt alles. Was sie nicht weiterbringt, fliegt raus, auch wenn es spannend ist.
+2. Eine Frage trägt alles, ausgesprochen oder nicht. Was sie nicht weiterbringt, fliegt raus, auch wenn es spannend ist.
 3. Jede Person und jedes Fachwort wird beim ersten Mal erklärt.
 4. Man versteht den Text beim einmaligen Hören und kann ihn in drei Sätzen nacherzählen.
-5. Der Schluss beantwortet die Hook-Frage oder sagt ehrlich, was offen ist.
+5. Der Schluss löst den Einstieg ein oder sagt ehrlich, was offen ist.
 6. Fragt das Video „Wie?“, wird der Vorgang wirklich erklärt, nicht nur sein Ergebnis genannt.
 
 ## Erzählen (Empfehlung)
@@ -60,9 +60,28 @@ Sechs kurze Sätze unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erz
 - Kein Füllstoff, eigene Worte, nie Formulierungen von Vorbildern.
 
 ## Hook
-- **Verbindlich:** wahr, nicht übertrieben, nennt die Sache selbst, gesprochen unter 7 s (lang 10 s) mit einer konkreten Frage. Keine gespielte Szene („Stell dir vor …“).
-- Mindestens 5 verschiedene Varianten mit `tools/hook.py --varianten`, Gewinner ab 8 Punkten. Die Punkte prüfen **Form** (Länge, Frage, Schablonen), sie sagen keine Bindung voraus. Unter den Varianten ab 8 entscheidet, welche den Fall am klarsten macht.
-- Shorts aus langen Videos beginnen nie mit „Und/Aber/Das …“.
+Erster Satz, erstes Bild und erste Teilantwort werden **zusammen** geplant. Formen, Beispiele und Übergänge zum Nachschlagen: [einstiege.md](einstiege.md).
+
+**Verbindlich**
+- Wahr und einlösbar: nie mehr behaupten, als Quelle und Video hergeben. Verdacht bleibt Verdacht, Plan bleibt Plan, eine Zahl behält ihren Bezug. Das gilt auch für das Bild.
+- Nennt oder zeigt die Sache selbst. Keine Ankündigung („Heute geht es um …“).
+- Mindestens drei **grundlegend verschiedene** Einstiege vergleichen, davon einer ohne Frage. Wahl mit Grund festhalten: `tools/hook.py --varianten <datei> --wahl <nr> --grund "…"`.
+- Shorts aus langen Videos beginnen nicht mitten im Gedanken.
+
+**Wahl** (redaktionell, keine Punkte): Welcher Einstieg macht den Fall ohne Vorwissen am schnellsten verständlich? Welcher hat ein Bild, das etwas zeigt? Welcher löst sein Versprechen am frühesten ein? Bei Gleichstand gewinnt der, den wir so noch nicht hatten.
+
+**Richtwerte** (gesetzt, nicht gemessen): Short etwa 7 s, langes Video etwa 20 s. Erste Teilantwort im Short bis 15 s, lang in der ersten Minute. Eine Frage ist erlaubt, nie Pflicht.
+
+**Gemeinsam planen,** je ein Halbsatz in `skripte/<video>.md`:
+1. Erstes Bild: das eine Ding, das man zuerst ansieht
+2. Erster Satz: was er sagt, das man **nicht** schon sieht
+3. Erste Veränderung im Bild und das Wort, auf das sie fällt
+4. Ton: welche Aufgabe er hat, sonst Stille
+5. Erste Teilantwort und der Satz danach
+
+Gegenprobe: Was versteht man ohne Ton, was ohne Bild, was erst zusammen? Sagen Stimme, Untertitel und Überschrift dreimal dasselbe, fliegt die Überschrift.
+
+**Danach:** Nach dem Einstieg kommt der Vorgang oder das Beweisstück. Datum, Datenliste und Vorgeschichte erst, wenn man sie braucht. Die Frage nicht wiederholen, einen Nebenfall nur nehmen, wenn er sie beantwortet.
 
 ## Begrüßung – vier erlaubte Formen
 Die Noir-Identität ist Pflicht, ein fester Platz für die Begrüßung nicht. Welche Form Zuschauer hält, ist eine offene Hypothese.

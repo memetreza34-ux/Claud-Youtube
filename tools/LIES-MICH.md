@@ -25,8 +25,8 @@ Die T7 ist exFAT: stören `._`-Dateien, `dot_clean -m <ordner>`.
 | `python3 tools/themen.py signale\|schon\|pruefen\|liste` | Themensuche und Recherche ([themen.md](../planung/themen.md)), entscheidet nichts |
 | `python3 tools/zuschauer.py <kurve.csv> [--untertitel <json>]` | Absprungstellen einer abgelesenen Bindungskurve samt gesprochenem Wort |
 | `python3 tools/skriptcheck.py <sprechtext> [--lang]` | Skript-Kopf, Zahlen, Satzlänge |
-| `python3 tools/hook.py --varianten <datei> [--lang\|--short]` | Hook-Wettbewerb; `--diagnose` für einzelne Ideen |
-| `python3 tools/hook.py <sprechtext> [--untertitel <json>] [--video <mp4>]` | Hook im Text, im Ton, im Video |
+| `python3 tools/hook.py --varianten <datei> [--lang\|--short] [--wahl <nr> --grund "…"]` | Einstiege vergleichen und Wahl festhalten, keine Punkte; `--diagnose` für einzelne Ideen |
+| `python3 tools/hook.py <sprechtext> [--untertitel <json> [--antwort "<Worte>"]] [--video <mp4>]` | Einstieg in Text, Ton, Video; `--antwort` misst die erste Teilantwort |
 | `node tools/regie-pruefen.mjs animationen/src/plaene/<video>.ts` | Szenenplan |
 | `python3 tools/material.py <ordner> [--lang]` | ungenutzte Belege, eigenes Material; bewusst Weggelassenes mit Grund in `nicht-verwendet.txt` |
 

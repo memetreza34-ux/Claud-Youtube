@@ -161,7 +161,7 @@ def main():
     for w in warnungen:
         print("WARNUNG ", w)
     print(f"\n{len(fehler)} Fehler, {len(warnungen)} Warnungen")
-    print("Danach: Agent `skript-pruefer` (Nacherzähl- und Hör-Test, Ziel ≥ 8/10), dann `faktenpruefer`.")
+    print("Danach: Agent `skript-pruefer` (Nacherzähl- und Hör-Test, Urteil „VERTONEN“), dann `faktenpruefer`.")
     e = Ergebnis()
     for f in fehler:
         e.fehler(f)

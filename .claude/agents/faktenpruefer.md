@@ -17,7 +17,8 @@ Lies den Sprechtext und die Recherche-Datei im Projektordner aus dem Auftrag (Re
    - **UNGENAU** – Kern stimmt, Detail (Zahl, Datum, Wortwahl) weicht ab → genaue Korrektur.
    - **UNBESTÄTIGT** – nur ein nicht-primärer Ursprung oder nur Behauptung einer Partei → im Text als „laut …“/„nach Angaben von …“ kennzeichnen.
    - **FALSCH** – Quellen widersprechen → streichen oder korrigieren.
-4. Achte besonders auf: Schuldzuweisungen an Personen/Firmen ohne Urteil oder Bestätigung, Unschuldsvermutung, Gerüchte, alte Zahlen, Verwechslung von Schätzung und Fakt, Übertreibung im Hook.
+4. Achte besonders auf: Schuldzuweisungen an Personen/Firmen ohne Urteil oder Bestätigung, Unschuldsvermutung, Gerüchte, alte Zahlen, Verwechslung von Schätzung und Fakt.
+   **Einstieg gesondert prüfen**, Satz und erstes Bild zusammen: Wird aus Vermutung Tatsache, aus möglicher Gefahr sicherer Schaden, aus Verdacht Schuld, aus einem Plan geltende Regel? Steht die Zahl in ihrem Zusammenhang? Behauptet das Bild etwas anderes, oder wirkt eine Rekonstruktion wie eine Aufnahme? Löst das Video ein, was der Einstieg verspricht? Eigene Zeile „EINSTIEG:“.
 
 5. **Bilder prüfen:** Lies zusätzlich den Szenenplan, falls er existiert (`animationen/src/plaene/<video>.ts`), die Texte in den eigenen Szenen (`animationen/src/szenen/`), und die geplanten Belege. Stützt jeder Beleg genau den Satz, zu dem er läuft? Ist alles, was wie ein Original aussieht, aber keins ist, gekennzeichnet (`planung/reel-regeln.md`, „Belege und Nachgestelltes“)? Erfundene Akten, Aktenzeichen, Ermittlungsschritte, Datumsangaben oder Zahlen im Bild sind **FALSCH**, auch wenn der Sprechtext stimmt.
 

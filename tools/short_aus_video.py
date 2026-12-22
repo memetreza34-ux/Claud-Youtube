@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hook import RICHTWERT, anschluss_pruefen  # noqa: E402
 from pruefergebnis import Ergebnis, NichtGeprueft, atomar_schreiben, ausfuehren, wortliste_lesen, wortliste_pruefen  # noqa: E402
 
 
@@ -73,18 +74,19 @@ def main():
     atomar_schreiben(os.path.join(ziel, "stuecke.json"), json.dumps(karte))
     print(f"{ziel}: {len(stuecke)} Stücke, {start:.1f} s, {len(neu)} Wörter")
 
-    # Einstieg prüfen: ein Short darf nicht mitten im Gedanken beginnen, der Hook muss < 7 s sein
-    e = Ergebnis()
-    erstes = neu[0]["text"].strip().lower().strip(",.")
-    if erstes in ("und", "aber", "doch", "denn", "also", "oder", "dann", "da", "das", "dabei", "deshalb"):
-        e.fehler(f"Short beginnt mit „{neu[0]['text'].strip()}“ – wirkt wie mitten im Satz. Stück früher beginnen "
-                 "oder einen eigenen Hook-Satz vertonen (tools/hook.py --varianten).")
-    frage = next((w for w in neu if "?" in w["text"]), None)
-    if frage is None or frage["endMs"] > 7000:
-        ende = f"{frage['endMs'] / 1000:.1f} s" if frage else "nie"
-        e.fehler(f"Hook-Frage endet bei {ende} – im Short muss sie vor 7 s fallen.")
-    for b in e.befunde:
-        print(f"FEHLER  {b['text']}")
+    # Einstieg und Nahtstellen: ein Short darf nicht mitten im Gedanken beginnen und nicht mitten im Satz weitergehen
+    e, befunde = Ergebnis(), []
+    anschluss_pruefen(neu[0]["text"], befunde)
+    ende = next((w["endMs"] / 1000 for w in neu if w["text"].strip().endswith((".", "!", "?"))), None)
+    if ende is None or ende > RICHTWERT[False]:
+        befunde.append(("HINWEIS", f"erster Satz endet {'nie' if ende is None else f'bei {ende:.1f} s'}, Richtwert {RICHTWERT[False]:.0f} s"))
+    for von, _, ab in karte[1:]:
+        w = next((w for w in neu if w["startMs"] / 1000 >= ab - 0.03), None)
+        if w and w["text"].strip()[:1].islower():
+            befunde.append(("FEHLER", f"Stück ab {von:g} s beginnt mitten im Satz („{w['text'].strip()} …“, im Short bei {ab:.1f} s)"))
+    for stufe, text in befunde:
+        (e.fehler if stufe == "FEHLER" else e.hinweis)(text)
+        print(f"{stufe:8s} {text}")
     return e
 
 
