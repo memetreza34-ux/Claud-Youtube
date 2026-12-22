@@ -11,7 +11,7 @@ Ablauf und Abnahme stehen in `PRODUKTION.md` (Schritte 1–8), hier nur, was je 
 
 | Schritt | Lesen | Ergebnis |
 |---|---|---|
-| 1 Thema | `planung/kanal.md`, `planung/kanal-lernen.md` | `skripte/<video>.md` mit Quellen und Punkten |
+| 1 Thema und Recherche | `planung/themen.md`, `planung/kanal.md`, `planung/kanal-lernen.md` | `skripte/<video>.md` mit Themenkarte, Quellen und Behauptungen |
 | 2 Skript und Bildidee | `planung/reel-regeln.md`, lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, Bildidee in `skripte/<video>.md`, beide Prüf-Agenten sauber |
 | 3 Stimme | `planung/stimme.md` | `audio.wav`, `untertitel.json`, `<video>-zeiten.ts` |
 | 4–5 Szenen | Skill `szene-gestalten`, `figur/MASTER.md` nur für neue Posen | Plan, Komposition in `Root.tsx`, geprüfte Vorschau |

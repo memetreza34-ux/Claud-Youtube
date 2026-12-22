@@ -1,6 +1,6 @@
-# 20 Video-Ideen – Betrug, Hacks & Skandale
+# 20 Video-Ideen – Betrug, Hacks & Skandale (alt)
 
-> **Ideenspeicher von Oktober 2026, teils überholt.** Längen und Empfehlung gelten nicht mehr. Auswahl nach `PRODUKTION.md`, Schritt 1.
+> **Ideenspeicher von Oktober 2026, teils überholt.** Längen und Empfehlung gelten nicht mehr. Alle 20 stammen aus Betrug und Hacks, das entspricht nicht mehr der Ausrichtung. Auswahl nach [themen.md](themen.md).
 
 Bewertung: 🔥 = erste Einschätzung · Fakten vor dem Skript immer prüfen.
 

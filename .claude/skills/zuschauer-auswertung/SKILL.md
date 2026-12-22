@@ -19,7 +19,12 @@ Im eingebauten Browser (`mcp__Claude_Browser__*`). Arman muss dort einmal angeme
 ## Instagram (Reels)
 Profil → Professional Dashboard / „Insights“ → je Reel: Aufrufe, durchschnittliche Wiedergabezeit, Rate „bis zum Ende gesehen“, Shares, Saves, Follower durch das Reel.
 
+## Ohne Anmeldung
+Kanal `youtube.com/@Strichvermittler`: Der öffentliche RSS-Feed nennt veröffentlichte Videos, Datum, Aufrufe und Likes. Das zeigt nur, **was online ist**, nichts über Bindung. Erst damit klären, welche der produzierten Videos veröffentlicht sind. Fehlt die Anmeldung, das so berichten und nichts schätzen.
+
 ## Auswerten (Absprung → Ursache)
+Kurve als `sekunde,anteil` nach `/Volumes/T7/strichermittler-auswertung/<video>.csv` übertragen, dann `python3 tools/zuschauer.py <csv> --untertitel <untertitel.json>`: nennt die steilsten Stellen und das Wort dort.
+Videos nur bei ähnlichem Alter und ähnlicher Traffic-Quelle vergleichen. Wenige hundert Aufrufe sind Zufall, kein Themenurteil.
 Für jede Abfall-Stelle das Video an genau dieser Sekunde ansehen (`tools/kontaktbogen.sh`, Skript, Szenenplan) und die Ursache benennen: zu lange Begrüßung, Stillstand (vgl. `tools/bewegung.py`), Erklär-Text zu lang, Thema verliert Bezug, Ton/Bild passen nicht. Für jede Spitze: was hat hier funktioniert (Meme, Enthüllung, Zahl)?
 Themen und Cover vergleichen: welche Themen/Cover-Texte haben die höchste CTR und Bindung?
 

@@ -7,7 +7,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 AKTIV = [REPO / p for p in ("AGENTS.md", "CLAUDE.md", "PRODUKTION.md", "README.md", "tools/LIES-MICH.md", "animationen/README.md",
                             "animationen/src/szenen/LIES-MICH.md", "figur/MASTER.md", "planung/reel-regeln.md", "planung/regie-system.md",
-                            "planung/langvideo-regeln.md", "planung/kanal.md", "planung/kanal-lernen.md", "planung/stimme.md")]
+                            "planung/langvideo-regeln.md", "planung/kanal.md", "planung/themen.md", "planung/kanal-lernen.md", "planung/stimme.md")]
 AKTIV += sorted((REPO / ".claude").rglob("*.md")) + sorted((REPO / ".agents").rglob("SKILL.md"))
 AKTIV = [p for p in AKTIV if not p.name.startswith("._")]
 
@@ -68,7 +68,7 @@ class Regeln(unittest.TestCase):
         """Diese Regeln stehen wortnah nur in ihrer maßgeblichen Datei."""
         for muster, datei in ((r"§ 51 UrhG", "PRODUKTION.md"), (r"hdiutil attach", "tools/LIES-MICH.md"), (r"Quality 100", "tools/LIES-MICH.md"),
                               (r"\*\*Unschuldsvermutung:", "planung/kanal.md"), (r"60 px Inter", "planung/regie-system.md"),
-                              (r"\| Bildbarkeit \|", "PRODUKTION.md")):
+                              (r"\*\*Vier Tore\.\*\*", "planung/themen.md")):
             self.assertEqual([str(p.relative_to(REPO)) for p in AKTIV if re.search(muster, lies(p))], [datei], muster)
 
     def test_einstieg_bleibt_kurz(self):
@@ -130,7 +130,7 @@ class Bildidee(unittest.TestCase):
 
     def test_reihenfolge(self):
         t = lies(REPO / "PRODUKTION.md")
-        orte = [t.index(w) for w in ("## 1. Thema", "Recherche, Quellen", "Fließtext, dann die grobe Bildidee", "Text und Bildidee zusammen",
+        orte = [t.index(w) for w in ("## 1. Thema", "Quellen und Behauptungen", "Fließtext, dann die grobe Bildidee", "Text und Bildidee zusammen",
                                      "## 3. Stimme und Wortzeiten", "## 4. Szenenplan", "## 5. Bauen")]
         self.assertEqual(orte, sorted(orte))
 
@@ -143,6 +143,15 @@ class Bildidee(unittest.TestCase):
         t = lies(REPO / ".claude/agents/skript-pruefer.md")
         self.assertLess(t.index("**Nacherzählen:**"), t.index("## Zweite Nachricht: Bildidee"))
         self.assertIn("Gemeinsames Urteil", t)
+
+    def test_vier_urteile_stehen_an_beiden_stellen(self):
+        """Ein guter Text mit schwacher Bildidee geht nicht zurück ins Skript."""
+        pruefer, ablauf = lies(REPO / ".claude/agents/skript-pruefer.md"), lies(REPO / "PRODUKTION.md")
+        for urteil in ("TEXT NACHBESSERN", "BILDIDEE NACHBESSERN", "THEMA ODER ERZÄHLWEISE PRÜFEN", "VERTONEN"):
+            self.assertIn(f"„{urteil}“:", pruefer)
+            self.assertIn(f"| {urteil} |", ablauf)
+        self.assertRegex(ablauf, r"\| BILDIDEE NACHBESSERN \| Text bleibt")
+        self.assertNotIn("NICHT VERTONEN", pruefer + ablauf)
 
 
 class Kennzeichnung(unittest.TestCase):

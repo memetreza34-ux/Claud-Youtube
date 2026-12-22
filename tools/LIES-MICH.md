@@ -22,6 +22,8 @@ Die T7 ist exFAT: stören `._`-Dateien, `dot_clean -m <ordner>`.
 |---|---|
 | `python3 tools/pruefen.py` | vor jedem Commit: Code, Tests, Pläne, Zeitmarken, Schutz |
 | `… --produktion [--komposition <Id>]` | vor dem Rendern. Freigabe nur bei „Produktionsfreigabe: JA“; `--nur` ist immer Teilprüfung |
+| `python3 tools/themen.py signale\|schon\|pruefen\|liste` | Themensuche und Recherche ([themen.md](../planung/themen.md)), entscheidet nichts |
+| `python3 tools/zuschauer.py <kurve.csv> [--untertitel <json>]` | Absprungstellen einer abgelesenen Bindungskurve samt gesprochenem Wort |
 | `python3 tools/skriptcheck.py <sprechtext> [--lang]` | Skript-Kopf, Zahlen, Satzlänge |
 | `python3 tools/hook.py --varianten <datei> [--lang\|--short]` | Hook-Wettbewerb; `--diagnose` für einzelne Ideen |
 | `python3 tools/hook.py <sprechtext> [--untertitel <json>] [--video <mp4>]` | Hook im Text, im Ton, im Video |

@@ -2,23 +2,21 @@
 
 Gilt nur im Modus **Videoproduktion** ([AGENTS.md](AGENTS.md), Abschnitt 1). Dann läuft alles bis zur Ablage ohne Zwischenfragen; Arman sieht das fertige Video. Stopp nur bei Kosten, fremden Downloads und Veröffentlichen, oder wenn ein K.-o.-Punkt nach 3 Runden bleibt. Befehle: [tools/LIES-MICH.md](tools/LIES-MICH.md).
 
-## 1. Thema
-Mindestens 3 Kandidaten aus 2 Säulen ([planung/kanal.md](planung/kanal.md)), je Feld 0–2 Punkte. Der beste ab 7 von 10 wird gemacht. Hat Arman das Thema vorgegeben, dient das Raster nur der Einschätzung.
-
-| Feld | 0 | 1 | 2 |
-|---|---|---|---|
-| Reichweite | Nische | eine Gruppe kennt es | fast jeder redet darüber oder kann betroffen sein |
-| Aktualität | älter als 30 Tage | 8–30 Tage | bis 7 Tage oder läuft gerade |
-| Belegbarkeit | eine Quelle | zwei Quellen | Primärquelle und deutsches Medium |
-| Bildbarkeit | nur Text | echte Belege | echte Belege und ein zeigbarer Vorgang |
-| Neugier | erwartbar | interessant | Widerspruch oder Überraschung |
-
-Das Raster ordnet Kandidaten, es sagt keine Aufrufe voraus. Recherche, Quellen mit Datum und Punkte nach `skripte/<video>.md`.
+## 1. Thema und Recherche
+Suchen, vergleichen und belegen nach [planung/themen.md](planung/themen.md): mindestens 3 Kandidaten aus 2 Bereichen, vier Tore, dann eine begründete Rangfolge ohne Punktsumme. Hat Arman das Thema vorgegeben, gelten nur die Tore. Themenkarte, Quellen und Behauptungen stehen in `skripte/<video>.md`; `python3 tools/themen.py pruefen <datei>` meldet Lücken, entscheidet aber nichts.
 
 ## 2. Skript und Bildidee
 Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Hook-Wettbewerb, Fließtext, dann die grobe Bildidee (Abschnitt „Bildidee“). Dann in dieser Reihenfolge, bevor etwas vertont wird:
 1. `tools/skriptcheck.py` und `tools/hook.py` ohne FEHLER
-2. Agent `skript-pruefer`, erst nur der Sprechtext, danach Text und Bildidee zusammen: „VERTONEN“. Trägt das Bild den Kern nicht, wird jetzt der **Text** geändert, nicht später die Animation.
+2. Agent `skript-pruefer`, erst nur der Sprechtext, danach Text und Bildidee zusammen. Er gibt genau eines von vier Urteilen, weiter geht es nur mit „VERTONEN“:
+
+| Urteil | Was jetzt passiert |
+|---|---|
+| TEXT NACHBESSERN | Skript ändern, neu prüfen |
+| BILDIDEE NACHBESSERN | Text bleibt, nur die Bildidee ändern. Ruhiges Bild oder lesbares Dokument ist erlaubt |
+| THEMA ODER ERZÄHLWEISE PRÜFEN | andere Erzählform wählen oder zurück zu Schritt 1 |
+| VERTONEN | Schritt 3, sobald auch der `faktenpruefer` sauber ist |
+
 3. Agent `faktenpruefer`: nichts FALSCH/UNGENAU offen, auch nicht bei geplanten Belegen und Nachbauten
 
 ## 3. Stimme und Wortzeiten
@@ -40,8 +38,8 @@ Ergebnis in `_intern/abnahme.txt`. Die Ebenen werden **getrennt** bewertet und n
 | Ebene | Nachweis |
 |---|---|
 | A Technik | Produktionsfreigabe JA; `endkontrolle.sh`, `tonpruefung.py`, `randpruefung.py` ohne offene Stelle |
-| B Richtigkeit | `faktenpruefer` sauber; jeder Beleg stützt genau den gesprochenen Satz; Nachgestelltes im Bild gekennzeichnet |
-| C Verständlichkeit | `skript-pruefer` „VERTONEN“; kein K.-o.-Punkt im `video-kritiker` |
+| B Richtigkeit | `faktenpruefer` sauber, auch für Titel, Cover und Caption; jeder Beleg stützt genau den gesprochenen Satz; Nachgestelltes im Bild gekennzeichnet |
+| C Verständlichkeit | `skript-pruefer`: gemeinsames Urteil „VERTONEN“; kein K.-o.-Punkt im `video-kritiker` |
 | D Gestaltung | `video-kritiker` ab 8/10, Eil-Reel ab 7/10 |
 | E Vermutete Wirkung | als Vermutung notieren, entscheidet nichts |
 | F Gemessene Wirkung | erst nach Veröffentlichung, Skill `zuschauer-auswertung` |

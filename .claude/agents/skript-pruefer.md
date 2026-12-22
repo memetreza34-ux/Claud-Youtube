@@ -19,12 +19,17 @@ Erst nach deinem Urteil über den Text bekommst du die Bildidee. Liegt sie schon
 - Zeigt das Bild den Vorgang, nach dem der Hook fragt, oder nur Wörter daraus?
 - Erkennst du die Geschichte an den sichtbaren Veränderungen wieder? Ist der tragende Moment auch im Text der stärkste?
 - Welche Sätze bleiben ohne Bild unverständlich oder brauchen mehr als zwei Dinge gleichzeitig? Ersatz-Satz nennen.
-- **Gemeinsames Urteil:** „VERTONEN“ nur, wenn Text **und** Bildidee tragen. „NICHT VERTONEN“, wenn der zentrale Vorgang nicht zeigbar ist und der Text ihn auch nicht allein erklärt.
+- **Gemeinsames Urteil**, genau eines von vier. Von oben nach unten, das erste zutreffende gilt:
+  1. „TEXT NACHBESSERN“: Der Text allein fällt durch (Regeln unter „Antwort“). Eine gute Bildidee rettet ihn nicht.
+  2. „THEMA ODER ERZÄHLWEISE PRÜFEN“: Der Text ist verständlich, aber keine sinnvolle Darstellung ist denkbar, auch keine ruhige.
+  3. „BILDIDEE NACHBESSERN“: Der Text ist verständlich, die Bildidee zeigt etwas anderes, lenkt ab oder täuscht Belege vor. Der Text bleibt, nur die Bildidee geht zurück.
+  4. „VERTONEN“: Text und Bildstrategie überzeugen.
+- Ein ruhiges Bild, ein echtes Foto oder ein lesbares Dokument ist eine vollwertige Bildstrategie, wenn die Stimme den Vorgang verständlich erklärt. Fehlende Bewegung ist kein Mangel.
 
 ## Antwort (Deutsch, kurz)
 - Die drei Sätze der Nacherzählung.
 - Fallhöhe: Satz oder „fehlt“.
 - Tabelle `Abschnitt | bringt die Frage weiter? | Problem | Ersatz-Satz`.
 - Liste der Sätze, die man beim Hören nicht versteht, je mit einfacherem Ersatz im Ton des Skripts (Fakten nicht verändern, nur vereinfachen oder weglassen).
-- **Urteil:** „VERTONEN“ oder „NICHT VERTONEN“ mit den drei wichtigsten Änderungen. „NICHT VERTONEN“ gilt immer, wenn einer dieser Punkte zutrifft, egal wie gut der Rest ist: Nacherzählen gelingt nicht · Fallhöhe fehlt in den ersten 15 s · Hauptperson oder zentraler Begriff bleibt unerklärt · Hook-Frage wird weder beantwortet noch als offen benannt · das Video fragt „Wie?“, erklärt den Vorgang aber nicht.
-- **Note 1–10** nur zur Einordnung, unter 8 ebenfalls „NICHT VERTONEN“. Gib keine höhere Note, damit es fertig wird.
+- **Urteil über den Text:** „TEXT TRÄGT“ oder „TEXT NACHBESSERN“ mit den drei wichtigsten Änderungen. Das ist noch keine Freigabe zum Vertonen, die kommt erst mit dem gemeinsamen Urteil. „TEXT NACHBESSERN“ gilt immer, wenn einer dieser Punkte zutrifft, egal wie gut der Rest ist: Nacherzählen gelingt nicht · Fallhöhe fehlt in den ersten 15 s · Hauptperson oder zentraler Begriff bleibt unerklärt · Hook-Frage wird weder beantwortet noch als offen benannt · das Video fragt „Wie?“, erklärt den Vorgang aber nicht.
+- **Note 1–10** nur zur Einordnung, unter 8 ebenfalls „TEXT NACHBESSERN“. Gib keine höhere Note, damit es fertig wird.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Listet Videos eines Kanals oder einer Suche (ID | Länge | Aufrufe | Kanal | Titel).
+"""Listet Videos eines Kanals oder einer Suche (ID | Länge | Aufrufe | Alter | Kanal | Titel).
 Nutzung: python3 tools/yt_liste.py @handle
          python3 tools/yt_liste.py "suche:hood informatik lösegeld"
+Achtung: YouTube übersetzt Titel automatisch, ein deutscher Titel ist kein Beweis für ein deutsches Video.
 Danach Kontaktbögen: python3 tools/yt_storyboard.py VIDEO_ID
 """
 import json, re, sys, urllib.request, urllib.parse
@@ -22,10 +23,10 @@ def walk(o):
             rows=json.dumps(md.get("metadata",{}),ensure_ascii=False)
             views=(re.findall(r'"content": "([^"]*(?:Aufrufe|views)[^"]*)"',rows) or ["?"])[0]
             ln=(re.findall(r'"text": "(\d+:\d+(?::\d+)?)"',json.dumps(lv.get("contentImage",{}))) or ["?"])[0]
-            out.append((lv["contentId"],ln,views,"",md.get("title",{}).get("content","")))
+            out.append((lv["contentId"],ln,views,(re.findall(r'"content": "(vor [^"]+|[^"]+ ago)"',rows) or ["?"])[0],"",md.get("title",{}).get("content","")))
         if "videoId" in o and ("title" in o or "headline" in o) and ("lengthText" in o or "viewCountText" in o):
             t=o.get("title",{}); t=t.get("runs",[{}])[0].get("text") or t.get("simpleText")
-            out.append((o["videoId"],o.get("lengthText",{}).get("simpleText","?"),o.get("viewCountText",{}).get("simpleText","?"),(o.get("ownerText",{}).get("runs") or [{}])[0].get("text",""),t))
+            out.append((o["videoId"],o.get("lengthText",{}).get("simpleText","?"),o.get("viewCountText",{}).get("simpleText","?"),o.get("publishedTimeText",{}).get("simpleText","?"),(o.get("ownerText",{}).get("runs") or [{}])[0].get("text",""),t))
         for v in o.values(): walk(v)
     elif isinstance(o,list):
         for v in o: walk(v)

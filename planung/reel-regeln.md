@@ -19,7 +19,8 @@ Alles, was wie ein Original aussieht, gehört in genau eine Zeile:
 - „Keine Hinweise bekannt“ ist nicht „0 Fälle“. Kein Zähler, Datum oder Zwischenstand, den die Quelle nicht hergibt.
 - Der gezeigte Beleg stützt genau den gesprochenen Satz. Ein aufgenommener Beleg, der das nicht tut, bleibt draußen.
 - Zahlen, Namen und Vorwürfe nur mit Quelle. Unbestätigtes „laut …“ oder „soll“. Quelle im Satz nennen.
-- Deutsche Quellen zuerst, englische nur ohne deutsche Alternative.
+- **Recherche** am Ursprung, egal in welcher Sprache ([themen.md](themen.md), Abschnitt 4). **Im Bild** deutsche Belege zuerst, fremdsprachige mit kurzer Übersetzung.
+- Titel, Cover, Untertitel und Caption behaupten nie mehr, als belegt ist.
 
 ## Skript-Kopf
 Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `tools/skriptcheck.py` prüft die letzten vier Felder.
@@ -27,7 +28,7 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 # Thema:       die Sache, die im ersten Satz fällt
 # Regel:       der eine Satz, den der Zuschauer behalten soll
 # Faden:       die Hook-Frage und ihre Auflösung in einem Satz
-# Held:        das wiederkehrende Beweisstück und seine Zustände, oder „keiner“
+# Held:        das wiederkehrende Bildelement und seine Zustände, oder „keiner“
 # Fallhöhe:    warum die Frage wichtig ist – fällt in den ersten 15 s
 # Person:      die Hauptperson und wer sie ist, oder „keine“
 # Bildwelt:    die eine Bildwelt des Videos
@@ -38,7 +39,7 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 Sechs kurze Sätze unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erzeugen, keine Sekunden, keine Koordinaten. Held und Held-Momente aus dem Kopf reichen als Antwort auf 3 und 4.
 1. Was ist der zentrale Vorgang?
 2. Wie kann man ihn verständlich zeigen?
-3. Was ist das wichtigste Beweisstück?
+3. Was trägt die Erklärung: Beweisstück, Vorgang, Ort, Person oder nur die Stimme?
 4. Was verändert sich sichtbar?
 5. Welcher Moment trägt die Geschichte?
 6. Welche Aussage ist kaum zeigbar? Kürzen, streichen oder bewusst der Stimme überlassen.

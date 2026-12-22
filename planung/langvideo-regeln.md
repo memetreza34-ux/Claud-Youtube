@@ -21,6 +21,8 @@ Nur was von [reel-regeln.md](reel-regeln.md) und [regie-system.md](regie-system.
 Brückensätze („Und genau da …“) nur, wenn wirklich etwas Neues folgt. Merkteile und Regeln nicht als Kasten-Wand, sondern je Punkt ein Ereignis aus dem Fall.
 
 ## Shorts aus dem langen Video
+Ob ein Thema Short, lang oder beides wird: [themen.md](themen.md), Abschnitt 5. Ein Langvideo ist nie der gestreckte Short.
+
 1. Stücke an Satzgrenzen wählen: Hook unter 7 s, ein abgeschlossener Abschnitt, Schluss. Muss ohne das lange Video verständlich sein. Passt kein Hook, einen eigenen Satz vertonen.
 2. `python3 tools/short_aus_video.py animationen/public/video-0X animationen/public/short-0Xa "von-bis" …`, dann `tools/musik.py`.
 3. Belege zusätzlich im Hochformat (`…-hoch.png`), `<ShortAusVideo plan stuecke ordner />` tauscht sie ein; `begruessungStueck` nur, wenn eine klassische Begrüßung dabei ist.

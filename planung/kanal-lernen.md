@@ -3,7 +3,7 @@
 Zahlen liegen privat unter `/Volumes/T7/strichermittler-auswertung/`. Auswertung: Skill `zuschauer-auswertung`. Technische Fallen: [tools/LIES-MICH.md](../tools/LIES-MICH.md). Vollständiges Tagebuch: `docs/archiv/`.
 
 ## Aus Zuschauerdaten
-_Noch keine (Stand 22.12.2026). Bis hier etwas steht, ist jede Aussage über Zuschauerwirkung eine Hypothese._
+_Noch keine Bindungsdaten (Stand 22.12.2026), nur öffentliche Aufrufe weniger Videos. Bis hier etwas steht, ist jede Aussage über Zuschauerwirkung eine Hypothese._
 
 ## Offene Hypothesen
 | Hypothese | Woran messen |

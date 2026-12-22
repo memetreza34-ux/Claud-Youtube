@@ -1,26 +1,37 @@
 # Kanal
 
-Maßgeblich für Identität, Themen und Haltung.
+Maßgeblich für Identität, Themenbereiche, Erzählformen und Haltung. Suche, Auswahl und Recherche: [themen.md](themen.md).
 
 ## Identität
-**Der Strichermittler** (@Strichermittler): Nachrichten, Skandale, Politik, Prozesse, Börse, KI, Tech und Betrug, seriös erklärt von einer anonymen Detektivfigur. Leitfrage: **„Was steckt wirklich dahinter?“** Schwarz und Orange, Akzent Gelb, ruhige eigene Stimme. Figur: [figur/MASTER.md](../figur/MASTER.md), Stimme: [stimme.md](stimme.md). Hood Informatik ist Vorbild für Klarheit und Aufbau, nicht für den Look.
+**Der Strichermittler** (YouTube: @Strichvermittler) erklärt einfach und anschaulich, was auf der Welt passiert und wie es dazu kommt. Breiter Erklärkanal, zuerst Shorts, später auch lange Videos, geführt von einer anonymen Detektivfigur. Maßstab: Jemand ohne Vorwissen versteht danach einen Zusammenhang, den er vorher nicht kannte. Schwarz und Orange, Akzent Gelb, ruhige eigene Stimme. Figur: [figur/MASTER.md](../figur/MASTER.md), Stimme: [stimme.md](stimme.md). Hood Informatik ist Hauptvorbild für die Vermittlung, nicht für den Look. Weitere Vorbilder sind erlaubt.
 
-> **Offen:** Die Positionierung wird überprüft. Drei Richtungen liegen als Entscheidungsvorlage in [phase-03.md](../docs/qualitaetsueberarbeitung/phase-03.md), Abschnitt 5. Bis Arman entscheidet, gilt diese Datei unverändert.
+Ausrichtung von Arman am 22.12.2026 festgelegt. Kein Slogan beschlossen.
 
-## Themen-Säulen
-1. **Politik & Personen** – Skandale, Rücktritte, Wahlen
-2. **Prominente & Prozesse** – Anklagen, Urteile, Enthüllungen
-3. **Wirtschaft & Börse** – Abstürze, Pleiten, Konzerne, Preise
-4. **Tech & KI** – Hacks, Datenlecks, Datenschutz
-5. **Betrug & Geld** – Maschen, Krypto
-6. **Gesellschaft & Psychologie** – Behörden, Gesetze, Spionage, Manipulation
+## Themenbereiche
+Die Liste ist offen, sie schließt nichts aus.
+1. **Politik und Internationales** – Entscheidungen, Wahlen, Konflikte, Prozesse
+2. **Wirtschaft und Unternehmen** – Preise, Pleiten, Geschäftsmodelle, Konzerne
+3. **Gesellschaft und Alltag** – Gesetze, Gerichte, Behörden, Veränderungen, Prominente
+4. **KI, Technik und Wissenschaft** – Entwicklungen, Entdeckungen, wie etwas funktioniert
+5. **Hacks, Datenlecks und Betrug** – ein Bereich, nicht mehrere
+6. **Nische** – ungewöhnliche Geschichten mit allgemeiner Bedeutung
 
-Breit bleiben: höchstens 2 Videos hintereinander aus einer Säule. Ein Thema muss nicht „dich betreffen“, es reicht, dass viele es wissen wollen.
+Breit bleiben: höchstens 2 Videos hintereinander aus einem Bereich, von Bereich 5 höchstens 2 unter den letzten 5. Ausnahmen begründen. Ein Thema muss weder Deutschland noch „dich“ direkt betreffen, wenn viele den Zusammenhang wissen wollen.
+
+## Erzählformen
+Die Form folgt dem Fall. Keine ist Pflicht, weitere sind erlaubt, ein einzelnes Beweisstück ist keine Voraussetzung.
+
+| Form | Passt, wenn |
+|---|---|
+| Die entscheidende Spur | ein belegtes Detail den Fall erklärt |
+| So funktioniert es | ein Vorgang oder eine Masche unklar ist |
+| Was steckt dahinter? | Interessen, Geld oder Vorgeschichte die Meldung erklären |
+| Wie konnte das passieren? | mehrere Ursachen zusammenkommen |
 
 ## Haltung (verbindlich)
 - **Neutral:** was passiert ist, was belegt ist, was offen ist. Beide Seiten kommen vor.
 - **Unschuldsvermutung:** bis zum Urteil „soll“, „wird vorgeworfen“, „laut Anklage“.
-- **Belegbar:** Vorwürfe nur mit zwei seriösen deutschen Quellen oder einer Primärquelle.
+- **Belegbar:** Vorwürfe nur mit einer Primärquelle oder zwei voneinander unabhängigen seriösen Quellen, egal in welcher Sprache. Was als unabhängig zählt: [themen.md](themen.md), Abschnitt 4. Eine Klageschrift belegt den Vorwurf, nicht die Tat.
 - **Personen:** Personen des öffentlichen Lebens dürfen genannt und gezeigt werden. Privatpersonen, Verdächtige und Opfer nicht.
 - **Börse:** erklären, nie Kauf- oder Verkaufsempfehlung.
 - Keine Tabus bei Themen, aber keine Gerüchte, Beleidigungen oder Aufrufe.

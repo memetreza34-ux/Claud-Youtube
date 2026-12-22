@@ -21,7 +21,8 @@ Jede Regel hat **eine** Fundstelle. Widerspricht etwas, gilt die Datei aus diese
 
 | Aufgabe | Lesen |
 |---|---|
-| Thema, Haltung, Politik/Promis | [planung/kanal.md](planung/kanal.md) |
+| Ausrichtung, Haltung, Politik/Promis | [planung/kanal.md](planung/kanal.md) |
+| Themen suchen und auswählen, recherchieren, Short oder lang | [planung/themen.md](planung/themen.md) |
 | Skript, Belege, Nachgestelltes | [planung/reel-regeln.md](planung/reel-regeln.md); 16:9 zusätzlich [planung/langvideo-regeln.md](planung/langvideo-regeln.md) |
 | Szene, Bild, Bewegung, Klang, Untertitel | [planung/regie-system.md](planung/regie-system.md) |
 | Ganzes Video, Abnahme, Cover, Ablage, Recht | [PRODUKTION.md](PRODUKTION.md) |

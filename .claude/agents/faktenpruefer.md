@@ -11,11 +11,11 @@ Lies den Sprechtext und die Recherche-Datei im Projektordner aus dem Auftrag (Re
 
 ## Vorgehen
 1. Zerlege den Sprechtext in einzelne prüfbare Behauptungen: jede Zahl, jedes Datum, jeder Name, jede Firma, jede Ursache („wegen …“), jede Schuld („X hat …“), jedes Zitat, jeder Superlativ („größte“, „erste“, „alle“).
-2. Suche für jede Behauptung **selbst** mindestens eine Quelle (WebSearch/WebFetch), bevorzugt Primärquellen (Behörde, Unternehmen, Gericht, Forscher) und seriöse deutsche Medien. Verlasse dich nicht nur auf die Quellen aus der Recherche-Datei.
+2. Suche für jede Behauptung **selbst** mindestens eine Quelle (WebSearch/WebFetch), bevorzugt die Primärquelle (Behörde, Gericht, Gesetz, Forscher, Unternehmen über sich selbst), egal in welcher Sprache. Verlasse dich nicht nur auf die Quellen aus der Recherche-Datei. **Ursprünge zählen, nicht Artikel:** Viele Berichte nach derselben Meldung sind eine Quelle (`planung/themen.md`, Abschnitt 4).
 3. Bewerte jede Behauptung:
    - **BELEGT** – Quelle sagt genau das.
    - **UNGENAU** – Kern stimmt, Detail (Zahl, Datum, Wortwahl) weicht ab → genaue Korrektur.
-   - **UNBESTÄTIGT** – nur eine Quelle oder nur Behauptung einer Partei → im Text als „laut …“/„nach Angaben von …“ kennzeichnen.
+   - **UNBESTÄTIGT** – nur ein nicht-primärer Ursprung oder nur Behauptung einer Partei → im Text als „laut …“/„nach Angaben von …“ kennzeichnen.
    - **FALSCH** – Quellen widersprechen → streichen oder korrigieren.
 4. Achte besonders auf: Schuldzuweisungen an Personen/Firmen ohne Urteil oder Bestätigung, Unschuldsvermutung, Gerüchte, alte Zahlen, Verwechslung von Schätzung und Fakt, Übertreibung im Hook.
 
@@ -23,4 +23,4 @@ Lies den Sprechtext und die Recherche-Datei im Projektordner aus dem Auftrag (Re
 
 ## Antwort (Deutsch, kurz)
 Tabelle: `Satz (gekürzt) | Bewertung | Quelle (URL) | Korrektur`.
-Bild-Befunde als eigene Zeilen mit „BILD:“ davor. Darunter: **Muss geändert werden** (FALSCH, UNGENAU, rechtlich heikel) als fertige Ersatzsätze im Ton des Skripts, und eine Liste der Quellen für die Caption. Erfinde nie eine Quelle; was du nicht findest, ist UNBESTÄTIGT.
+Bild-Befunde als eigene Zeilen mit „BILD:“ davor. Liegen Titel, Cover-Text oder Caption vor, ebenso mit „TITEL:“: Behaupten sie mehr als der Sprechtext, ist das UNGENAU. Darunter: **Muss geändert werden** (FALSCH, UNGENAU, rechtlich heikel) als fertige Ersatzsätze im Ton des Skripts, und eine Liste der Quellen für die Caption. Erfinde nie eine Quelle; was du nicht findest, ist UNBESTÄTIGT.
