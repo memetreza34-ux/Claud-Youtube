@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 03 für die Weiterarbeit abgenommen. Phase 04 offen. Basis [ac8be74](https://github.com/memetreza34-ux/Claud-Youtube/commit/ac8be748092262c80fe23dc99275cff57b688b4a).** [Bericht und Hood-Referenzen](https://github.com/memetreza34-ux/Claud-Youtube/blob/qualitaet-phase-03/docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
+**22.12.2026 · Phase 04 geprüft, Korrektur 04a offen.** [Stand 8a455a0](https://github.com/memetreza34-ux/Claud-Youtube/commit/8a455a0284929dd1b6f16501c8cb5d3409412b23) auf qualitaet-phase-04. [Bericht und Hood-Referenzen](https://github.com/memetreza34-ux/Claud-Youtube/blob/qualitaet-phase-03/docs/qualitaetsueberarbeitung/phase-03.md). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export wegen der nachgebauten Akte nicht veröffentlichen.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Phase 04 auf qualitaet-phase-04 ab ac8be74. Armans breites Kanalziel in planung/kanal.md übernehmen, Einzelspur optional machen und das gemeinsame Urteil vor TTS klären. Themenauswahl, Recherche und verfügbare Zuschaueranalyse an alten Fällen testen. Für jede weitere Phase aktuelle relevante Methoden und Vorbilder prüfen, Quellen und Datum nennen und nur Verbesserungen mit erkennbarem Nutzen empfehlen. Bestehende Donnerstagsauswertung einbeziehen. Keine neuen Medien. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Claude korrigiert auf qualitaet-phase-04 die Tore in tools/themen.py. Pro Pflichtfrage genau eine vollständige Antwort ja, nein oder offen, Duplikate und Teiltreffer ablehnen. Mit Regressionstests belegen. Bei Kandidat 1 Gewinnsumme als unsicher behandeln und Gesetzesstand offen lassen, solange Primärbeleg fehlt. Nachprüfung vor Phase 05. Keine Medien. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
@@ -46,3 +46,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 02 · ChatGPT hat 14 Hook- und Materialtests erfolgreich ausgeführt. Arbeitsmodi, zweite Faktenprüfung und Entfernung der Akte im Quellcode bestätigt. Der Video-Kritiker verweist noch auf einen festen lokalen Ordner. Vollständige Tests und T7 nur laut Claude. Geänderte Szenen ungeprüft im Bild, keine Aussage zur Zuschauerwirkung.
 
 - 22.12.2026 · Review 03 · 12 Dateien im Vergleich zu 1036b60. Drei Bildidee-Tests selbst bestanden, Projektpfade der drei Agenten geprüft. 89 Python- und 14 Node-Tests laut Claude. Keine Aussage über echte Agentenläufe oder Zuschauerwirkung. Empfehlung C als eine von mehreren Erzählformen nutzen. Kein Slogan beschlossen.
+
+- 22.12.2026 · Review 04 · 19 Tests aus test_themen.py lokal bestanden. Erste Themenkarte mit „Frage nein; Frage ja“ bzw. „Frage jaaaa“ liefert jeweils OK (0 Fehler, 0 Hinweise). Nur Formprüfung, keine Produktionsfreigabe. 109 Python- und 14 Node-Tests laut Claude. Keine eigenen Zuschauerdaten. 
