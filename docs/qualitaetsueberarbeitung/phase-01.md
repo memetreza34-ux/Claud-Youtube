@@ -83,12 +83,12 @@ Die öffentliche Prüfung sagt am Ende ausdrücklich, dass sie keine Produktions
 
 **2. Wo widerspreche ich?**
 - Der Ausgangspunkt war veraltet. Wer `d3f48b1` prüft, bewertet nicht den Code, mit dem produziert wird. Vor jeder Phase zuerst alle Branches holen.
-- „Szenenpläne sind ungeprüft“ stimmt nur halb: `regie-pruefen.mjs` fand Lücken und Überschneidungen. Es fehlten Registrierung, echte Länge und Bildgenauigkeit. In den vorhandenen 21 Plänen gab es keinen einzigen solchen Fehler. Die Absicherung ist richtig, hat aber **kein bestehendes Video verbessert**.
+- Szenenpläne waren nicht ungeprüft: `regie-pruefen.mjs` fand Lücken und Überschneidungen. Es fehlten Registrierung, echte Länge und Bildgenauigkeit. In den vorhandenen 21 Plänen gab es keinen einzigen solchen Fehler. Die Absicherung ist richtig, hat aber **kein bestehendes Video verbessert**.
 - Kreative Hinweise sollten nicht zu harten Fehlern werden. Sonst wird für den Prüfer gebaut statt für Zuschauer.
 
 **3. Was wurde übersehen?** „ok“ bei 0 Bildern, „keine“ nach ffmpeg-Abbruch, nie geprüfte Lautheit, durchgewinkte Zahlen, alte Abschriften und Videos als Prüfgrundlage, von Hand geänderte Zeitdateien, Landkarte ohne Warten, wirkungsloses `--lang`/`--short`, Lücken in `.gitignore`.
 
-**4. Was ist doppelt?** Die Anweisungen umfassen rund 18.700 Wörter in 18 Dateien. Ablauf und Abnahme stehen in `PRODUKTION.md`, `AGENTS.md`, `CLAUDE.md` und im Skill `video-produzieren`. Vier Bildprüfer enthalten je eine eigene Fassung derselben ffmpeg-Lesefunktion. `STILL` (bewegung) und `STEHT` (neuigkeit) messen fast dasselbe. Vorschlag für Phase 02: eine Abnahmeliste, alles andere verweist darauf.
+**4. Was ist doppelt?** Die Anweisungen umfassen rund 18.700 Wörter in 20 Dateien. Ablauf und Abnahme stehen in `PRODUKTION.md`, `AGENTS.md`, `CLAUDE.md` und im Skill `video-produzieren`. Vier Bildprüfer enthalten je eine eigene Fassung derselben ffmpeg-Lesefunktion. `STILL` (bewegung) und `STEHT` (neuigkeit) messen fast dasselbe. Vorschlag für Phase 02: eine Abnahmeliste, alles andere verweist darauf.
 
 **5. Welche technischen Ursachen begrenzen die Qualität?**
 - **Kein Überlappen:** `Regie` zeigt genau eine Szene. Weiche Übergänge, Bild-vor-Ton-Schnitte oder ein Objekt, das in die nächste Szene wandert, gehen nur innerhalb einer eigenen Szene.

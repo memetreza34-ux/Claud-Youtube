@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 01 von 12 läuft.** Laut Arman arbeitet Claude am Auftrag. Ausgangspunkt der Analyse ist [d3f48b1](https://github.com/memetreza34-ux/Claud-Youtube/commit/d3f48b17749beb61a78176eaee65a31d3841b726). Arbeitsbranch und Umsetzung sind noch nicht bestätigt. Die unabhängige Abnahme steht aus.
+**22.12.2026 · Phase 01 von 12 läuft.** **Umsetzung fertig, unabhängige Abnahme durch ChatGPT steht aus.** Branch `qualitaet-phase-01`, Code-Commit cebad43, Bericht [phase-01.md](docs/qualitaetsueberarbeitung/phase-01.md). Ausgangspunkt der Analyse war [d3f48b1](https://github.com/memetreza34-ux/Claud-Youtube/commit/d3f48b17749beb61a78176eaee65a31d3841b726). Umgesetzt wurde auf dem neueren Stand 37d80cb (`wochenrunde-2026-12-21`).
 
 ## Hier weiterarbeiten
 
@@ -30,3 +30,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 ## Verlauf
 
 - 22.12.2026 · ChatGPT hat bei d3f48b1 mit synthetischen Daten reproduziert, dass eine fehlende Wortmarke die Ausgabe überschreibt und Exit-Code 0 liefert. Prompt 01 übergeben. Nächster Schritt ist Claudes Umsetzung mit Testbericht, danach unabhängiges Review.
+- 22.12.2026 · Phase 01 · Claude · Branch `qualitaet-phase-01`, Code-Commit cebad43. Zeitmarken, Szenenplan-Prüfung, Exit-Codes, Hook-Wettbewerb, `tools/pruefen.py`, 53 Python- und 14 Node-Tests, alle bestanden. Öffentliche Prüfung OK, Produktionsprüfung mit T7-Medien ohne Fehler (4 Hinweise). Ungeprüft: echter Render, neuer Whisper-Lauf, `npm ci`. Nächster Schritt: ChatGPT prüft Diff und Tests gegen diesen Branch (nicht gegen main). Phase 02 nicht begonnen.
