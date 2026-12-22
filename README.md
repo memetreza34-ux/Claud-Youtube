@@ -1,5 +1,7 @@
 # Der Strichermittler (Claud-Youtube)
 
+> Bei der Qualitätsüberarbeitung zuerst [PROJEKTSTAND.md](PROJEKTSTAND.md) lesen und bei jeder Übergabe aktualisieren. Bis zur finalen Testphase bleibt der Produktionsautopilot für diese Arbeit aus.
+
 YouTube- und Social-Media-Kanal: **News, Politik, KI, Tech-Skandale und aktuelle Fälle**, seriös erklärt von einer anonymen Detektiv-Figur. Vorbild für den Aufbau ist Hood Informatik.
 
 ## Wo anfangen

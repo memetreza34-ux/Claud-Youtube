@@ -1,5 +1,7 @@
 # Der Strichermittler – Anleitung für KI-Agenten (Codex, Claude & Co.)
 
+> Bei der Qualitätsüberarbeitung zuerst [PROJEKTSTAND.md](PROJEKTSTAND.md) lesen und bei jeder Übergabe aktualisieren. Bis zur finalen Testphase bleibt der Produktionsautopilot für diese Arbeit aus.
+
 Diese Datei ist der Einstieg für **jeden** Agenten, der hier Shorts/Reels oder lange Videos baut. Codex und Antigravity lesen sie automatisch. In Claude gilt `CLAUDE.md`. Mit Arman immer **auf Deutsch**, kurz und klar.
 
 ## 1. Zuerst lesen (verbindlich, in dieser Reihenfolge)
