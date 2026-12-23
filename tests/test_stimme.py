@@ -1,7 +1,10 @@
 """tools/tts-qwen-mac: Wiederverwenden nur mit Nachweis, Sinnabschnitte, bewusste Pausen (Phase 07). Ohne Modell, ohne echte Stimme."""
 import array
+import contextlib
+import io
 import json
 import math
+import os
 import subprocess
 import sys
 import wave
@@ -122,6 +125,35 @@ class Vertonen(Fall):
                 p.with_suffix(".json").unlink() if kaputt is None else p.with_suffix(".json").write_text(kaputt)
                 self.assertEqual(len(self.sprich("Die Bank zahlt.")), 1)
                 self.assertEqual(p.with_suffix(".json").read_text(), nachweis)
+
+    def test_vertauschtes_paar(self):
+        """Reproduktion ChatGPT: Aufnahme und Nachweis passen zueinander, gehören aber zu einem anderen Satz oder anderer Einstellung."""
+        satz = "Die Bank zahlt nicht."
+        self.sprich(satz)
+        p, ton_alt = self.stuecke()[0], self.ziel.read_bytes()
+        for name, args in {"anderer Satz": ["Die Bank zahlt."], "andere Einstellung": [satz, "--temperatur", "0.9"]}.items():
+            with self.subTest(name):
+                vorher = set(self.stuecke())
+                self.sprich(*args)
+                fremd = (set(self.stuecke()) - vorher).pop()
+                for endung in (".wav", ".json"):
+                    p.with_suffix(endung).write_bytes(fremd.with_suffix(endung).read_bytes())
+                self.assertEqual(self.sprich(satz), [satz])
+                self.assertEqual(self.ziel.read_bytes(), ton_alt)
+                self.assertEqual(self.sprich(satz), [])
+
+    def test_nachweis_unvollstaendig_oder_abweichend(self):
+        self.sprich("Die Bank zahlt.")
+        p = self.stuecke()[0].with_suffix(".json")
+        heil = json.loads(p.read_text())
+        felder = set(heil) - {"sekunden"}  # nur zur Ansicht, die Länge steckt schon in der Prüfsumme
+        self.assertEqual(len(felder), 12)
+        for feld in sorted(felder):
+            for neu in ({k: v for k, v in heil.items() if k != feld}, {**heil, feld: "anders"}):
+                with self.subTest(feld=feld, fehlt=feld not in neu):
+                    p.write_text(json.dumps(neu))
+                    self.assertEqual(len(self.sprich("Die Bank zahlt.")), 1)
+                    self.assertEqual(json.loads(p.read_text()), heil)
 
     def test_alte_nummerierte_stuecke_bleiben_unberuehrt(self):
         alt = self.datei("aus/reel-teile/001.wav", "echte alte Aufnahme")
@@ -274,3 +306,128 @@ class Pausen(Fall):
         self.assertEqual([(x["startMs"], x["timestampMs"]) for x in w], [(0, 0), (1200, 1200), (1700, 1700)])
         for unberuehrt in (c(("da", 0, 500), ("Spät", 1400, 1700)), c(("da", 0, 500), ("Weg", 700, 900)), c(("da", 0, 500), ("Zwei", 700, 1300), ("Drei", 1000, 1100))):
             self.assertEqual(pu.an_ton_anlegen(unberuehrt, [(0.5, 1.2)]), 0)
+
+
+class Dateisatz(Fall):
+    """Phase 07a: Zusammengehörige Dateien werden alle ersetzt oder keine."""
+
+    @contextlib.contextmanager
+    def kaputt(self, **wann):
+        """kaputt(audio_wav=[1]): das erste Umbenennen nach audio.wav scheitert"""
+        echt, zahl = os.replace, {}
+
+        def replace(a, b, **k):
+            n = Path(b).name
+            zahl[n] = zahl.get(n, 0) + 1
+            if zahl[n] in wann.get(n.replace(".", "_").replace("-", "_"), ()):
+                raise OSError(f"kaputt {n}")
+            return echt(a, b, **k)
+        with mock.patch("os.replace", replace):
+            yield
+
+    def inhalt(self, ordner):
+        return {str(p.relative_to(ordner)): p.read_bytes() for p in ordner.rglob("*") if p.is_file()}
+
+    def pausen(self, abschrift=True, json_ordner="aus"):
+        """main() ohne ffmpeg und Whisper -> (Exit-Code, Ausgabe)"""
+        def run(cmd, **k):
+            cmd = [str(c) for c in cmd]
+            if "silencedetect" in " ".join(cmd):
+                return subprocess.CompletedProcess(cmd, 0, "", "Duration: 00:00:02.00, start")
+            if "--word_timestamps" in cmd:
+                if abschrift:
+                    seg = [{"words": [{"word": " Neu.", "start": 0, "end": 0.5}]}]
+                    self.datei(f"arbeit/{Path(cmd[cmd.index('--model') - 1]).stem}.json", {"segments": seg})
+            elif cmd[0] == "ffmpeg":
+                Path(cmd[-1]).write_text("NEU")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        roh = self.datei("roh.wav", "roh")
+        self.datei("roh-regie.json", {"ton_sha256": qt.pruefsumme(roh), "bewusste_pausen": [], "naehte": [1.0]})
+        argv = ["x", str(roh), str(self.tmp / "aus/audio.wav"), str(self.tmp / json_ordner / "untertitel.json"), str(self.tmp / "arbeit")]
+        aus, code = io.StringIO(), 0
+        with mock.patch("subprocess.run", run), mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(aus), contextlib.redirect_stderr(aus):
+            try:
+                pu.main()
+            except SystemExit as ex:
+                code = ex.code
+            except OSError as ex:
+                code = f"Absturz: {ex}"
+        return code, aus.getvalue()
+
+    def altbestand(self):
+        for n in ("audio.wav", "untertitel.json", "naehte.json"):
+            self.datei(f"aus/{n}", f"ALT {n}")
+        return self.inhalt(self.tmp / "aus")
+
+    def test_pausen_fehler_bei_jeder_datei(self):
+        """Reproduktion ChatGPT: alter Ton, neue Untertitel, keine Nähte."""
+        alt = self.altbestand()
+        for n in ("audio_wav", "untertitel_json", "naehte_json"):
+            with self.subTest(n), self.kaputt(**{n: [1]}):
+                code, aus = self.pausen()
+                self.assertEqual(self.inhalt(self.tmp / "aus"), alt)
+                self.assertEqual(code, 2, aus)
+                self.assertIn("Nichts ersetzt", aus)
+
+    def test_pausen_fehler_ohne_altbestand(self):
+        (self.tmp / "aus").mkdir()
+        with self.kaputt(naehte_json=[1]):
+            self.assertEqual(self.pausen()[0], 2)
+        self.assertEqual(list((self.tmp / "aus").iterdir()), [])
+
+    def test_pausen_gelingt(self):
+        self.altbestand()
+        (self.tmp / "anders").mkdir()
+        self.assertEqual(self.pausen()[0], 0)
+        neu = self.inhalt(self.tmp / "aus")
+        self.assertEqual((set(neu), neu["audio.wav"], neu["naehte.json"]), ({"audio.wav", "untertitel.json", "naehte.json"}, b"NEU", b"[1.0]"))
+        self.assertEqual(self.pausen(json_ordner="anders")[0], 0)  # Wortliste in einem anderen Ordner
+        self.assertEqual([p.name for p in (self.tmp / "anders").iterdir()], ["untertitel.json"])
+
+    def test_pausen_zuruecklegen_scheitert_auch(self):
+        alt = self.altbestand()
+        with self.kaputt(untertitel_json=[1], audio_wav=[2]):
+            code, aus = self.pausen()
+        self.assertEqual(code, 2, aus)
+        reste = [p for p in (self.tmp / "aus").iterdir() if p.is_dir()]
+        self.assertEqual(len(reste), 1)
+        self.assertIn(str(reste[0]), aus)
+        self.assertNotIn("Nichts ersetzt", aus)
+        self.assertEqual(self.inhalt(reste[0]), alt)  # der alte Satz ist vollständig erhalten
+
+    def test_whisper_ueberspringt_die_datei(self):
+        """Whisper endet bei einem Fehler mit Exit 0 und schreibt nichts. Eine frühere Abschrift darf dann nicht gelten."""
+        alt = self.altbestand()
+        self.pausen()
+        self.altbestand()
+        self.assertEqual(self.pausen(abschrift=False)[0], 2)
+        self.assertEqual(self.inhalt(self.tmp / "aus"), alt)
+
+    def test_zusammensetzen_ton_und_regie(self):
+        qt.wav_schreiben(self.tmp / "a.wav", ton(0.5))
+        for n in ("roh.wav", "roh-regie.json"):
+            self.datei(f"aus/{n}", f"ALT {n}")
+        alt = self.inhalt(self.tmp / "aus")
+
+        def ffmpeg(cmd, **k):
+            Path(cmd[-1]).write_bytes(Path(cmd[cmd.index("-i") + 1]).read_bytes())
+        for n in ("roh_wav", "roh_regie_json"):
+            with self.subTest(n), self.kaputt(**{n: [1]}), mock.patch("subprocess.run", ffmpeg), mock.patch("shutil.which", lambda _: "ffmpeg"):
+                self.assertRaisesRegex(OSError, "kaputt", qt.zusammensetzen, [("a", 0, False)], [self.tmp / "a.wav"], self.tmp / "aus/roh.wav")
+                self.assertEqual(self.inhalt(self.tmp / "aus"), alt)
+
+    def test_stueck_ablegen_unterbrochen(self):
+        p = self.datei("teile/x.wav", "unbrauchbar")
+        self.datei("teile/x.json", "alter Nachweis")
+        alt, klang = self.inhalt(self.tmp / "teile"), [x / 32768 for x in ton(0.5)]
+        faelle = {"Ton": lambda: self.kaputt(x_wav=[1]), "Nachweis": lambda: self.kaputt(x_json=[1]),
+                  "Nachweis schreiben": lambda: mock.patch.object(Path, "write_text", side_effect=OSError("kaputt voll"))}
+        for name, fehler in faelle.items():
+            with self.subTest(name):
+                with fehler(), self.assertRaisesRegex(OSError, "kaputt"):
+                    qt.ablegen(p, klang, "Satz.", {})
+                self.assertEqual(self.inhalt(self.tmp / "teile"), alt)
+        qt.ablegen(p, klang, "Satz.", {})
+        self.assertEqual({q.name for q in p.parent.iterdir()}, {"x.wav", "x.json", "x-verworfen1.wav"})
+        self.assertEqual((p.parent / "x-verworfen1.wav").read_text(), "unbrauchbar")

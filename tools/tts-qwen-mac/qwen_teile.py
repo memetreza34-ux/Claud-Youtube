@@ -102,6 +102,45 @@ def aussprechen(text, liste):
     return text
 
 
+# --- Dateien, die zusammengehören -----------------------------------------------------------------------------------
+
+class ZurueckGescheitert(RuntimeError):
+    """Tauschen und Zurücklegen gescheitert. Die Meldung nennt den Ordner mit dem vollständigen alten Satz."""
+
+
+def gemeinsam_ersetzen(paare):
+    """[(neue Datei, Ziel), …] alle tauschen oder keine; None statt einer neuen Datei entfernt das Ziel.
+
+    Jede neue Datei liegt schon fertig auf demselben Laufwerk wie ihr Ziel. Scheitert ein Tausch, kommen die alten
+    zurück. Gegen Stromausfall oder hartes Beenden mitten im Tausch schützt das nicht."""
+    sicher = Path(tempfile.mkdtemp(prefix=".alter-stand-", dir=paare[0][1].parent))
+    behalten = False
+    try:
+        for _, ziel in paare:
+            if ziel.exists():
+                shutil.copy2(ziel, sicher / ziel.name)
+        try:
+            for neu, ziel in paare:
+                os.replace(neu, ziel) if neu else ziel.unlink(missing_ok=True)
+        except BaseException as ex:
+            try:
+                for _, ziel in paare:
+                    alt, zurueck = sicher / ziel.name, ziel.with_name(f"{sicher.name}-{ziel.name}")
+                    if alt.exists():
+                        shutil.copy2(alt, zurueck)  # der gesicherte Satz bleibt vollständig, falls das hier auch scheitert
+                        os.replace(zurueck, ziel)
+                    else:
+                        ziel.unlink(missing_ok=True)
+            except BaseException as ex2:
+                behalten = True
+                zurueck.unlink(missing_ok=True)
+                raise ZurueckGescheitert(f"Ersetzen und Zurücklegen gescheitert ({ex2}). Die alten Dateien liegen vollständig in {sicher}") from ex
+            raise
+    finally:
+        if not behalten:
+            shutil.rmtree(sicher, ignore_errors=True)
+
+
 # --- Wiederverwenden: Der Dateiname ist der Fingerabdruck von allem, was den Klang bestimmt --------------------------
 
 def pruefsumme(pfad):
@@ -140,15 +179,18 @@ def wav_schreiben(pfad, daten):
         w.writeframes(daten.tobytes())
 
 
-def verwendbar(pfad):
-    """None, wenn die gespeicherte Aufnahme heil ist und zu ihrem Nachweis passt, sonst der Grund."""
+def verwendbar(pfad, text, angaben):
+    """None, wenn die gespeicherte Aufnahme heil ist und genau diesen Text mit diesen Einstellungen enthält, sonst der Grund."""
     nachweis = pfad.with_suffix(".json")
     if not pfad.exists():
         return "fehlt"
     try:
         wav_lesen(pfad)
-        if json.loads(nachweis.read_text(encoding="utf-8"))["sha256"] != pruefsumme(pfad):
+        inhalt = json.loads(nachweis.read_text(encoding="utf-8"))
+        if inhalt["sha256"] != pruefsumme(pfad):
             return "nachträglich verändert"
+        if {k: v for k, v in inhalt.items() if k not in ("sha256", "sekunden")} != {**angaben, "text": text} or pfad.stem != schluessel(text, angaben):
+            return "Nachweis gehört zu einer anderen Aufnahme"
     except ValueError as ex:  # auch beschädigtes JSON
         return str(ex)
     except (OSError, KeyError, TypeError):
@@ -160,19 +202,24 @@ def ablegen(pfad, klang, text, angaben):
     """Neue Aufnahme prüfen und speichern. Eine unbrauchbare alte wird umbenannt, nie gelöscht."""
     if not all(map(math.isfinite, klang)):
         raise RuntimeError(f"Fehlerhafte Aufnahme: „{text[:60]}“")
-    neu = pfad.with_name(f".{pfad.name}.tmp")
-    wav_schreiben(neu, array.array("h", (max(-32768, min(32767, round(x * 32767))) for x in klang)))
+    arbeit = Path(tempfile.mkdtemp(prefix=f".{pfad.stem}-", dir=pfad.parent))
     try:
-        daten = wav_lesen(neu)
-    except ValueError as ex:
-        neu.unlink()
-        raise RuntimeError(f"Aufnahme {ex}: „{text[:60]}“") from None
-    if pfad.exists():
-        nr = next(i for i in range(1, 1000) if not pfad.with_name(f"{pfad.stem}-verworfen{i}.wav").exists())
-        pfad.rename(pfad.with_name(f"{pfad.stem}-verworfen{nr}.wav"))
-    nachweis = {"text": text, "sekunden": round(len(daten) / SAMPLERATE, 2), "sha256": pruefsumme(neu), **angaben}
-    os.replace(neu, pfad)
-    pfad.with_suffix(".json").write_text(json.dumps(nachweis, ensure_ascii=False, indent=1), encoding="utf-8")
+        neu, nachweis, alt = arbeit / "neu.wav", arbeit / "neu.json", arbeit / "alt.wav"
+        wav_schreiben(neu, array.array("h", (max(-32768, min(32767, round(x * 32767))) for x in klang)))
+        try:
+            daten = wav_lesen(neu)
+        except ValueError as ex:
+            raise RuntimeError(f"Aufnahme {ex}: „{text[:60]}“") from None
+        angaben = {"text": text, "sekunden": round(len(daten) / SAMPLERATE, 2), "sha256": pruefsumme(neu), **angaben}
+        nachweis.write_text(json.dumps(angaben, ensure_ascii=False, indent=1), encoding="utf-8")
+        paare = [(neu, pfad), (nachweis, pfad.with_suffix(".json"))]
+        if pfad.exists():
+            nr = next(i for i in range(1, 1000) if not pfad.with_name(f"{pfad.stem}-verworfen{i}.wav").exists())
+            shutil.copy2(pfad, alt)
+            paare.append((alt, pfad.with_name(f"{pfad.stem}-verworfen{nr}.wav")))
+        gemeinsam_ersetzen(paare)
+    finally:
+        shutil.rmtree(arbeit, ignore_errors=True)
 
 
 # --- Zusammensetzen -----------------------------------------------------------------------------------------------
@@ -232,8 +279,7 @@ def zusammensetzen(stuecke, pfade, ziel):
             raise RuntimeError(f"Tonlänge änderte sich beim Pegeln ({len(ganz) / SAMPLERATE:.2f} → {laenge / SAMPLERATE:.2f} s), Pausen lägen falsch")
         regie = {"ton_sha256": pruefsumme(arbeit / "fertig.wav"), "bewusste_pausen": pausen, "naehte": naehte}
         (arbeit / "regie.json").write_text(json.dumps(regie), encoding="utf-8")
-        os.replace(arbeit / "fertig.wav", ziel)
-        os.replace(arbeit / "regie.json", regie_datei(ziel))
+        gemeinsam_ersetzen([(arbeit / "fertig.wav", ziel), (arbeit / "regie.json", regie_datei(ziel))])
     finally:
         shutil.rmtree(arbeit, ignore_errors=True)
 

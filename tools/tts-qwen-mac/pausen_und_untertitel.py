@@ -18,11 +18,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent)]
 from pruefergebnis import NichtGeprueft, atomar_schreiben, json_lesen, wortliste_pruefen  # noqa: E402
-from qwen_teile import pruefsumme, regie_datei  # noqa: E402
+from qwen_teile import ZurueckGescheitert, gemeinsam_ersetzen, pruefsumme, regie_datei  # noqa: E402
 
 VOR, NACH = 0.17, 0.18  # so viel Ruhe bleibt am Wort davor und danach
 
@@ -119,8 +120,10 @@ def abschreiben(wav, arbeits):
     modellordner = "/Volumes/T7/strichermittler-modelle/whisper"
     if os.path.isfile(os.path.join(modellordner, "small.pt")):
         befehl.extend(["--model_dir", modellordner])
+    abschrift = Path(arbeits) / f"{Path(wav).stem}.json"
+    abschrift.unlink(missing_ok=True)  # Whisper endet auch nach einem Fehler mit Exit 0, dann läge hier die vorige
     subprocess.run(befehl, check=True, capture_output=True)
-    daten = json_lesen(Path(arbeits) / f"{Path(wav).stem}.json")
+    daten = json_lesen(abschrift)
     return [
         {
             "text": w["word"],
@@ -137,30 +140,35 @@ def main():
     if len(sys.argv) < 5:
         sys.exit(__doc__)
     quelle, ziel_wav, ziel_json, arbeits = sys.argv[1:5]
-    ziel_wav = Path(ziel_wav).absolute()
-    # Erst wenn Ton UND Wortzeiten stimmen, werden die alten Dateien ersetzt – nie nur eine von beiden
-    neu_wav = ziel_wav.with_name(f"_neu-{ziel_wav.name}")
+    ziel_wav, ziel_json = Path(ziel_wav).absolute(), Path(ziel_json).absolute()
     os.makedirs(arbeits, exist_ok=True)
+    # Erst wenn Ton, Wortzeiten und Nähte fertig sind, werden die alten Dateien ersetzt: alle oder keine
+    arbeit = Path(tempfile.mkdtemp(prefix=f".{ziel_wav.stem}-", dir=ziel_wav.parent))
+    neu_wav, neu_naehte = arbeit / f"_neu-{ziel_wav.name}", arbeit / "naehte.json"
+    neu_json = ziel_json.with_name(f"{arbeit.name}-{ziel_json.name}")  # kann auf einem anderen Laufwerk liegen
     caps = None
     try:
         naehte = pausen_kuerzen(quelle, neu_wav)
         caps = abschreiben(neu_wav, arbeits)
         n = an_ton_anlegen(caps, stille_suchen(neu_wav, 0.15)[0])
         wortliste_pruefen(caps, "Whisper-Abschrift")
-    except NichtGeprueft as ex:
-        neu_wav.unlink(missing_ok=True)
+        neu_json.write_text(json.dumps(caps, ensure_ascii=False), encoding="utf-8")
+        if naehte is not None:
+            neu_naehte.write_text(json.dumps(naehte), encoding="utf-8")
+        gemeinsam_ersetzen([(neu_wav, ziel_wav), (neu_json, ziel_json), (None if naehte is None else neu_naehte, ziel_wav.with_name("naehte.json"))])
+    except ZurueckGescheitert as ex:
+        print(ex, file=sys.stderr)
+        sys.exit(2)
+    except (NichtGeprueft, OSError) as ex:
         print(f"Nichts ersetzt: {ex}", file=sys.stderr)
         if caps is not None:
             roh = os.path.join(arbeits, "untertitel-verworfen.json")
             atomar_schreiben(roh, json.dumps(caps, ensure_ascii=False))
             print(f"Abschrift zum Ansehen: {roh}", file=sys.stderr)
         sys.exit(2)
-    naehte_datei = ziel_wav.with_name("naehte.json")
-    naehte_datei.unlink(missing_ok=True)  # gehörte zum alten Ton
-    atomar_schreiben(ziel_json, json.dumps(caps, ensure_ascii=False))
-    os.replace(neu_wav, ziel_wav)
-    if naehte is not None:
-        atomar_schreiben(naehte_datei, json.dumps(naehte))
+    finally:
+        neu_json.unlink(missing_ok=True)
+        shutil.rmtree(arbeit, ignore_errors=True)
     for i, c in enumerate(caps):
         print(f"{i:3d} {c['startMs'] / 1000:6.2f} {c['text']}")
     if n:

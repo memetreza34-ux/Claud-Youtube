@@ -82,3 +82,28 @@ Arman hat beide gehört und nichts bemängelt. Das zeigt auch die Grenze: Die Sc
 **Kostet eher Zeit:** Modellwechsel ohne Hörvergleich, Feinabstimmung von Startwerten, Betonungszeichen, die das Modell nicht kennt, noch mehr automatische Klangnoten. Auch die Hörliste gehört gestrichen, wenn sie nach drei Videos keine Stelle gefunden hat, die Arman wirklich stört.
 
 **Empfehlung:** Nach dem Review einmal den Blindvergleich freigeben, am besten gleich mit neuer Vorlage. Danach die Einstellungen in Ruhe lassen.
+
+## 9. Phase 07a – drei Korrekturen nach dem Review
+**23.12.2026, ab 8f81333.** Alle drei Befunde von ChatGPT habe ich vor der Änderung nachgestellt, alle stimmen. Keine Aufnahme, kein Render, kein Download.
+
+| | Vorher | Nachher |
+|---|---|---|
+| Tausch der WAV scheitert in `pausen_und_untertitel.py` | alter Ton, neue Untertitel, keine Nähte | alle drei alten Dateien bytegleich, Exit 2, „Nichts ersetzt“ |
+| Tausch des Regie-Nachweises scheitert in `zusammensetzen` | neuer Ton, alter Nachweis | beide alt |
+| Speichern eines Stücks bricht ab (`ablegen`) | neue Aufnahme ohne passenden Nachweis, Reste im Ordner | vorheriger Stand, keine Reste |
+| Fremdes, in sich stimmiges Paar aus WAV und JSON | verwendet | neu gesprochen, das fremde wird umbenannt |
+| Schnitt 2–2,5 s, `timestampMs` 2000 | bleibt 2000 | 0 |
+
+**Dateisatz:** `gemeinsam_ersetzen` in `qwen_teile.py` gilt für alle drei Stellen. Alles Neue entsteht vorher in eigenen temporären Ordnern. Scheitert ein Tausch, kommen die alten Dateien zurück. Scheitert auch das, bleibt der alte Satz vollständig liegen und die Meldung nennt den Ordner. **Grenze:** Stromausfall oder hartes Beenden genau im Tausch kann weiterhin einen Mischstand hinterlassen.
+
+**Nachweis:** Text, alle Einstellungen und der Dateiname müssen zur erwarteten Aufnahme passen. Fehlt ein Feld oder weicht es ab, wird neu gesprochen. Ausnahme ist `sekunden`, das nur zur Ansicht dient.
+
+**Zeitfeld:** `timestampMs` wandert mit und bleibt innerhalb des Wortes. Fehlt es oder ist es `null`, bleibt das so. `confidence` ist unverändert. **Verbraucher:** Untertitel, Zeitmarken, SRT, Hook-Prüfung, Hörliste und Zuschauer-Auswertung lesen nur `startMs` und `endMs`. In den installierten Remotion-Paketen nutzt es für Wortlisten nur der Untertitel-Editor im Studio. Die vorhandenen Shorts 03a (alt und v2), 03b und 03c tragen den alten Wert. Zu sehen ist davon nichts, darum bleiben sie unverändert.
+
+**Selbst gefunden:** Whisper beendet sich auch nach einem Fehler mit Exit 0. Dann wäre eine frühere Abschrift aus dem Arbeitsordner zum neuen Ton geraten. Die alte wird jetzt vorher entfernt.
+
+**Tests:** 10 neue. 9 schlagen am Stand 8f81333 fehl, der zehnte ist der Kontrollfall für den gelungenen Tausch. Gesamt 218 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden. Produktionsprüfung mit T7: 0 Fehler, 4 bekannte Hinweise. Beide freigegebenen Videos sind bytegleich zur Notsicherung.
+
+**Nicht geändert:** `short_aus_video.py` behält sein eigenes, bereits geprüftes Zurücklegen. Beides zusammenzulegen wäre ein Umbau ohne Nutzen für diesen Auftrag. Ein echter Sprachlauf steht weiter aus.
+
+Empfehlungen für die nächste Phase: [phase-08-empfehlungen.md](phase-08-empfehlungen.md).

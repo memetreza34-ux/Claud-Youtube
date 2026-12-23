@@ -130,8 +130,11 @@ def worte_umrechnen(worte, stuecke):
         for w in worte:
             if im_stueck(w, a, b):
                 s0, s1 = w["startMs"] / 1000, w["endMs"] / 1000
-                versatz = start - a
-                neu.append({**w, "startMs": round((max(s0, a) + versatz) * 1000), "endMs": round((min(s1, b) + versatz) * 1000)})
+                von, bis, versatz = max(s0, a), min(s1, b), start - a
+                zeiten = {"startMs": von, "endMs": bis}
+                if isinstance(w.get("timestampMs"), (int, float)):  # freiwilliges Feld, auch null ist erlaubt
+                    zeiten["timestampMs"] = min(max(w["timestampMs"] / 1000, von), bis)
+                neu.append({**w, **{k: round((t + versatz) * 1000) for k, t in zeiten.items()}})
         start += b - a
     return neu, karte, start
 

@@ -98,7 +98,7 @@ def main():
     }
     teile = a.teile or Path(os.path.splitext(a.ziel)[0] + "-teile")
     pfade = [teile / f"{qt.schluessel(t, angaben)}.wav" for t in texte]
-    offen = {x: t for x, t in zip(pfade, texte) if qt.verwendbar(x)}  # gleicher Satz zweimal = ein Stück
+    offen = {x: t for x, t in zip(pfade, texte) if qt.verwendbar(x, t, angaben)}  # gleicher Satz zweimal = ein Stück
     print(f"{len(stuecke)} Stücke, davon {len(offen)} offen", flush=True)
     if alt := sorted(teile.glob("[0-9][0-9][0-9].wav")):
         print(f"{len(alt)} ältere Stücke ohne Nachweis bleiben unbenutzt liegen ({alt[0].name} …)")

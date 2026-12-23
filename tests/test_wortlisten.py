@@ -51,6 +51,20 @@ class Short(Fall):
         self.assertEqual([(w["text"], w["startMs"], w["endMs"]) for w in neu], [("a", 0, 900), ("b", 1000, 1500)])
         self.assertEqual((karte, laenge), ([[0, 1, 0.0], [2, 3, 1.0]], 2.0))
 
+    def test_alle_zeitfelder_wandern_mit(self):
+        """Reproduktion ChatGPT: Schnitt 2–2,5 s, startMs wurde 0, timestampMs blieb 2000."""
+        from short_aus_video import worte_umrechnen
+        wort = lambda a, b, **k: {"text": "w", "startMs": a, "endMs": b, **k}
+        zeiten = lambda w, *st: [(x["startMs"], x.get("timestampMs", "fehlt"), x["endMs"]) for x in worte_umrechnen(w, st)[0]]
+        self.assertEqual(zeiten([wort(2000, 2400, timestampMs=2000)], (2, 2.5)), [(0, 0, 400)])
+        self.assertEqual(zeiten([wort(2000, 2400, timestampMs=2200)], (2, 2.5)), [(0, 200, 400)])  # Wortmitte, so in Reel Hotel
+        self.assertEqual(zeiten([wort(1985, 2550, timestampMs=1985)], (2, 2.5)), [(0, 0, 500)])  # am Stückanfang begrenzt
+        self.assertEqual(zeiten([wort(1985, 2550, timestampMs=2550)], (2, 2.5)), [(0, 500, 500)])  # am Stückende
+        alle = [wort(0, 900, timestampMs=0, confidence=0.4), wort(2000, 2400, timestampMs=2000, confidence=None), wort(5000, 5300), wort(5300, 5400, timestampMs=None)]
+        self.assertEqual(zeiten(alle, (0, 1), (5, 5.5), (2, 2.5)), [(0, 0, 900), (1000, "fehlt", 1300), (1300, None, 1400), (1500, 1500, 1900)])
+        self.assertEqual([w.get("confidence", "fehlt") for w in worte_umrechnen(alle, [(0, 1), (2, 2.5), (5, 5.5)])[0]], [0.4, None, "fehlt", "fehlt"])
+        self.assertEqual(alle[1]["timestampMs"], 2000)  # die Liste des langen Videos bleibt, wie sie war
+
 
     def test_einstieg_und_nahtstellen(self):
         """Short 03a begann mit „Und …“ und ging nach der Begrüßung mit „erzählt, es gebe …“ ohne Subjekt weiter."""
