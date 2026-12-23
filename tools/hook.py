@@ -72,10 +72,11 @@ def saetze(s):
 # --- A Technisch und formal -------------------------------------------------------------------------------------
 
 def anschluss_pruefen(erstes, befunde):
-    """Short aus langem Video: Bindewort am Anfang = mitten im Gedanken. „Das …“ kann ein guter Anfang sein."""
+    """Bindewort oder Fürwort am Anfang eines Shorts: ansehen. „Und dann klingelt es.“ kann für sich stehen, deshalb nie FEHLER.
+    Einen echten Schnitt mitten im Satz erkennt `short_aus_video.py` an den Wörtern davor."""
     w = erstes.strip().lower().strip(",.:;!?„“\"")
     if w in MITTEN_IM_GEDANKEN:
-        befunde.append(("FEHLER", f"Short beginnt mitten im Gedanken („{erstes.strip()} …“) – Stück davor mitnehmen oder eigenen Hook-Satz vertonen"))
+        befunde.append(("HINWEIS", f"Short beginnt mit „{erstes.strip()}“ – versteht man den Satz ohne den davor? Sonst Stück davor mitnehmen oder eigenen Hook-Satz vertonen"))
     elif w in UNKLARER_BEZUG:
         befunde.append(("HINWEIS", f"Short beginnt mit „{erstes.strip()}“ – ist ohne das lange Video klar, was gemeint ist?"))
 

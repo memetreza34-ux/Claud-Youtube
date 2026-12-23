@@ -31,7 +31,7 @@ Jede Regel hat **eine** Fundstelle. Widerspricht etwas, gilt die Datei aus diese
 | Werkzeuge, Befehle, Speicherorte, technische Fallen | [tools/LIES-MICH.md](tools/LIES-MICH.md) |
 | Zuschauerdaten | [planung/kanal-lernen.md](planung/kanal-lernen.md) |
 
-Nur zum Nachschlagen: `planung/visuelle-techniken.md`, `planung/stil-register.md`, `planung/video-ideen.md`. Nie als Anweisung: `docs/`.
+Nur zum Nachschlagen: `planung/erzaehlformen.md`, `planung/einstiege.md`, `planung/visuelle-techniken.md`, `planung/stil-register.md`, `planung/video-ideen.md`. Nie als Anweisung: `docs/`.
 
 ## 3. Drei Arten von Regeln
 - **Verbindlich:** Fakten, Belege, Kennzeichnung, Personen- und Datenschutz, Kosten, Figur, Technik, Lesbarkeit. Keine Ausnahme.

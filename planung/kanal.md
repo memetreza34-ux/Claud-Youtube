@@ -19,7 +19,7 @@ Die Liste ist offen, sie schließt nichts aus.
 Breit bleiben: höchstens 2 Videos hintereinander aus einem Bereich, von Bereich 5 höchstens 2 unter den letzten 5. Ausnahmen begründen. Ein Thema muss weder Deutschland noch „dich“ direkt betreffen, wenn viele den Zusammenhang wissen wollen.
 
 ## Erzählformen
-Die Form folgt dem Fall. Keine ist Pflicht, weitere sind erlaubt, ein einzelnes Beweisstück ist keine Voraussetzung.
+Die Form folgt dem Fall. Keine ist Pflicht, weitere sind erlaubt, ein einzelnes Beweisstück ist keine Voraussetzung. Grundtypen, zwölf Formen im Einzelnen: [erzaehlformen.md](erzaehlformen.md).
 
 | Form | Passt, wenn |
 |---|---|

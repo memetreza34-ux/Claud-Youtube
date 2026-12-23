@@ -24,7 +24,7 @@ Die T7 ist exFAT: stören `._`-Dateien, `dot_clean -m <ordner>`.
 | `… --produktion [--komposition <Id>]` | vor dem Rendern. Freigabe nur bei „Produktionsfreigabe: JA“; `--nur` ist immer Teilprüfung |
 | `python3 tools/themen.py signale\|schon\|pruefen\|liste` | Themensuche und Recherche ([themen.md](../planung/themen.md)), entscheidet nichts |
 | `python3 tools/zuschauer.py <kurve.csv> [--untertitel <json>]` | Absprungstellen einer abgelesenen Bindungskurve samt gesprochenem Wort |
-| `python3 tools/skriptcheck.py <sprechtext> [--lang]` | Skript-Kopf, Zahlen, Satzlänge |
+| `python3 tools/skriptcheck.py <sprechtext> [--lang]` | Pflichtangaben und Textende (FEHLER), sonst nur Zählbares als Hinweis: Zahlen, Satzlängen, Stimmen, Formeln. Keine Freigabe |
 | `python3 tools/hook.py --varianten <datei> [--lang\|--short] [--wahl <nr> --grund "…"]` | Einstiege vergleichen und Wahl festhalten, keine Punkte; `--diagnose` für einzelne Ideen |
 | `python3 tools/hook.py <sprechtext> [--untertitel <json> [--antwort "<Worte>"]] [--video <mp4>]` | Einstieg in Text, Ton, Video; `--antwort` misst die erste Teilantwort, bei mehrfachen Worten länger zitieren oder `--antwort-nr` |
 | `node tools/regie-pruefen.mjs animationen/src/plaene/<video>.ts` | Szenenplan |

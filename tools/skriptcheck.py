@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Prüft einen Sprechtext auf roten Faden und Hörbarkeit – vor dem Faktenprüfer und vor der Vertonung.
+"""Zählt an einem Sprechtext, was sich zuverlässig zählen lässt – vor `skript-pruefer`, `faktenpruefer` und Vertonung.
 
   python3 tools/skriptcheck.py skripte/sprechtexte/<video>.txt [--kopf skripte/<video>.md] [--lang]
 
-Entstanden aus Reel 14 (Siegmund, 11.12.2026): Das Warum fehlte, die Hauptperson wurde nie vorgestellt,
-17 Zahlen, Aufzählungen, vier Zitate hintereinander. Das Werkzeug fängt genau das ab.
+FEHLER (objektiv, muss behoben werden):
+  Skript-Kopf   Datei fehlt, oder Regel, Faden, Fallhöhe, Person sind leer
+  Textende      der Text bricht ohne Satzzeichen ab
+HINWEIS (Stelle ansehen, ändern oder so lassen – der Fall entscheidet):
+  Kopf          Bildwelt, Held-Momente oder „## Bildidee“ fehlen noch
+  Wortabgleich  Fallhöhe oder Hauptperson kommen am Anfang nicht wörtlich vor
+  Zahlen        viele verschiedene Zahlen (Reel) oder dicht hintereinander (auch lang)
+  Sätze         sehr lang oder lang und verschachtelt; viele sehr kurze oder fast gleich lange Sätze
+  Stimmen       viele Aussagen von außen. Quellenangaben sind gewollt und werden nicht gezählt („laut …“)
+  Formeln       Sätze oder Satzanfänge, die auch in mehreren anderen Sprechtexten stehen
+  Länge         Reel über 230 Wörter (≈ 85 s). Ein kurzer Text ist nie ein Vorteil und nie ein Mangel
 
-Geprüft wird:
-  Skript-Kopf  # Fallhöhe, # Person, # Bildwelt und # Held-Momente (höchstens 4) stehen in skripte/<video>.md
-  Fallhöhe     Kernwörter des Fallhöhe-Satzes fallen in den ersten ~15 s (≈ 40 Wörter)
-  Person       die Hauptperson wird früh genannt
-  Zahlen       höchstens 3 verschiedene Zahlen (Reel), mehr = FEHLER ab 6
-  Aufzählung   kein Satz mit 3 oder mehr Zahlen, kein Abschnitt mit 4 oder mehr
-  Stimmen      höchstens 2 Stimmen von außen (sagt/wirft vor/nennt …), mehr als 3 = FEHLER
-  Satzlänge    Sätze über 20 Wörter sind beim Hören schwer
-  Länge        Reel höchstens ≈ 230 Wörter (≈ 85 s), über 250 = FEHLER
-Ausgabe: FEHLER (muss geändert werden) und WARNUNG (prüfen). Exit-Code 1 bei Fehlern.
+Das Werkzeug versteht den Text nicht. Ob er verständlich, spannend oder wahr ist, sagt es nicht. „OK“ ist keine Freigabe.
+Bis Phase 06 waren die Hinweise zum großen Teil FEHLER, abgeleitet aus einem einzigen Video (Reel 14).
 """
 import argparse
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -40,17 +42,23 @@ ZAHL_RE = re.compile(
     re.IGNORECASE,
 )
 STIMME_RE = re.compile(
-    r"\b(sagt|sagte|sagen|wirft|nennt|erklärt|betont|weist|schließt|vermutet|kritisiert|fordert|behauptet|spricht von)\b",
+    r"\b(?:sagt|sagte|sagen|wirft|erklärt|betont|weist|schließt|vermutet|kritisiert|fordert|behauptet|spricht von"
+    r"|nennt(?! man\b| sich\b))\b",  # „das nennt man …“ erklärt einen Begriff
     re.IGNORECASE,
 )
+PFLICHT = ("Regel", "Faden", "Fallhöhe", "Person")
+SATZENDE = re.compile(r"[.!?…][“”\"’)]*$")
+SPRECHTEXTE = Path(__file__).resolve().parent.parent / "skripte" / "sprechtexte"
+FORMEL_AB = 3  # so viele andere Sprechtexte, dann Hinweis
 STOPP = {"nicht", "warum", "wichtig", "diese", "dieser", "dieses", "einen", "einem", "einer", "wenn", "wäre", "würde",
          "haben", "hätte", "werden", "worden", "durch", "gegen", "unter", "zwischen", "darum", "deshalb", "weil", "dass",
          "sind", "eine", "wird", "kann", "können", "ihre", "seine", "dann", "auch", "noch", "schon", "über", "nach", "oder"}
 
 
 def kopf_feld(md: str, name: str):
-    m = re.search(rf"^#\s*{name}\s*:\s*(.+)$", md, re.IGNORECASE | re.MULTILINE)
-    return m.group(1).strip() if m else None
+    m = re.search(rf"^#[ \t]*{name}[ \t]*:[ \t]*(.*)$", md, re.IGNORECASE | re.MULTILINE)
+    wert = m.group(1).strip() if m else ""
+    return wert if re.search(r"\w", wert) else None  # „…“ und „–“ sind leer
 
 
 def saetze(text: str):
@@ -62,111 +70,124 @@ def woerter(s: str):
     return [w for w in re.findall(r"[\wÄÖÜäöüß-]+", s) if re.search(r"\w", w)]
 
 
+def anfaenge(text: str):
+    """Ganze kurze Sätze und die ersten drei Wörter längerer, ohne die feste Begrüßung."""
+    aus = {}
+    for s in saetze(text):
+        w = woerter(s)
+        if len(w) >= 3 and "willkommen beim" not in s.lower():
+            aus.setdefault(" ".join(w[:3]).lower(), " ".join(w[:3]))
+    return aus
+
+
+def formeln(text: str, ausser: Path):
+    frueher = [set(anfaenge(f.read_text(encoding="utf-8"))) for f in sorted(SPRECHTEXTE.glob("*.txt"))
+               if not f.name.endswith("-marken.txt") and f.resolve() != ausser.resolve() and f.name != ausser.name]
+    zaehler = {anzeige: sum(k in f for f in frueher) for k, anzeige in anfaenge(text).items()}
+    return [f"„{a} …“ ({n}×)" for a, n in zaehler.items() if n >= FORMEL_AB]
+
+
+def zahlendichte(ss):
+    """Stellen mit mindestens 4 Zahlen in vier Sätzen hintereinander, überlappende zusammengefasst."""
+    n = [len(ZAHL_RE.findall(s)) for s in ss]
+    stellen, frei_ab = [], 0
+    for i in range(len(ss)):
+        if i >= frei_ab and n[i] and sum(n[i:i + 4]) >= 4:
+            stellen.append(f"{sum(n[i:i + 4])} Zahlen dicht hintereinander ab „{ss[i][:70]}“ – welche muss man sich merken?")
+            frei_ab = i + 4
+    return stellen
+
+
+def rhythmus(ss):
+    laengen = [len(woerter(s)) for s in ss]
+    if len(laengen) < 10:
+        return []
+    kurz = sum(x <= 6 for x in laengen) / len(laengen)
+    kette = max(len(k) for k in "".join("k" if x <= 6 else " " for x in laengen).split(" "))
+    if kurz >= 0.5 and kette >= 4:  # kurz im Wechsel mit lang ist gut, erst eine Kette klingt abgehackt
+        return [f"{kurz:.0%} der Sätze haben höchstens 6 Wörter – bis zu {kette} hintereinander, klingt schnell abgehackt. Zusammengehörige Gedanken verbinden (weil, aber, während)?"]
+    if statistics.pstdev(laengen) < 2.5:
+        return [f"fast alle Sätze sind gleich lang (im Mittel {statistics.mean(laengen):.0f} Wörter) – beim Hören eintönig?"]
+    return []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sprechtext")
     ap.add_argument("--kopf", help="skripte/<video>.md (Standard: aus dem Namen des Sprechtexts)")
-    ap.add_argument("--lang", action="store_true", help="langes Video: großzügigere Grenzen")
+    ap.add_argument("--lang", action="store_true", help="langes Video: keine Längen- und keine Gesamtzahl-Grenze")
     a = ap.parse_args()
 
     pfad = Path(a.sprechtext)
     text = pfad.read_text(encoding="utf-8")
-    if not woerter(text):
+    alle_woerter = woerter(text)
+    if not alle_woerter:
         raise NichtGeprueft(f"{pfad} enthält keinen Text")
     kopf_pfad = Path(a.kopf) if a.kopf else pfad.parent.parent / (pfad.stem + ".md")
-    md = kopf_pfad.read_text(encoding="utf-8") if kopf_pfad.exists() else ""
+    md = kopf_pfad.read_text(encoding="utf-8") if kopf_pfad.exists() else None
+    ss = saetze(text)
+    e = Ergebnis()
 
-    fehler, warnungen = [], []
-    alle_woerter = woerter(text)
-    anfang = " ".join(alle_woerter[:40]).lower()
+    # Objektiv: Pflichtangaben und vollständiger Text
+    if md is None:
+        e.fehler(f"Skript-Kopf fehlt: {kopf_pfad} nicht gefunden")
+    else:
+        for name in PFLICHT:
+            if not kopf_feld(md, name):
+                e.fehler(f"Skript-Kopf: „# {name}: …“ fehlt oder ist leer (planung/reel-regeln.md, Skript-Kopf)")
+        for name in ("Bildwelt", "Held-Momente"):
+            if not kopf_feld(md, name):
+                e.hinweis(f"Skript-Kopf: „# {name}: …“ fehlt oder ist leer")
+        if not re.search(r"^##\s*Bildidee\b", md, re.MULTILINE):
+            e.hinweis("„## Bildidee“ fehlt noch – vor der Vertonung nötig")
+    bloecke = [b.strip() for b in re.split(r"^\s*---\s*$", text, flags=re.MULTILINE) if woerter(b)]
+    if not SATZENDE.search(bloecke[-1]):
+        e.fehler(f"Text bricht ab: „… {bloecke[-1][-60:]}“")
+    for b in bloecke[:-1]:
+        if not SATZENDE.search(b) and not b.endswith(":"):
+            e.hinweis(f"Abschnitt endet ohne Satzzeichen: „… {b[-50:]}“")
 
-    # 1. Skript-Kopf
-    if not md:
-        fehler.append(f"Skript-Kopf fehlt: {kopf_pfad} nicht gefunden")
-    fallhoehe = kopf_feld(md, "Fallhöhe")
-    person = kopf_feld(md, "Person")
-    bildwelt = kopf_feld(md, "Bildwelt")
-    momente = kopf_feld(md, "Held-Momente")
-    for name, wert in [("Fallhöhe", fallhoehe), ("Person", person), ("Bildwelt", bildwelt), ("Held-Momente", momente)]:
-        if md and not wert:
-            fehler.append(f"Skript-Kopf: Zeile „# {name}: …“ fehlt (planung/reel-regeln.md, Skript-Kopf)")
-    if momente:
-        n = len([m for m in re.split(r"[;,/]|\s→\s", momente) if m.strip()])
-        if n > 4:
-            fehler.append(f"Held-Momente: {n} – der Held kommt höchstens in 4 Schlüsselmomenten, nicht als Hintergrund für alles")
-
-    # 2. Fallhöhe früh
+    # Wortabgleich: findet nur dieselben Wörter, kein Verständnis
+    fallhoehe, person = kopf_feld(md or "", "Fallhöhe"), kopf_feld(md or "", "Person")
     if fallhoehe:
         kern = [w.lower() for w in woerter(fallhoehe) if len(w) > 4 and w.lower() not in STOPP]
-        treffer = [w for w in kern if w[:6] in anfang]
-        if kern and not treffer:
-            fehler.append(f"Fallhöhe nicht in den ersten ~15 s: keines von {', '.join(kern[:6])} fällt in den ersten 40 Wörtern – "
-                          "warum ist die Frage wichtig?")
+        anfang = " ".join(alle_woerter[:40]).lower()
+        if kern and not any(w[:6] in anfang for w in kern):
+            e.hinweis(f"Fallhöhe: keines von {', '.join(kern[:6])} fällt in den ersten 40 Wörtern. Wird mit anderen Worten klar, warum es wichtig ist?")
+    if person and person.split()[0].strip(",.–-").lower() not in ("keine", "keiner", "niemand"):
+        # „Jensen Huang, Gründer von Nvidia“: der Name steht vor dem ersten Trennzeichen
+        name = woerter(re.split(r"[,;(–]| - ", person)[0])
+        if name and name[-1].lower() not in " ".join(alle_woerter[:60]).lower():
+            e.hinweis(f"Hauptperson „{' '.join(name)}“ fällt nicht in den ersten 60 Wörtern – Absicht?")
 
-    # 3. Person früh
-    if person and person.strip("–- ").lower() not in ("", "keine", "niemand"):
-        nachname = woerter(person)[-1].lower() if woerter(person) else ""
-        erste60 = " ".join(alle_woerter[:60]).lower()
-        if nachname and nachname not in erste60:
-            fehler.append(f"Hauptperson „{person}“ wird nicht in den ersten ~20 s genannt")
-        elif nachname:
-            # vorgestellt? Halbsatz mit Rolle in der Nähe des Namens
-            if not re.search(rf"{re.escape(nachname)}[^.]*?(,|–|der|die|chef|politiker|abgeordnete|minister|sänger|unternehmer|jahre)",
-                             text, re.IGNORECASE):
-                warnungen.append(f"Hauptperson „{person}“: wird sie vorgestellt (wer ist das)? Einen Halbsatz mit Rolle ergänzen")
+    # Zahlen
+    if not a.lang and len(v := sorted({z.group(0).lower() for z in ZAHL_RE.finditer(text)})) > 3:
+        e.hinweis(f"{len(v)} verschiedene Zahlen ({', '.join(v[:12])}{' …' if len(v) > 12 else ''}) – welche braucht man, um zu folgen?")
+    for stelle in zahlendichte(ss):
+        e.hinweis(stelle)
 
-    # 4. Zahlen
-    zahlen = [z.group(0).lower() for z in ZAHL_RE.finditer(text)]
-    verschieden = sorted(set(zahlen))
-    grenze_w, grenze_f = (5, 9) if a.lang else (3, 6)
-    if len(verschieden) >= grenze_f:
-        fehler.append(f"{len(verschieden)} verschiedene Zahlen ({', '.join(verschieden[:12])}{' …' if len(verschieden) > 12 else ''}) – "
-                      f"höchstens {grenze_w}, die man sich merken muss; Rest weglassen oder als Ergebnis in einem Satz")
-    elif len(verschieden) > grenze_w:
-        warnungen.append(f"{len(verschieden)} verschiedene Zahlen ({', '.join(verschieden)}) – Ziel höchstens {grenze_w}")
+    # Sätze
+    for s in ss:
+        n = len(woerter(s))
+        if n > 25:
+            e.hinweis(f"sehr langer Satz ({n} Wörter): „{s[:90]}…“ – laut lesen")
+        elif n > 18 and s.count(",") >= 2:
+            e.hinweis(f"langer Satz mit {s.count(',')} Kommas ({n} Wörter): „{s[:90]}…“ – verschachtelt oder Aufzählung?")
+    for h in rhythmus(ss):
+        e.hinweis(h)
 
-    # 5. Aufzählungen und Satzlänge
-    for s in saetze(text):
-        nz = len(ZAHL_RE.findall(s))
-        if nz >= 3:
-            fehler.append(f"Aufzählung ({nz} Zahlen in einem Satz): „{s[:90]}“")
-        nw = len(woerter(s))
-        if nw > 20:
-            warnungen.append(f"langer Satz ({nw} Wörter, beim Hören schwer): „{s[:90]}…“")
+    if not a.lang and len(alle_woerter) > 230:
+        e.hinweis(f"{len(alle_woerter)} Wörter ≈ {len(alle_woerter) / 2.7:.0f} s – trägt jeder Abschnitt, oder ist eine Nebenspur drin?")
+    stimmen = [s for s in ss if STIMME_RE.search(s)]
+    if len(stimmen) > (5 if a.lang else 3):
+        e.hinweis(f"{len(stimmen)} Sätze mit Stimmen von außen – braucht es alle, und weiß man, wer spricht?\n         "
+                  + "\n         ".join(f"„{s[:80]}“" for s in stimmen))
+    if alt := formeln(text, pfad):
+        e.hinweis(f"steht auch in mehreren anderen Sprechtexten: {', '.join(alt)} – bewusst, oder Gewohnheit?")
 
-    for i, block in enumerate([b for b in text.split("---") if b.strip()]):
-        nz = len(ZAHL_RE.findall(block))
-        if nz >= 4:
-            fehler.append(f"Abschnitt {i + 1} hat {nz} Zahlen – das ist eine Aufzählung, kein Erzählen: „{block.strip()[:70]}…“")
-
-    # 5b. Länge (Reel 60–90 s bei ≈ 2,7 Wörtern/s)
-    n_w = len(alle_woerter)
-    if not a.lang:
-        if n_w > 250:
-            fehler.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Reel höchstens ≈ 90 s (230 Wörter); Nebenspuren streichen")
-        elif n_w > 230:
-            warnungen.append(f"{n_w} Wörter ≈ {n_w / 2.7:.0f} s – Ziel ≤ 230 Wörter")
-
-    # 6. Stimmen von außen
-    stimmen = [s for s in saetze(text) if STIMME_RE.search(s)]
-    gw, gf = (3, 5) if a.lang else (2, 3)
-    if len(stimmen) > gf:
-        fehler.append(f"{len(stimmen)} Sätze mit Stimmen von außen – höchstens {gw} (Aussage + Gegenrede), keine Zitat-Liste:\n      "
-                      + "\n      ".join(f"„{s[:80]}“" for s in stimmen))
-    elif len(stimmen) > gw:
-        warnungen.append(f"{len(stimmen)} Stimmen von außen – Ziel höchstens {gw}")
-
-    for f in fehler:
-        print("FEHLER  ", f)
-    for w in warnungen:
-        print("WARNUNG ", w)
-    print(f"\n{len(fehler)} Fehler, {len(warnungen)} Warnungen")
-    print("Danach: Agent `skript-pruefer` (Nacherzähl- und Hör-Test, Urteil „VERTONEN“), dann `faktenpruefer`.")
-    e = Ergebnis()
-    for f in fehler:
-        e.fehler(f)
-    for w in warnungen:
-        e.hinweis(w)
+    for b in sorted(e.befunde, key=lambda b: b["stufe"]):  # FEHLER vor HINWEIS
+        print(f"{b['stufe']:8s} {b['text']}")
+    print("\nGezählt, nicht verstanden. Weiter mit Agent `skript-pruefer`, dann `faktenpruefer`.")
     return e
 
 

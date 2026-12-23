@@ -56,7 +56,7 @@ Bausteine: `zahl`, `artikel`, `browser`, `pinnwand` (Spuren), `bauplan` (Technik
 ## 6. Handschrift
 - **Verbindlich:** Noir (dunkel, Orange als Licht), Figur nach [figur/MASTER.md](../figur/MASTER.md), nie menschlich, keine generischen KI-Szenen („Hacker am Leuchtwürfel“), keine KI-Bilder als Beleg. Machart von Vorbildern ja, Look nein. Vom Betroffenen ist echtes Material zu sehen (Logo, Seite, Foto), kein Stockfoto an seiner Stelle.
 - **Lesbar:** nötiger Text mindestens 28 px bei 1080 Breite, lange genug zum Lesen, nichts angeschnitten, nichts im Untertitelband, nichts über Gesichtern.
-- **Empfehlung:** Figur, wo sie orientiert oder reagiert, nie als Hintergrund. Eine Signalfarbe, Rot = betroffen, Grün = sicher. Wenig Schrift: Namen und Orte als schlichte Bauchbinde, eine Schlüsselzahl, Quelle am Beleg, höchstens ein Stempel; nie den Sprechtext wiederholen. Eine Bildwelt pro Video. Memes nur mit eigenen Posen und nur, wo das Thema Humor verträgt.
+- **Empfehlung:** Figur, wo sie orientiert, etwas in die Hand nimmt oder stellvertretend stutzt. Gegenprobe: Fehlt etwas, wenn sie weg ist? Beim Erklären eines Vorgangs, beim Beleg und bei Opfern bleibt sie draußen. Eine Signalfarbe, Rot = betroffen, Grün = sicher. Wenig Schrift: Namen und Orte als schlichte Bauchbinde, eine Schlüsselzahl, Quelle am Beleg, höchstens ein Stempel; nie den Sprechtext wiederholen. Eine Bildwelt pro Video. Memes nur mit eigenen Posen und nur, wo das Thema Humor verträgt.
 - **Symbolbilder** auf ungewollte Aussagen prüfen. Porträts verschiedener Seiten gleichwertig wählen.
 
 ## 7. Klang und Untertitel

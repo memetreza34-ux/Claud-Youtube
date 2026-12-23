@@ -23,7 +23,7 @@ Alles, was wie ein Original aussieht, gehört in genau eine Zeile:
 - Titel, Cover, Untertitel und Caption behaupten nie mehr, als belegt ist.
 
 ## Skript-Kopf
-Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `tools/skriptcheck.py` prüft die letzten vier Felder.
+Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `tools/skriptcheck.py` verlangt Regel, Faden, Fallhöhe und Person.
 ```text
 # Thema:       die Sache, die im ersten Satz fällt
 # Regel:       der eine Satz, den der Zuschauer behalten soll
@@ -31,32 +31,48 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 # Held:        das wiederkehrende Bildelement und seine Zustände, oder „keiner“
 # Fallhöhe:    warum die Frage wichtig ist – fällt in den ersten 15 s
 # Person:      die Hauptperson und wer sie ist, oder „keine“
-# Bildwelt:    die eine Bildwelt des Videos
-# Held-Momente: höchstens 4, mit Semikolon getrennt
+# Bildwelt:    die Bildwelt des Videos
+# Held-Momente: die Momente, in denen er etwas erklärt, oder „keine“
 ```
 
 ## Bildidee (vor der Vertonung)
-Sechs kurze Sätze unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erzeugen, keine Sekunden, keine Koordinaten. Held und Held-Momente aus dem Kopf reichen als Antwort auf 3 und 4.
-1. Was ist der zentrale Vorgang?
-2. Wie kann man ihn verständlich zeigen?
-3. Was trägt die Erklärung: Beweisstück, Vorgang, Ort, Person oder nur die Stimme?
-4. Was verändert sich sichtbar?
-5. Welcher Moment trägt die Geschichte?
+Sechs kurze Antworten unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder erzeugen, keine Sekunden, keine Koordinaten.
+1. Welcher Vorgang ist der Kern, und wie kann man ihn zeigen?
+2. Was trägt die Erklärung: Beweisstück, Vorgang, Ort, Person oder nur die Stimme?
+3. Welcher Moment trägt die Geschichte, und was verändert sich dabei sichtbar?
+4. Welchen Satz macht das Bild überflüssig? Streichen.
+5. Welcher Satz braucht ein Bild, damit man ihn versteht?
 6. Welche Aussage ist kaum zeigbar? Kürzen, streichen oder bewusst der Stimme überlassen.
+
+## Bild und Stimme teilen sich die Arbeit (Empfehlung)
+Für die **drei bis fünf wichtigsten Gedanken** je eine Zeile unter der Bildidee, nicht für jeden Satz:
+`Stimme sagt … | man sieht … | es verändert sich … | dadurch versteht man … | Ton … | weiter mit …`
+
+- Das Bild zeigt, was Worte nur umständlich können: Weg, Menge, Reihenfolge, Unterschied, „gleichzeitig“. Die Stimme sagt, was Bilder nicht können: warum, wer, seit wann, wie sicher.
+- Sagen Bild und Stimme dasselbe, wird eins davon einfacher. Untertitel wiederholen die Stimme, das ist ihre Aufgabe. Weiterer Text im Bild tut es nicht.
+- Dasselbe Objekt weiterbenutzen, solange es um dieselbe Sache geht. Neues Objekt heißt: neuer Gedanke.
+- Echte Aufnahme für „das gibt es wirklich“, Grafik für „so läuft es ab“, Beleg für „stimmt das?“, Ruhe, wenn der Satz allein wirken soll.
+- Ton „keiner“ ist eine vollwertige Antwort.
+- Ohne Bild muss der Text trotzdem richtig bleiben: Einschränkungen („vermutlich“, „laut“) stehen nie nur im Bild.
 
 ## Verständlichkeit (verbindlich)
 1. In den ersten 15 s ist klar, worum es geht und warum es wichtig ist.
-2. Eine Frage trägt alles, ausgesprochen oder nicht. Was sie nicht weiterbringt, fliegt raus, auch wenn es spannend ist.
-3. Jede Person und jedes Fachwort wird beim ersten Mal erklärt.
-4. Man versteht den Text beim einmaligen Hören und kann ihn in drei Sätzen nacherzählen.
+2. Ein Gedanke trägt alles, als Frage, Aussage oder Vorgang. Was ihn nicht weiterbringt, fliegt raus, auch wenn es spannend ist.
+3. Jede Person und jedes Fachwort wird erklärt, wenn man es zum ersten Mal braucht. Ein Fachwort, das danach nicht mehr vorkommt, weglassen.
+4. Man versteht den Text beim einmaligen Hören und kann ihn in drei Sätzen nacherzählen: **wer tut was, wodurch, mit welcher Folge.**
 5. Der Schluss löst den Einstieg ein oder sagt ehrlich, was offen ist.
 6. Fragt das Video „Wie?“, wird der Vorgang wirklich erklärt, nicht nur sein Ergebnis genannt.
+7. Vereinfachen heißt weglassen, nicht umdeuten. Wer, wie sicher und wie weit bleiben erhalten.
 
 ## Erzählen (Empfehlung)
-- Erst Fließtext (Einleitung, Hauptteil, Schluss), dann mit `---` teilen. Ein Fall läuft durch, jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
-- Höchstens drei Zahlen zum Merken und zwei Stimmen von außen.
-- Die naheliegende Antwort früh ausschließen („dm wurde gar nicht gehackt“). Wendepunkte ansagen.
-- Üblicher Weg: Hook, Fakten, Warum, Stand, was heißt das für dich, „Ich bleibe dran.“ Die Reihenfolge darf der Fall ändern.
+Formen, Reihenfolgen, Sprechsprache und Schlüsse zum Nachschlagen: [erzaehlformen.md](erzaehlformen.md).
+
+- Erst Fließtext, dann mit `---` teilen. Ein Fall läuft durch, jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
+- **Der zweite Gedanke:** Nach dem Einstieg kommt das, was man jetzt wissen will. Oft ist das der Mechanismus oder „wer war es nicht“. Datum, Zeitraum und Datenliste dort, wo sie etwas erklären, sonst in die Caption.
+- Eine Warnung nennt früh, woran man die Falle erkennt. Ein komplizierter Fall darf zuerst einordnen, aber nur so viel, wie der nächste Satz braucht.
+- Zahlen und Stimmen von außen: so viele, wie man zum Folgen braucht. Drei Zahlen zum Merken und zwei Stimmen sind ein guter Richtwert, kein Grenzwert.
+- Jeder Abschnitt klärt etwas. Keine Ankündigung, wo gleich die Sache stehen kann.
+- Kurze und längere Sätze mischen. Lang ist gut, wenn man ihn in einem Atemzug versteht.
 - Kein Füllstoff, eigene Worte, nie Formulierungen von Vorbildern.
 
 ## Hook

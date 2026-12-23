@@ -57,7 +57,23 @@ class Short(Fall):
         self.erwarte(self.short(satz, "1-2.3"), 0, "ERGEBNIS short_aus_video: OK")  # keine Frage nötig
         self.erwarte(self.short(satz, "0-0.6", "1-2.3"), 0, "ohne das lange Video klar")
         self.erwarte(self.short(satz, "1-2.3", "1.6-2.3"), 1, "beginnt mitten im Satz")
-        self.erwarte(self.short([("Und", 0, 200), ("dann.", 200, 500)], "0-0.6"), 1, "mitten im Gedanken")
+
+    def test_satzgrenze_zaehlt_nicht_das_wort(self):
+        """Phase 06: „Und“, „Dann“ oder „dm“ am Satzanfang sind kein Fehler. Ein Schnitt im Satz ist einer, auch vor einem Großbuchstaben."""
+        w = [("Er", 0, 200), ("wartet.", 200, 500), ("Und", 1000, 1200), ("dann", 1200, 1400), ("klingelt", 1400, 1700), ("der", 1700, 1800),
+             ("Anrufer.", 1800, 2300), ("dm", 3000, 3200), ("schweigt.", 3200, 3700)]
+        r = self.short(w, "1-2.4")
+        self.erwarte(r, 0, "ERGEBNIS short_aus_video: HINWEIS", "ohne den davor")
+        self.erwarte(self.short(w, "3-3.8"), 0, "ERGEBNIS short_aus_video: OK")  # Eigenname klein geschrieben
+        self.erwarte(self.short(w, "0-0.6", "3-3.8"), 0)
+        self.erwarte(self.short(w, "1.8-2.4"), 1, "beginnt mitten im Satz („Anrufer.")  # früher unbemerkt
+        self.erwarte(self.short(w, "1.2-2.4"), 1, "beginnt mitten im Satz")  # auch das erste Stück
+
+    def test_abgebrochene_aussage(self):
+        w = [("Die", 0, 200), ("Bank", 200, 400), ("zahlt", 400, 700), ("nicht.", 700, 1000), ("Sagt", 2000, 2200), ("er.“", 2200, 2500)]
+        self.erwarte(self.short(w, "0-0.75"), 1, "bricht mitten im Satz ab („… zahlt")  # Sinn verkehrt sich
+        self.erwarte(self.short(w, "0-0.75", "2-2.6"), 1, "bricht mitten im Satz ab")
+        self.erwarte(self.short(w, "0-1.1", "2-2.6"), 0, "ERGEBNIS short_aus_video: OK")
 
 
 class PausenUndUntertitel(Fall):

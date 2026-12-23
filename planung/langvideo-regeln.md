@@ -8,7 +8,15 @@ Nur was von [reel-regeln.md](reel-regeln.md) und [regie-system.md](regie-system.
 - **Keine Untertitel.** Kapitel-Titel mit 2–4 Wörtern, etwa 2 s. Jedes Kapitel mit eigenem Leitbild.
 - Belege kaum zoomen (höchstens etwa 1,1). Meldegrenze `neuigkeit.py --max 5`.
 
-## Aufbau als Frage-Kette (Empfehlung, nach Hood-Analyse 28.11.2026)
+## Aufbau
+Es gibt keinen Pflichtaufbau. Formen und Reihenfolgen: [erzaehlformen.md](erzaehlformen.md). Vor dem Schreiben **zwei verschiedene Gliederungen** aus je 5–7 Zeilen nebeneinander legen und die nehmen, die früher erklärt und weniger wiederholt. Was ein langes Video vom Short unterscheidet, ist die Antwort auf „warum gerade so?“, nicht mehr Beispiele derselben Sache.
+
+- Zweiter Fall nur, wenn er etwas zeigt, das der erste nicht zeigt.
+- Listen (Orte, Belege, Hersteller) auf das kürzen, was den Gedanken trägt. Der Rest gehört in die Beschreibung.
+- Bei einer Warnung kommt die wichtigste Regel in den ersten zwei Minuten, am Schluss nur noch die Zusammenfassung.
+- Jedes Kapitel endet mit etwas, das man jetzt weiß.
+
+**Eine Möglichkeit: Frage-Kette** (aus einem einzigen Hood-Video abgeleitet, 28.11.2026)
 1. Ablauf des Falls
 2. Schaden für Menschen, dann die größere Ebene
 3. Die zentrale Frage offen aussprechen
@@ -18,7 +26,7 @@ Nur was von [reel-regeln.md](reel-regeln.md) und [regie-system.md](regie-system.
 7. Wendung: das eigentliche Problem
 8. Was heißt das für dich, kurzer Schluss
 
-Brückensätze („Und genau da …“) nur, wenn wirklich etwas Neues folgt. Merkteile und Regeln nicht als Kasten-Wand, sondern je Punkt ein Ereignis aus dem Fall.
+Merkteile und Regeln nicht als Kasten-Wand, sondern je Punkt ein Ereignis aus dem Fall.
 
 ## Shorts aus dem langen Video
 Ob ein Thema Short, lang oder beides wird: [themen.md](themen.md), Abschnitt 5. Ein Langvideo ist nie der gestreckte Short.

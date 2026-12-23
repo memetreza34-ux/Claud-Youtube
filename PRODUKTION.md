@@ -6,8 +6,8 @@ Gilt nur im Modus **Videoproduktion** ([AGENTS.md](AGENTS.md), Abschnitt 1). Dan
 Suchen, vergleichen und belegen nach [planung/themen.md](planung/themen.md): mindestens 3 Kandidaten aus 2 Bereichen, vier Tore, dann eine begründete Rangfolge ohne Punktsumme. Hat Arman das Thema vorgegeben, gelten nur die Tore. Themenkarte, Quellen und Behauptungen stehen in `skripte/<video>.md`; `python3 tools/themen.py pruefen <datei>` meldet Lücken, entscheidet aber nichts.
 
 ## 2. Skript und Bildidee
-Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Einstieg (Abschnitt „Hook“), Fließtext, dann die grobe Bildidee (Abschnitt „Bildidee“). Dann in dieser Reihenfolge, bevor etwas vertont wird:
-1. `tools/skriptcheck.py` ohne FEHLER, Wahl des Einstiegs mit `tools/hook.py --wahl` festgehalten
+Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Einstieg (Abschnitt „Hook“), Fließtext, dann die grobe Bildidee (Abschnitt „Bildidee“). Danach den Text **einmal an ihr kürzen**: Was das Bild besser zeigt, muss die Stimme nicht beschreiben. Dann in dieser Reihenfolge, bevor etwas vertont wird:
+1. `tools/skriptcheck.py` ohne FEHLER (Hinweise ansehen, nicht abarbeiten), Wahl des Einstiegs mit `tools/hook.py --wahl` festgehalten
 2. Agent `skript-pruefer`, erst nur der Sprechtext, danach Text und Bildidee zusammen. Er gibt genau eines von vier Urteilen, weiter geht es nur mit „VERTONEN“:
 
 | Urteil | Was jetzt passiert |

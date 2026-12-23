@@ -1,0 +1,142 @@
+# Phase 05a und 06: Skript, Storytelling, Verständlichkeit
+
+Stand 23.12.2026, Branch `qualitaet-phase-06` ab 6dc6232. Keine Medien erzeugt, keine bestehenden Skripte geändert, keine Zuschauerdaten vorhanden. Gegenproben und Entwürfe: [phase-06-gegenproben.md](phase-06-gegenproben.md).
+
+## 1. Phase 05a (Commit 996d4bd)
+`tools/hook.py --antwort` sucht alle Treffer. Mehrdeutig heißt NICHT_GEPRUEFT mit Zeiten und Umgebung, Auswahl über eine längere Wortfolge oder `--antwort-nr`. Eine Antwort im Hook ist erlaubt und wird so benannt. „Der Code“ im Beispiel ist doppelt, „Der Code verbindet“ eindeutig bei 21,2 s. Das Werkzeug prüft weiter nicht, ob die Stelle inhaltlich eine Antwort ist.
+
+## 2. Schwächen der eigenen Skripte
+Ausgewertet: 19 Sprechtexte und die Wortzeiten der vorhandenen Tonspuren (Sekunden). Bei Reel 01 (Codewort) nur die Tonspur.
+
+| Befund | Belege |
+|---|---|
+| **Erklärung kommt nach Meldungsdaten** | Reel 09: Datum, Zeitraum, vier Datenarten 7,2–23,6, Antwort ab 25,6 · Reel 11: Zeitraum, Datenliste 7,8–30,7, Antwort ab 32,0 · Reel 10: Transfercode genannt 3,4, erklärt 27,2 · Reel 06: Fundzahlen 9,3–22,8, Weg ab 24,6 |
+| **Nebenfall oder Liste statt Gedanke** | Reel 13: Osterholz 6,7–18,9 kann die Frage nicht beantworten, Rotenburg 51,3–61,8 · Reel 14: Feueralarm 26,6, Sitzliste 34,7–40,9, fünf Stimmen von außen 64,0–86,4 · Video 02: 13 Orte und Länder 74,9–96,7, Belegliste 284,6–305,4 |
+| **Dasselbe zweimal** | Reel 16: Vermutung 24,9 und 41,2, Daten 12,3 und 38,6 · Video 03: Mülheim 0–14,6 und noch einmal 19,0–83,1 · Video 02: Angriff 0–15,6 und noch einmal 27,6–70,0 · Reel 15: Warum-Frage 7,3 und 67,5 |
+| Hauptperson nicht eingeführt | Reel 14: Siegmund 2,1, dass er für die AfD kandidiert, wird erst bei 23,6 klar · Reel 15: „eine Frau unter Spionageverdacht“ 0, wer sie ist erst 29,0 |
+| Fachwort ohne Nutzen | „Lieferketten-Angriff“ Reel 04 (36,3) und 09 (37,3), „Trojaner“ 06, „SHA-1“ 08, „LLM-Jacking“ 04: erklärt oder nur genannt, danach nie wieder gebraucht |
+| Zu viel in einem Satz | Reel 05: 33,5 und 47,5 · Reel 06: 13,4 (26 Wörter, vier Zahlen) und 31,5 (29 Wörter) · Reel 08: 35,0 |
+| Einseitiger Rhythmus | Reel 14: 66 % der Sätze mit höchstens sechs Wörtern, bis zu sechs hintereinander · Video 01: 56 % |
+| Ankündigung statt Inhalt | „Interessant ist …“ in Reel 03, 05–09 · „Wie geht das?“ in 04–07, 09 · „Und hier wird es heikel“ 11, 14 · „Besonders brisant“ 07, 08 · „Jetzt kommt der Haken/Trick“ 10, 13 |
+| Hilfe spät | Reel 13: 61,8 · Reel 16: 66,1 · Video 03: vier Regeln ab 313,9 von 356 |
+| Schluss als Formel | „Ich bleibe dran.“ in allen Reels und Langvideos außer Video 01, auch in Warnungen, bei denen nichts folgt · Kommentarfrage 14–16 |
+| Bild erklärt, Text erklärt noch einmal | Reel 09: Bild gibt die Antwort ab etwa 3 s, der Text ab 25,6 (Phase 05) · Reel 12: der Betrag im ersten Bild ist die Lösung von 47,9 |
+
+**Was gut ist:** Reel 18 führt eine lange Ursachenkette, in der jeder Satz aus dem vorigen folgt. Reel 03 erklärt eine Kettenreaktion verständlich (24,2–47,2). Die Datumszeilen sind kein Fehler an sich, nur ihre Stelle. Einschränkungen und Gegenpositionen stehen fast überall richtig.
+
+**Gegen die Vorlage:** „Unnötige Begrüßung“ ist ein kleines Problem. Sie kostet etwa 1,7 s. Was danach kommt, kostet 15 bis 25 s.
+
+## 3. Vergleich mit Vorbildern
+Grundlage sind Untertitel mit Zeiten, bei fremden Videos automatisch erstellt. Deshalb steht hier **nichts über Ton, Schnitt oder Animation**. Satzlängen sind durch automatische Satzzeichen ungenau.
+
+**Gleiches Thema, Ghost Pairing (Beobachtung)**
+
+| | Hood (75 s) | Reel 13 (82 s) |
+|---|---|---|
+| Einstieg | Folge: Konto kann Freunde um Geld bitten | Rätsel: acht Zeichen |
+| Gruß | etwa 4 s | 5,0 |
+| Beginn des Vorgangs | etwa 6 s, nach dem Namen der Masche | 24,3 |
+| Kern (Gerät selbst freigeschaltet) | etwa 20 s | 40,9–45,5 |
+| Einzelfälle | keine | zwei, zusammen etwa 23 s |
+| Danach | zweite, technisch andere Variante mit Hinweis „nicht bewiesen“ | zweiter Fall derselben Masche |
+| Sätze (Median / längster) | 12 / 26 Wörter | 9 / 19 Wörter |
+| Tempo | 3,4 Wörter/s | 2,9 Wörter/s |
+
+**Gleiches Thema, Siegmund-Wahl (Beobachtung):** MrWissen2go nennt nötige Stimmen und AfD-Sitze in einem Zug (etwa 28–40 s), beide Wahlgänge und die BSW-Rechnung bis 65 s, dann folgen drei Konsequenzen. Reel 14 braucht für die Rechnung 33–64 s und nennt keine Konsequenz. Sein längster Satz ist über 40 Wörter lang und trotzdem nachvollziehbar.
+
+| Video | Erster Erkenntnisgewinn | Beobachtung zum Aufbau |
+|---|---|---|
+| Hood BSI | erster Satz | Fachwort sofort erklärt, danach nur noch benutzt; am Schluss, was nicht hilft und warum |
+| Hood Pässe | erster Satz | wechselt bei etwa 35 s zu einem zweiten Fall. Dicht, der Zusammenhang wird erst spät klar |
+| Hood IP lang | erster Satz | Begriffe erst, wenn die Frage dazu gestellt ist („warum Portnummern?“) |
+| Cleo Abram, El Niño | nach etwa 5 s | Mechanismus zuerst, der Name erst bei etwa 40 s |
+| Simplicissimus, Styropor-Box | etwa 25 s | Szene, dann Bedeutung, die Leitfrage erst nach gut 70 s |
+| Fern, Juwelenraub | 0–45 s | kompletter Raub, Leitfrage (hängt alles zusammen?) erst nach etwa 85 s |
+| Vox, Santa-Tracker | etwa 23 s | bekannte Geschichte, Widerspruch, dann Hauptantwort früh. Der Rest erklärt, wie es dazu kam |
+| Coffeezilla | erster Satz | Person mit Rolle, dann erst der Betrug |
+| Johnny Harris | spät | Experiment ohne Erklärung. Trägt bei 50 Minuten, für unsere Länge ungeeignet |
+
+**Gemeinsam ist den starken Stellen nicht eine Reihenfolge, sondern:** Fachwörter kommen, wenn man sie braucht. Beispiele zeigen jeweils etwas Neues. Vermutung: Das ist der Grund, warum längere Sätze dort nicht stören.
+
+**Nicht übernehmen:** Hoods Dichte und Tempo (zwei Themen in 83 s), Harris' langen Anlauf, feste Schlussformeln. Auch Hood hat eine.
+
+## 4. Forschung
+Untersucht wurde fast nur Lernen und Verstehen, oft mit Studierenden und Prüfungsfragen. **Nichts davon belegt Reichweite oder Bindung bei Shorts.** Über Consensus und PubMed gefunden.
+
+| Quelle | Gelesen | Ergebnis | Grenze |
+|---|---|---|---|
+| Mayer 2023, [Kapitel zu Multimedia-Unterricht](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf) (in Phase 05 offen) | Volltext, maßgebliche Abschnitte | Unwichtiges weglassen d = 0,86 (18 von 19 Tests), Wort und Bild gleichzeitig 1,31 (8 von 8), Gesprächston 1,00 (13 von 15), Begriffe vorab 0,78 (10 von 10), **Untertitel weglassen nur 0,10** (8 von 12) | überwiegend eigene Laborversuche des Autors. Bei kurzem Text oder Zweitsprache kann sich der Untertitel-Effekt umkehren |
+| Sundararajan und Adesope 2020, [Seductive Details](https://doi.org/10.1007/s10648-020-09522-4) (in Phase 05 offen) | **nur Zusammenfassung**, Volltext hinter Anmeldung | interessante, aber unwichtige Einzelheiten können das Lernen verschlechtern, Ergebnisse uneinheitlich | Effektgrößen nicht selbst gesehen |
+| Rey 2012, [Meta-Analyse](https://consensus.app/papers/details/w:067754e4-6342-456f-99c6-df34d267cb85/?utm_source=claude_code) | Zusammenfassung | gleiche Richtung, 39 Effekte, klein bis mittel | Lernmaterial, keine Unterhaltung |
+| Mar u. a. 2021, [Erzählung gegen Sachtext](https://doi.org/10.3758/s13423-020-01853-1) (PubMed) | Volltext, Ergebnisse | Erzählungen besser verstanden und behalten, g = 0,55 (0,31 bis 0,79), 37 Studien | nur Texte, starke Streuung, Hinweise auf Publikationsverzerrung. Bei gleichem Inhalt 0,57, aber unsicher (−0,13 bis 1,27) |
+| Fischer u. a. 2023, [Geschichten in der Wissenschaftskommunikation](https://consensus.app/papers/details/w:877f019d-5e46-43f5-a673-5579d0974eb2/?utm_source=claude_code) | Zusammenfassung | auf Deutsch, 151 Personen: Verbundenheit höher, Erinnern und Interesse nicht nachweisbar | klein. Widerspricht der einfachen Regel „Geschichte wirkt besser“ |
+| Fyfield u. a. 2022, [Unterrichtsvideos](https://consensus.app/papers/details/w:5f478646-2782-4981-ad78-79ac680263c7/?utm_source=claude_code) | Zusammenfassung | 113 Arbeiten: Zusammenhang und Abschnitte helfen, das Untertitel-Prinzip ist für Video nicht gestützt | Unterricht |
+| Noetel u. a. 2021, [Überblick über Übersichtsarbeiten](https://consensus.app/papers/details/w:417099fa-96af-43ff-9bbc-3515893de32c/?utm_source=claude_code) | Zusammenfassung | Hervorheben und zeitliche Nähe von Wort und Bild besonders stark, mehr Nutzen bei schwierigem Stoff | findet anders als Fyfield einen Untertitel-Effekt |
+| Shulman u. a. 2020, [Fachsprache](https://consensus.app/papers/details/w:494e9cc5-e083-4621-8c64-5fd97ceb2e3e/?utm_source=claude_code) | Zusammenfassung | Fachwörter stören flüssiges Verstehen, **auch wenn sie erklärt werden** | Text, Selbstauskunft |
+| Gray u. a. 2021, [Analogien](https://consensus.app/papers/details/w:ee6e6eab-9747-4271-9935-773aa4ea5c8a/?utm_source=claude_code), Brown u. a. 2010, [Grenzen](https://consensus.app/papers/details/w:d005378f-cd1f-4d8d-a984-ac88d9a9abfc/?utm_source=claude_code) | Zusammenfassungen | helfen, wenn das Bekannte wirklich bekannt ist und die Grenze benannt wird | Unterricht |
+| Aubin Le Quéré und Matias 2025, [Überschriften](https://doi.org/10.1038/s41598-024-81575-9) (PubMed) | Zusammenfassung | 8.977 Versuche: weder zu vage noch zu konkret | nur Klicks auf Textüberschriften |
+| Hsiung u. a. 2022, [Neugier und Geduld](https://consensus.app/papers/details/w:1119cabd-48e7-4451-8689-89656315c5a4/?utm_source=claude_code) | Zusammenfassung | Neugierige warten gern, **solange sich laufend etwas enthüllt** | Vorabdruck, Strichzeichnungen |
+
+**Einordnung**
+- **Wissenschaftlich untersucht:** Unwichtiges weglassen, Wort und passendes Bild gleichzeitig, natürlicher Gesprächston, Fachwörter sparen.
+- **Creator-Beobachtung:** Fachwort nach dem Mechanismus (Cleo), Einordnung über Szene (Fern), Hauptantwort früh und trotzdem weiter (Vox).
+- **Eigene Erfahrung:** Reel 14 hat Arman wegen des Aufbaus nicht überzeugt.
+- **Redaktionelle Empfehlung:** Hilfe in der ersten Hälfte, zwei Gliederungen bei Langvideos, Schluss nach Art des Falls.
+- **Ungeprüfte Hypothese:** dass frühere Erklärung bei uns länger hält. Ebenso die gesetzten 15 s.
+
+**Widerspruch in der Forschung:** Mayer empfiehlt, Begriffe vorab einzuführen. Cleo nennt den Begriff am Ende, und Shulman findet Nachteile sogar mit Erklärung. Meine Lesart: Das Ding zeigen, bevor man es benennt, und den Namen nur nennen, wenn man ihn danach noch braucht. Das ist eine Ableitung, kein Ergebnis.
+
+**Drei Methoden (kostenlos)**
+1. **Text einmal an der Bildidee kürzen.** Jeder Satz, den das Bild besser zeigt, fliegt raus.
+2. **Zwei verschiedene Gliederungen** vor jedem Langvideo nebeneinanderlegen.
+3. **Nacherzählen durch einen echten Menschen:** Eine Person ohne Vorwissen hört den Text einmal und erzählt ihn in drei Sätzen nach. Das kann kein Agent ersetzen. Ab Phase 12 sinnvoll, wenn Arman jemanden hat.
+
+## 5. Was geändert wurde
+| Datei | Änderung |
+|---|---|
+| `tools/skriptcheck.py` | FEHLER nur noch bei fehlenden Pflichtangaben (Regel, Faden, Fallhöhe, Person) und abgebrochenem Text. Zahlen, Stimmen, Satzlänge, Länge, Wortabgleich sind Hinweise. Neu: Rhythmus, Zahlendichte, Formeln aus anderen Sprechtexten. Sagt selbst, dass es nichts versteht |
+| `tools/short_aus_video.py` | prüft die echte Satzgrenze im langen Video. „Und“, „Dann“ und „dm“ am Satzanfang sind erlaubt. Neu gestoppt: Schnitt vor einem Großbuchstaben mitten im Satz und abgebrochenes Ende |
+| `tools/hook.py` | Bindewort am Anfang eines Shorts ist Hinweis statt Sperre |
+| `planung/erzaehlformen.md` (neu) | 12 Formen, 5 Reihenfolgen, Vorwissen, Vergleiche, Sprache, Schlüsse. Nur zum Nachschlagen |
+| `planung/reel-regeln.md` | „Der zweite Gedanke“, Aufgabenteilung Bild und Stimme, Vereinfachen ohne Umdeuten. „Üblicher Weg … Ich bleibe dran“ gestrichen. Bildidee weiter sechs Fragen |
+| `planung/langvideo-regeln.md` | Frage-Kette ist eine Möglichkeit, zwei Gliederungen, Listen kürzen, Hilfe früh |
+| `skript-pruefer` | erster Erkenntnissatz, Lücken beim Nacherzählen offen markieren, Klang als Hinweis, Selbstauskunft „Simulation“. Vier Urteile und Mindestnote unverändert |
+| `faktenpruefer` | Vereinfachungen und Vergleiche auf falsche Schlüsse prüfen |
+| `PRODUKTION.md`, `regie-system.md`, `kanal.md`, `AGENTS.md`, Skill `szene-gestalten`, `tools/LIES-MICH.md` | ein bis zwei Sätze, Verweise |
+
+`video-kritiker` und `video-produzieren` habe ich geprüft und nicht geändert: Sie fragen schon nach dem Gedanken, den das Bild zusätzlich zeigt.
+
+**Alte Regeln, die gute Texte bestraften:** Das alte `skriptcheck.py` stammt aus einem einzigen Video. Es sperrte die fünf Stimmen in Reel 14 zu Recht, aber mit derselben Härte jede Quellenangabe mit „sagt“, jeden Satz mit drei Zahlen und jede Fallhöhe mit anderen Wörtern. Es suchte als Hauptperson das letzte Wort des Feldes („Nvidia“ statt „Huang“). Länge hat es nie belohnt. Kurze Sätze hat es indirekt bevorzugt, denn nur lange fielen auf.
+
+## 6. Tests
+- **158 Python-Tests** (05a: 146), davon 10 für `skriptcheck.py` und 2 für Schnittgrenzen neu, 14 Node-Tests. Gegen den Stand 996d4bd schlagen 8 der 10 neuen Skript-Tests und beide Schnitt-Tests fehl. Die zwei übrigen (andere Einstiege, Kürze ist kein Verdienst) sichern vorhandenes Verhalten.
+- **Zwei bestehende Tests geändert, beide wegen des Auftrags:** Ein Bindewort allein sperrt nicht mehr. Dafür ist die Prüfung der Satzgrenze strenger als vorher.
+- Abgedeckt: Erklärung ohne Frage, vier Einstiege, kurz neben lang, leerer Text, leere Felder, abgebrochener Text, eigenständiger und abgebrochener Ausschnitt, Short gegen lang, Teilantwort im Hook (05a).
+- **Gegenprobe an echtem Material:** Short 03a wird bei 109,7 s weiter gestoppt („erzählt, …“), 03b und 03c sind sauber. Alle 19 Sprechtexte durchgelaufen. FEHLER melden nur Dateien, deren Skript-Kopf vor der Kopf-Pflicht entstand.
+- **Gemessen, nicht beurteilt:** Kein Test zeigt, dass ein Text verständlicher ist. Die Agenten-Anweisungen sind nicht mit echten Läufen geprüft.
+
+**Ergebnis:** Öffentliche Prüfung OK (0 Fehler, 0 Hinweise: 158 Python-, 14 Node-Tests, TypeScript, ESLint, 59 Kompositionen). Produktionsprüfung mit T7 0 Fehler, 4 bekannte Hinweise (Zeitmarken in Reel 18, Video 02 und 03). „Produktionsfreigabe: JA“ darin ist nur technisch, die Produktion ruht.
+
+## 7. Zehn Antworten
+1. **Stärkstes Skript:** Reel 18. Ein schwieriger Fall mit fünf Schritten, jeder folgt aus dem vorigen, Unsicherheit bleibt sauber. Schwäche: Die Antwort kommt spät.
+2. **Drei Fehler mit dem größten Verlust:** Meldungsdaten vor der Erklärung, Nebenfälle und Listen, dasselbe zweimal. „Verlust“ heißt hier Sprechzeit ohne neue Erkenntnis. Zuschauerverlust ist nicht gemessen.
+3. **Wesentlich früher:** der Mechanismus (10, 13), wer nicht angegriffen wurde und wer stattdessen (09), wofür verurteilt wurde (18), dass etwas unbeweisbar ist (14), die wichtigste Regel (Video 03), wie man an die Kühlung kommt (Video 02).
+4. **Beste Geschichte für Bilder:** Ghost Pairing. Der Vorgang ist unsichtbar, kurz und mit zwei Handys vollständig zeigbar. Danach webgo (Schlüssel) und die Tiefkühltruhe.
+5. **Detektiv:** Er hilft als Orientierung zwischen Teilen, wenn er ein Beweisstück hält oder stellvertretend stutzt. Er lenkt ab, während ein Vorgang erklärt wird, neben einem Beleg, bei Opfern und als Schlussbild mit Formel. Probe: Fehlt etwas, wenn er weg ist?
+6. **Behindernde Prüfungen:** siehe Abschnitt 5. Offen: Die Mindestnote 8 im `skript-pruefer` ist ebenfalls ein gesetzter Wert. Ich habe sie gelassen, weil sie zum Schutz gehört und der Auftrag Schutz erhalten will.
+7. **Einwände gegen die Vorlage:**
+   - Zwölf Formen sind mehr, als sich trennen lassen. Rätsel, Widerspruch und offene Untersuchung überschneiden sich, ebenso Rekonstruktion und Eskalation. Als Nachschlagewerk schadet das nicht, als Auswahlschritt würde es bremsen.
+   - Eine Spalte „Funktion von Musik oder Geräusch“ für jeden Gedanken verführt zu Tönen ohne Aufgabe. „Keiner“ ist deshalb ausdrücklich erlaubt.
+   - Die sieben Fragen je Gedanke sind für ein ganzes Reel zu viel. Sie gelten nur für drei bis fünf Gedanken.
+   - „KI-Sprache“ lässt sich nicht messen. Messbar ist nur Wiederholung.
+   - Weitere Textregeln bringen jetzt weniger als ein echter Versuch.
+8. **Unterschied zu Hood:** Hood erklärt sofort, braucht keinen Einzelfall als Anlauf, nennt nach der Erklärung die Grenze des Wissens und nimmt als zweiten Teil etwas wirklich Anderes. Unsere Sätze sind kürzer, aber es kommen mehr davon, bevor etwas klar wird. Wir sind besser bei Gegenpositionen und einzelnen Belegen.
+9. **Reihenfolge ändern?** Nein, aber eine Schleife einbauen: Text → grobe Bildidee → Text einmal kürzen → Prüfer → Stimme. Der Prüfer hört weiter zuerst nur den Text, sonst rettet ein schönes Bild einen unklaren Satz.
+10. **Drei Verbesserungen mit der größten Wirkung (Vermutung):** Der zweite Satz beginnt die Erklärung. Ein Fall statt zwei. Das Bild übernimmt den Vorgang, die Stimme das Warum.
+
+## 8. Offen
+- **Reel 13, Merksatz:** Er warnt davor, einen Code auf einer fremden Seite einzugeben. Die Polizei Heidekreis und die Verbraucherzentrale Niedersachsen sagen nicht, wo er eingegeben wird (am 23.12. nachgelesen). Laut Hood zeigt die Seite den Code, und man gibt ihn in WhatsApp ein. Dann schützt unser Satz nicht. Vor einer Neufassung klären, Caption prüfen. Vorschlag: „Gib keinen Code ein und keinen weiter, den du nicht selbst angefordert hast.“
+- Volltexte von Sundararajan und Adesope und der Überschriften-Studie nicht gelesen.
+- Bestehende Skript-Köpfe bis Reel 14 erfüllen die Pflichtangaben nicht. Unverändert gelassen.
+- „Ich bleibe dran.“ ist jetzt nur noch für offene Fälle empfohlen. Wenn Arman den Satz als feste Signatur will, gilt sein Wort.
+- Ob eine frühere Erklärung Zuschauer hält, zeigt erst das Test-Short in Phase 12.

@@ -104,8 +104,9 @@ class Varianten(Fall):
 
     def test_short_mitten_im_gedanken(self):
         und, das = "Und dann verlor dein Nachbar 300 Euro an einen Anrufer.", "Das Finanzamt schreibt so eine Mail nie."
-        self.gesperrt(self.lauf_h(VERSCHIEDEN + [und], "--short"), "mitten im Gedanken")
-        self.assertNotIn("mitten im Gedanken", self.lauf_h(VERSCHIEDEN + [und]).aus)
+        # Phase 06: Der Satz steht für sich, das Bindewort allein sperrt nicht mehr. Schnitte im Satz prüft short_aus_video.py.
+        self.erwarte(self.lauf_h(VERSCHIEDEN + [und], "--short"), 0, "ohne den davor")
+        self.assertNotIn("ohne den davor", self.lauf_h(VERSCHIEDEN + [und]).aus)
         self.erwarte(self.lauf_h(VERSCHIEDEN + [das], "--short"), 0, "ohne das lange Video klar")  # früher gesperrt
 
 

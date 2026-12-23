@@ -9,7 +9,7 @@ Lies `planung/regie-system.md`. Belege oder Nachbauten in der Szene: zusätzlich
 
 **Umfang:** Reine Planung oder Kritik braucht keinen Render. Rendern, Flow und neue Downloads nur, wenn der Modus es erlaubt (`AGENTS.md`, Abschnitt 1).
 
-1. **Gedanke:** ein Satz, was der Zuschauer danach verstanden hat. Zeile in der Tabelle „Was braucht der Gedanke?“ wählen. Komplexe Szene: die sechs Fragen.
+1. **Gedanke:** ein Satz, was der Zuschauer danach verstanden hat. Steht er schon in der Zeile „Stimme sagt … | man sieht …“ der Bildidee, die nehmen. Zeile in der Tabelle „Was braucht der Gedanke?“ wählen. Komplexe Szene: die sechs Fragen.
 2. **Zwei Ideen**, eine davon die einfachste (echtes Material oder vorhandener Baustein). Die klarere nehmen, nicht die aufwendigere.
 3. **Eine Veränderung** festlegen, die den Gedanken trägt, und auf ihr Wort legen (`<video>-zeiten.ts`). Alles andere bleibt ruhig.
 4. **Bauen:** Baustein anpassen oder Komponente in `animationen/src/szenen/` (`useFlaeche()`, Eintrag `{ typ: "eigen", … }`, `eigeneSzenen`). Weiche Anläufe (`ausholen`, `schwung`, `nachziehen`), eine helle Stelle. Nachbau mit `<Kennzeichnung>`.

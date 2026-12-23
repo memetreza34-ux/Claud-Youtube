@@ -22,14 +22,39 @@ from hook import RICHTWERT, anschluss_pruefen  # noqa: E402
 from pruefergebnis import Ergebnis, NichtGeprueft, atomar_schreiben, ausfuehren, wortliste_lesen, wortliste_pruefen  # noqa: E402
 
 
+def satz_zu_ende(wort):
+    return wort["text"].strip().rstrip("“”\"’)»«").endswith((".", "!", "?", "…"))
+
+
+def schnitte_pruefen(worte, stuecke):
+    """Liegt jeder Schnitt an einer Satzgrenze? Maßgeblich ist das lange Video, nicht das einzelne Wort:
+    „dm“ oder „und“ dürfen einen Satz beginnen, „Anrufer“ kann trotz Großbuchstabe mitten im Satz stehen."""
+    befunde, versatz = [], 0.0
+    for a, b in stuecke:
+        drin = [i for i, w in enumerate(worte) if im_stueck(w, a, b)]
+        if drin:
+            erstes, letztes = drin[0], drin[-1]
+            if erstes and not satz_zu_ende(worte[erstes - 1]):
+                befunde.append(("FEHLER", f"Stück ab {a:g} s beginnt mitten im Satz („{worte[erstes]['text'].strip()} …“, im Short bei {versatz:.1f} s)"))
+            if not satz_zu_ende(worte[letztes]):
+                befunde.append(("FEHLER", f"Stück bis {b:g} s bricht mitten im Satz ab („… {worte[letztes]['text'].strip()}“, im Short bei {versatz + b - a:.1f} s)"))
+        versatz += b - a
+    return befunde
+
+
+def im_stueck(w, a, b):
+    s0, s1 = w["startMs"] / 1000, w["endMs"] / 1000
+    return a - 0.02 <= s0 < b and s1 <= b + 0.08 and s1 >= a  # Wörter außerhalb ergäben Ende vor Anfang
+
+
 def worte_umrechnen(worte, stuecke):
     """-> (Wortliste des Shorts, Karte [[von, bis, start_im_short], …], Länge)"""
     neu, karte, start = [], [], 0.0
     for a, b in stuecke:
         karte.append([a, b, round(start, 3)])
         for w in worte:
-            s0, s1 = w["startMs"] / 1000, w["endMs"] / 1000
-            if a - 0.02 <= s0 < b and s1 <= b + 0.08 and s1 >= a:  # Wörter außerhalb ergäben Ende vor Anfang
+            if im_stueck(w, a, b):
+                s0, s1 = w["startMs"] / 1000, w["endMs"] / 1000
                 versatz = start - a
                 neu.append({**w, "startMs": round((max(s0, a) + versatz) * 1000), "endMs": round((min(s1, b) + versatz) * 1000)})
         start += b - a
@@ -47,7 +72,8 @@ def main():
     if falsch := [f"{a}-{b}" for a, b in stuecke if not 0 <= a < b]:
         raise NichtGeprueft(f"Stück ohne Länge: {', '.join(falsch)}")
     # Wortzeiten zuerst: bei widersprüchlichen Daten bleiben Ton und Liste des Shorts unberührt
-    neu, karte, start = worte_umrechnen(wortliste_lesen(os.path.join(quelle, "untertitel.json")), stuecke)
+    worte = wortliste_lesen(os.path.join(quelle, "untertitel.json"))
+    neu, karte, start = worte_umrechnen(worte, stuecke)
     wortliste_pruefen(neu, "Wortliste des Shorts")
     os.makedirs(ziel, exist_ok=True)
 
@@ -74,16 +100,12 @@ def main():
     atomar_schreiben(os.path.join(ziel, "stuecke.json"), json.dumps(karte))
     print(f"{ziel}: {len(stuecke)} Stücke, {start:.1f} s, {len(neu)} Wörter")
 
-    # Einstieg und Nahtstellen: ein Short darf nicht mitten im Gedanken beginnen und nicht mitten im Satz weitergehen
-    e, befunde = Ergebnis(), []
+    # Schnitte mitten im Satz sind Fehler; ob ein ganzer Satz für sich verständlich ist, beurteilt ein Mensch oder `skript-pruefer`
+    e, befunde = Ergebnis(), schnitte_pruefen(worte, stuecke)
     anschluss_pruefen(neu[0]["text"], befunde)
     ende = next((w["endMs"] / 1000 for w in neu if w["text"].strip().endswith((".", "!", "?"))), None)
     if ende is None or ende > RICHTWERT[False]:
         befunde.append(("HINWEIS", f"erster Satz endet {'nie' if ende is None else f'bei {ende:.1f} s'}, Richtwert {RICHTWERT[False]:.0f} s"))
-    for von, _, ab in karte[1:]:
-        w = next((w for w in neu if w["startMs"] / 1000 >= ab - 0.03), None)
-        if w and w["text"].strip()[:1].islower():
-            befunde.append(("FEHLER", f"Stück ab {von:g} s beginnt mitten im Satz („{w['text'].strip()} …“, im Short bei {ab:.1f} s)"))
     for stufe, text in befunde:
         (e.fehler if stufe == "FEHLER" else e.hinweis)(text)
         print(f"{stufe:8s} {text}")
