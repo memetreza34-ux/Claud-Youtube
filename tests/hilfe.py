@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -43,6 +44,13 @@ class Fall(unittest.TestCase):
         p = self.tmp / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(inhalt if isinstance(inhalt, str) else json.dumps(inhalt, ensure_ascii=False), encoding="utf-8")
+        return p
+
+    def wav(self, name, sekunden):
+        p = self.datei(name, "")
+        with wave.open(str(p), "wb") as w:
+            w.setnchannels(1), w.setsampwidth(2), w.setframerate(8000)
+            w.writeframes(b"\0\0" * round(8000 * sekunden))
         return p
 
     def worte(self, *paare, name="untertitel.json"):

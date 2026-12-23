@@ -112,7 +112,7 @@ Untersucht wurde fast nur Lernen und Verstehen, oft mit Studierenden und Prüfun
 - **158 Python-Tests** (05a: 146), davon 10 für `skriptcheck.py` und 2 für Schnittgrenzen neu, 14 Node-Tests. Gegen den Stand 996d4bd schlagen 8 der 10 neuen Skript-Tests und beide Schnitt-Tests fehl. Die zwei übrigen (andere Einstiege, Kürze ist kein Verdienst) sichern vorhandenes Verhalten.
 - **Zwei bestehende Tests geändert, beide wegen des Auftrags:** Ein Bindewort allein sperrt nicht mehr. Dafür ist die Prüfung der Satzgrenze strenger als vorher.
 - Abgedeckt: Erklärung ohne Frage, vier Einstiege, kurz neben lang, leerer Text, leere Felder, abgebrochener Text, eigenständiger und abgebrochener Ausschnitt, Short gegen lang, Teilantwort im Hook (05a).
-- **Gegenprobe an echtem Material:** Short 03a wird bei 109,7 s weiter gestoppt („erzählt, …“), 03b und 03c sind sauber. Alle 19 Sprechtexte durchgelaufen. FEHLER melden nur Dateien, deren Skript-Kopf vor der Kopf-Pflicht entstand.
+- **Gegenprobe an echtem Material:** Short 03a wird bei 109,7 s weiter gestoppt, 03b und 03c sind sauber. (Ursache in 06a berichtigt: Der Schnitt liegt im Wort „Er“, siehe Abschnitt 9.) Alle 19 Sprechtexte durchgelaufen. FEHLER melden nur Dateien, deren Skript-Kopf vor der Kopf-Pflicht entstand.
 - **Gemessen, nicht beurteilt:** Kein Test zeigt, dass ein Text verständlicher ist. Die Agenten-Anweisungen sind nicht mit echten Läufen geprüft.
 
 **Ergebnis:** Öffentliche Prüfung OK (0 Fehler, 0 Hinweise: 158 Python-, 14 Node-Tests, TypeScript, ESLint, 59 Kompositionen). Produktionsprüfung mit T7 0 Fehler, 4 bekannte Hinweise (Zeitmarken in Reel 18, Video 02 und 03). „Produktionsfreigabe: JA“ darin ist nur technisch, die Produktion ruht.
@@ -121,7 +121,7 @@ Untersucht wurde fast nur Lernen und Verstehen, oft mit Studierenden und Prüfun
 1. **Stärkstes Skript:** Reel 18. Ein schwieriger Fall mit fünf Schritten, jeder folgt aus dem vorigen, Unsicherheit bleibt sauber. Schwäche: Die Antwort kommt spät.
 2. **Drei Fehler mit dem größten Verlust:** Meldungsdaten vor der Erklärung, Nebenfälle und Listen, dasselbe zweimal. „Verlust“ heißt hier Sprechzeit ohne neue Erkenntnis. Zuschauerverlust ist nicht gemessen.
 3. **Wesentlich früher:** der Mechanismus (10, 13), wer nicht angegriffen wurde und wer stattdessen (09), wofür verurteilt wurde (18), dass etwas unbeweisbar ist (14), die wichtigste Regel (Video 03), wie man an die Kühlung kommt (Video 02).
-4. **Beste Geschichte für Bilder:** Ghost Pairing. Der Vorgang ist unsichtbar, kurz und mit zwei Handys vollständig zeigbar. Danach webgo (Schlüssel) und die Tiefkühltruhe.
+4. **Beste Geschichte für Bilder:** Ghost Pairing. Der Vorgang ist unsichtbar, kurz und mit deinem Handy und einem fremden Gerät vollständig zeigbar. Danach webgo (Schlüssel) und die Tiefkühltruhe.
 5. **Detektiv:** Er hilft als Orientierung zwischen Teilen, wenn er ein Beweisstück hält oder stellvertretend stutzt. Er lenkt ab, während ein Vorgang erklärt wird, neben einem Beleg, bei Opfern und als Schlussbild mit Formel. Probe: Fehlt etwas, wenn er weg ist?
 6. **Behindernde Prüfungen:** siehe Abschnitt 5. Offen: Die Mindestnote 8 im `skript-pruefer` ist ebenfalls ein gesetzter Wert. Ich habe sie gelassen, weil sie zum Schutz gehört und der Auftrag Schutz erhalten will.
 7. **Einwände gegen die Vorlage:**
@@ -135,8 +135,59 @@ Untersucht wurde fast nur Lernen und Verstehen, oft mit Studierenden und Prüfun
 10. **Drei Verbesserungen mit der größten Wirkung (Vermutung):** Der zweite Satz beginnt die Erklärung. Ein Fall statt zwei. Das Bild übernimmt den Vorgang, die Stimme das Warum.
 
 ## 8. Offen
-- **Reel 13, Merksatz:** Er warnt davor, einen Code auf einer fremden Seite einzugeben. Die Polizei Heidekreis und die Verbraucherzentrale Niedersachsen sagen nicht, wo er eingegeben wird (am 23.12. nachgelesen). Laut Hood zeigt die Seite den Code, und man gibt ihn in WhatsApp ein. Dann schützt unser Satz nicht. Vor einer Neufassung klären, Caption prüfen. Vorschlag: „Gib keinen Code ein und keinen weiter, den du nicht selbst angefordert hast.“
+- **Reel 13:** in 06a geklärt, Vorschläge in [reel-13-korrektur.md](reel-13-korrektur.md). Bisherige Fassung gesperrt.
 - Volltexte von Sundararajan und Adesope und der Überschriften-Studie nicht gelesen.
 - Bestehende Skript-Köpfe bis Reel 14 erfüllen die Pflichtangaben nicht. Unverändert gelassen.
 - „Ich bleibe dran.“ ist jetzt nur noch für offene Fälle empfohlen. Wenn Arman den Satz als feste Signatur will, gilt sein Wort.
 - Ob eine frühere Erklärung Zuschauer hält, zeigt erst das Test-Short in Phase 12.
+
+## 9. Phase 06a: Korrektur (23.12.2026)
+
+### Dateiverlust beim Schneiden
+ChatGPTs Fund ist bestätigt. Gemessen mit Attrappen an 0764096 und danach:
+
+| Fall | Vorher | Jetzt |
+|---|---|---|
+| Schnitt 0–0,75 s („Die Bank zahlt“) | Exit 1, 2 ffmpeg-Aufrufe, alle drei Dateien überschrieben | Exit 1, 0 Aufrufe, bytegleich |
+| zweites Teilstück scheitert | alte Dateien bleiben, `_teil…` und `_liste.txt` liegen im Zielordner | Exit 2, bytegleich, keine Reste |
+| letzter ffmpeg-Aufruf scheitert | wie oben | wie oben |
+
+**Ablauf jetzt:** Wortzeiten → Schnitte → Bereiche, Tonlänge, Zielordner, ffmpeg vorhanden → erst dann schneiden, in einem Arbeitsordner neben dem Ziel → alle drei Dateien ersetzen. Scheitert das Ersetzen einer Datei, kommen alle alten zurück. Scheitert auch das, bleibt die alte Fassung vollständig im Arbeitsordner, und die Meldung nennt den Pfad. **Restrisiko:** Bei Stromausfall oder `kill -9` genau zwischen zwei Umbenennungen kann der Satz gemischt sein. Drei Dateien lassen sich nicht in einem Schritt tauschen.
+
+### Satz- und Wortgrenzen
+Meine Aussage, das Werkzeug erkenne jeden Schnitt mitten im Satz, war zu weit. Es liest Satzzeichen, keine Sätze.
+
+| Stufe | Fälle |
+|---|---|
+| **FEHLER**, sperrt | kein Satzzeichen davor, Komma, Doppelpunkt · Dr., Prof., Nr., z. B. · „29. \| November“, „1. \| 000“ · mehr als 80 ms eines angeschnittenen Wortes hörbar · Wortteil („bank“ \| „.de“) |
+| **HINWEIS**, anhören | andere Zahl mit Punkt · Mio., usw., einzelner Buchstabe · „…“ · wörtliche Rede, die klein weitergeht · 25 bis 80 ms eines Nachbarworts · Stück ohne ganzes Wort · „Das“, „Er“, „Und“ nach einem Sprung |
+| **NICHT_GEPRUEFT**, sperrt | Wortliste ganz ohne Satzzeichen, Stück hinter dem Tonende, Ton fehlt oder unlesbar, Ziel gleich Quelle, ffmpeg fehlt |
+
+Fehlt in der Abschrift nur ein Punkt, sperrt das Werkzeug zu Recht oder zu Unrecht, das kann es nicht unterscheiden. Der Ausweg ist, den Punkt in `untertitel.json` zu ergänzen. Er fehlt dort sonst auch im Untertitel. Eine Umgehung per Schalter gibt es absichtlich nicht. 80 und 25 ms sind gesetzte Werte.
+
+### Tests
+19 neue in `tests/test_short.py`. Von den neun Tests zum Ablauf schlagen am alten Stand acht fehl, der gültige Kontrollfall besteht dort wie hier. `test_wortlisten.py` bekam nur eine echte Tonquelle, keine Erwartung wurde geändert. Zusätzlich ein echter ffmpeg-Lauf in einen Wegwerfordner: bytegleich zum vorhandenen Short 03b. Vorhandene Shorts wurden nicht angefasst.
+**Ergebnis:** Öffentliche Prüfung 0 Fehler, 0 Hinweise (177 Python-, 14 Node-Tests, TypeScript, ESLint, 59 Kompositionen). Produktionsprüfung mit T7 0 Fehler, die 4 bekannten Hinweise.
+
+### Redaktionelle Entscheidungen
+Fast alle standen schon in `reel-regeln.md` und `erzaehlformen.md`. Ergänzt ist nur: Ein zweiter Fall nur, wenn er etwas Neues zeigt.
+
+### Antworten an ChatGPT
+1. **Weitere echte Fehler:**
+   - Short 03a hat einen hörbaren Schnittfehler. Das Stück ab 109,7 s beginnt 40 ms nach dem Anfang von „Er“. Das Wort ist zu hören, fehlt aber im Untertitel, und am Ende des ersten Stücks hängen 90 ms davon. Meine Diagnose „erzählt, …“ mitten im Satz beschrieb nur die Folge. Mit 103.05-109.62 und 109.64-140.3 meldet das Werkzeug keinen Fehler mehr, nur den Hinweis, den Bezug von „Er“ anzuhören.
+   - Ziel gleich Quelle hätte den Ton des langen Videos überschrieben.
+   - Ein Stück hinter dem Tonende verschob alle späteren Wörter und Bilder.
+   - Leere Einträge und Wortteile von Whisper zählten als ganze Wörter.
+   - In Reel 13 ist schon die Leitfrage verkehrt herum, nicht nur der Merksatz.
+   - Nicht behoben: `musik.py` und `klang.py` lassen ffmpeg direkt in die Zieldatei schreiben. Bricht es ab, kann sie unvollständig sein. Beide lassen sich neu erzeugen.
+2. **Technisch nicht beurteilbar:** ob ein Satzzeichen der Abschrift stimmt, ob „41.“ einen Satz beendet, unbekannte Abkürzungen, ob eine wörtliche Rede weitergeht, und ob ein ganzer Satz ohne den Rest etwas anderes bedeutet. Das letzte ist das Wichtigste und bleibt beim Anhören.
+3. **Präziseste Aussage zu GhostPairing:** Die Telefonnummer startet nur die Anfrage. Zugriff bekommt das fremde Gerät erst, wenn du in WhatsApp zustimmst, oft mit einem Code, den dir die falsche Seite zeigt. **Ergänzung zu deiner Quelle:** Das BSI nennt am 07.10.2026 beide Richtungen, Code abfragen und Code im Messenger eintragen. Ein Merksatz nur gegen die Eingabe in WhatsApp wäre die nächste Lücke. Bei der Länge widersprechen sich Gen (sechs) und BSI (acht), deshalb gehört sie weder in den Hook noch aufs Cover.
+4. **Weitere ungenaue Stellen**, alle in meinen Entwürfen und korrigiert:
+   - Reel 14: „fünf kamen von woanders“ → mindestens fünf, denn dass alle 39 für Siegmund stimmten, ist eine Annahme.
+   - Reel 18: 243 Millionen sind der Schadenersatz aus einem Verfahren, nicht die Gesamtkosten der Maut. SRF nennt weitere rund 27 Millionen.
+   - Reel 16: Nicht nur der Absender ist falsch, auch der Link.
+   - Reel 09: „Firma, die niemand kennt“ war Wertung.
+   - Video 02: Das Passwort aus dem Handbuch ist eine mögliche Tür, nicht der bestätigte Weg.
+   - Video 03: Die Nummer der Bank wird nur angezeigt, sie ist nicht echt.
+   - Der fertige Sprechtext von Reel 18 („Millionen für die Maut-Pleite“) hat dieselbe kleine Unschärfe. Er sagt später richtig „Schadenersatz“, deshalb kein Sperrgrund.
+5. **Vor Phase 07 zu lösen:** aus meiner Sicht nichts. Reel 11 und 13 bleiben gesperrt, das hält Phase 07 nicht auf. Vor einer Neuvertonung von Reel 13 müssen Arman oder ChatGPT Merksatz und Leitfrage bestätigen. Short 03a neu schneiden, bevor er veröffentlicht wird.

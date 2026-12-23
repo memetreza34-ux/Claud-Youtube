@@ -10,8 +10,8 @@ Referenz, keine Pflichtlektüre und kein Produktionsauftrag. Textentwürfe zum V
 - **Früheste sinnvolle Erklärung:** direkt nach dem ersten Satz, etwa bei 4 s.
 - **Besser:** Folge → Nachricht → falsche Seite → Verknüpfung → du merkst nichts → nachsehen → Fall Osterholz als Folge
 - **Kann weg:** Rotenburg (51,3–61,8), Limit-Ausrede, der Name „Ghost Pairing“ aus dem Sprechtext (er hilft beim Suchen, also Titel und Caption)
-- **Muss bleiben:** Weg im Fall Osterholz nicht genannt, „oft“, beide Wege (Code oder Bestätigung)
-- **Wichtigster visueller Moment:** Mit dem letzten Zeichen erscheint derselbe Chat auf einem zweiten Handy.
+- **Muss bleiben:** Weg im Fall Osterholz nicht genannt, „oft“, mehrere Wege (Code, Bestätigung, QR-Code), Nummer allein reicht nicht
+- **Wichtigster visueller Moment:** Der Code wandert von der falschen Seite in WhatsApp, und erst mit der Bestätigung erscheint derselbe Chat auf einem fremden Gerät.
 - **Risiko:** Der Fall Osterholz wirkt wie ein Beispiel für genau diese Masche. Das ist nicht belegt.
 - **Andere Erzählweise:** Vergleich: So verbindest du deinen Laptop, so verbindet sich der Täter.
 
@@ -36,7 +36,7 @@ Referenz, keine Pflichtlektüre und kein Produktionsauftrag. Textentwürfe zum V
 - **Muss bleiben:** „vermutlich“ mit Absender, „oft“, Cendyn nur als Beispiel, dort laut Firma keine Kartendaten
 - **Wichtigster visueller Moment:** Drei Angaben bekommen einen Haken, beim Absender bleibt er aus.
 - **Risiko:** Aus „vermutlich Dienstleister“ wird „dein Hotel hat geschlampt“.
-- **Andere Erzählweise:** Vergleich echte und falsche Nachricht. Unterschied ist nur der Absender.
+- **Andere Erzählweise:** Vergleich echte und falsche Nachricht. Der Unterschied liegt bei Absender und Link, nicht bei den Buchungsdaten.
 
 ### Reel 18 · Scheuer-Urteil
 - **Reihenfolge jetzt:** 243 Millionen (0) → etwas anderes (3,7) → Frage → wer, was, Verträge (8,8) → EU-Gericht (21,8) → Schadenersatz (32,3) → Ausschuss (39,3) → Aussage (50,8) → Gegenaussage (54,5) → Urteil (62,4) → nicht endgültig (71,9) → Auflösung (77,0)
@@ -57,7 +57,7 @@ Referenz, keine Pflichtlektüre und kein Produktionsauftrag. Textentwürfe zum V
 - **Besser:** dm nicht angegriffen → du bestellst, sollst bewerten, dafür bekommt eine fremde Firma deine Bestellung → dort waren die Angreifer → was sie haben → warum die falsche Mail so echt wirkt
 - **Kann weg:** Bekanntgabe-Datum (Caption), „Lieferketten-Angriff“ (kommt danach nie wieder vor), „Tausende Händler“
 - **Muss bleiben:** keine Passwörter und Zahlungsdaten laut dm, Zahl offen, kein Missbrauch bekannt, Weg der Bestelldaten laut WinFuture
-- **Wichtigster visueller Moment:** Der Bestellzettel verlässt den Laden und liegt bei einer Firma, die niemand kennt.
+- **Wichtigster visueller Moment:** Der Bestellzettel verlässt den Laden und liegt bei einer Firma, die beim Einkauf nicht auftaucht.
 - **Risiko:** „Bazaarvoice wurde gehackt“ klingt nach geklärtem Hergang. Belegt ist der unbefugte Zugriff.
 - **Andere Erzählweise:** Irrtum und Korrektur.
 
@@ -70,36 +70,38 @@ Referenz, keine Pflichtlektüre und kein Produktionsauftrag. Textentwürfe zum V
 - **Muss bleiben:** Zuordnung laut Frankreich und nur für die Welle im Oktober, Iran bestreitet, Nutzung der bekannten Lücken nicht bestätigt, Versorgung nicht in Gefahr
 - **Wichtigster visueller Moment:** Anzeige steigt von minus 18 auf plus 50, während die Alarmlampe dunkel bleibt.
 - **Risiko:** Ohne die Einschränkung klingt es nach einem Angriff Irans auf Deutschland.
-- **Andere Erzählweise:** kleines Detail, große Folge: ein Passwort aus dem Handbuch.
+- **Andere Erzählweise:** kleines Detail, große Folge: ein Passwort, das im Handbuch steht. Nur als eine mögliche Tür erzählen, der genutzte Weg ist nicht bestätigt.
 
 ## 2. Drei Textentwürfe
 Länge bei 2,7 Wörtern pro Sekunde. Jeder Entwurf ersetzt nur den Anfang.
 
-### A · Reel 13, Vorgang → Erklärung → Folge (63 Wörter, etwa 23 s)
+### A · Reel 13, Vorgang → Erklärung → Folge (65 Wörter, etwa 24 s)
+In 06a korrigiert: Die erste Fassung ließ es so aussehen, als reiche die Telefonnummer, und zeigte ein Täter-Handy. Quellen und weitere Vorschläge: [reel-13-korrektur.md](reel-13-korrektur.md).
+
 | Stimme | Bild | Sichtbare Veränderung | Ton | Man versteht |
 |---|---|---|---|---|
-| Dein WhatsApp läuft ganz normal, und trotzdem liest jemand mit. | dein Handy, Chat offen, NACHGESTELLT | daneben geht ein zweites Handy an, gleicher Chat | leises Summen beim Aufleuchten | jemand hängt an meinem Konto |
+| Jemand kann dein WhatsApp mitlesen, während bei dir alles normal aussieht. | dein Handy, Chat offen, NACHGESTELLT | daneben geht ein fremder Laptop an, gleicher Chat | leises Summen beim Aufleuchten | ein fremdes Gerät kann an meinem Konto hängen |
 | Das beginnt oft mit einer harmlosen Bitte: Stimm kurz für jemanden ab. | Nachricht eines Kontakts | Link wird zur Seite | ein Klick | die Falle kommt von Bekannten |
-| Auf der falschen Seite gibst du deine Nummer ein. | falsche Seite, NACHGESTELLT | Nummer wandert zum zweiten Handy | keiner | sie brauchen nur meine Nummer |
-| Damit starten die Täter bei WhatsApp eine echte Verknüpfung, so wie du sonst deinen Laptop verbindest. | Laptop, dann an derselben Stelle das fremde Handy | eins ersetzt das andere | keiner | es ist kein Hack, sondern eine normale Funktion |
-| Gibst du jetzt den Code ein oder bestätigst die Anfrage, hängt ihr Handy an deinem Konto. | beide Handys | Verbindung schließt sich auf „hängt“ | Einrasten, danach Stille | ich habe es selbst freigegeben |
+| Auf der falschen Seite gibst du deine Nummer ein. Die allein reicht noch nicht. | falsche Seite, NACHGESTELLT | Nummer wandert zum Laptop, der bleibt dunkel und wartet | keiner | die Nummer startet nur die Anfrage |
+| Jetzt zeigt dir die Seite einen Code, den du in WhatsApp eingeben sollst. | Seite und WhatsApp nebeneinander | der Code wandert von der Seite in WhatsApp | keiner | sie haben den Code, ihnen fehlt meine Eingabe |
+| Damit bestätigst du keine Stimme, sondern verbindest ein fremdes Gerät, so wie sonst deinen Laptop. | WhatsApp, daneben der Laptop | auf „verbindest“ geht der Laptop an | Einrasten, danach Stille | ich habe es selbst freigegeben, mit einer normalen Funktion |
 
-**Verständlicher oder nur kürzer?** Verständlicher. Das Original braucht 45 s bis zu diesem Punkt, der Entwurf 23 s, weil ein Fall weggefallen ist. Dazugekommen ist der Laptop-Vergleich, der die Funktion erklärt. **Verlust:** Der Code als Rätsel ist weg, und ein echter Fall kommt erst danach.
-**Offen:** Wo der Code angezeigt und wo er eingegeben wird, sagen weder die Verbraucherzentrale Niedersachsen noch die Polizei Heidekreis. Hood beschreibt: Die Seite zeigt ihn, man gibt ihn in WhatsApp ein. Der Entwurf legt sich nicht fest. Unser Merksatz in Reel 13 („Tipp nie einen Code auf einer fremden Seite ein“) tut es und deckt diesen Weg nicht ab.
+**Verständlicher oder nur kürzer?** Verständlicher. Das Original braucht 45 s bis zu diesem Punkt, der Entwurf etwa halb so lange, weil ein Fall weggefallen ist. Dazugekommen ist, was die Nummer nicht kann. **Verlust:** Der Code als Rätsel ist weg, und ein echter Fall kommt erst danach.
+**Gilt für eine Variante:** Code auf der Seite, Eingabe in WhatsApp (Gen, BSI vom 07.10.2026). Danach muss ein Satz zu QR-Code und Bestätigung folgen, der Merksatz deckt beides ab.
 
-### B · Reel 14, offene Frage eingrenzen (64 Wörter, etwa 24 s)
+### B · Reel 14, offene Frage eingrenzen (66 Wörter, etwa 24 s)
 | Stimme | Bild | Sichtbare Veränderung | Ton | Man versteht |
 |---|---|---|---|---|
-| Die AfD hat im Landtag von Sachsen-Anhalt neununddreißig Sitze. Ihr Kandidat Ulrich Siegmund bekommt vierundvierzig Stimmen und ist jetzt Ministerpräsident. | Sitzplan, 39 gefüllt | fünf Punkte kommen dazu und finden keinen Platz | fünf leise Töne | fünf kamen von woanders |
-| Beweisen kann niemand, woher die fünf kamen, denn die Wahl war geheim. | Umschlag, zu | bleibt zu | Stille | es gibt keine fertige Lösung |
+| Die AfD hat im Landtag von Sachsen-Anhalt neununddreißig Sitze. Ihr Kandidat Ulrich Siegmund bekommt vierundvierzig Stimmen und ist jetzt Ministerpräsident. | Sitzplan, 39 gefüllt | fünf Punkte kommen dazu und finden keinen Platz | fünf leise Töne | mindestens fünf kamen von woanders |
+| Belegt ist bis heute nicht, woher die Stimmen kamen, denn die Wahl war geheim. | Umschlag, zu | bleibt zu | Stille | es gibt keine fertige Lösung |
 | Aber man kann es eingrenzen. Hat die AfD geschlossen für ihn gestimmt, kamen sie entweder vom BSW, das genau fünf Abgeordnete hat, oder aus CDU, SPD, Grünen und Linken. Oder von beiden. | Sitzplan | die fünf Punkte pendeln und bleiben zwischen den Gruppen stehen | keiner | zwei Möglichkeiten und die Mischung |
 
 **Verständlicher oder nur kürzer?** Verständlicher: drei Zahlen statt zehn, und die Grenze des Wissens steht vorn. **Verlust:** Die Spannung „Wer war es?“ ist nach zehn Sekunden kleiner. Das ist ehrlich, kann aber Zuschauer kosten. Das BSW muss unmittelbar danach zu Wort kommen: Es sagt, es habe sich enthalten.
 
-### C · Reel 18, Teilantwort früh (55 Wörter, etwa 20 s)
+### C · Reel 18, Teilantwort früh (58 Wörter, etwa 21 s)
 | Stimme | Bild | Sichtbare Veränderung | Ton | Man versteht |
 |---|---|---|---|---|
-| Zweihundertdreiundvierzig Millionen Euro hat uns die gescheiterte Maut gekostet. | Vertrag als Nachbau, VEREINFACHT DARGESTELLT | wird zur Rechnung | Papier | die Größe |
+| Zweihundertdreiundvierzig Millionen Euro Schadenersatz hat der Staat für die gescheiterte Maut gezahlt. | Vertrag als Nachbau, VEREINFACHT DARGESTELLT | wird zur Rechnung | Papier | die Größe |
 | Verurteilt wird Ex-Verkehrsminister Andreas Scheuer jetzt aber für eine Aussage im Bundestag. Das Urteil ist nicht endgültig, und er bestreitet den Vorwurf. | Foto Scheuer, Foto Bundestag | Rechnung tritt zurück, eine leere Zeile bleibt | keiner | nicht die Pleite, sondern eine Aussage |
 | Die Frage damals: Haben die Firmen angeboten, mit den Verträgen zu warten, bis das EU-Gericht entscheidet? Scheuer sagte, daran könne er sich nicht erinnern. | die leere Zeile im Vertrag | füllt sich mit „warten?“ | keiner | worum es in der Aussage ging |
 
@@ -107,7 +109,7 @@ Länge bei 2,7 Wörtern pro Sekunde. Jeder Entwurf ersetzt nur den Anfang.
 
 ## 3. Zwei Gliederungen für ein langes Video (Fall: Video 03, QR-Bankbrief)
 **Gliederung 1, vom Anruf rückwärts**
-1. Der Anrufer mit der echten Nummer der Bank: „Freigeben, damit wir stornieren können.“
+1. Der Anrufer, bei dem die Nummer der Bank im Display steht: „Freigeben, damit wir stornieren können.“
 2. Warum das nie stimmt. Erste Regel, spätestens nach etwa einer Minute.
 3. Woher kennt er dich? Zurück zu Brief, QR-Code und Datenseite.
 4. Warum es so echt wirkt: Papier, unlesbarer Code, gefälschte Nummer, je ein Beispiel.

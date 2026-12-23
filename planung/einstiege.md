@@ -46,7 +46,7 @@ Allgemeine Annahmen aus Psychologie und Handwerk, kein Nachweis für unseren Kan
 ## Übergänge nach dem Einstieg
 | Übergang | Gut, wenn | Beispiel |
 |---|---|---|
-| Sofort vorführen | es einen Vorgang gibt | Der Code wird getippt, das zweite Handy geht an |
+| Sofort vorführen | es einen Vorgang gibt | Der Code wird in WhatsApp getippt, das fremde Gerät geht an |
 | Teilantwort, dann neue Lücke | die ganze Antwort zu lang ist | „Nicht bei dm. Bei wem dann?“ |
 | Dasselbe Beweisstück näher | ein Dokument trägt | Vom Brief zum Code im Brief |
 | Von der Folge zur Ursache | die Folge schon sichtbar ist | Das Tauwasser läuft zurück zum Schalter |

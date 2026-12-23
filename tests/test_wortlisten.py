@@ -31,6 +31,7 @@ class Short(Fall):
     def short(self, worte, *stuecke):
         self.fake(ffmpeg=[{"wenn": f"_teil{i}.wav", "datei": f"_teil{i}.wav"} for i in range(3)] + [{"datei": "audio.wav"}])
         self.datei("lang/untertitel.json", liste(worte))
+        self.wav("lang/audio.wav", 4)
         self.ziel = self.tmp / "short"
         for n in ("audio.wav", "untertitel.json", "stuecke.json"):
             self.datei(f"short/{n}", "ALT")

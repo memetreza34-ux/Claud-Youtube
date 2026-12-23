@@ -32,7 +32,7 @@ Merkteile und Regeln nicht als Kasten-Wand, sondern je Punkt ein Ereignis aus de
 Ob ein Thema Short, lang oder beides wird: [themen.md](themen.md), Abschnitt 5. Ein Langvideo ist nie der gestreckte Short.
 
 1. Stücke an Satzgrenzen wählen: ein eigenständiger Einstieg, ein abgeschlossener Abschnitt, Schluss. Muss ohne das lange Video verständlich sein. Passt kein Hook, einen eigenen Satz vertonen.
-2. `python3 tools/short_aus_video.py animationen/public/video-0X animationen/public/short-0Xa "von-bis" …`, dann `tools/musik.py`.
+2. `python3 tools/short_aus_video.py animationen/public/video-0X animationen/public/short-0Xa "von-bis" …`, dann `tools/musik.py`. Bei FEHLER wird nichts geschnitten. HINWEIS heißt: diese Stelle anhören.
 3. Belege zusätzlich im Hochformat (`…-hoch.png`), `<ShortAusVideo plan stuecke ordner />` tauscht sie ein; `begruessungStueck` nur, wenn eine klassische Begrüßung dabei ist.
 4. Eigene Szenen von Anfang an für beide Formate bauen, im Hochformat Inhalt über y 1500.
 5. Danach `tools/lautheit.sh`, `tools/srt.py`, eigenes Cover, Ablage `reels/<Jahr>-KW<WW>/short-0Xa/`.

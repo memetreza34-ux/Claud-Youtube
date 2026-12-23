@@ -4,6 +4,8 @@ Referenz, keine Pflichtlektüre und kein Produktionsauftrag. Nur Konzepte: Nicht
 
 ## Vorhandene Videos: 24 Konzepte
 ### Ghost Pairing (Reel 13)
+**Korrektur 06a:** Die Nummer allein reicht nicht, und die Täter haben den Code schon: Er wird in WhatsApp eingegeben. „Fremdes Handy“ ist nicht belegt. Diese Konzepte nur mit [reel-13-korrektur.md](reel-13-korrektur.md) verwenden.
+
 **Original:** „Mit acht Zeichen hängt ein fremdes Handy an deinem WhatsApp. Wie bekommen Betrüger diesen Code?“
 
 | | A | B | C |

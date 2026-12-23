@@ -67,7 +67,7 @@ Für die **drei bis fünf wichtigsten Gedanken** je eine Zeile unter der Bildide
 ## Erzählen (Empfehlung)
 Formen, Reihenfolgen, Sprechsprache und Schlüsse zum Nachschlagen: [erzaehlformen.md](erzaehlformen.md).
 
-- Erst Fließtext, dann mit `---` teilen. Ein Fall läuft durch, jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
+- Erst Fließtext, dann mit `---` teilen. Ein Fall läuft durch, ein zweiter nur, wenn er etwas Neues zeigt. Jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
 - **Der zweite Gedanke:** Nach dem Einstieg kommt das, was man jetzt wissen will. Oft ist das der Mechanismus oder „wer war es nicht“. Datum, Zeitraum und Datenliste dort, wo sie etwas erklären, sonst in die Caption.
 - Eine Warnung nennt früh, woran man die Falle erkennt. Ein komplizierter Fall darf zuerst einordnen, aber nur so viel, wie der nächste Satz braucht.
 - Zahlen und Stimmen von außen: so viele, wie man zum Folgen braucht. Drei Zahlen zum Merken und zwei Stimmen sind ein guter Richtwert, kein Grenzwert.

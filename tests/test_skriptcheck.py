@@ -14,7 +14,7 @@ KOPF = """# Regel: Wer vor dem Bundestag aussagt, muss die Wahrheit sagen.
 ERKLAERUNG = """Dein Konto hat einen Zweitschlüssel, und du gibst ihn gerade selbst heraus.
 ---
 Er heißt Kopplungscode. WhatsApp erzeugt ihn, sobald jemand ein weiteres Gerät mit deiner Nummer verbinden will.
-Tippst du ihn auf einer fremden Seite ein, liest dort jemand mit. Mehr braucht es nicht.
+Zeigt ihn dir eine fremde Seite und du gibst ihn in WhatsApp ein, liest dort jemand mit. Mehr braucht es nicht.
 ---
 Nachsehen kannst du das in den Einstellungen unter „Verknüpfte Geräte“, denn dort steht jedes Gerät, das mitliest.
 """

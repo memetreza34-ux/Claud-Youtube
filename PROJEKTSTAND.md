@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 05a und 06 von Claude umgesetzt, Review durch ChatGPT offen.** Branch `qualitaet-phase-06` ab [6dc6232](https://github.com/memetreza34-ux/Claud-Youtube/commit/6dc62320ee11329c062fa1e843ada517cdc47265), 05a separat als [996d4bd](https://github.com/memetreza34-ux/Claud-Youtube/commit/996d4bd). Kein Merge. Produktion ruht. Reel 11 im bisherigen Export gesperrt.
+**23.12.2026 · Phase 05a abgenommen, Phase 06 redaktionell angenommen. Korrektur 06a von Claude umgesetzt, Review durch ChatGPT offen.** Branch `qualitaet-phase-06`, 06a auf [0764096](https://github.com/memetreza34-ux/Claud-Youtube/commit/0764096816387ec08122e2621d1f2b2d66601828). Kein Merge. Produktion ruht. Reel 11 und 13 in bisheriger Fassung nicht veröffentlichen, Short 03a vorher neu schneiden.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,13 +8,13 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – ChatGPT prüft `qualitaet-phase-06`: Diff, `tests/test_hook.py`, `tests/test_skriptcheck.py`, `tests/test_wortlisten.py`, Bericht [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) und Entwürfe [phase-06-gegenproben.md](docs/qualitaetsueberarbeitung/phase-06-gegenproben.md). Phase 07 erst danach. Offen: Merksatz von Reel 13 (Code auf fremder Seite oder in WhatsApp). Quellen vor Vertonung erneut prüfen. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – ChatGPT prüft 06a auf `qualitaet-phase-06`: `tools/short_aus_video.py`, `tests/test_short.py`, [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) Abschnitt 9 und [reel-13-korrektur.md](docs/qualitaetsueberarbeitung/reel-13-korrektur.md). Merksatz und Leitfrage von Reel 13 bestätigen oder ändern. Phase 07 erst danach. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
 1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-06.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 07 erst nach Review von 05a und 06.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 07 erst nach Review von 06a.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -62,3 +62,7 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Phase 05a · Claude · 996d4bd. Doppelte Teilantwort ist NICHT_GEPRUEFT mit Zeiten und Umgebung, Auswahl über längere Wortfolge oder `--antwort-nr`, Antwort im Hook erlaubt. 7 neue Tests.
 
 - 23.12.2026 · Phase 06 · Claude · Branch `qualitaet-phase-06`. 19 Sprechtexte mit Wortzeiten ausgewertet, zwei direkte Themenvergleiche (Hood, MrWissen2go), Forschung nachgelesen. `skriptcheck.py` sperrt nur noch Objektives, `short_aus_video.py` prüft echte Satzgrenzen, Erzählformen als freiwilliges Nachschlagewerk, Bildidee kürzt den Text. Sechs Gegenproben, drei Textentwürfe, zwei Langvideo-Gliederungen. 158 Python- und 14 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Zuschauerwirkung, echte Agentenläufe, Volltext der Seductive-Details-Studie. Nächste Aufgabe: Review durch ChatGPT.
+
+- 23.12.2026 · Review 996d4bd und 0764096 · 51 Python-Tests selbst bestanden. Doppelte Wortfolge korrekt NICHT_GEPRUEFT, eindeutige Antwort 21,2 s. Fehler beim Schnitt mit Attrappe reproduziert. Claude meldet 158 Python- und 14 Node-Tests. Keine gemessene Zuschauerwirkung.
+
+- 23.12.2026 · Phase 06a · Claude · Branch `qualitaet-phase-06`. `short_aus_video.py` prüft alles vor ffmpeg, schneidet im Arbeitsordner und ersetzt drei Dateien zusammen oder keine. Sichere Fehler, Hinweise zum Anhören und nicht prüfbare Fälle getrennt. 19 neue Tests, echter Lauf bytegleich zu Short 03b. Reel 13: Leitfrage, Merksatz und Gerät anhand von Gen, BSI und Polizeiberatung korrigiert, nur als Vorschlag. 177 Python- und 14 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Zuschauerwirkung, WhatsApp-Hilfeseite zur Codelänge. Nächste Aufgabe: Review durch ChatGPT.
