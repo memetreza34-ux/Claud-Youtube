@@ -39,7 +39,7 @@ Drei Varianten verglichen (Widerspruch, Beweisstück, Frage). Gewählt: **Widers
 - Stimme nennt die Menüwege | man sieht WhatsApp, erst iPhone, dann Android | der Finger öffnet „Verknüpfte Geräte“, beim Abmelden reißt das Kabel | dadurch findet man die Stelle selbst | Ton Klick, Riss | weiter mit der Regel
 - Stimme nennt Code eingeben, Scannen, Bestätigen | man sieht drei Wege auf derselben fremden Seite | die Seite wird auf „Brich ab“ weggewischt | dadurch versteht man, dass die Regel für alle Varianten gilt | Ton Wischen | weiter mit dem Polizei-Beleg
 
-**Ergebnis:** video-kritiker 6 → 7 → 7,5, Nachprüfung 8/10. Technik ohne Fehler. Hörprobe und iPhone-Menüweg offen. Einzelheiten: [phase-06.md](../docs/qualitaetsueberarbeitung/phase-06.md), Abschnitt 10.
+**Ergebnis:** video-kritiker 6 → 7 → 7,5, Nachprüfung 8/10. Technik ohne Fehler. Hörprobe durch Arman am 23.12.2026 bestanden, iPhone-Menüweg offen. Einzelheiten: [phase-06.md](../docs/qualitaetsueberarbeitung/phase-06.md), Abschnitt 10.
 
 ## Fakten Fassung 2 (23.12.2026, Originale gelesen)
 - **Ablauf in dieser Variante:** Seite reicht die Nummer an die echte Verknüpfung weiter, WhatsApp erzeugt einen Code, die falsche Seite zeigt ihn, das Opfer gibt ihn in WhatsApp ein (Gen, 15.12.2025 und Q4/2025; BSI, 07.10.2026: „oder im Messenger eintragen“).

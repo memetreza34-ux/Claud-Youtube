@@ -226,7 +226,9 @@ Die Nachprüfungen sahen nur die geänderten Stellen und den Vergleich mit Runde
 - `cover_test.py`: je ein Hinweis „selbst ansehen“. Beide Schlagzeilen sind bei 135×240 lesbar.
 - `material.py`: Der Short hat nur drei Belege einer Quelle und kein echtes Foto. Die Bank ist im Polizeibericht nicht genannt, ein Foto hätte eine nahegelegt.
 
-**Offen, nicht bestanden:** niemand hat Stimme, Klänge und Schnittstellen angehört. Der Menüweg „unten rechts“ ist an keinem echten iPhone nachgesehen. Zuschauerwirkung ist nicht gemessen.
+**Hörprobe:** Arman hat beide Videos am 23.12.2026 angehört, Urteil: „Beide klingen gut“.
+
+**Offen, nicht bestanden:** Der Menüweg „unten rechts“ ist an keinem echten iPhone nachgesehen. Zuschauerwirkung ist nicht gemessen.
 **Schwächen, die bleiben:** „Handy links, Laptop rechts“ dominiert Reel 13, die Figur fehlt über eine Minute. Im Short trägt das gezeichnete Handy fast alles. Beide Belegkarten lassen viel Fläche leer.
 
 ### Technik
