@@ -72,7 +72,7 @@ Arman hat beide gehört und nichts bemängelt. Das zeigt auch die Grenze: Die Sc
 - Ob 0,6 s Pause besser klingt, ist nicht belegt. Videos werden je Abschnitt etwa 0,25 s länger.
 - Die erste Neuvertonung eines alten Skripts spricht alles neu, weil alte Stücke keinen Nachweis haben.
 - Die Hörliste übersieht falsche Betonung und hölzerne Sätze, solange sie messbar unauffällig sind.
-- **SSD T7:** Sie war während der Arbeit abgezogen. Danach meldete die Dateisystemprüfung einen Fehler bei `whisper/small.pt`. Prüfsumme dieser Datei, Projektcontainer, beide freigegebenen Videos und Stimmvorlage sind in Ordnung. Der übrige Inhalt der SSD ist nicht geprüft, repariert wurde nichts. Fertiggestellt wurde die Phase deshalb in einer Kopie auf dem Mac. **Der Arbeitsordner auf der SSD hat noch den Zwischenstand** und muss auf diesen Branch gebracht werden.
+- **SSD T7:** Sie war während der Arbeit abgezogen, eine erste Prüfung meldete danach einen Dateisystemfehler. Eine vollständige zweite Prüfung am selben Tag fand keinen Fehler mehr, Ursache unklar, repariert wurde nichts. Projektcontainer, freigegebene Videos und Stimmvorlage sind in Ordnung, der Arbeitsordner auf der SSD entspricht diesem Branch.
 
 ## 8. Eigene Einschätzung
 **Anders als ChatGPT würde ich** zuerst die Vorlage neu aufnehmen, statt weiter an Reglern zu drehen: 15 Sekunden, in denen Arman eine Geschichte erzählt, statt vorzulesen. Das Modell übernimmt Tempo und Haltung aus der Vorlage, eine andere Stilsteuerung hat es nicht (Wirkung hier: V). Und ich würde Cache und Schnitt nicht als Stimmqualität führen. Beides musste sein, aber kein Zuschauer hört es.
