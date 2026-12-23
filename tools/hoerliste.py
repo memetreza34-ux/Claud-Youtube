@@ -101,7 +101,7 @@ def umgebung(worte, t):
 
 
 def naehte_finden(x, naehte, art):
-    """Alle Nähte mit Sprung in Tonhöhe und Pegel; die größten zuerst."""
+    """Nähte mit Sprung in Tonhöhe oder Pegel, die größten zuerst."""
     aus = []
     for t in naehte:
         vor, nach = x[max(0, int((t - 1.7) * SR)):int(t * SR)], x[int(t * SR):int((t + 1.7) * SR)]
@@ -111,6 +111,8 @@ def naehte_finden(x, naehte, art):
         laut = [p[p > -45] for p in (pegel(vor), pegel(nach))]
         dp = abs(laut[0].mean() - laut[1].mean()) if all(map(len, laut)) else 0
         dh = abs(h1 - h2) if h1 is not None and h2 is not None else 0
+        if dh < 2 and dp < 3:  # so viel schwankt die Stimme auch mitten im Satz
+            continue
         aus.append((dh / 4 + dp / 4, t, f"{art}: Tonhöhe springt um {dh:.1f} Halbtöne, Pegel um {dp:.1f} dB", "Klingt es wie ein Atemzug oder wie neu angesetzt?"))
     return sorted(aus, reverse=True)
 
@@ -141,7 +143,7 @@ def verdeckt_finden(x, mix, worte):
     for w in worte:
         d = abstand(x, mix, v, w["startMs"] / 1000, w["endMs"] / 1000)
         if d is not None and d < KNAPP:
-            aus.append((1 + (KNAPP - d) / 10, w["startMs"] / 1000, f"Überdeckt: „{w['text'].strip()}“ nur {d:.0f} dB über Musik und Klängen", "Versteht man es auf dem Handylautsprecher?"))
+            aus.append((1 + (KNAPP - d) / 10, w["startMs"] / 1000, f"Überdeckt: „{w['text'].strip()}“ {f'nur {d:.0f} dB über' if d >= 0 else f'{-d:.0f} dB unter'} Musik und Klängen", "Versteht man es auf dem Handylautsprecher?"))
     return sorted(aus, reverse=True)
 
 
@@ -184,7 +186,7 @@ def main():
     gruppen = [verdeckt_finden(laden(a.audio, SPRACHE), laden(a.mix, SPRACHE), worte) if a.mix else [], naehte_finden(x, naehte, art), unsicher_finden(worte), tempo_finden(x, worte)]
     liste = auswaehlen(gruppen, a.hoechstens)
     print("1. Einmal ganz anhören, ohne aufs Bild zu achten: Wo klingt es abgelesen? Wo verliert man den Faden? Trifft die wichtigste Stelle?")
-    print(f"2. Dann diese {len(liste)} Stellen, jeweils 2 s davor anfangen:")
+    print(f"2. Dann diese {len(liste)} Stellen, jeweils 2 s davor anfangen:" if liste else "2. Keine Stelle fällt messbar auf. Das ganze Anhören ersetzt das nicht.")
     for t, gruende, frage in liste:
         m, s = divmod(t, 60)
         print(f"  {int(m)}:{s:04.1f}  „… {umgebung(worte, t)} …“\n          {' + '.join(gruende)}\n          → {frage}")
@@ -193,7 +195,7 @@ def main():
         print("Nicht gesucht: " + "; ".join(fehlt))
     print("Ob es gut klingt, entscheidet nur das Ohr.")
     if not liste:
-        e.hinweis("keine auffällige Stelle gefunden, ganz anhören bleibt nötig")
+        e.hinweis("keine Stelle fällt messbar auf, ganz anhören bleibt nötig")
     return e
 
 

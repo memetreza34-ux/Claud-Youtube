@@ -192,6 +192,7 @@ def main():
         e.hinweis(f"{art}: Skript „{s}“, gehört „{h}“", t)
     print("\nFALSCH = Aussprache prüfen (Wort im Sprechtext lautgetreu schreiben, neu vertonen).")
     print("ÜBERDECKT/FEHLT im Mix = Klang oder Musik an der Stelle leiser.")
+    print("Ob es gut klingt, misst das nicht: tools/hoerliste.py zeigt Stellen zum gezielten Anhören, mit Abstand zur Musik in dB.")
     return e
 
 

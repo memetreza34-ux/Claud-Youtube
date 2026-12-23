@@ -48,11 +48,11 @@ Drei Varianten verglichen (Widerspruch, Beweisstück, Frage). Gewählt: **Widers
 - **Gerät der Täter:** Gen nennt einen Browser, die Behörden nur „Gerät“. Im Bild ein Laptop, gesprochen „fremdes Gerät“.
 - **Köder:** Abstimmung (Verbraucherzentrale Niedersachsen, Polizeiberatung, BSI). Kontakt häufig über gekaperte Konten aus dem Umfeld (Polizeiberatung).
 - **Schluss:** Für Online-Abstimmungen ist eine Verknüpfung technisch nie nötig (Polizeiberatung).
-- **Menüweg:** iPhone seit März 2026 bei den meisten unten rechts der Profil-Reiter („Du“), bei manchen noch „Einstellungen“ (macerkopf 19.03.2026, MacRumors, WABetaInfo). Android: drei Punkte oben rechts (Verbraucherzentrale, GIGA). WhatsApp-Hilfeseite war nicht lesbar, am echten iPhone nicht nachgesehen.
+- **Menüweg:** iPhone seit März 2026 bei den meisten unten rechts der Profil-Reiter („Du“), bei manchen noch „Einstellungen“ (macerkopf 19.03.2026, MacRumors, WABetaInfo). Android: drei Punkte oben rechts (Verbraucherzentrale, GIGA). WhatsApp-Hilfeseite war nicht lesbar. Am echten iPhone von Arman am 23.12.2026 bestätigt.
 - **Rotenburg:** Polizei Rotenburg selbst: 18-Jährige, 1.369 Euro, Überweisung nach bisherigen Erkenntnissen nicht erfolgt. Köder und Code sind für ihren Fall nicht beschrieben, im Bild also nicht zeigen.
 - **Weggelassen:** Fall Osterholz. Dort ist unbekannt, wie die Täter ins Konto kamen, er belegt den gezeigten Ablauf also nicht. Steht auch nicht in der Caption.
 
-## Themenwahl Fassung 1 (Punkteraster, 10.12.2026)
+## HISTORISCH: Themenwahl Fassung 1 (Punkteraster, 10.12.2026)
 | Kandidat | Betroffenheit | Aktualität | Belegbarkeit | Bildbarkeit | Neugier | Summe |
 |---|---|---|---|---|---|---|
 | **WhatsApp Ghost Pairing** | 2 (fast jeder nutzt WhatsApp) | 2 (Polizei Heidekreis 04.12., Verden 08.12.) | 2 (Presseportal Polizei + Weser-Kurier + VZ Niedersachsen) | 2 (Code, Geister-Handy, „Verknüpfte Geräte“) | 2 (Handy läuft normal weiter, trotzdem liest jemand mit) | **10** |
@@ -62,7 +62,9 @@ Drei Varianten verglichen (Widerspruch, Beweisstück, Frage). Gewählt: **Widers
 
 Säulen: Reels 11/12 Betrug & Geld per Mail/Bank → Reel 13 Messenger/Konto-Übernahme (anderer Kanal, andere Bildwelt).
 
-## Gesicherte Fakten (mit Quelle)
+## HISTORISCH, nicht mehr verwenden: Faktensammlung Fassung 1 (10.12.2026)
+> Gehört zur gesperrten alten Fassung. Gültig ist nur „Fakten Fassung 2“ weiter oben. Überholt sind vor allem der Ablauf (hier: Verknüpfungsanfrage im Hintergrund), der Menüweg am iPhone und die Zwei-Schritt-Prüfung als Schutz.
+
 - **Name/Prinzip:** Kriminelle verknüpfen fremde WhatsApp-Konten mit eigenen Geräten, lesen mit und kontaktieren in deren Namen die Kontakte (Polizei Heidekreis, 04.12.2026).
 - **Ablauf:** Nachricht scheinbar von bekanntem Kontakt oder offiziellem Absender → Link auf gefälschte Seite → Telefonnummer bestätigen → im Hintergrund Verknüpfungsanfrage für weiteres Gerät → Eingabe eines achtstelligen Kopplungscodes bzw. Bestätigung → Täter verbinden eigenes Gerät (Polizei Heidekreis). Häufig Bitte um Abstimmung/Voting (Polizei Verden via Weser-Kurier 08.12.; VZ Niedersachsen: Beispiel Online-Voting für ein Kind aus dem Freundeskreis).
 - **Unbemerkt:** WhatsApp funktioniert auf dem eigenen Smartphone weiter wie gewohnt (Polizei Heidekreis, VZ Niedersachsen).
@@ -80,9 +82,9 @@ Säulen: Reels 11/12 Betrug & Geld per Mail/Bank → Reel 13 Messenger/Konto-Üb
 - Weser-Kurier, Polizei Verden (08.12.2026): https://www.weser-kurier.de/landkreis-verden/landkreis-verden-polizei-warnt-vor-neuer-betrugsmasche-bei-whatsapp-doc88t4xd9pbrs3oqw7npz
 - Verbraucherzentrale Niedersachsen (Stand 06.10.2026): https://www.verbraucherzentrale-niedersachsen.de/wissen/digitale-welt/datenschutz/ghost-pairing-erkennen-und-stoppen-schutz-vor-whatsappbetrug-126255
 
-## Hook-Wettbewerb Fassung 1 (überholt)
+## HISTORISCH, nicht mehr verwenden: Hook-Wettbewerb Fassung 1
 Datei `/Volumes/T7/strichermittler-tmp/reel-13/hooks.txt`; Runde 1 (6 Varianten) alle < 8 (zu lang); Runde 2 (5 Varianten): Gewinner 10 Punkte, 15 Wörter ≈ 5,6 s:
 „Mit acht Zeichen hängt ein fremdes Handy an deinem WhatsApp. Wie bekommen Betrüger diesen Code?“
 
-## Faktenprüfung Fassung 1 (10.12.2026, Agent faktenpruefer)
+## HISTORISCH, nicht mehr verwenden: Faktenprüfung Fassung 1 (10.12.2026)
 Korrigiert: Osterholz-Fall nur „Unbekannte übernahmen das Konto“ (Weg nicht genannt) → eigener Satz „Wie die Täter an das Konto kamen, sagt die Polizei nicht“; Rotenburg ergänzt „überwiesen hat niemand“; Pfad iPhone (Einstellungen) / Android (drei Punkte); Verifizierung in zwei Schritten gestrichen (schützt nicht vor selbst bestätigter Verknüpfung, nur Zusatz – Caption); Code-Tipp „auf fremder Seite eintippen / Verknüpfung nicht selbst gestartet“. Code im Bild nur Ziffern.

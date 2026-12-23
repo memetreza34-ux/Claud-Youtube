@@ -34,6 +34,8 @@ Exit-Codes überall: 0 geprüft (OK/HINWEIS), 1 FEHLER, 2 NICHT_GEPRUEFT (lief n
 
 ## Ton
 - **Stimme:** `tools/tts-qwen-mac/LIES-MICH.txt` (5–20 Min., im Hintergrund).
+- **Hörliste:** `python3 tools/hoerliste.py <audio.wav> <untertitel.json> [--mix <mp4>]` nennt höchstens acht Stellen zum gezielten Anhören. Kein Urteil über den Klang.
+- **Blindvergleich:** `tools/tts-qwen-mac/blindvergleich.py plan | erzeugen | mischen | auswerten`. Erzeugen nur mit Armans OK.
 - **Zeitmarken:** `python3 tools/zeitmarken.py <untertitel.json> <marken.txt> <zeiten.ts> [--pruefen]`. Feste Zeit `name: @zeit 60.96`, ganzes Wort `name: =wort`. Die `.ts` nie von Hand ändern.
 - **Klänge:** `python3 tools/klang.py --liste`, dann `<art> [--name --dauer --hoehe --hall --seed]`. Alle auf −20 dBFS gepegelt. Ansehen: `--ansehen <wav>`.
 - **Musik:** `python3 tools/musik.py <stück> <audio.wav> <ziel.wav> [--laut -24] [--pausen "<s>"]`, duckt unter der Stimme. Nachweis kommt in `bildnachweise.txt`.

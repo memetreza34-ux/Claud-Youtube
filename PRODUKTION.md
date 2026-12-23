@@ -20,7 +20,7 @@ Nach [planung/reel-regeln.md](planung/reel-regeln.md): Skript-Kopf, Einstieg (Ab
 3. Agent `faktenpruefer`: nichts FALSCH/UNGENAU offen, auch nicht bei geplanten Belegen und Nachbauten
 
 ## 3. Stimme und Wortzeiten
-Stimme erzeugen ([planung/stimme.md](planung/stimme.md)), Abschrift auf Hörfehler prüfen, Zeitmarken schreiben. Betrifft der Auftrag nur Bild oder Schnitt, bleibt die vorhandene Tonspur.
+Stimme erzeugen ([planung/stimme.md](planung/stimme.md)), Abschrift auf Hörfehler prüfen, einmal ganz anhören und dann die Stellen aus `tools/hoerliste.py`, Zeitmarken schreiben. Betrifft der Auftrag nur Bild oder Schnitt, bleibt die vorhandene Tonspur.
 
 ## 4. Szenenplan und Material
 Aus der Bildidee und den echten Wortzeiten wird der Plan nach [planung/regie-system.md](planung/regie-system.md), zuerst `tools/regie-pruefen.mjs`, dann erst Material holen und bauen: vorhandene Posen und Bausteine, echte Fotos und Belege, zuletzt Flow. Jedes erzeugte Bild ansehen; weicht die Figur von [figur/MASTER.md](figur/MASTER.md) ab, verwerfen.
