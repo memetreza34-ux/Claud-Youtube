@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**22.12.2026 · Phase 04/04a für die Weiterarbeit abgenommen. Phase 05 offen.** [Stand cbc1075](https://github.com/memetreza34-ux/Claud-Youtube/commit/cbc1075b05c958e479aa2b213c6f9649d933f191) auf qualitaet-phase-04. Kein Merge. Produktion ruht. Reel 11 im bisherigen Export gesperrt.
+**23.12.2026 · Phase 05 redaktionell angenommen, Messkorrektur 05a offen.** [Stand 6dc6232](https://github.com/memetreza34-ux/Claud-Youtube/commit/6dc62320ee11329c062fa1e843ada517cdc47265) auf qualitaet-phase-05. Kein Merge. Produktion ruht. Reel 11 im bisherigen Export gesperrt.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,13 +8,15 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Claude erstellt qualitaet-phase-05 ab cbc1075. Hook und erstes Bild gemeinsam entwickeln, unterschiedliche Einstiegsformen zulassen. Formprüfung und redaktionelle Wahl trennen. Gegenprobe an vorhandenen Fällen, ohne Medienproduktion. Quellen vor Vertonung erneut prüfen. Reel 17/19 unangetastet lassen.
+**Nächster Auftrag an Claude – 05a und 06 auf qualitaet-phase-06 ab 6dc6232, getrennte Commits.** Zuerst tools/hook.py korrigieren. Bei --antwort alle Treffer suchen. Mehrdeutig ohne explizite Auswahl bedeutet NICHT_GEPRUEFT mit Zeitpunkten und Bitte um längere Wortfolge. Eindeutige Antwort im Hook erlauben und verständlich benennen. Regressionstests mit „Der Code ist weg.“ (0–1,15 s), Trenner ---, „Der Code verbindet die Geräte.“ (ab 21,2 s). „Der Code“ ist doppelt, „Der Code verbindet“ eindeutig. Keine automatische Bedeutungsprüfung. Erst nach bestandenen Tests weiter.
+
+Phase 06 – Skript und Storytelling. Bestehende Regeln, skriptcheck.py und Prüf-Agenten auf unnötige Verzögerung und starre Formeln untersuchen. An Reel 13, 14, 16, 18 und Video 02 den Weg vom Einstieg über die erste Erklärung bis zur Auflösung vergleichen. Drei kurze Vorher-Nachher-Passagen mit Sprechertext, Bildveränderung, Tonfunktion und Erkenntnis. Fakten und Unsicherheiten erhalten. Zwei kontrastierende Langvideo-Gliederungen vergleichen. Keine vollständigen neuen Skripte oder Medien. Bestehende Texte unverändert lassen. Regeln knapp integrieren, Tests und Gegenargumente in docs/qualitaetsueberarbeitung/phase-06.md dokumentieren, Branch pushen, kein Merge. Reel 17/19 schützen.
 
 ## Hier weiterarbeiten
 
-1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-04.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
+1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-05.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 06 erst nach Review von Phase 05.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 07 erst nach Review von 05a und 06.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -50,3 +52,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 22.12.2026 · Review 04 · 19 Tests aus test_themen.py lokal bestanden. Erste Themenkarte mit „Frage nein; Frage ja“ bzw. „Frage jaaaa“ liefert jeweils OK (0 Fehler, 0 Hinweise). Nur Formprüfung, keine Produktionsfreigabe. 109 Python- und 14 Node-Tests laut Claude. Keine eigenen Zuschauerdaten. 
 
 - 22.12.2026 · Review 04a · 33 Tests in test_themen.py selbst bestanden. Beide früheren Fehlfälle abgelehnt, Kontrollkarte OK. 123 Python- und 14 Node-Tests laut Claude. Offene Quellenfragen in Karten dokumentiert. Keine Faktenfreigabe, keine gemessene Zuschauerwirkung. Hook-Prüfer gibt trotz redaktioneller Auswahlregel automatisch einen Gewinner aus.
+
+- 23.12.2026 · Review 05 · 40 Hook-Tests lokal bestanden. Doppelter Antwortanfang ergibt fälschlich OK bei 0 s, eindeutige längere Wortfolge meldet 21,2 s. 139 Python- und 14 Node-Tests laut Claude. Keine gemessene Zuschauerwirkung.
