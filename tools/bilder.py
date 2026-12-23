@@ -51,6 +51,8 @@ def wikimedia(begriff, anzahl, video):
         "gsrsearch": f"{begriff} filetype:{typ}", "gsrlimit": anzahl, "prop": "imageinfo",
         "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 480})
     d = hole_json("https://commons.wikimedia.org/w/api.php?" + q)
+    if "error" in d:  # kommt mit HTTP 200, sähe sonst aus wie „keine Treffer“
+        raise RuntimeError(d["error"].get("info") or d["error"].get("code") or "Suche fehlgeschlagen")
     out = []
     for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda x: x.get("index", 0)):
         ii = (p.get("imageinfo") or [{}])[0]

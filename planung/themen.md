@@ -34,6 +34,8 @@ Zuerst ohne eigene Suchwörter, denn wer nach „Datenleck“ sucht, findet Date
 3. **Lücke:** Was erklären wir, das andere auf Deutsch noch nicht erklären?
 4. **Aufwand und Fenster** entscheiden nur bei Gleichstand.
 
+**Material mitdenken** (Hilfe, keine Sperre, keine Mindestzahl): Welche echten Bilder, Dokumente, Orte oder Aufnahmen zeigen genau diesen Fall? Was verändert sich sichtbar? Vor dem Sprechtext klären, die Antwort darf die Erzählung ändern.
+
 Die Wahl in zwei Sätzen begründen, auch gegen den Zweitplatzierten. Leicht zu bauen ist kein Grund. Die Rangfolge sagt keine Aufrufe voraus. Gute Verlierer aus B bis E bleiben mit Datum im Themenradar stehen.
 
 ## 3. Themenkarte

@@ -68,3 +68,12 @@ class Bildwerkzeuge(Fall):
         self.erwarte(self.cover(360, 640), 1, "unter 720")
         self.erwarte(self.lauf(TOOLS / "cover_test.py", self.tmp / "fehlt.png"), 2)
         self.erwarte(self.lauf(TOOLS / "cover_test.py", self.datei("kaputt.png", "kein Bild")), 2)
+
+    def test_ueberlastete_suche_ist_nicht_keine_treffer(self):
+        def suche(antwort):
+            return self.lauf(self.datei("s.py", f"import sys; sys.path.insert(0, {str(TOOLS)!r})\nimport bilder\n"
+                                        f"bilder.hole_json = lambda *a, **k: {antwort!r}\nprint('TREFFER', bilder.wikimedia('x', 3, False))"))
+        self.erwarte(suche({"batchcomplete": ""}), 0, "TREFFER []")
+        r = suche({"error": {"code": "cirrussearch-too-busy-error", "info": "Search is currently too busy"}})
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("too busy", r.aus)
