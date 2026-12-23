@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 05a abgenommen. Phase 06 redaktionell angenommen, Korrektur 06a vor Phase 07.** [Stand 0764096](https://github.com/memetreza34-ux/Claud-Youtube/commit/0764096816387ec08122e2621d1f2b2d66601828) auf qualitaet-phase-06. Produktion ruht. Reel 11 und 13 in bisheriger Fassung nicht veröffentlichen.
+**23.12.2026 · Phase 06a geprüft, Kernkorrektur angenommen. Restfehler in Phase 07 beheben.** [Stand 825621b](https://github.com/memetreza34-ux/Claud-Youtube/commit/825621b60b7c973cdc7dd9074227d1bf8e47b18a) auf qualitaet-phase-06. Produktion ruht. Reel 11 und 13 in bisheriger Fassung nicht veröffentlichen.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,15 +8,30 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
+## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
+
+Arman möchte aktuelle bedeutende Ereignisse verständlich aufbereiten, auch außerhalb der Informatik: insbesondere Skandale, politische Entscheidungen, ungewöhnliche Entwicklungen und ihre Folgen. Hood Informatik bleibt Vorbild für Verständlichkeit und Aktualität, nicht für Themenbeschränkung oder Kopie des Designs. Empfehlung zur Erprobung: aktueller Erklärkanal mit den Schwerpunkten Skandale und Kontroversen, Politik und Gesellschaft sowie Wirtschaft und Technik bei gesellschaftlich relevanten Ereignissen. Themen nach belegbarer Relevanz, überraschendem Zusammenhang, Aktualität, Erklärbarkeit im Bild und potenzieller Zuschauerfrage auswählen. Keine starre Quote, keine Parteirolle, keine unbelegten Zuspitzungen, keine Pflicht zu einem einzelnen Beweisstück. Denkwürfel kann zeitlose Erklärungen abdecken. Reichweitenwirkung ist zunächst eine Hypothese; keine endgültige Positionierung, Slogan oder Themenverteilung beschlossen.
+
+## Abgeschlossener Auftrag 06a
+
 **Auftrag 06a an Claude** – auf qualitaet-phase-06 weiterarbeiten. In tools/short_aus_video.py alle vorab feststellbaren Schnittfehler vor Zielordner, FFmpeg und Schreibzugriff prüfen. Der Test „Die Bank zahlt nicht.“ mit Schnitt 0–0,75 s meldet Fehler, überschreibt aber alle drei Zieldateien. Test mit Attrappe ergänzen, null Aufrufe, alte Dateien bytegleich. Auch spätes fehlerhaftes Stück, Teilschnitt ins nächste Wort, Abkürzungen und gültigen Kontrollfall testen. Bei FFmpeg-Fehlern Zwischenergebnisse im temporären Ordner halten und Altbestand schützen.
 
 Reel 13 – [Gen Q4 2025](https://www.gendigital.com/blog/insights/reports/threat-report-q4-2025) beschreibt Eingabe in WhatsApp. In phase-06-gegenproben.md „sie brauchen nur meine Nummer“ und die Darstellung korrigieren. Nummer allein genügt nicht zum Mitlesen. Aussage zu bestimmter Codelänge und Gerät nur mit passendem Nachweis. Korrekturvorschläge für Merksatz, Caption und Cover separat festhalten, Originale erhalten. Kein Render, keine Medien, keine Stimme, kein Merge. Reel 17/19 schützen. Tests, Bericht und Stand aktualisieren, pushen und vor Phase 07 stoppen.
+
+## Nächster Auftrag – Phase 07: Stimme und Zeitmarken
+
+Auf Basis von 825621b im eigenen Branch weiterarbeiten. Erst laufende Arbeit und Stand abgleichen. Claude prüft tatsächliche installierte Qwen-/MLX-Versionen und unterstützte Parameter; vorhandene Aufnahmen für Befund nutzen. Ziel: natürliche Sinnabschnitte, Betonung, bewusste Pausen, verständliche Aussprache und zuverlässig passende Wortzeiten. Keine neuen Stimmen, Render, Modelle, Downloads oder Credits ohne ausdrückliche Freigabe. Mit Attrappen und vorhandenen Daten testen. Keine Änderung der bestehenden Skripte oder Medien.
+
+- Restfehler 06a: Zehn Schnitte 0–1,04 s bei 1 s echter WAV-Dauer ergeben 10 s Ton, aber 10,4 s summierte Schnittzeit. Vor Schreibzugriff ablehnen oder konsistent auf tatsächliche Samples begrenzen und Wortzeiten entsprechend behandeln; final Dauer gegen Zeitdaten prüfen. Altbestand bei Fehler erhalten.
+- Cache-Fehler reproduziert: qwen_mlx.py verwendet vorhandene nummerierte WAVs auch nach Textänderung (z. B. „Die Bank zahlt.“ → „Die Bank zahlt nicht.“). Cache an gesprochenen Text, Aussprache, Stimmvorlage (Hash), Modell/Version und effektive Parameter binden, WAVs validieren, bei Fehler sicher neu verarbeiten. Regressionstests mit Attrappen.
+- Sinnabschnitte statt starrer Zeichenlänge erproben; Pausen nach Sinn und Satzzeichen vorsehen. qwen_teile.py und pausen_und_untertitel.py gemeinsam betrachten, damit bewusste Abschnittspausen nicht automatisch gekürzt werden. Zeitmarkenformat und bestehende Verbraucher kompatibel halten. Ungeprüfte Klangbehauptungen als Hypothese kennzeichnen. Plan für einen später ausdrücklich freigegebenen Blindvergleich mit wenigen Hörproben erstellen.
+- Publikationssperren Reel 11 und 13 halten, Short 03a später neu schneiden. Bestehende Reel-17/19-Arbeit schützen. Kein Merge, kein Force-Push. Tests, Gegenprobe, Bericht und PROJEKTSTAND auf Arbeitsbranch aktualisieren; danach stoppen und ChatGPT-Review abwarten.
 
 ## Hier weiterarbeiten
 
 1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-06.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 07 erst nach Review von 06a.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 07 ist nach dem Review von 06a der nächste Auftrag; Restfehler oben einbeziehen.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -56,3 +71,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Review 05 · 40 Hook-Tests lokal bestanden. Doppelter Antwortanfang ergibt fälschlich OK bei 0 s, eindeutige längere Wortfolge meldet 21,2 s. 139 Python- und 14 Node-Tests laut Claude. Keine gemessene Zuschauerwirkung.
 
 - 23.12.2026 · Review 996d4bd und 0764096 · 51 Python-Tests selbst bestanden. Doppelte Wortfolge korrekt NICHT_GEPRUEFT, eindeutige Antwort 21,2 s. Fehler beim Schnitt mit Attrappe reproduziert. Claude meldet 158 Python- und 14 Node-Tests. Keine gemessene Zuschauerwirkung.
+
+- 23.12.2026 · Review 06a bei 825621b · 70 Python-Tests (Schnitt, Wortlisten, Skript, Hook) unabhängig bestanden. Claude meldet 177 Python- und 14 Node-Tests sowie bytegleichen Probeschnitt. T7/gesamte Suite hier nicht unabhängig geprüft. Eigene synthetische WAV-Gegenprobe zeigt 0,4 s Drift bei zehn Schnitten mit Toleranz über Tonende. TTS-Cache mit Attrappen reproduziert fehlerhafte Wiederverwendung nach Textänderung. Beide Restfehler in Phase 07 aufnehmen. Keine reale Sprachgenerierung. Reel 11/13 bleiben gesperrt, Short 03a muss später neu geschnitten werden. Gen-Quelle selbst geprüft; BSI-Original nur laut Claude. Keine gemessene Zuschauerwirkung.
