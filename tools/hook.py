@@ -8,7 +8,8 @@
   python3 tools/hook.py --varianten <hooks.txt> --wahl 2 --grund "…"   # eigene Entscheidung festhalten
   Optionen: --lang     langes Video (Richtwert 20 s statt 7 s)
             --short    Short aus einem langen Video (darf nicht mitten im Gedanken beginnen)
-            --antwort "drei Worte"   mit --untertitel: misst, wann die erste Teilantwort beginnt
+            --antwort "drei Worte"   mit --untertitel: misst, wann die erste Teilantwort beginnt. Kommen die Worte mehrfach vor:
+                       längere Wortfolge oder --antwort-nr 2
             --diagnose mit --varianten: einzelne Ideen ansehen, auch weniger als drei
 
 A FEHLER   nur Technisches und Formales: leer, doppelt, zu wenige Varianten, fehlende Angaben zur gewählten
@@ -174,7 +175,25 @@ def verwandt(a, b):
 
 # --- Zeiten und Bild --------------------------------------------------------------------------------------------
 
-def wortzeiten_pruefen(pfad, hook, lang, befunde, antwort=None):
+def antwort_finden(ws, antwort, nr=None):
+    """Wort, mit dem die genannte Wortfolge beginnt. Mehrere Stellen: Der Mensch wählt, nie das Werkzeug."""
+    ziel = kern(antwort)
+    alle = [(k, w) for w in ws if (k := "".join(kern(w["text"])))]
+    if not ziel:
+        raise NichtGeprueft("--antwort ist leer")
+    treffer = [i for i in range(len(alle)) if [k for k, _ in alle[i: i + len(ziel)]] == ziel]
+    if not treffer:
+        raise NichtGeprueft(f"--antwort „{antwort}“ kommt in den Wortzeiten nicht vor")
+    if nr is not None and not 1 <= nr <= len(treffer):
+        raise NichtGeprueft(f"--antwort-nr {nr} gibt es nicht, „{antwort}“ kommt {len(treffer)}-mal vor")
+    if len(treffer) > 1 and nr is None:
+        stellen = "; ".join(f"{n}. bei {alle[i][1]['startMs'] / 1000:.2f} s „{' '.join(w['text'].strip() for _, w in alle[i: i + len(ziel) + 3])} …“"
+                            for n, i in enumerate(treffer, 1))
+        raise NichtGeprueft(f"--antwort „{antwort}“ ist mehrdeutig ({stellen}) – längere Wortfolge nennen oder mit --antwort-nr wählen")
+    return alle[treffer[(nr or 1) - 1]][1]
+
+
+def wortzeiten_pruefen(pfad, hook, lang, befunde, antwort=None, antwort_nr=None):
     ws = wortliste_lesen(pfad)
     t = lambda x: x / 1000
     n = len(woerter(hook))
@@ -205,14 +224,9 @@ def wortzeiten_pruefen(pfad, hook, lang, befunde, antwort=None):
         if weiter - hook_ende > 3:
             befunde.append(("HINWEIS", f"{weiter - hook_ende:.1f} s zwischen Hook und Inhalt – Begrüßung kürzen oder in die Handlung legen"))
     if antwort is not None:
-        ziel, alle = kern(antwort), [("".join(kern(w["text"])), w) for w in ws]
-        if not ziel:
-            raise NichtGeprueft("--antwort ist leer")
-        i = next((i for i in range(len(alle)) if [k for k, _ in alle[i: i + len(ziel)]] == ziel), None)
-        if i is None:
-            raise NichtGeprueft(f"--antwort „{antwort}“ kommt in den Wortzeiten nicht vor")
-        ab = t(alle[i][1]["startMs"])
-        print(f"Erste Teilantwort: {ab:.2f} s, {ab - hook_ende:.1f} s nach dem Hook")
+        ab = t(antwort_finden(ws, antwort, antwort_nr)["startMs"])
+        lage = f"{ab - hook_ende:.1f} s nach dem Hook" if ab >= hook_ende else f"noch im Hook, {hook_ende - ab:.1f} s vor dessen Ende"
+        print(f"Erste Teilantwort (vom Aufrufer genannt, Inhalt nicht geprüft): {ab:.2f} s, {lage}")
         if ab > ANTWORT_BIS[lang]:
             befunde.append(("HINWEIS", f"erste Teilantwort erst bei {ab:.1f} s, Richtwert {ANTWORT_BIS[lang]:.0f} s – was davor braucht man wirklich?"))
     return hook_ende
@@ -320,6 +334,7 @@ def main():
     ap.add_argument("--grund", help="mit --wahl: Begründung in einem Satz")
     ap.add_argument("--untertitel")
     ap.add_argument("--antwort", help="mit --untertitel: erste Worte der ersten Teilantwort")
+    ap.add_argument("--antwort-nr", type=int, help="mit --antwort: welche Stelle gemeint ist, falls die Worte mehrfach vorkommen")
     ap.add_argument("--video")
     art = ap.add_mutually_exclusive_group()
     art.add_argument("--short", action="store_true", help="Short aus langem Video: Einstieg darf nicht an einen Satz davor anschließen")
@@ -337,6 +352,8 @@ def main():
         ap.error("--grund gehört zu --wahl")
     if a.antwort is not None and not a.untertitel:
         ap.error("--antwort braucht --untertitel")
+    if a.antwort_nr is not None and a.antwort is None:
+        ap.error("--antwort-nr gehört zu --antwort")
     if a.varianten:
         return varianten_pruefen(a.varianten, a.lang, a.short, a.diagnose, a.sprechtext, a.wahl, a.grund, ZUSATZ)
     if not a.sprechtext:
@@ -351,7 +368,7 @@ def main():
         anschluss_pruefen(woerter(hook)[0], befunde)
     else:
         wiederholung_pruefen(hook, befunde, a.sprechtext)
-    hook_ende = wortzeiten_pruefen(a.untertitel, hook, a.lang, befunde, a.antwort) if a.untertitel else None
+    hook_ende = wortzeiten_pruefen(a.untertitel, hook, a.lang, befunde, a.antwort, a.antwort_nr) if a.untertitel else None
     if a.video:
         video_pruefen(a.video, hook_ende, befunde)
 

@@ -179,6 +179,48 @@ class Einzeln(Fall):
         self.assertNotIn("erst bei", self.einzeln(WIDERSPRUCH, "--lang", "--untertitel", u, "--antwort", "das Muster").aus)
         self.erwarte(self.einzeln(WIDERSPRUCH, "--untertitel", u, "--antwort", "gibt es nicht"), 2, "kommt in den Wortzeiten nicht vor")
 
+    # Gegenprobe aus Review 05: „Der Code“ steht im Hook (0 s) und in der Erklärung (21,2 s)
+    CODE = [("Der", 0, 250), ("Code", 300, 550), ("ist", 600, 800), ("weg.", 850, 1150),
+            ("Der", 21200, 21400), ("Code", 21450, 21700), ("verbindet", 21750, 22200), ("die", 22250, 22400), ("Geräte.", 22450, 23000)]
+
+    def code(self, antwort, *extra, worte=None):
+        return self.einzeln("Der Code ist weg.", "--untertitel", self.datei("u.json", [
+            {"text": t, "startMs": von, "endMs": bis} for t, von, bis in worte or self.CODE]), "--antwort", antwort, *extra)
+
+    def test_mehrdeutige_antwort_wird_nicht_geraten(self):
+        r = self.code("Der Code")
+        self.erwarte(r, 2, "NICHT_GEPRUEFT", "mehrdeutig", "0.00 s", "21.20 s", "längere Wortfolge")
+        self.assertNotIn("Erste Teilantwort (", r.aus)
+
+    def test_eindeutige_laengere_wortfolge(self):
+        self.erwarte(self.code("Der Code verbindet"), 0, "21.20 s, 20.1 s nach dem Hook", "erste Teilantwort erst bei 21.2 s")
+        self.erwarte(self.code("der CODE, verbindet!"), 0, "21.20 s, 20.1 s nach dem Hook")
+
+    def test_ausdrueckliche_auswahl(self):
+        self.erwarte(self.code("Der Code", "--antwort-nr", "2"), 0, "21.20 s, 20.1 s nach dem Hook")
+        self.erwarte(self.code("Der Code", "--antwort-nr", "3"), 2, "kommt 2-mal vor")
+        self.erwarte(self.code("Der Code", "--antwort-nr", "0"), 2, "gibt es nicht")
+        self.erwarte(self.einzeln(FRAGE, "--antwort-nr", "1"), 2)
+
+    def test_antwort_im_hook_ist_erlaubt(self):
+        r = self.code("ist weg")
+        self.erwarte(r, 0, "0.60 s, noch im Hook, 0.5 s vor dessen Ende", "ERGEBNIS hook: OK")
+        self.assertNotRegex(r.aus, r"-\d+\.\d s")
+        self.erwarte(self.code("Der Code", "--antwort-nr", "1"), 0, "0.00 s, noch im Hook")
+
+    def test_antwort_fehlt_oder_ist_leer(self):
+        self.erwarte(self.code("Der Schlüssel"), 2, "kommt in den Wortzeiten nicht vor")
+        self.erwarte(self.code("…"), 2, "--antwort ist leer")
+
+    def test_einzelnes_satzzeichen_in_der_wortliste_stoert_nicht(self):
+        worte = self.CODE[:6] + [("–", 21710, 21720)] + self.CODE[6:]
+        self.erwarte(self.code("Der Code verbindet", worte=worte), 0, "21.20 s")
+
+    def test_wiederholung_im_langvideo(self):
+        worte = self.CODE + [("Der", 90000, 90200), ("Code", 90250, 90500), ("verbindet", 90550, 90900), ("auch", 90950, 91200), ("Konten.", 91250, 91700)]
+        self.erwarte(self.code("Der Code verbindet", "--lang", worte=worte), 2, "21.20 s", "90.00 s")
+        self.erwarte(self.code("verbindet auch Konten", "--lang", worte=worte), 0, "Richtwert 60 s")
+
     def test_hook_ende_ohne_frage_am_satzende(self):
         r = self.einzeln(WIDERSPRUCH, "--untertitel", self.wz(WIDERSPRUCH + " Und dann? Es geht weiter."))
         self.erwarte(r, 0, "Hook endet bei 4.7 s".replace("4.7 ", f"{(len(WIDERSPRUCH.split()) - 1) * 0.4 + 0.3:.2f} "))
