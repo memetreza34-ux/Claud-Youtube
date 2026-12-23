@@ -11,6 +11,7 @@ als aktueller gilt.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -122,6 +123,11 @@ def ausfuehren(werkzeug, main, zusatz=None):
         status, grund = NICHT_GEPRUEFT, f"Absturz {type(ex).__name__}: {ex}"
     _melden(werkzeug, status, befunde, ziel, grund, zusatz)
     sys.exit(EXIT[status])
+
+
+def sprechtext_lesen(pfad):
+    """Sprechtext ohne Regieanweisungen in [ ], z. B. [Pause 0,9]. Die gelten nur für die Stimme."""
+    return re.sub(r"[ \t]*\[[^\]\n]*\]", "", Path(pfad).read_text(encoding="utf-8"))
 
 
 def json_lesen(pfad):

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, json_lesen, tmp_ordner  # noqa: E402
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, json_lesen, sprechtext_lesen, tmp_ordner  # noqa: E402
 
 MODELLE = (Path("/Volumes/T7/strichermittler-modelle/whisper"), Path.home() / ".cache" / "whisper")
 MINDEST_QUOTE = 0.5  # darunter ist es kein Hörfehler mehr, sondern der falsche oder fehlende Ton
@@ -38,9 +38,8 @@ def norm(w):
 
 
 def skript_woerter(pfad):
-    text = Path(pfad).read_text(encoding="utf-8")
+    text = sprechtext_lesen(pfad)
     text = "\n".join(z for z in text.splitlines() if z.strip() != "---" and not z.strip().startswith("#"))
-    text = re.sub(r"\[[^\]]*\]", " ", text)  # Regieanweisungen in [ ] ignorieren
     return [n for n in (norm(w) for w in text.split()) if n]
 
 

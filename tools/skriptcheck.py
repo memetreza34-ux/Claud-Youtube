@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, sprechtext_lesen  # noqa: E402
 
 EINER = ["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"]
 ZEHNER = ["zwanzig", "dreißig", "dreissig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"]
@@ -81,7 +81,7 @@ def anfaenge(text: str):
 
 
 def formeln(text: str, ausser: Path):
-    frueher = [set(anfaenge(f.read_text(encoding="utf-8"))) for f in sorted(SPRECHTEXTE.glob("*.txt"))
+    frueher = [set(anfaenge(sprechtext_lesen(f))) for f in sorted(SPRECHTEXTE.glob("*.txt"))
                if not f.name.endswith("-marken.txt") and f.resolve() != ausser.resolve() and f.name != ausser.name]
     zaehler = {anzeige: sum(k in f for f in frueher) for k, anzeige in anfaenge(text).items()}
     return [f"„{a} …“ ({n}×)" for a, n in zaehler.items() if n >= FORMEL_AB]
@@ -119,7 +119,7 @@ def main():
     a = ap.parse_args()
 
     pfad = Path(a.sprechtext)
-    text = pfad.read_text(encoding="utf-8")
+    text = sprechtext_lesen(pfad)
     alle_woerter = woerter(text)
     if not alle_woerter:
         raise NichtGeprueft(f"{pfad} enthält keinen Text")

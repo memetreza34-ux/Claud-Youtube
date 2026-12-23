@@ -4,6 +4,7 @@ import signal
 import subprocess
 import sys
 import time
+import wave
 from pathlib import Path
 from unittest import mock
 
@@ -19,7 +20,7 @@ def liste(paare):
 
 class ShortFall(Fall):
     def bauen(self, worte=BANK, regeln=(), alt=True, ton=4.0):
-        self.fake(ffmpeg=[*regeln, *({"wenn": f"_teil{i}.wav", "datei": f"_teil{i}.wav"} for i in range(3)), {"datei": "audio.wav"}])
+        self.fake(ffmpeg=[*regeln, {"ton": 0}])
         self.datei("lang/untertitel.json", liste(worte) if isinstance(worte, list) else worte)
         if ton:
             self.wav("lang/audio.wav", ton)
@@ -31,6 +32,10 @@ class ShortFall(Fall):
 
     def short(self, *stuecke, ziel=None):
         return self.lauf(TOOLS / "short_aus_video.py", self.tmp / "lang", ziel or self.ziel, *stuecke)
+
+    def dauer(self):
+        with wave.open(str(self.ziel / "audio.wav")) as w:
+            return w.getnframes() / w.getframerate()
 
     def alles_alt(self):
         """Bytegleich, nichts Neues daneben, kein Arbeitsordner."""
@@ -95,7 +100,7 @@ class BeimSchneiden(ShortFall):
             with self.subTest(alt=alt):
                 self.bauen(alt=alt)
                 self.erwarte(self.short("0-1.02", "1.45-2.15"), 0, "2 Stücke, 1.7 s, 6 Wörter")
-                self.assertEqual((self.ziel / "audio.wav").read_bytes(), b"x")
+                self.assertAlmostEqual(self.dauer(), 1.72, places=3)
                 self.assertEqual(json.loads((self.ziel / "stuecke.json").read_text()), [[0, 1.02, 0], [1.45, 2.15, 1.02]])
                 self.assertEqual(json.loads((self.ziel / "untertitel.json").read_text())[-1], {"text": "warnt.", "startMs": 1270, "endMs": 1670})
                 self.assertEqual({p.name for p in self.ziel.iterdir()}, {*DATEIEN, *(["musik.wav"] if alt else [])})
@@ -131,6 +136,49 @@ class BeimSchneiden(ShortFall):
         self.assertIn("abgebrochen", p.communicate(timeout=10)[0])
         self.assertEqual(p.returncode, 2)
         self.alles_alt()
+
+
+class TonUndZeit(ShortFall):
+    """Phase 07: Zehn Stücke 0–1,04 s aus 1 s Ton ergaben 10,0 s Ton, aber 10,4 s Zeitdaten."""
+    SATZ = [("Die", 0, 200), ("Bank", 200, 500), ("zahlt.", 500, 950)]
+
+    def zeitdaten(self):
+        a, b, start = json.loads((self.ziel / "stuecke.json").read_text())[-1]
+        return start + b - a, json.loads((self.ziel / "untertitel.json").read_text())[-1]["endMs"] / 1000
+
+    def test_stueck_reicht_hinter_das_tonende(self):
+        self.bauen(self.SATZ, ton=1.0)
+        self.erwarte(self.short(*["0-1.04"] * 10), 0, "10.0 s")
+        self.assertAlmostEqual(self.dauer(), 10.0, places=3)
+        self.assertEqual(self.zeitdaten(), (10.0, 9.95))
+        self.assertIn("1.000", self.aufrufe("ffmpeg")[0])  # bestellt nur, was es gibt
+
+    def test_wort_endet_laut_abschrift_nach_dem_ton(self):
+        self.bauen([("Die", 0, 200), ("Bank", 200, 500), ("zahlt.", 500, 1040)], ton=1.0)
+        self.erwarte(self.short("0-1.04", "0-1.04"), 0)
+        self.assertEqual(self.zeitdaten(), (2.0, 2.0))
+
+    def test_mehr_als_die_toleranz(self):
+        self.bauen(self.SATZ, ton=1.0)
+        self.erwarte(self.short("0-1", "0-1.06"), 2, "hinter dem Ende des Tons")
+        self.alles_alt()
+        self.erwarte(self.short("0-1", "1.02-1.04"), 2, "ohne Länge")
+        self.alles_alt()
+        self.assertEqual(self.aufrufe("ffmpeg"), [])
+
+    def test_bruchteile_von_millisekunden_summieren_sich_nicht(self):
+        """Vorher schnitt ffmpeg auf 0,980 s, die Zeitdaten rechneten mit 0,98037 s."""
+        self.bauen(self.SATZ, ton=1.0)
+        self.erwarte(self.short(*["0-0.98037"] * 40), 0)
+        self.assertAlmostEqual(self.dauer(), self.zeitdaten()[0], places=3)
+
+    def test_ton_kuerzer_als_berechnet(self):
+        """Etwa eine WAV, deren Kopf mehr verspricht, als Daten da sind."""
+        for wenn, was in (("_teil0", "Stück 0-1.02 dauert"), ("_teil1", "Stück 1.45-2.15 dauert"), ("concat", "Der fertige Ton dauert")):
+            with self.subTest(wenn):
+                self.bauen(regeln=[{"wenn": wenn, "ton": 0.03}])
+                self.erwarte(self.short("0-1.02", "1.45-2.15"), 2, was, "Nichts ersetzt")
+                self.alles_alt()
 
 
 class Ersetzen(ShortFall):

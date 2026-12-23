@@ -25,6 +25,16 @@ regeln = json.loads(os.environ.get("FAKE_" + name.upper(), "[]"))
 for r in regeln:  # erste passende Regel: "wenn" muss in den Argumenten vorkommen
     if r.get("wenn", "") in " ".join(args):
         if "datei" in r: open(next(a for a in args if a.endswith(r["datei"])), "wb").write(b"x")
+        if "ton" in r:  # WAV wie echtes ffmpeg: -t bestimmt die Länge, die Verkettung summiert; "ton" verkürzt um so viele Sekunden
+            import re, wave
+            lang = lambda p: (lambda w: w.getnframes() / w.getframerate())(wave.open(p))
+            if "-t" in args: sek = float(args[args.index("-t") + 1])
+            else:
+                liste = args[args.index("-i") + 1]
+                sek = sum(lang(os.path.join(os.path.dirname(liste), n)) for n in re.findall(r"file '(.*)'", open(liste).read()))
+            with wave.open(args[-1], "wb") as w:
+                w.setnchannels(1), w.setsampwidth(2), w.setframerate(48000)
+                w.writeframes(b"\0\0" * round(48000 * (sek - r["ton"])))
         if "roh" in r: sys.stdout.buffer.write(open(r["roh"], "rb").read())
         sys.stdout.write(r.get("out", "")); sys.stderr.write(r.get("err", ""))
         sys.exit(r.get("exit", 0))

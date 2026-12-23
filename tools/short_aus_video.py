@@ -19,6 +19,7 @@ HINWEIS  Satzende nicht sicher erkennbar (Zahl mit Punkt, Abkürzung, „…“,
 Nicht erkennbar: ob ein ganzer Satz ohne das lange Video verständlich ist, und ob ein Satzzeichen der Abschrift stimmt.
 """
 import json
+import math
 import re
 import shutil
 import signal
@@ -34,6 +35,8 @@ from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, wortliste_lesen, 
 
 DATEIEN = ("audio.wav", "untertitel.json", "stuecke.json")  # gehören zusammen: ein Ton, seine Wörter, seine Karte
 WEICH = 0.025  # Ein- und Ausblenden je Stück: so viel von einem Nachbarwort ist kaum zu hören
+ZU_KURZ = 0.05  # so weit darf ein Stück hinter das Tonende greifen, es wird dann dort beendet
+ABWEICHUNG = 0.005  # so viel darf der fertige Ton von den Zeitdaten abweichen, insgesamt (weit unter einem Bild)
 ANGESCHNITTEN = 0.08  # ab hier ist ein halbes Wort sicher zu hören (gesetzter Wert, wie die Toleranz in im_stueck)
 MONATE = "januar februar märz april mai juni juli august september oktober november dezember".split()
 VOR_NAMEN = "dr prof hr fr nr st bzw ca vgl z z.b d.h".split()  # danach geht der Satz immer weiter
@@ -134,7 +137,7 @@ def worte_umrechnen(worte, stuecke):
 
 
 def eingaben_pruefen(quelle, ziel, stuecke):
-    """Alles, was sich ohne ffmpeg feststellen lässt. Schreibt nichts."""
+    """Alles, was sich ohne ffmpeg feststellen lässt. Schreibt nichts. -> Stücke, die sicher im Ton liegen"""
     if quelle.resolve() == ziel.resolve():
         raise NichtGeprueft("Quelle und Ziel sind derselbe Ordner, das lange Video würde überschrieben")
     if ziel.exists() and not ziel.is_dir():
@@ -146,11 +149,26 @@ def eingaben_pruefen(quelle, ziel, stuecke):
             laenge = w.getnframes() / w.getframerate()
     except (OSError, EOFError, wave.Error, ZeroDivisionError) as ex:
         raise NichtGeprueft(f"{quelle / 'audio.wav'} nicht lesbar: {ex}") from None
-    # Hinter dem Tonende liefert ffmpeg weniger als bestellt, dann verrutschen alle späteren Wörter und Bilder
-    if zu_lang := [f"{a:g}-{b:g}" for a, b in stuecke if b > laenge + 0.05]:
+    if zu_lang := [f"{a:g}-{b:g}" for a, b in stuecke if b > laenge + ZU_KURZ]:
         raise NichtGeprueft(f"Stück hinter dem Ende des Tons ({laenge:.2f} s): {', '.join(zu_lang)}")
     if not shutil.which("ffmpeg"):
         raise NichtGeprueft("ffmpeg fehlt")
+    # Hinter dem Tonende liefert ffmpeg weniger als bestellt, dann verrutschen alle späteren Wörter und Bilder.
+    # Ganze Millisekunden, damit Zeitdaten und Schnitt dieselbe Zahl benutzen
+    im_ton = [(round(a, 3), min(round(b, 3), math.floor(laenge * 1000) / 1000)) for a, b in stuecke]
+    if leer := [f"{a:g}-{b:g}" for a, b in im_ton if a >= b]:
+        raise NichtGeprueft(f"Stück ohne Länge: {', '.join(leer)}")
+    return im_ton
+
+
+def dauer_pruefen(pfad, soll, was):
+    try:
+        with wave.open(str(pfad), "rb") as w:
+            ist = w.getnframes() / w.getframerate()
+    except (OSError, EOFError, wave.Error, ZeroDivisionError) as ex:
+        raise NichtGeprueft(f"ffmpeg lieferte keinen Ton ({was}: {ex})") from None
+    if abs(ist - soll) > ABWEICHUNG:
+        raise NichtGeprueft(f"{was} dauert {ist:.3f} s statt {soll:.3f} s, Untertitel und Bilder würden verrutschen. Nichts ersetzt")
 
 
 def schneiden(ton, stuecke, arbeit):
@@ -163,13 +181,13 @@ def schneiden(ton, stuecke, arbeit):
              "-af", f"afade=t=in:d={WEICH},afade=t=out:st={max(0, d - WEICH):.3f}:d={WEICH}", "-ar", "48000", "-ac", "1", str(teil)],
             check=True,
         )
+        dauer_pruefen(teil, d, f"Stück {a:g}-{b:g}")
         zeilen.append(f"file '{teil.name}'\n")  # Name genügt (liegt neben der Liste), so stört kein Apostroph im Pfad
     liste = arbeit / "_liste.txt"
     liste.write_text("".join(zeilen), encoding="utf-8")
     neu = arbeit / "neu" / "audio.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(liste), "-c", "copy", str(neu)], check=True)
-    if not neu.is_file() or not neu.stat().st_size:
-        raise NichtGeprueft("ffmpeg lieferte keinen Ton")
+    dauer_pruefen(neu, sum(b - a for a, b in stuecke), "Der fertige Ton")
 
 
 def ersetzen(arbeit, ziel):
@@ -216,9 +234,9 @@ def main():
     # --- Prüfen: schreibt nichts und startet kein ffmpeg
     worte = wortliste_lesen(quelle / "untertitel.json")
     e, befunde = Ergebnis(), schnitte_pruefen(worte, stuecke)
-    neu, karte, laenge = worte_umrechnen(worte, stuecke)
     if not any(stufe == "FEHLER" for stufe, _ in befunde):
-        eingaben_pruefen(quelle, ziel, stuecke)
+        stuecke = eingaben_pruefen(quelle, ziel, stuecke)
+        neu, karte, laenge = worte_umrechnen(worte, stuecke)
         if not neu:
             raise NichtGeprueft("in keinem Stück liegt ein ganzes Wort")
         wortliste_pruefen(neu, "Wortliste des Shorts")

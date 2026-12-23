@@ -31,7 +31,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, wortliste_lesen  # noqa: E402
+from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren, wortliste_lesen, sprechtext_lesen  # noqa: E402
 
 TEMPO = 2.7  # Wörter pro Sekunde, gemessen an den Reels 02–08 (2,5–2,8)
 RICHTWERT = {False: 7.0, True: 20.0}  # gesetzt, nicht gemessen: Short / langes Video
@@ -118,7 +118,7 @@ def alte_hooks(ausser=None):
     for f in sorted(SPRECHTEXTE.glob("*.txt")):
         if f.name.endswith("-marken.txt") or (ausser and f.resolve() == Path(ausser).resolve()):
             continue
-        bl = bloecke(f.read_text(encoding="utf-8"))
+        bl = bloecke(sprechtext_lesen(f))
         if bl:
             hooks.append((f.stem, bl[0]))
     return hooks
@@ -359,7 +359,7 @@ def main():
         return varianten_pruefen(a.varianten, a.lang, a.short, a.diagnose, a.sprechtext, a.wahl, a.grund, ZUSATZ)
     if not a.sprechtext:
         ap.error("Sprechtext fehlt")
-    bl = bloecke(Path(a.sprechtext).read_text(encoding="utf-8"))
+    bl = bloecke(sprechtext_lesen(a.sprechtext))
     if not bl or not woerter(bl[0]):
         raise NichtGeprueft(f"{a.sprechtext} enthält keinen Hook")
     hook, befunde = bl[0], []

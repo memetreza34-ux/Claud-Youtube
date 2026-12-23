@@ -1,0 +1,4 @@
+# Aussprache nur für die Stimme: geschrieben = gesprochen
+# Skript und Untertitel behalten die richtige Schreibweise. Neue Einträge erst, wenn Arman ein Wort falsch gehört hat.
+QR-Code = Kuh-Er-Code
+Quishing = Kwisching

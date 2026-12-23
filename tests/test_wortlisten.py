@@ -29,7 +29,7 @@ class Srt(Fall):
 
 class Short(Fall):
     def short(self, worte, *stuecke):
-        self.fake(ffmpeg=[{"wenn": f"_teil{i}.wav", "datei": f"_teil{i}.wav"} for i in range(3)] + [{"datei": "audio.wav"}])
+        self.fake(ffmpeg=[{"ton": 0}])
         self.datei("lang/untertitel.json", liste(worte))
         self.wav("lang/audio.wav", 4)
         self.ziel = self.tmp / "short"
