@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 06a umgesetzt. Reel 13 und Short 03a von Claude neu produziert, Hörprobe durch Arman bestanden. Offen: iPhone-Menüweg (Reel 13), Armans Ja zur Veröffentlichung, Review durch ChatGPT.** Branch `qualitaet-phase-06`. Kein Merge, nichts veröffentlicht. Reel 11 bleibt gesperrt. Von Reel 13 und Short 03a zählen nur die neuen Fassungen in `reels/2026-KW52/`, die alten nicht veröffentlichen.
+**23.12.2026 · Phase 06a umgesetzt. Reel 13 und Short 03a von Claude neu produziert, Hörprobe und iPhone-Menüweg durch Arman bestätigt. Offen: Armans Ja zur Veröffentlichung, Review durch ChatGPT.** Branch `qualitaet-phase-06`. Kein Merge, nichts veröffentlicht. Reel 11 bleibt gesperrt. Von Reel 13 und Short 03a zählen nur die neuen Fassungen in `reels/2026-KW52/`, die alten nicht veröffentlichen.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman hört beide neuen Videos einmal ganz an und prüft am eigenen iPhone den Weg „unten rechts, dann Verknüpfte Geräte“. ChatGPT prüft 06a und [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) Abschnitt 10. Phase 07 erst danach. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Hörprobe und iPhone-Weg sind erledigt, Arman entscheidet über die Veröffentlichung. ChatGPT prüft 06a und [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) Abschnitt 10. Phase 07 erst danach. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
@@ -67,4 +67,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 
 - 23.12.2026 · Phase 06a · Claude · Branch `qualitaet-phase-06`. `short_aus_video.py` prüft alles vor ffmpeg, schneidet im Arbeitsordner und ersetzt drei Dateien zusammen oder keine. Sichere Fehler, Hinweise zum Anhören und nicht prüfbare Fälle getrennt. 19 neue Tests, echter Lauf bytegleich zu Short 03b. Reel 13: Leitfrage, Merksatz und Gerät anhand von Gen, BSI und Polizeiberatung korrigiert, nur als Vorschlag. 177 Python- und 14 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Zuschauerwirkung, WhatsApp-Hilfeseite zur Codelänge. Nächste Aufgabe: Review durch ChatGPT.
 
-- 23.12.2026 · Korrektur Reel 13 und Short 03a · Claude · Branch `qualitaet-phase-06`. Reel 13 mit richtigem Ablauf (Seite zeigt Code, Opfer gibt ihn in WhatsApp ein), neuem Merksatz, neuer Stimme, neuen Szenen und neuem Cover. Short 03a an Satzgrenzen neu geschnitten, mit eigenem Rahmen und eigener Komposition. Alte Fassungen unverändert. Kritiker nach drei Runden und Nachprüfung je 8/10 (Short knapp), kein K.-o.-Punkt. 177 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Hörprobe beider Videos durch Arman am 23.12.2026 bestanden („Beide klingen gut“). Offen: iPhone-Menüweg, Zuschauerwirkung. Reel 11 bleibt gesperrt. Nächste Aufgabe: Review durch ChatGPT.
+- 23.12.2026 · Korrektur Reel 13 und Short 03a · Claude · Branch `qualitaet-phase-06`. Reel 13 mit richtigem Ablauf (Seite zeigt Code, Opfer gibt ihn in WhatsApp ein), neuem Merksatz, neuer Stimme, neuen Szenen und neuem Cover. Short 03a an Satzgrenzen neu geschnitten, mit eigenem Rahmen und eigener Komposition. Alte Fassungen unverändert. Kritiker nach drei Runden und Nachprüfung je 8/10 (Short knapp), kein K.-o.-Punkt. 177 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Hörprobe beider Videos durch Arman am 23.12.2026 bestanden („Beide klingen gut“), iPhone-Menüweg in Reel 13 von Arman bestätigt. Offen: Zuschauerwirkung. Reel 11 bleibt gesperrt. Nächste Aufgabe: Review durch ChatGPT.

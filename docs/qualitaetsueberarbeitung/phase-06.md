@@ -228,7 +228,9 @@ Die Nachprüfungen sahen nur die geänderten Stellen und den Vergleich mit Runde
 
 **Hörprobe:** Arman hat beide Videos am 23.12.2026 angehört, Urteil: „Beide klingen gut“.
 
-**Offen, nicht bestanden:** Der Menüweg „unten rechts“ ist an keinem echten iPhone nachgesehen. Zuschauerwirkung ist nicht gemessen.
+**iPhone-Menüweg:** Arman hat am 23.12.2026 bestätigt, dass „Verknüpfte Geräte“ unten rechts über das Profil erreichbar ist.
+
+**Offen:** Zuschauerwirkung ist nicht gemessen.
 **Schwächen, die bleiben:** „Handy links, Laptop rechts“ dominiert Reel 13, die Figur fehlt über eine Minute. Im Short trägt das gezeichnete Handy fast alles. Beide Belegkarten lassen viel Fläche leer.
 
 ### Technik
