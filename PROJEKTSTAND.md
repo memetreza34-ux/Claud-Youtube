@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 08 (Bildsprache): Konzepte fertig, warten auf das Review durch ChatGPT.** Branch `qualitaet-phase-08` ab d0adb6e, Bericht [phase-08.md](docs/qualitaetsueberarbeitung/phase-08.md). Phase 07a ist technisch abgenommen. Kein Merge, kein Render, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**23.12.2026 · Phase 08a (echte Qualitätsproben): sechs Standbilder fertig, warten auf die Bildbewertung durch Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-08a.md](docs/qualitaetsueberarbeitung/phase-08a.md). Phase 08: Konzepte angenommen, die SVG-Skizzen sind kein Ziel für das Design. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – ChatGPT prüft [Phase 08](docs/qualitaetsueberarbeitung/phase-08.md): vier Szenen in je zwei Varianten, mit Skizzen. Danach entscheidet Arman, ob vier lokale Standbilder zum Vergleich entstehen (Abschnitt 9). Eine Animation erst in Phase 09 mit eigener Freigabe. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT bewerten die sechs Bilder aus [Phase 08a](docs/qualitaetsueberarbeitung/phase-08a.md). Die Bilder liegen privat, Arman gibt sie weiter. Danach Freigabe oder Korrekturen. Eine Animation erst in Phase 09 mit eigener Freigabe. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -88,3 +88,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Review 07a bei d0adb6e · 68/68 Tests aus test_stimme.py, test_short.py, test_hoeren.py und test_wortlisten.py unabhängig bestanden (42,7 s). Die vertauschte Cache-Paar-Gegenprobe wird abgelehnt, timestampMs korrekt verschoben. Tests zu Rollback und alter Whisper-Abschrift grün. Claude meldet 218 Python- und 15 Node-Tests, vollständige Produktionsprüfung mit 4 bekannten Hinweisen und unveränderte private Exporte. Hier keine private T7, echten Sprachlauf, Klangqualität oder gesamte Suite unabhängig geprüft. Restrisiko bei Stromausfall bleibt. Phase 07a technisch angenommen, ohne Produktionsfreigabe. Phase 08 priorisiert sichtbare Bildqualität, Material und Verständlichkeit, wenige gezielte Proben nur mit ausdrücklicher Freigabe.
 
 - 23.12.2026 · Phase 08 · Claude · Branch `qualitaet-phase-08` ab d0adb6e. Eigene Videos (Kontaktbögen Reel 14, 15, 18, Helligkeit von 18 Videos) und acht Vorbild-Videos (nur Vorschaubilder) ausgewertet. Vier Szenen in je zwei Varianten mit Skizzen und Empfehlung, aktuelles Beispiel Spritpreisdeckel mit Quellen. Zwei kleine Klarstellungen in `regie-system.md` und `themen.md`, `tools/bilder.py` meldet eine überlastete Bildsuche jetzt als Fehler. Fund: Das Saalfoto in Reel 18 zeigt einen anderen Untersuchungsausschuss, im Video korrekt als Symbolbild gekennzeichnet. 219 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 ohne Fehler und mit 4 bekannten Hinweisen. Ungeprüft: Wirkung auf Zuschauer, Bewegung der Vorbilder, Ausschnitte der Fotos im Hochformat. Nächste Aufgabe: Review durch ChatGPT.
+
+- 23.12.2026 · Phase 08a · Claude · Branch `qualitaet-phase-08` ab ddac376. Drei Szenen in je zwei Zuständen (Pkw-Maut, Wahl Magdeburg, KI-Agenten) als Standbilder 1080 × 1920, Bild aus Blender, Schrift aus Remotion (`Phase08aBild`). Freie Fotos und amtliches Dokument, Nachweise im Bericht. 219 Python- und 15 Node-Tests, TypeScript, ESLint und 60 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Wirkung auf Zuschauer, Bewegung, Renderzeit für ganze Szenen. Nächste Aufgabe: Bildbewertung durch Arman und ChatGPT.
