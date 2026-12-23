@@ -5,12 +5,14 @@ import { Regie } from "./regie/Regie";
 import { ShortAusVideo, shortDauer, type Stueck } from "./regie/ShortAusVideo";
 import type { Szene } from "./regie/typen";
 import { PLAN, INFO } from "./plaene/video-03-qrbrief";
+import { PLAN as PLAN_03A } from "./plaene/short-03a";
 import { Z } from "./video03-zeiten";
 import { AkteurKette, ZitatStapel } from "./doku-bausteine3";
 import { NOIR_ROT } from "./noir-buehne";
 import { useFlaeche } from "./format";
 import { RegelHeldSzene, WaageSzene } from "./szenen/video03-extra";
 import { AnrufSzene, AppSzene, Begruessung, BriefSzene, DreiFallen, KontoSzene, PseudoQr, RegelSzene, TuerSzene, UrlSzene } from "./szenen/video03-qrbrief";
+import { EIGENE_03A } from "./szenen/short03a";
 import { ANTON_SCHRIFT as ANTON, TEXT_SCHRIFT } from "./stil";
 
 // Video 03 – Wie kann ein BRIEF dich ein Vermögen kosten? (QR-Bankbrief, 16:9)
@@ -181,15 +183,19 @@ const CoverInhalt: React.FC = () => {
 };
 
 /* ───────── Shorts aus Video 03 (9:16), geschnitten mit tools/short_aus_video.py ───────── */
-const S03A: Stueck[] = [[103.05, 109.75, 0.0], [17.3, 18.85, 6.7], [109.7, 140.3, 8.25], [322.45, 328.55, 38.85], [355.3, 356.3, 44.95]];
+// a: Fassung 2 aus der Quelle short-03a-quelle (neuer Einstieg ab 400 s, neuer Schluss ab 410 s), Plan plaene/short-03a.ts
+const S03A: Stueck[] = [[400, 405.78, 0.0], [89.02, 94.1, 5.78], [103.05, 140.45, 10.86], [410, 420, 48.26]];
 const S03B: Stueck[] = [[7.0, 17.2, 0.0], [17.3, 18.85, 10.2], [24.6, 85.75, 11.75], [334.4, 339.1, 72.9], [355.3, 356.3, 77.6]];
 const S03C: Stueck[] = [[179.15, 183.45, 0.0], [17.3, 18.85, 4.3], [183.8, 207.35, 5.85], [315.05, 322.3, 29.4], [355.3, 356.3, 36.65]];
 export const SHORTS_03 = { a: S03A, b: S03B, c: S03C };
 export const SHORT03_SEK = { a: shortDauer(S03A), b: shortDauer(S03B), c: shortDauer(S03C) };
 
-export const Short03: React.FC<{ teil: "a" | "b" | "c" }> = ({ teil }) => (
-  <ShortAusVideo plan={PLAN} eigeneSzenen={EIGENE} stuecke={SHORTS_03[teil]} ordner={`short-03${teil}`} begruessungStueck={1} />
-);
+export const Short03: React.FC<{ teil: "a" | "b" | "c" }> = ({ teil }) =>
+  teil === "a" ? (
+    <ShortAusVideo plan={PLAN_03A} eigeneSzenen={EIGENE_03A} stuecke={S03A} ordner="short-03a-v2" />
+  ) : (
+    <ShortAusVideo plan={PLAN} eigeneSzenen={EIGENE} stuecke={SHORTS_03[teil]} ordner={`short-03${teil}`} begruessungStueck={1} />
+  );
 
 /* ───────── Cover der Shorts (9:16): Schlagzeile oben, Themen-Objekt Mitte, Figur unten ───────── */
 export type ShortCoverProps = { oben: string; akzent: string; unten: string; objekt: "freigabe" | "tuer" | "url"; pose: string };

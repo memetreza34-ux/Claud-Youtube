@@ -41,6 +41,7 @@ import { CoverShort03, CoverVideo03, Short03, SHORT03_SEK, Video03, VIDEO03_SEK 
 import { REQUISITEN_DEMO_SEK, RequisitenDemo } from "./requisiten";
 import { FOTO3D_DEMO_SEK, Foto3DDemo, MEME_DEMO_SEK, MemeDemo, REGIE_DEMO_LANG_SEK, REGIE_DEMO_SHORT_SEK, RegieDemoLang, RegieDemoShort, TUTORIAL_DEMO_SEK, TutorialDemo } from "./RegieDemos";
 import { NoirBegruessung } from "./intro-noir";
+import { CoverShort03a } from "./szenen/short03a";
 
 // Start im Voiceover (voiceover-01-mlx-1.7B-8bit.wav): BkaZahlen 0:36.5, Eisberg 0:47.2, McAfeeBalken 1:08.4,
 // SiebzigProzent 1:50.4, AnrufTreppe 2:00.4, DreiWorte 2:51.2, Codewort 3:25.9
@@ -151,7 +152,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CoverVideo03" component={CoverVideo03} durationInFrames={1} fps={30} width={1920} height={1080} />
         <Composition id="Short03aFreigabe" component={Short03} defaultProps={{ teil: "a" as const }} durationInFrames={Math.round(SHORT03_SEK.a * 30)} fps={30} width={1080} height={1920} />
         <Composition id="Short03bKurier" component={Short03} defaultProps={{ teil: "b" as const }} durationInFrames={Math.round(SHORT03_SEK.b * 30)} fps={30} width={1080} height={1920} />
-        <Composition id="CoverShort03a" component={CoverShort03} defaultProps={{ oben: "DEINE BANK RUFT AN?", akzent: "GIB DAS NIE FREI!", unten: "„Stornieren“ = du überweist selbst", objekt: "freigabe" as const, pose: "frei-a-3-warnung-fingerzeig.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="CoverShort03a" component={CoverShort03a} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="CoverShort03b" component={CoverShort03} defaultProps={{ oben: "EIN BRIEF.", akzent: "100.000 € WEG.", unten: "Und dann klingelt der Kurier …", objekt: "tuer" as const, pose: "frei-b-mind-blown.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="CoverShort03c" component={CoverShort03} defaultProps={{ oben: "EIN STRICH", akzent: "ENTSCHEIDET.", unten: "So erkennst du die falsche Bankseite", objekt: "url" as const, pose: "frei-b-zeigt-auf-dich.png" }} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="Short03cBindestrich" component={Short03} defaultProps={{ teil: "c" as const }} durationInFrames={Math.round(SHORT03_SEK.c * 30)} fps={30} width={1080} height={1920} />

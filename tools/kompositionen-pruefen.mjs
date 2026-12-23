@@ -87,6 +87,7 @@ await ausfuehren("kompositionen-pruefen", (args) => {
     }
     m.PLAENE.forEach((p, i) => (Array.isArray(p.PLAN) && p.INFO ? null : add("FEHLER", `plaene/${plaene[i]} exportiert kein PLAN/INFO`)));
     const benutzt = new Map(); // Plan → Kompositionen
+    const nurShort = new Map(); // Plan → Shorts mit Stücken daraus (Zeiten der Quelle, nicht der Komposition)
 
     kompositionen.forEach((k, i) => {
       const sage = (t) => add("FEHLER", `${k.id}: ${t}`);
@@ -113,6 +114,7 @@ await ausfuehren("kompositionen-pruefen", (args) => {
       } else if (el?.type === m.Short.ShortAusVideo) {
         const { plan, stuecke, ordner } = el.props;
         geprueft++;
+        nurShort.set(plan, [...(nurShort.get(plan) ?? []), k]);
         m.V.validierePlan(plan, umfang).forEach((f) => sage(`${f.zeit.toFixed(2)} s: ${f.text}`));
         let start = 0;
         stuecke.forEach(([v, b, st], n) => {
@@ -133,9 +135,11 @@ await ausfuehren("kompositionen-pruefen", (args) => {
 
     m.PLAENE.forEach((p, i) => {
       if (nur || !p.PLAN || !p.INFO) return;
-      const k = benutzt.get(p.PLAN);
+      const k = benutzt.get(p.PLAN) ?? nurShort.get(p.PLAN);
       if (!k) return add("FEHLER", `plaene/${plaene[i]} wird von keiner prüfbaren Komposition in Root.tsx benutzt`);
       if (!k.some((x) => (x.height > x.width) === (p.INFO.format === "9:16"))) add("FEHLER", `plaene/${plaene[i]}: Format ${p.INFO.format} passt zu keiner Komposition`);
+      // Short mit eigenem Plan: INFO.ende ist das Ende der Quelle; Länge und jedes Bild sind oben über die Stücke geprüft
+      if (!benutzt.has(p.PLAN)) return;
       k.forEach((x) => {
         const d = x.durationInFrames - Math.round(p.INFO.ende * x.fps);
         if (Math.abs(d) > 1) add("FEHLER", `${x.id}: Komposition ist ${Math.abs(d)} Bilder ${d > 0 ? "länger" : "kürzer"} als INFO.ende (${p.INFO.ende} s)`);

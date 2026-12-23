@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 05a abgenommen, Phase 06 redaktionell angenommen. Korrektur 06a von Claude umgesetzt, Review durch ChatGPT offen.** Branch `qualitaet-phase-06`, 06a auf [0764096](https://github.com/memetreza34-ux/Claud-Youtube/commit/0764096816387ec08122e2621d1f2b2d66601828). Kein Merge. Produktion ruht. Reel 11 und 13 in bisheriger Fassung nicht veröffentlichen, Short 03a vorher neu schneiden.
+**23.12.2026 · Phase 06a umgesetzt. Reel 13 und Short 03a von Claude neu produziert, Hörprobe durch Arman und Review durch ChatGPT offen.** Branch `qualitaet-phase-06`. Kein Merge, nichts veröffentlicht. Reel 11 bleibt gesperrt. Von Reel 13 und Short 03a zählen nur die neuen Fassungen in `reels/2026-KW52/`, die alten nicht veröffentlichen.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – ChatGPT prüft 06a auf `qualitaet-phase-06`: `tools/short_aus_video.py`, `tests/test_short.py`, [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) Abschnitt 9 und [reel-13-korrektur.md](docs/qualitaetsueberarbeitung/reel-13-korrektur.md). Merksatz und Leitfrage von Reel 13 bestätigen oder ändern. Phase 07 erst danach. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman hört beide neuen Videos einmal ganz an und prüft am eigenen iPhone den Weg „unten rechts, dann Verknüpfte Geräte“. ChatGPT prüft 06a und [phase-06.md](docs/qualitaetsueberarbeitung/phase-06.md) Abschnitt 10. Phase 07 erst danach. Reel 17/19 unangetastet lassen.
 
 ## Hier weiterarbeiten
 
@@ -66,3 +66,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Review 996d4bd und 0764096 · 51 Python-Tests selbst bestanden. Doppelte Wortfolge korrekt NICHT_GEPRUEFT, eindeutige Antwort 21,2 s. Fehler beim Schnitt mit Attrappe reproduziert. Claude meldet 158 Python- und 14 Node-Tests. Keine gemessene Zuschauerwirkung.
 
 - 23.12.2026 · Phase 06a · Claude · Branch `qualitaet-phase-06`. `short_aus_video.py` prüft alles vor ffmpeg, schneidet im Arbeitsordner und ersetzt drei Dateien zusammen oder keine. Sichere Fehler, Hinweise zum Anhören und nicht prüfbare Fälle getrennt. 19 neue Tests, echter Lauf bytegleich zu Short 03b. Reel 13: Leitfrage, Merksatz und Gerät anhand von Gen, BSI und Polizeiberatung korrigiert, nur als Vorschlag. 177 Python- und 14 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Zuschauerwirkung, WhatsApp-Hilfeseite zur Codelänge. Nächste Aufgabe: Review durch ChatGPT.
+
+- 23.12.2026 · Korrektur Reel 13 und Short 03a · Claude · Branch `qualitaet-phase-06`. Reel 13 mit richtigem Ablauf (Seite zeigt Code, Opfer gibt ihn in WhatsApp ein), neuem Merksatz, neuer Stimme, neuen Szenen und neuem Cover. Short 03a an Satzgrenzen neu geschnitten, mit eigenem Rahmen und eigener Komposition. Alte Fassungen unverändert. Kritiker nach drei Runden und Nachprüfung je 8/10 (Short knapp), kein K.-o.-Punkt. 177 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Offen: Hörprobe, iPhone-Menüweg, Zuschauerwirkung. Reel 11 bleibt gesperrt. Nächste Aufgabe: Hörprobe durch Arman, Review durch ChatGPT.

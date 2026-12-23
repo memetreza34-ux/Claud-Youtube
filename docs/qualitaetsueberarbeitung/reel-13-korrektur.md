@@ -1,6 +1,6 @@
 # Reel 13 (Ghost Pairing): Korrekturvorschläge
 
-Stand 23.12.2026, Phase 06a. **Nur Vorschläge.** Skript, Sprechtext, Caption, Cover und Video sind unverändert. **Die bisherige Fassung bleibt für die Veröffentlichung gesperrt**, bis Stimme, Text im Bild, Caption und Cover korrigiert sind. Vor einer Vertonung läuft der `faktenpruefer` erneut.
+Stand 23.12.2026. **Umgesetzt in Fassung 2** ([phase-06.md](phase-06.md), Abschnitt 10). Dieser Text ist der Vorschlag aus Phase 06a, der gesprochene Text steht in `skripte/sprechtexte/reel-13-ghost-pairing.txt`. **Die alte Fassung (KW50) bleibt gesperrt.**
 
 ## 1. Was falsch oder unscharf ist
 1. **Die Leitfrage steht verkehrt herum.** „Wie bekommen Betrüger diesen Code?“ In der Variante, die Gen beobachtet hat, haben sie ihn schon. WhatsApp erzeugt ihn für ihren Browser, die falsche Seite zeigt ihn an. Was ihnen fehlt, ist deine Eingabe in WhatsApp.

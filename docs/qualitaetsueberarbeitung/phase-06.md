@@ -191,3 +191,52 @@ Fast alle standen schon in `reel-regeln.md` und `erzaehlformen.md`. Ergänzt ist
    - Video 03: Die Nummer der Bank wird nur angezeigt, sie ist nicht echt.
    - Der fertige Sprechtext von Reel 18 („Millionen für die Maut-Pleite“) hat dieselbe kleine Unschärfe. Er sagt später richtig „Schadenersatz“, deshalb kein Sperrgrund.
 5. **Vor Phase 07 zu lösen:** aus meiner Sicht nichts. Reel 11 und 13 bleiben gesperrt, das hält Phase 07 nicht auf. Vor einer Neuvertonung von Reel 13 müssen Arman oder ChatGPT Merksatz und Leitfrage bestätigen. Short 03a neu schneiden, bevor er veröffentlicht wird.
+
+## 10. Reel 13 und Short 03a neu produziert (23.12.2026)
+Auftrag von Arman nach 06a. Beide alten Fassungen sind unverändert und bleiben gesperrt. Die neuen liegen daneben: `reels/2026-KW52/reel-13-ghost-pairing-v2/` und `short-03a-v2/`.
+
+### Reel 13
+- **Trick richtig herum:** Die falsche Seite zeigt den Code, das Opfer gibt ihn in WhatsApp ein, erst dann hängt ein fremdes Gerät am Konto. Keine Codelänge in Stimme, Cover oder Titel. „Oft“, weil die Reihenfolge nur Gen genau beschreibt.
+- **Merksatz** deckt alle Wege ab: nur eigene Geräte, nur selbst gestartet, bei Code, Scan oder Bestätigung für eine fremde Seite abbrechen.
+- **Neu:** Sprechtext, Stimme, Wortzeiten, Untertitel, alle Szenen, Cover, Caption. Eine Bildidee trägt das Reel: Das Kabel vom fremden Laptop findet erst Halt, wenn du den Code eintippst.
+- **Fall Osterholz entfernt.** Die Polizei nennt nicht, wie die Täter dort ins Konto kamen. Rotenburg belegt nur die Folge, nicht den Weg.
+- **Eigene Fehler unterwegs:** „Eine Freigabe storniert nie etwas“ war falsch (Short). In der ersten Regelszene stand wieder ein leeres Codefeld auf der fremden Seite, also der alte Irrtum im Bild. Eine Nachricht erschien nur am Laptop, obwohl WhatsApp sie auch am Handy zeigt. Alle drei behoben.
+
+### Short 03a
+- **Ursache:** Das zweite Stück begann 40 ms nach dem Anfang von „Er“, und die Überleitung „erzählt, …“ fehlte. Neue Schnitte liegen an Satzenden, ein neu gesprochener Rahmen macht den Short ohne das lange Video verständlich.
+- **Eigene Komposition** `Short03aFreigabe`. Video 03, Short 03b und 03c sowie deren Cover sind nicht verändert.
+
+### Prüfungen am fertigen Video
+| Prüfung | Reel 13 | Short 03a |
+|---|---|---|
+| Länge, Bild, Lautheit | 72,2 s, 1080×1920, −14,1 LUFS | 58,3 s, 1080×1920, −14,2 LUFS |
+| Abschrift durch Whisper, fertiger Ton / nur Stimme | 99,6 % / 100 % | 98,8 % / 100 % |
+| `video-kritiker` | 6 → 7 → 7,5, Nachprüfung 8 | 6 → 7 → 7, Nachprüfung knapp 8 |
+| K.-o.-Punkte zuletzt | keiner | keiner |
+| `faktenpruefer` | sauber nach zwei Runden | sauber nach zwei Runden |
+
+Die Nachprüfungen sahen nur die geänderten Stellen und den Vergleich mit Runde 3, sie waren keine vierte volle Runde. Danach kamen noch drei kleine Änderungen, die nur ich am fertigen Video geprüft habe: ein leiserer Klang bei „scannst“, ein stehender statt flackernder Rahmen, größere Schrift im zweiten Beleg des Shorts.
+
+**Hinweise der Messwerkzeuge, angesehen und begründet**
+- `bewegung.py`: 29 und 40 Stellen. Die Sprünge sind Szenenschnitte, die harten Starts kurze Tipp- und Streichbewegungen.
+- `neuigkeit.py`: Short 21,6 bis 29,2 s meldet Stillstand. Dort erscheinen Beträge, Schloss und Rückpfeil, die unter der Messschwelle liegen. Trotzdem die ruhigste Stelle.
+- `rahmung.py`: Reel 13 meldet 46 % Vollbild. Es sind die Szenen mit Handy und Laptop auf dunklem Grund, keine randlosen Fotos.
+- `randpruefung.py`: 8 und 5 Stellen. Reel 13: Laptopkante und Leuchtrahmen berühren den Bildrand, kein Text ist angeschnitten. Short: Gemeldet werden die Untertitel selbst und die Geldscheine, die oben hinausfliegen.
+- `tonpruefung.py`: „scannst“ schreibt Whisper im Mix als „scancet“. Ein leiserer Klang änderte nichts, die Stimme liegt dort rund 17 dB über der Musik. Überdeckt ist das Wort also kaum, anhören muss man es trotzdem. „Zum Beispiel“ schreibt Whisper als „z. B.“.
+- `cover_test.py`: je ein Hinweis „selbst ansehen“. Beide Schlagzeilen sind bei 135×240 lesbar.
+- `material.py`: Der Short hat nur drei Belege einer Quelle und kein echtes Foto. Die Bank ist im Polizeibericht nicht genannt, ein Foto hätte eine nahegelegt.
+
+**Offen, nicht bestanden:** niemand hat Stimme, Klänge und Schnittstellen angehört. Der Menüweg „unten rechts“ ist an keinem echten iPhone nachgesehen. Zuschauerwirkung ist nicht gemessen.
+**Schwächen, die bleiben:** „Handy links, Laptop rechts“ dominiert Reel 13, die Figur fehlt über eine Minute. Im Short trägt das gezeichnete Handy fast alles. Beide Belegkarten lassen viel Fläche leer.
+
+### Technik
+- `kompositionen-pruefen.mjs` meldete den Plan des Shorts als unbenutzt, weil es Shorts mit eigenem Plan nicht kannte. Jetzt zählen sie. Lücken, fehlende Szenen und falsches Format bleiben Fehler, dazu ein neuer Test, der am alten Stand fehlschlägt.
+- Produktionsprüfung mit T7: 0 Fehler, die 4 bekannten Hinweise zu Zeitmarken anderer Videos. 177 Python- und 15 Node-Tests, TypeScript, ESLint, 59 Kompositionen. Darin die 19 Tests zum Schutz vor Datenverlust in `short_aus_video.py`.
+- `PRODUKTION_BESTANDEN` ist eine rein technische Freigabe. Sie sagt nichts über Ton und Wirkung.
+
+### Vorschläge für Phase 07 (Stimme)
+1. Hörprobe als fester Schritt mit Zeitliste der heiklen Stellen: Schnittstellen, Fremdwörter, überdeckte Wörter. Whisper hört nur, ob man ein Wort versteht, nicht ob es natürlich klingt.
+2. Betonung und Pausen an Wendepunkten vergleichen, hier „Die Nummer allein reicht aber nicht“ und „Leg auf“.
+3. `tonpruefung.py` soll bei ÜBERDECKT den Pegelabstand zwischen Stimme und Musik nennen. Bei „scannst“ habe ich zuerst den falschen Klang verdächtigt.
+4. Wörter in `aussprache` sammeln, die Whisper wiederholt falsch hört.
+

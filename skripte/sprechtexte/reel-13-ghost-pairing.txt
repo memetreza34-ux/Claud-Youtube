@@ -1,13 +1,13 @@
-Mit acht Zeichen hängt ein fremdes Handy an deinem WhatsApp. Wie bekommen Betrüger diesen Code?
+Jemand kann dein WhatsApp mitlesen, während bei dir alles normal aussieht. Und du hast ihn selbst reingelassen.
 ---
-Willkommen beim Strichermittler.
+Ein Bekannter schreibt dir: Stimm bitte kurz für meine Nichte ab. Oft ist dieses Konto selbst schon gekapert. Der Link führt auf eine gefälschte Seite, und die will deine Telefonnummer.
 ---
-Ein Fall aus dem Landkreis Osterholz: Unbekannte übernehmen das WhatsApp-Konto einer Mitarbeiterin aus der Gastronomie. Dann schreiben sie ihrer Chefin, mit einer erfundenen Geschichte. Die Chefin überweist einen hohen dreistelligen Betrag.
+Mit dieser Nummer wollen die Täter bei WhatsApp ein neues Gerät anmelden. So, wie du sonst deinen Laptop verbindest. Die Nummer allein reicht aber nicht. Es fehlt noch deine Zustimmung.
 ---
-Wie die Täter an das Konto kamen, sagt die Polizei nicht. Sie warnt aber vor einer Masche namens Ghost Pairing. Die beginnt oft mit einer Nachricht von einem bekannten Kontakt: Bitte stimm kurz ab. Der Link führt auf eine gefälschte Seite. Dort sollst du deine Telefonnummer eingeben.
+Deshalb zeigt dir die falsche Seite jetzt oft einen Code. Den sollst du in WhatsApp eingeben, angeblich für deine Stimme. In Wahrheit gibst du damit ein fremdes Gerät frei.
 ---
-Und jetzt kommt der Trick: Im Hintergrund starten die Täter bei WhatsApp eine echte Geräteverknüpfung. Dafür gibt es einen achtstelligen Kopplungscode. Gibst du ihn ein oder bestätigst die Anfrage, hängt das Handy der Täter an deinem Konto.
+Das Gemeine: Dein WhatsApp läuft ganz normal weiter. Die Täter lesen mit und schreiben in deinem Namen. Im Landkreis Rotenburg sollten die Kontakte einer betroffenen Frau plötzlich einen vierstelligen Betrag überweisen. Nach bisherigem Stand der Polizei hat das niemand getan.
 ---
-Das Gemeine: Dein WhatsApp läuft ganz normal weiter. Die Täter lesen mit und schreiben in deinem Namen. Im Landkreis Rotenburg bekamen die Kontakte einer Frau so eine Zahlungsaufforderung über einen vierstelligen Betrag. Angeblich war ihr Überweisungslimit erreicht. Überwiesen hat dort nach Polizeiangaben niemand.
+Öffne deshalb jetzt WhatsApp. Am iPhone gehst du unten rechts auf dein Profil oder die Einstellungen, bei Android auf die drei Punkte oben rechts. Dort stehen deine verknüpften Geräte. Ist eins dabei, das du nicht kennst, melde es sofort ab.
 ---
-Prüf deshalb jetzt deine verknüpften Geräte: am iPhone unter Einstellungen, bei Android über die drei Punkte oben rechts. Steht da ein Gerät, das du nicht kennst, melde es sofort ab. Tipp nie einen WhatsApp-Code auf einer fremden Seite ein, und bestätige keine Verknüpfung, die du nicht selbst gestartet hast. Und bittet dich jemand per WhatsApp um Geld: ruf ihn an. Ich bleibe dran.
+Verknüpfe WhatsApp nur mit deinen eigenen Geräten, und nur, wenn du es selbst gestartet hast. Will eine fremde Seite, dass du einen Code eingibst, etwas scannst oder bestätigst: Brich ab. Keine Abstimmung im Netz braucht Zugriff auf dein WhatsApp.

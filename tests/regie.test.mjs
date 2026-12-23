@@ -220,6 +220,16 @@ test("kompositionen-pruefen: Short aus langem Video", () => {
   erwarte(short([[1.5, 2.5, 0]], 30), 1, /Bild 15: keine Szene/);
 });
 
+test("kompositionen-pruefen: Short mit eigenem Plan, den kein langes Video benutzt", () => {
+  const nurShort = (stuecke, info, eigene = "{ a: () => null }") => projekt({ info, root: `import { Composition } from "remotion"; import { ShortAusVideo } from "./regie/ShortAusVideo"; import { PLAN } from "./plaene/probe";
+    const S = () => <ShortAusVideo plan={PLAN} stuecke={${JSON.stringify(stuecke)}} ordner="x" eigeneSzenen={${eigene}} />;
+    export const RemotionRoot = () => <Composition id="S" component={S} durationInFrames={30} fps={30} width={1080} height={1920} />;` })();
+  erwarte(nurShort([[0, 0.5, 0], [1, 1.5, 0.5]]), 0, /1 mit Szenenplan geprüft/);
+  erwarte(nurShort([[0, 0.5, 0], [1, 1.5, 0.5]], { format: "16:9" }), 1, /Format 16:9/);
+  erwarte(nurShort([[1.5, 2.5, 0]]), 1, /keine Szene/);
+  erwarte(nurShort([[0, 1, 0]], undefined, "{}"), 1, /nicht in eigeneSzenen/);
+});
+
 test("fehlende private Medien: öffentlich „nicht geprüft“, in der Produktion Fehler", () => {
   const p = projekt({ plan: [F(0, 2, { bild: "x/fehlt.jpg" })] });
   erwarte(p(), 0, /NICHT GEPRÜFT: 1 private/);
