@@ -27,6 +27,7 @@ PROFILE = {
     "c128": ("CYCLES", 128, 0.02, 100, 8),
     "c64": ("CYCLES", 64, 0.04, 100, 6),
     "c32": ("CYCLES", 32, 0.08, 100, 5),
+    "film": ("CYCLES", 40, 0.06, 100, 12),  # gewählt: wenige Strahlen, aber genug Wege durch das Acryl
     "c64-75": ("CYCLES", 64, 0.04, 75, 6),
     "eevee64": ("BLENDER_EEVEE", 64, 0, 100, 0),
     "eevee32": ("BLENDER_EEVEE", 32, 0, 100, 0),
@@ -81,7 +82,7 @@ def papier():
 
 
 PAPIER = papier()
-LINIENSTOFF = stoff("Linie", (1.0, 0.25, 0.01), 0.4, Emission_Color=(1.0, 0.22, 0.01, 1), Emission_Strength=2.2)
+LINIENSTOFF = stoff("Linie", (1.0, 0.16, 0.0), 0.6, Emission_Color=(1.0, 0.13, 0.0, 1), Emission_Strength=0.55)
 
 
 def kartenform():
@@ -141,6 +142,17 @@ for m in bpy.data.materials:
         m.use_raytrace_refraction = True
         m.thickness_mode = "SLAB"
         m.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.12
+        # Cycles ohne Kaustik lässt durch Acryl kein Licht: für Schatten- und Streustrahlen ist es deshalb einfach klar
+        n, l = m.node_tree.nodes, m.node_tree.links
+        weg, klar, mix, oder = n.new("ShaderNodeLightPath"), n.new("ShaderNodeBsdfTransparent"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeMath")
+        klar.inputs[0].default_value = (0.90, 0.94, 0.95, 1)
+        oder.operation = "MAXIMUM"
+        l.new(weg.outputs["Is Shadow Ray"], oder.inputs[0])
+        l.new(weg.outputs["Is Diffuse Ray"], oder.inputs[1])
+        l.new(oder.outputs[0], mix.inputs[0])
+        l.new(n["Principled BSDF"].outputs[0], mix.inputs[1])
+        l.new(klar.outputs[0], mix.inputs[2])
+        l.new(mix.outputs[0], n["Material Output"].inputs[0])
 farben = [(n, c) for n, z, c in FRAKTIONEN for _ in range(z)]
 wuerfel = random.Random(9)
 start = [AB_KARTEN + KARTEN_STREU * i / 82 for i in range(83)]
@@ -194,7 +206,7 @@ for i, ((w, reihe, r), (name, c)) in enumerate(zip(plaetze(), farben)):
     ab = AB_SORT + SORT_STREU * folge / 82
     x0, y0 = STAPEL[n]
     ende = (x0 + wuerfel.gauss(0, 0.0007), y0 + wuerfel.gauss(0, 0.0007), h * ZD)
-    enddreh = drall + (math.pi if wuerfel.random() < 0.5 else 0) + wuerfel.gauss(0, 0.012)
+    enddreh = drall + math.pi + wuerfel.gauss(0, 0.012)  # Falz nach vorn: jede Stimme zeigt genau eine Kante
     oben = max(ruhe[2], ende[2]) + 0.06 + wuerfel.random() * 0.03
     p = (ruhe, (ruhe[0], ruhe[1], oben), (ende[0], ende[1], oben + 0.02), ende)
     for f in spanne(ab, ab + FLUG2):
@@ -239,7 +251,7 @@ for f in [0, *spanne(LINIE, LINIE + LINIE_DAUER)]:
 # ───────── Licht ─────────
 lampe("SUN", (-0.80, 0.52, 0.72), (0, 0, 0), 3.6, (1.0, 0.85, 0.66), 0.025)
 lampe("AREA", (0.35, 1.0, 1.1), (0, 0.1, 0.1), 14, (0.79, 0.89, 1.0), 1.3)
-lampe("AREA", (0.45, -1.2, 0.75), (0, -0.1, 0.1), 6, (1.0, 0.93, 0.84), 1.0)
+lampe("AREA", (0.45, -1.2, 0.75), (0, -0.1, 0.1), 9, (1.0, 0.93, 0.84), 1.0)
 
 # ───────── Kamera: Zeit, Ort, Blickpunkt, Brennweite, Schärfepunkt ─────────
 WEG = [
@@ -315,6 +327,14 @@ else:
     y.taa_render_samples = proben
     y.use_raytracing = True
     y.use_shadows = True
+
+if "--nur-objekte" in sys.argv:  # Messung Hybrid: Hintergrund weg, Pult fängt nur noch Schatten
+    s.render.film_transparent = True
+    for o in s.objects:
+        if o.name.startswith("Pult"):
+            o.is_shadow_catcher = True
+        elif o.name.startswith(("Saal", "Rang")):
+            o.hide_render = True
 
 ziel = Path(ordner)
 ziel.mkdir(parents=True, exist_ok=True)

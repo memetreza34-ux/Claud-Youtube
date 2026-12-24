@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 08a (echte Qualitätsproben): sechs Standbilder fertig, warten auf die Bildbewertung durch Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-08a.md](docs/qualitaetsueberarbeitung/phase-08a.md). Phase 08: Konzepte angenommen, die SVG-Skizzen sind kein Ziel für das Design. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**24.12.2026 · Phase 09, Bewegungsprobe: stummes Testvideo (8 s) zu 39 Sitzen und 44 Stimmen fertig, wartet auf die Bewertung durch Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-09-probe.md](docs/qualitaetsueberarbeitung/phase-09-probe.md). Endrender 28 Min. 39 Sek. statt hochgerechnet 4 bis 9 Stunden. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT bewerten die sechs Bilder aus [Phase 08a](docs/qualitaetsueberarbeitung/phase-08a.md). Die Bilder liegen privat, Arman gibt sie weiter. Danach Freigabe oder Korrekturen. Eine Animation erst in Phase 09 mit eigener Freigabe. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT bewerten das Testvideo aus der [Bewegungsprobe Phase 09](docs/qualitaetsueberarbeitung/phase-09-probe.md). Es liegt privat, Arman gibt es weiter. Danach Freigabe oder Korrekturen. Kein weiterer Render, keine neue Stimme und kein vollständiger Short ohne eigene Freigabe. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -90,3 +90,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Phase 08 · Claude · Branch `qualitaet-phase-08` ab d0adb6e. Eigene Videos (Kontaktbögen Reel 14, 15, 18, Helligkeit von 18 Videos) und acht Vorbild-Videos (nur Vorschaubilder) ausgewertet. Vier Szenen in je zwei Varianten mit Skizzen und Empfehlung, aktuelles Beispiel Spritpreisdeckel mit Quellen. Zwei kleine Klarstellungen in `regie-system.md` und `themen.md`, `tools/bilder.py` meldet eine überlastete Bildsuche jetzt als Fehler. Fund: Das Saalfoto in Reel 18 zeigt einen anderen Untersuchungsausschuss, im Video korrekt als Symbolbild gekennzeichnet. 219 Python- und 15 Node-Tests, TypeScript, ESLint und 59 Kompositionen bestanden, Produktionsprüfung mit T7 ohne Fehler und mit 4 bekannten Hinweisen. Ungeprüft: Wirkung auf Zuschauer, Bewegung der Vorbilder, Ausschnitte der Fotos im Hochformat. Nächste Aufgabe: Review durch ChatGPT.
 
 - 23.12.2026 · Phase 08a · Claude · Branch `qualitaet-phase-08` ab ddac376. Drei Szenen in je zwei Zuständen (Pkw-Maut, Wahl Magdeburg, KI-Agenten) als Standbilder 1080 × 1920, Bild aus Blender, Schrift aus Remotion (`Phase08aBild`). Freie Fotos und amtliches Dokument, Nachweise im Bericht. 219 Python- und 15 Node-Tests, TypeScript, ESLint und 60 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Wirkung auf Zuschauer, Bewegung, Renderzeit für ganze Szenen. Nächste Aufgabe: Bildbewertung durch Arman und ChatGPT.
+
+- 24.12.2026 · Phase 09 Bewegungsprobe · Claude · Branch `qualitaet-phase-08` ab 1e5a9b2, nach Review 08a auf main (8ccae6e). Parlamentsszene in Blender animiert, Schrift in Remotion. Farbe nur für Sitze, 39 blaue Plättchen neben dem Stapel mit 44, fünf als Mindestzahl ohne Herkunft, Andere und Enthaltungen vollständig, Texte im freien Bereich. Acht Renderprofile an Kontrollbildern gemessen, gewählt Cycles mit 40 Strahlen und Entrauschen. Getrennter Hintergrund brachte keine Zeitersparnis. Rechnerische Hochrechnung für Shorts ungetestet. Nächste Aufgabe: Bewertung durch Arman und ChatGPT.

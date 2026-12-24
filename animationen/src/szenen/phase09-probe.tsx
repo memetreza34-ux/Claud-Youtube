@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
-import { AbsoluteFill, continueRender, delayRender, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import React from "react";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { NOIR_ORANGE } from "../noir-buehne";
 import { TEXT_SCHRIFT } from "../stil";
+import ankerDaten from "./phase09-anker.json";
 
 /**
  * Phase 09: stumme Bewegungsprobe „39 Sitze, 44 Stimmen“ (8 s). Blender liefert die Bilder und je Bild die
  * Bildschirmkoordinaten der Stapel (blender/szene2_film.py), Remotion setzt die Schrift an diese Punkte.
- * Bilder liegen privat in public/phase-09/film/. Kein Reel, keine Stimme.
+ * Bilder liegen privat in public/phase-09/film/. phase09-anker.json ist der Auszug aus der
+ * dort mitgeschriebenen anker.json und muss nach geänderter Kamera oder Stapeln erneuert werden. Kein Reel, keine Stimme.
  */
 export type Phase09Props = { zonen: boolean };
 export const PHASE09_BILDER = 240;
@@ -17,6 +19,7 @@ const MITTE = (FREI.links + FREI.rechts) / 2;
 const SCHATTEN = "0 2px 5px rgba(0,0,0,0.6), 0 4px 28px rgba(0,0,0,0.75)";
 
 type Anker = Record<string, [number, number]>;
+const ANKER = ankerDaten as unknown as Anker[];
 const c01 = (x: number) => Math.min(1, Math.max(0, x));
 const weich = (x: number) => 1 - Math.pow(1 - c01(x), 3);
 /** 0 → 1 → 0 zwischen ab und bis (Sekunden). */
@@ -53,17 +56,7 @@ export const Phase09Probe: React.FC<Phase09Props> = ({ zonen }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = f / fps;
-  const [anker, setAnker] = useState<Anker[] | null>(null);
-  const [warten] = useState(() => delayRender("Ankerpunkte laden"));
-  useEffect(() => {
-    fetch(staticFile("phase-09/film/anker.json"))
-      .then((r) => r.json())
-      .then((d: Anker[]) => {
-        setAnker(d);
-        continueRender(warten);
-      });
-  }, [warten]);
-  const a = anker?.[f];
+  const a = ANKER[f];
   const dunkel = Math.max(blende(s, 0.1, 1.75), blende(s, 1.95, 3.25), blende(s, 5.95));
   return (
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
@@ -74,13 +67,13 @@ export const Phase09Probe: React.FC<Phase09Props> = ({ zonen }) => {
       <Titel s={s} ab={1.95} bis={3.25} gross="Geheime Wahl" klein="Die Stimmen haben keine Farbe" />
       {a && (
         <>
-          <Marke s={s} ab={3.8} bis={4.75} ort={hoeher(a["34"], 34)} zahl="34" wort="Andere" />
-          <Marke s={s} ab={3.95} bis={4.75} ort={hoeher(a["5"], 34)} zahl="5" wort="enthalten" />
-          <Marke s={s} ab={4.1} bis={4.95} ort={hoeher(a["44"], 34)} zahl="44" wort="Siegmund" />
+          <Marke s={s} ab={3.45} bis={4.4} ort={hoeher(a["34"], 34)} zahl="34" wort="Andere" />
+          <Marke s={s} ab={3.6} bis={4.95} ort={hoeher(a["5"], 34)} zahl="5" wort="enthalten" />
+          <Marke s={s} ab={3.75} bis={4.95} ort={hoeher(a["44"], 34)} zahl="44" wort="für Siegmund" />
           <Marke s={s} ab={5.2} ort={mitte(a.marke44, a.fuss44, 0.45)} zahl="44" wort="Stimmen" g={132} dunkel auf />
           <Marke s={s} ab={5.4} ort={mitte(a.marke39, a.fuss39, 0.45)} zahl="39" wort="AfD-Sitze" g={132} auf />
           {blende(s, 6.1) > 0 && (
-            <div style={{ position: "absolute", left: a.fuenfrand[0] + 26, top: a.fuenfrand[1], transform: `translateY(-50%) translateX(${(1 - weich((s - 6.1) / 0.3)) * -24}px)`, opacity: blende(s, 6.1), fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 60, letterSpacing: -1, whiteSpace: "nowrap", color: NOIR_ORANGE, textShadow: SCHATTEN }}>mindestens 5</div>
+            <div style={{ position: "absolute", left: a.fuenfrand[0] + 26, top: a.fuenfrand[1], transform: `translateY(-50%) translateX(${(1 - weich((s - 6.1) / 0.3)) * -24}px)`, opacity: blende(s, 6.1), fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 60, letterSpacing: -1, whiteSpace: "nowrap", color: NOIR_ORANGE, textShadow: SCHATTEN }}>5 mehr</div>
           )}
         </>
       )}
