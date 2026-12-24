@@ -1,6 +1,7 @@
 """Phase 09 – Bewegungsprobe: 83 Sitze -> 83 anonyme Stimmen -> 44 Stimmen neben 39 Sitzen.
 
   blender -b -P blender/szene2_film.py -- <profil> <ordner> <bilder>      Bilder: 0-239 | 30,95,200 | 0-239/4
+Fortsetzen: denselben Befehl noch einmal. Nach Änderungen an Code, Texturen oder Profil einen neuen Ordner nehmen.
 Farbe steht nur für Sitze. Die Karten verlieren ihre Farbe, bevor sie die Urne erreichen; wohin eine Karte
 danach geht, ist ausgelost. Die 39 blauen Plättchen sind Sitze und liegen neben den Stimmen, nie darin.
 """
@@ -17,6 +18,7 @@ from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 T0 = time.time()
+from fortsetzen import bild_sichern, kennung, ordner_oeffnen, png_ganz, schreiben  # noqa: E402
 from gemeinsam import bildstoff, flaeche, lampe, quader, stoff  # noqa: E402
 from szene2_wahl import FRAKTIONEN, STUFE, hintergrund, plaetze, raenge, s, urne  # noqa: E402
 
@@ -337,7 +339,11 @@ if "--nur-objekte" in sys.argv:  # Messung Hybrid: Hintergrund weg, Pult fängt 
             o.hide_render = True
 
 ziel = Path(ordner)
-ziel.mkdir(parents=True, exist_ok=True)
+hier = Path(__file__).parent
+texturen = [bpy.path.abspath(i.filepath) for i in bpy.data.images if i.source == "FILE" and i.filepath]
+ordner_oeffnen(ziel, kennung(
+    [bpy.app.version_string, profil, PROFILE.get(profil), "--saat" in sys.argv, "--nur-objekte" in sys.argv],
+    [__file__, hier / "gemeinsam.py", hier / "szene2_wahl.py", *texturen]), profil)
 schritt = 1
 if "/" in wahl:
     wahl, schritt = wahl.split("/")
@@ -354,19 +360,22 @@ if profil != "anker":
     for f in range(BILDER):
         s.frame_set(f)
         aus.append({k: [round(v.x * 1080, 1), round((1 - v.y) * 1920, 1)] for k, v in ((k, world_to_camera_view(s, kam, Vector(p))) for k, p in ANKER.items())})
-    (ziel / "anker.json").write_text(json.dumps(aus))
+    schreiben(ziel / "anker.json", json.dumps(aus))
 print(f"AUFBAU {time.time() - T0:.1f} s", flush=True)
 zeiten = {}
 for f in bilder:
     pfad = ziel / f"{f:04d}.png"
-    if pfad.exists() and profil not in ("entwurf",) and "--neu" not in sys.argv:
-        continue  # abgebrochene Läufe setzen fort
+    if profil != "entwurf" and "--neu" not in sys.argv and png_ganz(pfad):
+        continue  # abgebrochene Läufe setzen fort, der Ordner gehört nachweislich zu diesem Aufbau
     t = time.time()
     s.frame_set(f)
     if art == "CYCLES":
         s.cycles.seed = f + (1000 if "--saat" in sys.argv else 0)  # Rauschen wandert, --saat prüft das Flimmern
-    s.render.filepath = str(pfad)
-    bpy.ops.render.render(write_still=True)
+    def rendern(datei):
+        s.render.filepath = str(datei)
+        bpy.ops.render.render(write_still=True)
+    bild_sichern(pfad, rendern)
     zeiten[f] = round(time.time() - t, 2)
     print(f"BILD {f} {zeiten[f]} s", flush=True)
-(ziel / f"zeiten-{bilder[0]}.json").write_text(json.dumps(zeiten))
+if zeiten:
+    schreiben(ziel / f"zeiten-{min(zeiten)}.json", json.dumps(zeiten))

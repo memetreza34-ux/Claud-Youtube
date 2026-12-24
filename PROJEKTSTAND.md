@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**24.12.2026 · Phase 09, Bewegungsprobe: stummes Testvideo (8 s) zu 39 Sitzen und 44 Stimmen fertig, wartet auf die Bewertung durch Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-09-probe.md](docs/qualitaetsueberarbeitung/phase-09-probe.md). Endrender 28 Min. 39 Sek. statt hochgerechnet 4 bis 9 Stunden. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**24.12.2026 · Phase 10, Schnitt, Ton, Untertitel und Regie: Bericht, Korrekturen und Konzept einer Vergleichsprobe fertig, wartet auf Review durch ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10.md](docs/qualitaetsueberarbeitung/phase-10.md). Die Bewegungsprobe aus Phase 09 ist von Arman angenommen und unverändert. Kein Merge, nichts gerendert oder veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT bewerten das Testvideo aus der [Bewegungsprobe Phase 09](docs/qualitaetsueberarbeitung/phase-09-probe.md). Es liegt privat, Arman gibt es weiter. Danach Freigabe oder Korrekturen. Kein weiterer Render, keine neue Stimme und kein vollständiger Short ohne eigene Freigabe. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – ChatGPT prüft Phase 10. Danach entscheidet Arman über die Vergleichsprobe „Fünf Stimmen“ (rund 26 s): neue Stimme, Musikfassung und ein Remotion-Render, kein neuer Blender-Render. Bis dahin nichts davon erzeugen. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -92,3 +92,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Phase 08a · Claude · Branch `qualitaet-phase-08` ab ddac376. Drei Szenen in je zwei Zuständen (Pkw-Maut, Wahl Magdeburg, KI-Agenten) als Standbilder 1080 × 1920, Bild aus Blender, Schrift aus Remotion (`Phase08aBild`). Freie Fotos und amtliches Dokument, Nachweise im Bericht. 219 Python- und 15 Node-Tests, TypeScript, ESLint und 60 Kompositionen bestanden, Produktionsprüfung mit T7 0 Fehler und 4 bekannte Hinweise. Ungeprüft: Wirkung auf Zuschauer, Bewegung, Renderzeit für ganze Szenen. Nächste Aufgabe: Bildbewertung durch Arman und ChatGPT.
 
 - 24.12.2026 · Phase 09 Bewegungsprobe · Claude · Branch `qualitaet-phase-08` ab 1e5a9b2, nach Review 08a auf main (8ccae6e). Parlamentsszene in Blender animiert, Schrift in Remotion. Farbe nur für Sitze, 39 blaue Plättchen neben dem Stapel mit 44, fünf als Mindestzahl ohne Herkunft, Andere und Enthaltungen vollständig, Texte im freien Bereich. Acht Renderprofile an Kontrollbildern gemessen, gewählt Cycles mit 40 Strahlen und Entrauschen. Getrennter Hintergrund brachte keine Zeitersparnis. Rechnerische Hochrechnung für Shorts ungetestet. Nächste Aufgabe: Bewertung durch Arman und ChatGPT.
+
+- 24.12.2026 · Phase 10 · Claude · Branch `qualitaet-phase-08` ab f34df13, nach Review 09 auf main (35e3750). Reel 13 v2, 18, 14 und Short 03a v2 mit Ton und Zeitstempeln ausgewertet: keine Sprechpause ab 0,6 s, Schnitte meist am Satzanfang, doppelte Texte. `musik.py` und `klang.py` schützen den Altbestand, `--pausen` wirkt auch am Ende, Blender-Fortsetzung nur bei gleicher Kennung und vollständigen Bildern (`blender/fortsetzen.py`). Neue Untertitel-Aufteilung `ruhig` nur für neue Videos, alte unverändert. Öffentliche Prüfung: 0 Fehler, 2 bekannte Hinweise (233 Python- und 20 Node-Tests, davon 14 und 5 neu, TypeScript, ESLint, 61 Kompositionen). Produktionsprüfung mit T7: 0 Fehler, 4 bekannte Hinweise. Ungeprüft: Klang mit dem Ohr, neue Untertitel im Bild, Höhe des Untertitelbandes in der App. Nächste Aufgabe: Review durch ChatGPT.

@@ -11,15 +11,16 @@ Im Szenenplan: klaenge: [{ name: "<name>", ab: <Wortzeit> }] oder atmo: { name: 
 Für Klänge, die lokal nicht gut genug werden: ElevenLabs (kostet Geld → nur mit Armans OK).
 """
 import argparse
+import os
 import subprocess
 import sys
+import tempfile
 import wave
 from pathlib import Path
 
 try:
     import numpy as np
 except ImportError:  # NumPy liegt in der Screenshot-Umgebung (System-Python hat es nach dem Update nicht)
-    import os
     _py = Path(__file__).resolve().parent / "screenshots" / ".venv" / "bin" / "python"
     os.execv(_py, [str(_py), "-I", *sys.argv])
 
@@ -341,11 +342,19 @@ def speichern(st, pfad):
     if len(laut):
         st = st[:, max(0, laut[0] - int(0.002 * SR)):]
     daten = (st.T * 32767).astype("<i2")
-    with wave.open(str(pfad), "wb") as w:
-        w.setnchannels(2)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(daten.tobytes())
+    # erst vollständig daneben schreiben, dann umbenennen: nie ein halber Klang, der alte bleibt bei Abbruch stehen
+    fd, tmp = tempfile.mkstemp(prefix=f".{pfad.stem}-", suffix=".wav", dir=pfad.parent)
+    os.close(fd)
+    try:
+        with wave.open(tmp, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes(daten.tobytes())
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, pfad)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
 
 
 def ansehen(wav):
@@ -381,17 +390,20 @@ def main():
         return
     if a.art not in ARTEN:
         sys.exit(f"Unbekannt: {a.art}. --liste zeigt alle.")
+    name = a.name or a.art
+    if name != Path(name).name or name.startswith("."):
+        sys.exit(f"--name ist nur ein Dateiname ohne Ordner: {name} (anderer Ordner: --ziel)")
+    ordner = Path(a.ziel) if a.ziel else ZIEL
+    pfad = ordner / f"{name}.wav"
+    if pfad.exists() and not a.ueberschreiben:
+        sys.exit(f"{pfad} gibt es schon – anderen --name wählen oder --ueberschreiben.")
     global rng
     rng = np.random.default_rng(a.seed)
     fn = ARTEN[a.art][0]
     st = fn(a.dauer, a.hoehe) if a.dauer else fn(h=a.hoehe)
     if a.hall > 0:
         st = np.stack([hall(st[0], a.hall)[0], hall(st[1], a.hall)[1]])
-    ordner = Path(a.ziel) if a.ziel else ZIEL
     ordner.mkdir(parents=True, exist_ok=True)
-    pfad = ordner / f"{a.name or a.art}.wav"
-    if pfad.exists() and not a.ueberschreiben:
-        sys.exit(f"{pfad} gibt es schon – anderen --name wählen oder --ueberschreiben.")
     speichern(st, pfad)
     print(pfad)
     print(ansehen(pfad))

@@ -180,7 +180,7 @@ export const Regie: React.FC<{
   plan: Szene[];
   audio?: string;
   musik?: string; // fertige Musik aus tools/musik.py (duckt schon unter der Stimme)
-  untertitel?: { datei: string; ohne?: [number, number][] };
+  untertitel?: { datei: string; ohne?: [number, number][]; ruhig?: boolean; top?: number }; // ruhig: Seiten nach Wortgruppen, top: Oberkante des 300 px hohen Bandes
   eigeneSzenen?: Record<string, (s: number, sz: Szene) => React.ReactNode>;
   zeit?: number; // fremde Zeit in Sekunden (Short aus langem Video): nur Bild, Ton kommt von außen
 }> = ({ plan, audio, musik, untertitel, eigeneSzenen = {}, zeit }) => {
@@ -305,7 +305,7 @@ export const Regie: React.FC<{
         {sz.kapitel && !hoch ? <KapitelTitel s={s} ab={sz.ab} nr={sz.kapitel.nr} text={sz.kapitel.text} /> : null}
         {sz.reaktion ? <ReaktionsPop s={s} ab={sz.reaktion.ab} bis={sz.reaktion.bis} pose={sz.reaktion.pose} text={sz.reaktion.text} /> : null}
       </FilmLook>
-      {untertitel && !getInputProps().ohneUntertitel ? <Untertitel datei={untertitel.datei} top={hoch ? H - 420 : H - 180} wechselMs={1080} groesse={hoch ? 60 : 46} saetze ohne={untertitel.ohne} /> : null}
+      {untertitel && !getInputProps().ohneUntertitel ? <Untertitel datei={untertitel.datei} top={untertitel.top ?? (hoch ? H - 420 : H - 180)} wechselMs={1080} groesse={hoch ? 60 : 46} saetze ruhig={untertitel.ruhig} ohne={untertitel.ohne} /> : null}
     </AbsoluteFill>
   );
 };
