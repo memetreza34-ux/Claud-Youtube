@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**23.12.2026 · Phase 08 als Konzept geprüft; endgültige Bildqualität noch nicht abgenommen. Nächster Schritt: gezielte echte Standbildproben (08a).** [Stand ddac376](https://github.com/memetreza34-ux/Claud-Youtube/commit/ddac376) auf `qualitaet-phase-08`. Arman hat Reel 13 v2 und Short 03a v2 ausdrücklich zur Veröffentlichung freigegeben; Upload durch Arman, Status noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion im Rahmen der Überarbeitung ohne separate Freigabe.
+**24.12.2026 · Phase 08a: Code und Bericht geprüft, sechs private Standbilder warten auf Bildabnahme.** [Stand 1e5a9b2](https://github.com/memetreza34-ux/Claud-Youtube/commit/1e5a9b2) auf `qualitaet-phase-08`. Arman hat Reel 13 v2 und Short 03a v2 ausdrücklich zur Veröffentlichung freigegeben; Upload durch Arman, Status noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion im Rahmen der Überarbeitung ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -50,7 +50,7 @@ Ausgehend von d0adb6e (oder neuerem bestätigtem Stand), eigener Branch `qualita
 - Bestehende Noir-Figur und Markenfarben erhalten; echte Fotos/Clips können bildfüllend sein und müssen nicht immer in dunklem Kartenrahmen erscheinen. Keine künstliche Dramatisierung bei Politik/Opfern. Kein pauschales Umstyling aller alten Videos.
 - Phase 08 mit konkreten Bildentscheidungen, Vergleichsskizzen, Quellen und offenen Hypothesen dokumentieren. Keine zusätzlichen Pflichtfelder oder Score-Systeme. Keine Produktion ohne Armans expliziten Auftrag; private Bilder und Videos bleiben auf T7, kein Push dieser Medien. Reel 17/19 und freigegebene Exporte unverändert. Kein Merge/Force-Push. Bericht und Projektstand pushen, Review abwarten.
 
-## Nächster Auftrag – Phase 08a: hochwertige visuelle Proben
+## Ausgeführter Auftrag – Phase 08a: hochwertige visuelle Proben
 
 Arman betont: keine langweiligen oder minderwertigen Szenen. Die SVG-Skizzen in Phase 08 erklären nur die Ideen; sie sind ausdrücklich kein Stilziel und keine optische Abnahme. Keine weiteren bloßen Konzeptberichte oder Folien. Nach Armans ausdrücklicher Freigabe auf qualitaet-phase-08 von ddac376 aus mit wenigen echten lokalen 1080×1920-Standbildproben arbeiten.
 
@@ -60,11 +60,15 @@ Arman betont: keine langweiligen oder minderwertigen Szenen. Die SVG-Skizzen in 
 - Vorbildmethoden statt kopierter Designs; Vorschaubilder sind keine Bewegungsanalyse. Kein neuer Toolstack ohne konkreten Nutzen. Standbilder in voller Größe plus Handy-Vorschau, alt/neu und Zustand vorher/nachher zeigen. Arman entscheidet anhand der sichtbaren Qualität, nicht anhand einer Agentennote. Falls eine Szene schwach ist, eine gezielte Verbesserung statt weiterer Serien.
 - Nur nach ausdrücklicher Freigabe durch Arman lokale Standbilder und dafür notwendiges freies Material aus den bereits erlaubten Quellen. Keine neuen KI-Bilder, Stimmen, Modell-Downloads, Flow/Credits, keine vollständigen Videos, keine Veröffentlichung. Alte Exporte und Reel 17/19 schützen. Erst nach Bildabnahme eine kurze bewegte Probe in Phase 09 mit separatem OK. Private Medien lokal auf T7, kein Push dieser Dateien. Bericht, Stand und Code pushen, kein Merge.
 
+## Nächster Schritt – Bildabnahme 08a
+
+Arman soll die sechs final beschrifteten PNGs aus `animationen/public/phase-08a/render/` (bild-1a/b, bild-2a/b, bild-3a/b) im Chat teilen. Nicht mit Rohbildern (`szene…`) verwechseln. Keine visuelle Freigabe aus Bericht oder Code allein. Vor Phase 09 die sichere Position der Zahlen und Quellen bei 1b/2a/2b klären (Code platziert einzelne Texte bis y=1784 bei 1920 Höhe); die Chip-Hochzeit ausdrücklich als freie Illustration, nicht als rekonstruierter tatsächlicher Test, kennzeichnen. Quellen und Verfahrensstand vor einer späteren Produktion neu prüfen. Renderkosten in Zeit: bei 1–2,5 min/Frame ca. 2,5–6,25 h für 150 Frames, ohne weitere Optimierung. Nach Bildfreigabe kurze Bewegungsprobe mit messbarer Renderzeit (Hybrid aus Blender und Remotion prüfen), kein vollständiges Reel. Keine weitere Produktion ohne Zustimmung. Private Medien geschützt.
+
 ## Hier weiterarbeiten
 
 1. Zuerst diesen Stand auf main lesen. Dann aktuelle Branches, neue Commits und den Bericht `docs/qualitaetsueberarbeitung/phase-06.md` auf Claudes Arbeitsbranch prüfen. Bei älteren lokalen Kopien die GitHub-Fassung vergleichen. Laufende Arbeit nicht doppelt beginnen.
 2. Claude setzt um, prüft Gegenargumente und liefert Branch, Commit, Tests, offene Risiken und begründete Einwände. Eigener Branch, kein automatischer Merge oder Force-Push. Arman vermittelt die Antworten.
-3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 08 ist konzeptionell geprüft; Phase 08a ist der nächste Auftrag, Standbilder nur nach Armans Freigabe.
+3. ChatGPT prüft Diff und Testfälle unabhängig, reproduziert Fehler soweit möglich und schreibt den nächsten kopierbaren Prompt für Claude. Bei Lücken zuerst Korrekturauftrag. Phase 08a wartet auf die tatsächliche Bildabnahme; Phase 09 erst nach dieser und eigener Freigabe.
 4. Bei jeder Übergabe den Stand oben aktualisieren und unten einen Eintrag ergänzen. Datum, Phase, Branch und geprüften Code-Commit, Änderungen, Testresultate, ungeprüfte Punkte, nächste Aufgabe und Zuständigkeit festhalten. Claude dokumentiert auf seinem Branch, ChatGPT führt nach dem Review die Übersicht auf main fort. Keine automatische Synchronisierung.
 
 ## Kosten und Produktion
@@ -114,3 +118,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 23.12.2026 · Review 07a bei d0adb6e · 68/68 Tests aus test_stimme.py, test_short.py, test_hoeren.py und test_wortlisten.py unabhängig bestanden (42,7 s). Die vertauschte Cache-Paar-Gegenprobe wird abgelehnt, timestampMs korrekt verschoben. Tests zu Rollback und alter Whisper-Abschrift grün. Claude meldet 218 Python- und 15 Node-Tests, vollständige Produktionsprüfung mit 4 bekannten Hinweisen und unveränderte private Exporte. Hier keine private T7, echten Sprachlauf, Klangqualität oder gesamte Suite unabhängig geprüft. Restrisiko bei Stromausfall bleibt. Phase 07a technisch angenommen, ohne Produktionsfreigabe. Phase 08 priorisiert sichtbare Bildqualität, Material und Verständlichkeit, wenige gezielte Proben nur mit ausdrücklicher Freigabe.
 
 - 23.12.2026 · Review 08 bei ddac376 · Diff (10 Dateien), Bericht und Armans Screenshot geprüft. Zwei eigenständige, gemockte Wikimedia-Gegenproben bestanden: echte Leermeldung und API-Fehler getrennt. Gesamtsuite, private Videos, tatsächliche Standbilder sowie Referenzen nicht unabhängig geprüft; Claude sah nur Vorschaubilder. Konzept Richtung angenommen, keine visuelle Abnahme. Farbige Wahlzettel nur als abstrakte Illustration, offene Behauptungen nicht allein durch Farbe/Linie markieren. Nächster Schritt 08a mit wenigen tatsächlich hochwertigen Standbildern nach Armans ausdrücklicher Freigabe. Keine neue Produktion durch ChatGPT.
+
+- 24.12.2026 · Review 08a bei 1e5a9b2 · Bericht und 9-Dateien-Diff gelesen, Blender-Szenen und Remotion-Overlay gezielt geprüft. Kein unabhängiger Render, keine sechs finalen PNGs erhalten, Tests nur laut Claude (219 Python, 15 Node). Platzierungen von Schrift/Zahlen nahe unterem Bildschirmrand im Code bestätigt. Renderzeit vor Animation wirtschaftlich prüfen, Bildabnahme ausstehend. Kein Produktionscode oder private Medien durch ChatGPT geändert.
