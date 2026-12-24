@@ -7,7 +7,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from gemeinsam import *  # noqa: F403
 
-zustand, ziel, entwurf = argumente()
+if __name__ == "__main__":
+    zustand, ziel, entwurf = argumente()
+else:  # szene2_film.py holt sich nur die Bauteile
+    zustand, ziel, entwurf = None, None, False
 random.seed(83)
 s = neu(entwurf, belichtung=0.25)
 welt((0.75, 0.84, 1.0), 0.35)
@@ -195,7 +198,8 @@ def kreuz(mat, mitte, w, versatz, z):
         quader("Strich", (0.0125, 0.0011, 0.0001), mat, (x, y, z + 0.0001), (0, 0, w + k * math.pi / 4))
 
 
-flaeche("Pult", 1.7, 1.7, holz, (0, 0.1, 0), kachel=1.3)
+if zustand:
+    flaeche("Pult", 1.7, 1.7, holz, (0, 0.1, 0), kachel=1.3)
 
 if zustand == "a":
     raenge()
@@ -208,7 +212,7 @@ if zustand == "a":
     lampe("AREA", (0.4, -1.0, 0.8), (0, 0.15, 0.1), 7, (1.0, 0.93, 0.84), 1.0)
     kamera((0.0, -1.34, 0.72), (0.0, 0.24, 0.235), 47, 4.0, (0, 0.10, 0.08))
     punkte = {**{k: (v[0], v[1], v[2] + 0.06) for k, v in m.items()}, "Urne": (0, -0.045, 0.13)}
-else:
+elif zustand == "b":
     raenge()
     parlament()
     for o in list(bpy.context.collection.objects):
@@ -232,4 +236,5 @@ else:
     punkte = {"h44": (0.05, -0.03, h44), "h34": (-0.078, 0.065, h34), "h5": (-0.066, -0.075, h5),
               "trenner": (0.05 - 0.08 * math.cos(d44), -0.03 - 0.08 * math.sin(d44), 39 * ZD), "h39r": (0.10, -0.05, 39 * ZD)}
 
-rendern(ziel, punkte)
+if zustand:
+    rendern(ziel, punkte)
