@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**30.12.2026 · Phase 10b, Mix aus alter und neuer Fassung: Sprechertext, Szenenplan und angepasste Regeln fertig, wartet auf Freigabe durch Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md). Nichts aufgenommen, gerendert oder heruntergeladen. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**30.12.2026 · Phase 10b, Mix aus alter und neuer Fassung: Konzept angenommen, Sprechertext und Szenenplan nach dem Review korrigiert, wartet auf die endgültige Textabnahme.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md). Nichts aufgenommen, gerendert oder heruntergeladen. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT nehmen [Sprechertext](skripte/sprechtexte/probe-fuenf-stimmen-v2.txt) und [Szenenplan](skripte/probe-fuenf-stimmen-v2.md) ab oder ändern sie. Stimme, Render und Foto jeweils separat freigeben. Danach Phase 11 kurz halten. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT nehmen [Sprechertext](skripte/sprechtexte/probe-fuenf-stimmen-v2.txt) und [Szenenplan](skripte/probe-fuenf-stimmen-v2.md) endgültig ab. Danach erst Stimme, Render und Foto, nur mit Armans OK. Danach Phase 11 kurz halten. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -98,3 +98,5 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 30.12.2026 · Phase 10a · Claude · Branch `qualitaet-phase-08` ab fd4bec0, nach Review 10 auf main (65ae548). `musik.py` prüft den Exit-Code unabhängig von der Dauer, Test ergänzt. Untertitel können an bewusster Stille enden (`stille`), alte Videos unverändert. Private Probe, 29,2 s, neue lokale Stimme, vorhandene Bilder und Blender-Animation. „Mindestens fünf“ nur unter der gekennzeichneten Annahme, keine Zuordnung. Kritik in drei Runden: 6,5, 7, 7 von 10, die letzte Korrektur danach nicht neu benotet. Öffentliche Prüfung: 0 Fehler, 234 Python- und 21 Node-Tests, 62 Kompositionen. Produktionsprüfung: 1 Fehler, weil die sechs privaten Probendateien im Hauptordner bewusst fehlen. Ungeprüft: Klang mit dem Ohr, echte App-Oberfläche, Zuschauerwirkung. Vergleich nur als Gesamteindruck. Nächste Aufgabe: Bewertung durch Arman und ChatGPT.
 
 - 30.12.2026 · Phase 10b · Claude · Branch `qualitaet-phase-08` ab 90b7284, nach Armans Entscheidung auf main (be474ff). Neuer Sprechertext mit Frage-Einstieg und Vorgeschichte, Szenenplan mit neun Szenen, Quellen neu gelesen, Quellenangabe Landeswahlleiterin berichtigt, Regeln zu Querformat, Dokumenten, 3D und Einstieg angepasst. Remotion-Skills vorhanden und verlinkt, Blender-MCP nicht empfohlen. Öffentliche Prüfung: 0 Fehler, 2 bekannte Hinweise, 234 Python- und 21 Node-Tests. Produktionsprüfung mit T7: 1 bekannter Fehler (private Phase-10a-Dateien liegen absichtlich nicht im Hauptordner). Nächste Aufgabe: Freigabe oder Änderungen durch Arman und ChatGPT.
+
+- 30.12.2026 · Phase 10b, Textkorrektur · Claude · Branch `qualitaet-phase-08` ab 50265c8, nach Review auf main (beb5936). Unbelegte Schlussbehauptung gestrichen, Fraktionen einzeln belegt, BSW als Enthaltung, Schluss beantwortet die Einstiegsfrage, rund 45 statt 50 Sekunden. Skript-Prüfer 8/10, Faktenprüfer ohne falschen Satz. Öffentliche Prüfung: 0 Fehler, 2 bekannte Hinweise, 234 Python- und 21 Node-Tests; Produktion: 1 bekannter Fehler (private Phase-10a-Dateien). Keine Medien erzeugt. Nächste Aufgabe: Textabnahme.

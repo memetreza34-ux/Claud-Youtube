@@ -10,17 +10,19 @@ Ausgewertet nach Transkripten: fünf Shorts und zwei lange Videos von Hood Infor
 
 | Methode | Gesehen bei | Für uns |
 |---|---|---|
-| Die Frage wird einmal gestellt, dann erst neu geöffnet, wenn man genug weiß, um sie besser zu verstehen | Hood, langes Video zum Berliner Datenleck | Unsere Frage „Woher?“ wird nach der Antwort zu „Nur von wem?“ |
+| Die Frage wird einmal gestellt, dann erst neu geöffnet, wenn man genug weiß, um sie besser zu verstehen | Hood, langes Video zum Berliner Datenleck | Unsere Frage „Wie?“ wird nach der Antwort zu „Aus welchen Fraktionen?“ |
 | Nach dem Einstieg folgt sofort eine Handlung mit Akteur, kein Datum und keine Einordnung | Hood, Shorts zu 1Password und WhatsApp | Satz zwei nennt Siegmund und was er will |
-| Das Naheliegende wird ernst genommen und dann widerlegt | Hood, warum Zahlen nicht geholfen hätte | „Die AfD allein reicht nicht, alle anderen wollten nicht. Trotzdem …“ |
-| Eine Person führt durch einen großen Vorgang, der Schluss kehrt mit neuem Wissen zu ihr zurück | Simplicissimus, Hansa-Marktplatz | Der Stimmzettel aus dem Einstieg liegt am Ende ohne Namen da |
-| Der Schluss sagt, was es bedeutet | Hood, Mirai-Botnetz | Letzter Satz: Was den Wählern niemand gesagt hat |
+| Das Naheliegende wird ernst genommen und dann widerlegt | Hood, warum Zahlen nicht geholfen hätte | „Die AfD allein reicht nicht, vier Fraktionen sind dagegen, eine will sich enthalten. Trotzdem …“ |
+| Eine Person führt durch einen großen Vorgang, der Schluss kehrt mit neuem Wissen zu ihr zurück | Simplicissimus, Hansa-Marktplatz | Die fünf gelben Punkte aus dem Einstieg kehren am Ende als fehlendes Stück zur Mehrheit zurück |
+| Der Schluss sagt, was es bedeutet | Hood, Mirai-Botnetz | Letzter Satz: Ohne die Stimmen anderer hätte es nicht gereicht |
 
 Nicht übernommen: Begrüßung zwischen Frage und Antwort, viele Fachwörter hintereinander, Verabschiedungsformel.
 
 **Eigene Stärken:** Reel 13 v2 (jeder Satz folgt aus dem vorigen) und Reel 18 (echter Widerspruch, der Schluss greift ihn auf). **Eigene wiederkehrende Fehler:** Begrüßung vor der Antwort, Datumslisten, Formelfragen wie „Wie geht das?“, Ankündigungen und Standardschlüsse. Das alte Reel 14 hatte 38 Sätze, und „geheim“ fiel erst nach 86 Sekunden.
 
 ## 2. Sprechertext
+Dieser Abschnitt beschreibt den ersten Stand (50265c8). Es gilt die Endfassung im Nachtrag, Abschnitt 9.
+
 Drei Fassungen. Der `skript-pruefer` gab der ersten 7/10 (Schluss wiederholte, künstliche Pause, zu viele Zahlen), der zweiten 8/10. Danach wurde der von ihm bemängelte Widerspruch zwischen Abschnitt 2 und Schluss behoben. Diese letzte Fassung, samt den Änderungen aus dem Faktencheck, ist nicht neu benotet.
 
 **Faktenprüfer:** kein Satz falsch, zwei zu stark. Beide geändert: „zunächst zweiundvierzig“ (im dritten Wahlgang hätte die Mehrheit der abgegebenen Stimmen gereicht) und der Schluss („öffentlich gesagt“ statt „wissen nicht“). CDU, SPD, Grüne, Linke und BSW hatten vorher angekündigt, Siegmund nicht zu wählen, bei der Linken ergibt es sich aus eigener Kandidatin und erklärtem Ziel. Vor einer Veröffentlichung ist „bis heute“ neu zu prüfen.
@@ -58,7 +60,7 @@ Erwartungen, nicht gemessen:
 
 ## 7. Größte Schwächen
 1. **Erzählen.** Der Text ist klar, aber nüchtern. Es gibt keinen Menschen, mit dem man mitgeht, und die Antwort „wer“ bleibt offen. Das liegt auch am Thema: Für unser Kernproblem wäre eine Geschichte mit Auflösung der bessere Test.
-2. **Länge.** Rund 50 Sekunden statt 29. Ob die Vorgeschichte die Zeit wert ist, kann nur ein Vergleich mit Zuschauern zeigen.
+2. **Länge.** Rund 45 Sekunden statt 29. Ob die Vorgeschichte die Zeit wert ist, kann nur ein Vergleich mit Zuschauern zeigen.
 3. **Echtes Material.** Zwei Orte, beide leer. Keine Filmaufnahme und bisher kein Foto von Siegmund.
 4. **Stilbruch.** Noir-Grafik und helles 3D passen nicht von selbst zusammen. Der Übergang ist die riskanteste Stelle.
 5. **Stimme.** Ob sie die Frage neugierig und den Schluss ruhig spricht, ist offen.
@@ -71,3 +73,24 @@ Erwartungen, nicht gemessen:
 4. ein Foto von Ulrich Siegmund von Wikimedia Commons (Roy Zuo, CC BY-SA 4.0)
 
 Vorgeschlagene Reihenfolge: zuerst drei Standbilder (Szene 1, 4 und 8), dann Stimme, dann Bewegung.
+
+## 9. Nachtrag: Korrektur nach dem Review von ChatGPT (30.12.2026)
+Grundlage: `chatgpt-review-10b.md` auf main (beb5936). Geändert sind Text, Quellenprotokoll und Szenenplan. Keine Stimme, kein Render, kein Download, keine Installation.
+
+| Änderung | Grund |
+|---|---|
+| Satz „Ihren Wählern hat das bis heute keiner …“ gestrichen | umfassende Negativbehauptung, nicht belegbar |
+| „Mindestens fünf stammen also aus anderen Fraktionen“, davor „Höchstens neununddreißig dieser Stimmen können aus der AfD kommen“ | folgt zwingend aus den Zahlen, ohne Annahme |
+| „Aus welchen, lässt sich nicht nachweisen“ mit Grund geheime Wahl | sagt, was offen ist, und verdächtigt niemanden |
+| Vier Fraktionen „haben angekündigt, seine Wahl zu verhindern“, BSW „will sich enthalten“ | die fünf hatten nicht denselben Plan; Belege je Fraktion im Quellenprotokoll |
+| „anders gewählt, als ihre Fraktion es angekündigt hatte“ gestrichen | klingt nach Vorwurf; Abgeordnete sind frei |
+| Schluss: „Ohne Stimmen aus anderen Fraktionen hätte Siegmund diesen Wahlgang nicht gewonnen“ | beantwortet das „Wie?“ aus dem Einstieg |
+| „Also wird noch einmal gewählt, und diesmal reicht es“ und der Satz zum Stimmzettel gestrichen | das Bild zeigt es, „geheime Wahl“ versteht man ohne Zusatz |
+
+**Länge:** 115 statt 133 Wörter, rund 45 statt 50 Sekunden samt zwei Ruhemomenten. Gekürzt ist, was doppelt war. Der erste Wahlgang bleibt, weil „nur eine Stimme fehlt“ der überraschende Zwischenstand ist. Die Fraktionen bleiben, weil sonst niemand versteht, warum fünf Stimmen von außen erstaunlich sind.
+
+**Szenenplan:** Die fünf Punkte schweben mittig und gehören zu keinem Block. Sitze und Stimmen haben getrennte Schilder. Szene 8 zeigt nur einen unveränderten amtlichen Ausschnitt. Saal und Landtag sind als Archivfoto gekennzeichnet. Kein Schlussakkord.
+
+**Skript-Prüfer:** 8/10. Übernommen: genaue Angabe zu den ersten beiden Wahlgängen, Fraktionen in zwei Sätzen, Stimmzettel-Satz gestrichen. Nicht übernommen: sein Schluss, wonach die geheime Wahl einen „Preis“ habe und Wähler nichts erfahren. Das wertet und kommt der gestrichenen Behauptung zu nahe. Sein Einwand bleibt gültig: Der Schluss ist nah an „mindestens fünf“ und hat wenig Gefühl.
+
+**Faktenprüfer:** kein Satz falsch, einer zu stark: Die vier Fraktionen „wollen“ klang wie eine Tatsache, belegt ist die Ankündigung. Geändert, ebenso „Sicher ist nur“ in „Sicher ist“. Belege je Fraktion stimmen und waren am Wahltag aktuell; bei SPD und Grünen steht jetzt die genauere Meldung vom 7.12., bei der Linken ist der Zeitpunkt der zweiten Kandidatur berichtigt. Keine Schuldzuweisung und keine unbelegte Negativbehauptung im Text. Diese letzten Wortänderungen kamen nach beiden Prüfungen und folgen ihren Vorschlägen; eine weitere Runde gab es nicht.
