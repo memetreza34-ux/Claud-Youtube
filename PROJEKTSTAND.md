@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**30.12.2026 · Phase 10b, Video „Fünf Stimmen“ vollständig produziert (48,3 s, neue Stimme, 157 neue Saalbilder). Wartet auf das Urteil von Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 14. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**30.12.2026 · Phase 10b, Video „Fünf Stimmen“ vollständig produziert (48,3 s, neue Stimme, 157 neue Saalbilder). Stimme von Arman angenommen, Gesamturteil von ChatGPT und Freigabe offen.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 14. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT sehen und hören das fertige MP4 (lokal, `animationen/public/fuenf-stimmen/fuenf-stimmen.mp4`). Danach Korrekturen oder Freigabe. Upload und Foto von Siegmund nur mit Armans OK. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Stimme ist angenommen. ChatGPT prüft Commit und fertiges MP4, Arman entscheidet über die Freigabe (lokal, `animationen/public/fuenf-stimmen/fuenf-stimmen.mp4`). Danach Korrekturen oder Freigabe. Upload und Foto von Siegmund nur mit Armans OK. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 

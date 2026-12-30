@@ -227,7 +227,7 @@ Mit Armans Freigabe produziert: neue Sprecheraufnahme, 157 Saalbilder, vollstän
 - Ein grüner Sitzrest am linken Rand des alten Films ist in der Kopie für dieses Video entfärbt. Das Phase-09-Original ist unverändert.
 
 **Schwachstellen:**
-- Vier Nahtstellen der Stimme (rund 9,4 s, 31,9 s, 35,3 s und 41,4 s) springen messbar in der Tonhöhe. Ob das natürlich klingt, entscheidet das Ohr, nicht die Messung.
+- Vier Nahtstellen der Stimme (rund 9,4 s, 31,9 s, 35,3 s und 41,4 s) springen messbar in der Tonhöhe. Arman hat das fertige Video gehört: Die Stimme klingt gut (30.12.2026).
 - Beim Sortieren liegen rund eine Sekunde lang drei Stapel im Bild, nur der mit den 44 ist beschriftet.
 - Die amtliche Zeile in Szene 8 ist klein. Die drei wichtigen Wörter stehen deshalb groß darunter.
 - Kein Foto von Siegmund, weil dafür ein Download nötig wäre.
