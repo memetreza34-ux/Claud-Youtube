@@ -19,7 +19,7 @@ Test `test_kurze_stimme_verdeckt_keinen_fehler` mit 0,05 s Stimme: Exit 1 mit le
 
 - **Mindestens fünf:** 44 − 39 = 5 gilt nur, wenn alle 39 aus der AfD für Siegmund gestimmt haben. Das ist gesprochen („Angenommen“) und im Bild („Annahme“) gekennzeichnet. Haben weniger von ihnen so gestimmt, kamen mehr Stimmen von anderen.
 - Die fünf Stimmen werden niemandem zugeordnet. Die fünf Enthaltungen stehen getrennt, damit sie nicht verwechselt werden.
-- Das PDF des Landeswahlleiters ließ sich nicht auslesen. Die 39 habe ich dort nicht selbst gelesen, sondern bei ZDFheute. Im Bild steht als Quelle der Sitze der Landeswahlleiter; vor einer Veröffentlichung dort nachlesen oder die Quellenzeile ändern.
+- **Korrigiert in Phase 10b:** Die 39 Sitze sind jetzt bei der Landeswahlleiterin selbst nachgelesen ([endgültiges Ergebnis](https://wahlergebnisse.sachsen-anhalt.de/wahlen/lt26/sitze.html)). Im vorliegenden Video steht noch „Landeswahlleiter“; im Code ist es berichtigt, neu gerendert wurde nicht.
 
 ## 3. Die Probe
 

@@ -67,6 +67,7 @@ Für die **drei bis fünf wichtigsten Gedanken** je eine Zeile unter der Bildide
 ## Erzählen (Empfehlung)
 Formen, Reihenfolgen, Sprechsprache und Schlüsse zum Nachschlagen: [erzaehlformen.md](erzaehlformen.md).
 
+- **Roter Faden:** Frage → nötiger Kontext → Entwicklung → entscheidender Moment → Erklärung → Auflösung. Kontext nur, wenn der nächste Satz ohne ihn unverständlich ist. Die Auflösung sagt etwas Neues, sie wiederholt die Erklärung nicht.
 - Erst Fließtext, dann mit `---` teilen. Ein Fall läuft durch, ein zweiter nur, wenn er etwas Neues zeigt. Jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
 - **Der zweite Gedanke:** Nach dem Einstieg kommt das, was man jetzt wissen will. Oft ist das der Mechanismus oder „wer war es nicht“. Datum, Zeitraum und Datenliste dort, wo sie etwas erklären, sonst in die Caption.
 - Eine Warnung nennt früh, woran man die Falle erkennt. Ein komplizierter Fall darf zuerst einordnen, aber nur so viel, wie der nächste Satz braucht.
@@ -86,7 +87,7 @@ Erster Satz, erstes Bild und erste Teilantwort werden **zusammen** geplant. Form
 
 **Wahl** (redaktionell, keine Punkte): Welcher Einstieg macht den Fall ohne Vorwissen am schnellsten verständlich? Welcher hat ein Bild, das etwas zeigt? Welcher löst sein Versprechen am frühesten ein? Bei Gleichstand gewinnt der, den wir so noch nicht hatten.
 
-**Richtwerte** (gesetzt, nicht gemessen): Short etwa 7 s, langes Video etwa 20 s. Erste Teilantwort im Short bis 15 s, lang in der ersten Minute. Eine Frage ist erlaubt, nie Pflicht.
+**Richtwerte** (gesetzt, nicht gemessen): Short etwa 7 s, langes Video etwa 20 s. Erste Teilantwort im Short bis 15 s, lang in der ersten Minute. Bevorzugt beginnt ein Short direkt mit einer konkreten Frage, in der ein echter Widerspruch, ein Rätsel oder eine überraschende Entwicklung steckt und die das Video beantwortet. Keine Pflicht: Ist ein Einstieg ohne Frage stärker, gewinnt er.
 
 **Gemeinsam planen,** je ein Halbsatz in `skripte/<video>.md`:
 1. Erstes Bild: das eine Ding, das man zuerst ansieht
@@ -104,6 +105,6 @@ Die Noir-Identität ist Pflicht, ein fester Platz für die Begrüßung nicht. We
 1. **In der Handlung:** Figur oder Name taucht im Geschehen auf, die Erklärung läuft weiter.
 2. **Kurze Signatur:** Hut, oranger Lichtstrich, Name, höchstens 1 s, ohne die Stimme zu unterbrechen.
 3. **Klassisch:** „Willkommen beim Strichermittler.“ mit `NoirBegruessung`, wenn nach dem Hook eine Pause trägt.
-4. **Direkt weiter:** keine Begrüßung, wenn die Antwort sofort folgen muss. Die Figur kommt dann später.
+4. **Direkt weiter:** keine Begrüßung. Standard nach einer Frage, damit nichts zwischen Frage und Antwort steht. Die Figur kommt dann später.
 
 Wahl mit einem Satz in `skripte/<video>.md` begründen.

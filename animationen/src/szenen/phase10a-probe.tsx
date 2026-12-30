@@ -204,7 +204,7 @@ export const Phase10aProbe: React.FC<Phase10aProps> = ({ app }) => {
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
       {s < Z.landtag ? <Einstieg s={s} /> : s < Z.pult ? <Landtag s={s} /> : s < Z.wahl ? <Saal s={s} /> : s < Z.beleg ? <Wahl s={s} /> : s < Z.kern ? <Beleg s={s} /> : <Kern s={s} />}
       {(s < Z.landtag || s >= Z.wahl) && !(s >= Z.beleg && s < Z.kern) && <Grund />}
-      {(s < Z.anderen || (s >= Z.kern && s < Z.mindestens)) && <Quelle>Modell · Sitze: Landeswahlleiter · Stimmen: Landtag</Quelle>}
+      {(s < Z.anderen || (s >= Z.kern && s < Z.mindestens)) && <Quelle>Modell · Sitze: Landeswahlleiterin · Stimmen: Landtag</Quelle>}
       {s >= Z.mindestens && <Quelle>Modell</Quelle>}
       {s >= Z.wahl && s < Z.beleg && <Quelle>Modell, Saal: Olaf Kosinsky, CC BY-SA 3.0 de</Quelle>}
       <Untertitel datei="phase-10a/untertitel.json" ruhig groesse={62} top={1200} stille={STILLE} />

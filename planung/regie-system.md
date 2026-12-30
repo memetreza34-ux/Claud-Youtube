@@ -34,8 +34,9 @@ Im Kopf oder in einem Satz der `notiz`, kein Formular. Einfache Szenen brauchen 
 ## 4. Rahmen nach Szenentyp (Empfehlung)
 | Szene | Rahmen |
 |---|---|
-| Dokument | so groß, dass der Satz auf dem Handy lesbar ist; Überschrift und Zeile ganz im Bild, kaum Zoom, **eine** Markierung |
-| Porträt | Gesicht klar, nichts darüber; Vollbild oder Karte |
+| Dokument | ein bis drei Zeilen, so groß, dass der Satz auf dem Handy lesbar ist (Richtwert 56 px bei 1080 Breite), lieber neu und schmal aufnehmen als eine ganze Seite zeigen; Zeile ganz im Bild, kaum Zoom, **eine** Markierung |
+| Echtes Foto, Filmaufnahme | bevorzugt als Querformat-Fenster im ursprünglichen Seitenverhältnis auf der senkrechten Bühne; Größe, Lage und Blickwinkel von Szene zu Szene wechseln, nie dieselbe Karte in Serie. Hochkant füllend nur, wenn die Aufnahme so gemacht ist oder der Ort als Raum wirken soll |
+| Porträt | Gesicht klar, nichts darüber; Fenster oder Karte |
 | Raum, Weg, Netz | ganze Fläche, auch viele kleine Teile, wenn die Menge die Aussage ist |
 | Detail | nah, Umgebung dunkel oder unscharf |
 | Vergleich | beide Seiten gleich groß, volle Höhe |
@@ -49,12 +50,12 @@ Der Fehler ist nicht eine Prozentzahl, sondern: klein ohne Grund, leer ohne Grun
 2. Vorhandener Baustein (`doku-bausteine*.tsx`, `requisiten.tsx`), angepasst
 3. Eigene Szene (`src/szenen/`)
 
-Eigenbau lohnt, wenn (a) der Vorgang der Kern des Videos ist, (b) kein Baustein ihn verständlich zeigt oder (c) es der Höhepunkt ist. In der Regel sind das 1–3 Szenen pro Reel. Dort gibt es keine Grenze nach oben. „Sieht aufwendiger aus“ ist kein Grund.
+Eigenbau lohnt, wenn (a) der Vorgang der Kern des Videos ist, (b) kein Baustein ihn verständlich zeigt oder (c) es der Höhepunkt ist. In der Regel sind das 1–3 Szenen pro Reel. 3D (Blender) nur für einen Vorgang, den echtes Material oder eine flache Grafik nicht zeigen kann, nicht als Dauerstil. Dort gibt es keine Grenze nach oben. „Sieht aufwendiger aus“ ist kein Grund.
 
 Bausteine: `zahl`, `artikel`, `browser`, `pinnwand` (Spuren), `bauplan` (Technik), `terminal`, `chat`, `akte` (tragen ihre Kennzeichnung selbst), `karte`, `foto3d` (Foto räumlich), `ausschnitte` (Akteure), `wortSchnitt` (gleiches Wort in vielen Belegen), `figur`, `meme…`, `eigen`. Typen: `animationen/src/regie/typen.ts`. Requisiten: `Brief`, `Handy`, `Karte`, `Stempel`. Gute Rahmen zum Wiederverwenden: `Gerahmt`, `BelegKarte`, `Raum`, `Linie`, `Paket` aus `szenen/reel16-hotel.tsx`.
 
 ## 6. Handschrift
-- **Verbindlich:** Noir (dunkel, Orange als Licht) für Figur und Marke. Echte Fotos, Orte und Dokumente dürfen hell, bildfüllend und ohne dunklen Kartenrahmen stehen. Figur nach [figur/MASTER.md](../figur/MASTER.md), nie menschlich, keine generischen KI-Szenen („Hacker am Leuchtwürfel“), keine KI-Bilder als Beleg. Machart von Vorbildern ja, Look nein. Vom Betroffenen ist echtes Material zu sehen (Logo, Seite, Foto), kein Stockfoto an seiner Stelle.
+- **Verbindlich:** Noir (dunkel, Orange als Licht) für Figur und Marke. Markenfarben und fette Kondensschrift für die eine Schlüsselzahl bleiben. Echte Fotos, Orte und Dokumente dürfen hell und ohne dunklen Kartenrahmen stehen. Figur nach [figur/MASTER.md](../figur/MASTER.md), nie menschlich, keine generischen KI-Szenen („Hacker am Leuchtwürfel“), keine KI-Bilder als Beleg. Machart von Vorbildern ja, Look nein. Vom Betroffenen ist echtes Material zu sehen (Logo, Seite, Foto), kein Stockfoto an seiner Stelle.
 - **Lesbar:** nötiger Text mindestens 28 px bei 1080 Breite, lange genug zum Lesen, nichts angeschnitten, nichts im Untertitelband, nichts über Gesichtern.
 - **Empfehlung:** Figur, wo sie orientiert, etwas in die Hand nimmt oder stellvertretend stutzt. Gegenprobe: Fehlt etwas, wenn sie weg ist? Beim Erklären eines Vorgangs, beim Beleg und bei Opfern bleibt sie draußen. Eine Signalfarbe, Rot = betroffen, Grün = sicher. Wenig Schrift: Namen und Orte als schlichte Bauchbinde, eine Schlüsselzahl, Quelle am Beleg, höchstens ein Stempel; nie den Sprechtext wiederholen. Eine Bildwelt pro Video. Memes nur mit eigenen Posen und nur, wo das Thema Humor verträgt.
 - **Symbolbilder** auf ungewollte Aussagen prüfen. Porträts verschiedener Seiten gleichwertig wählen.
