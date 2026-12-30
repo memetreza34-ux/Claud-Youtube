@@ -166,3 +166,42 @@ Nur Standbilder, lokal in `animationen/public/phase-10c/` (privat). Keine Stimme
 - Die orange Linie lässt fünf Lagen überstehen. Das ist nur der Unterschied 44 minus 39, nicht fünf bestimmte Stimmen.
 - Bilder 20–137 des Saals müssen für das Video neu gerendert werden, geschätzt rund 15 Minuten bei 7 bis 8 s je Bild. Danach muss ein Schnitt auf die vorhandenen Stapel folgen, weil der alte Film dort noch Parteifarben zeigt.
 - Szene 3 als stilles Handy-Bild steht weiter aus.
+
+## 13. Vollständige Bildübersicht nach dem Review zu 2c24ba4 (30.12.2026)
+Alle neun Szenen liegen als Standbild vor: `animationen/public/phase-10c/uebersicht.png` (privat). Keine Stimme, kein Video, kein Download, keine Installation.
+
+**Szene 1 und 6 getrennt:** Szene 1 zeigt nur noch 44 gegen 39, ohne Linie. Die Linie bei 39, die fünf abgehobenen Zettel und „mindestens 5 aus anderen Fraktionen“ kommen erst in Szene 6. Dort steht keine 44 mehr. Szene 9 schließt den Bogen: Ohne die fünf enden die Sitze vor der Linie bei 42.
+
+**Anschluss an den Phase-09-Film, gemessen** (dasselbe Filmbild neu und alt; Ähnlichkeit SSIM, 1 = gleich):
+
+| Bild | Ähnlichkeit | Befund |
+|---|---|---|
+| 137 | 0,978 | Bänke im alten Film noch in Parteifarben, sonst gleich |
+| 155 | 0,990 | alte Farben noch am Rand |
+| 177 | 0,998 | kein sichtbarer Unterschied |
+| 239 | 0,998 | kein sichtbarer Unterschied |
+
+Holz- und Stapelfarbe (je eine Stichprobenfläche) stimmen in allen vier Bildern auf den Farbwert genau, die Kamerapunkte in den drei verglichenen Bildern (137, 177, 239) auf ein Zehntel Pixel. **Der Wechsel gehört auf Bild 177, nicht auf 137.** Neu zu rendern sind also 157 Bilder (20–176), geschätzt gut 20 Minuten. Das zusätzliche Licht auf dem Einzelzettel blendet nach dem Einwurf aus, und die 39 Sitze werden erst blau, wenn sie zum Vergleich nach vorn fliegen.
+
+**Kartenzahl:** `szene2_geheim.py` zählt bei jedem Bild mit und bricht ab, wenn es nicht 83 Karten und 83 Sitze sind. In allen sechs Kontrollbildern 83. Szene 4: 41 Zettel und ein leeres Feld. Latte: 39 von 42, in Szene 9 39 und 5 Plätze.
+
+**Ohne Ton verständlich? Eigene Einschätzung, kein Test mit Zuschauern:**
+
+| Szene | Was man stumm versteht | Erklärt die Bewegung etwas? |
+|---|---|---|
+| 1 | mehr Stimmen als Sitze | ja, die Zahl wächst mit dem Stoß |
+| 2 | Name, Partei, Ort | nein, reine Einordnung |
+| 3a | 39 reichen nicht für 42 | ja, die Reihe bleibt vor der Linie stehen |
+| 3b | wer was angekündigt hat | wenig, sie ordnet nur |
+| 4 | genau eine Stimme fehlt | ja, die Fahrt führt ins leere Feld |
+| 5 | alle Zettel sehen gleich aus | ja, das ist die geheime Wahl |
+| 6 | über der 39 bleiben mindestens fünf | ja, sie heben sich über die Grenze |
+| 7 | auf den Zetteln steht kein Name | nein, Ruhepunkt |
+| 8 | geheime Abstimmung steht in der Verfassung | ja, die Markierung führt zum Wort |
+| 9 | ohne die fünf reicht es nicht | ja, die fünf verschwinden, die Linie bleibt |
+
+**Szene 3b am Handy:** Fünf Namen sind lesbar (88 px), der Untertitel hat Platz. Gegenüber Abschnitt 10 sind die Gruppenzeilen zurück, weil man sonst ohne Ton nicht versteht, wozu die Namen da stehen. Überladen war damals die gleichzeitige Latte samt Foto; die steht jetzt getrennt in 3a.
+
+**Korrigierte Fehler aus dem ersten Render:** Zettel in Szene 6 zu dunkel, Figur in Szene 7 durchscheinend, leere Plätze in 3a und 9 kaum sichtbar.
+
+**Offen:** Bildabnahme. Danach die integrierte Probe mit Bild und Ton; dafür braucht es Armans Freigabe für Stimme, die 157 Saalbilder und den Video-Render.

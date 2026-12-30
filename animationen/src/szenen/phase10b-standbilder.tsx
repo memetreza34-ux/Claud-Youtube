@@ -8,7 +8,7 @@ import { ANTON_SCHRIFT, TEXT_SCHRIFT } from "../stil";
  * Jede Szene hängt an s (Sekunden seit Szenenbeginn), das Standbild ist also ein echter Moment der späteren Bewegung.
  * Papier = abgegebene Stimme, Blau = AfD-Sitz, Gelb = die Zahl, um die es gerade geht.
  */
-export type Phase10bProps = { szene: "1" | "1b" | "4" | "8"; s: number };
+export type Phase10bProps = { szene: "1" | "1b" | "2" | "3a" | "3b" | "4" | "6" | "7" | "8" | "9"; s: number };
 
 const GELB = "#ffd23f";
 const BLAU = "#2b9bf4";
@@ -69,7 +69,6 @@ const Stoss: React.FC<{ n: number; x: number; sitz?: boolean; s: number; ab: num
 };
 const Einstieg: React.FC<{ s: number }> = ({ s }) => {
   const zaehl = (ab: number, dauer: number, n: number) => Math.round(interpolate(s, [ab, ab + dauer], [0, n], klemm));
-  const kante = von(s, 3.1, 0.5);
   const oben = (n: number) => FUSS - Math.max(6, n) * TAKT;
   const a = zaehl(0.1, 1.5, 44), b = zaehl(1.7, 1.2, 39);
   return (
@@ -84,8 +83,6 @@ const Einstieg: React.FC<{ s: number }> = ({ s }) => {
       <Stoss n={39} x={578} sitz s={s} ab={1.7} dauer={1.2} />
       <div style={{ position: "absolute", left: 104, width: BREIT, top: oben(a) - 350 }}><Kopf zahl={a} wort="STIMMEN" farbe={GELB} /></div>
       {b > 0 && <div style={{ position: "absolute", left: 578, width: BREIT, top: oben(b) - 350 }}><Kopf zahl={b} wort="AFD-SITZE" farbe={BLAU} /></div>}
-      {/* Höhe der 39 Sitze, bis über die Stimmen gezogen */}
-      <div style={{ position: "absolute", right: 1080 - 976, top: FUSS - 39 * TAKT - 3, width: (976 - 80) * kante, height: 4, background: "#ff7a1a", boxShadow: "0 0 18px rgba(255,122,26,0.75), 0 2px 4px rgba(0,0,0,0.7)" }} />
       <Zeile vor="nur" wort="neununddreißig" nach=" Sitze" />
     </Raum>
   );
@@ -187,7 +184,7 @@ const EineFehlt: React.FC<{ s: number }> = ({ s }) => {
           <Img src={src} style={{ position: "absolute", top: 1920 - HOCH - 1, width: 1080, height: 1920, transform: "scaleY(-1)" }} />
           <Img src={src} style={{ position: "absolute", top: -HOCH, width: 1080, height: 1920 }} />
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,8,12,0.62) 0%, rgba(6,8,12,0.40) 15%, rgba(6,8,12,0) 30%, rgba(6,8,12,0) 76%, rgba(6,8,12,0.45) 100%)" }} />
-          <div style={{ opacity: von(s, 3.3, 0.3) }}><Quelle>Modell · Saal: Olaf Kosinsky, CC BY-SA 3.0 de</Quelle></div>
+          <div style={{ opacity: von(s, 3.3, 0.3) }}><Quelle>Modell · Saal: Olaf Kosinsky, CC BY-SA 3.0 de (bearbeitet)</Quelle></div>
         </AbsoluteFill>
       )}
       {s >= 2.85 && auf < 1 && (
@@ -225,7 +222,132 @@ const Verfassung: React.FC<{ s: number }> = ({ s }) => {
   );
 };
 
-const SZENEN = { "1": Einstieg, "1b": EinstiegHalbrund, "4": EineFehlt, "8": Verfassung };
+/* ───────── Szene 2: Name und Ort ───────── */
+const Ort: React.FC<{ s: number }> = ({ s }) => (
+  <Raum>
+    <Quelle top={202}>Landtag in Magdeburg, Archivfoto</Quelle>
+    <Quelle top={240}>Foto: Torsten Maue, CC BY-SA 2.0</Quelle>
+    <div style={{ position: "absolute", left: 40, top: 300, width: 1000, height: 640, overflow: "hidden", borderRadius: 6, boxShadow: "0 40px 90px rgba(0,0,0,0.8)" }}>
+      <Img src={staticFile("phase-10a/landtag.jpg")} style={{ position: "absolute", left: von(s, 0, 3, 0, -40, Easing.linear), top: -90, width: 1040 }} />
+    </div>
+    <div style={{ position: "absolute", left: 60, top: 985, opacity: von(s, 0.3, 0.3), translate: `${von(s, 0.3, 0.45, -30, 0)}px 0px` }}>
+      <div style={{ fontFamily: ANTON_SCHRIFT, fontSize: 124, lineHeight: 1.12, color: "#fff", textShadow: "0 10px 30px #000" }}>ULRICH SIEGMUND</div>
+      <div style={{ fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 42, lineHeight: 1.3, color: BLAU }}>AfD</div>
+    </div>
+    <Zeile vor="will" wort="Ministerpräsident" />
+  </Raum>
+);
+
+/* ───────── Latte: ein Platz je Lamelle, die Linie steht hinter dem 42. ───────── */
+const Latte: React.FC<{ n: number; top: number; blau: (i: number) => number; stimme?: (i: number) => number }> = ({ n, top, blau, stimme }) => {
+  const schritt = 960 / n, linie = 60 + 42 * schritt - 1;
+  return (
+    <>
+      <div style={{ position: "absolute", left: 60, top: top - 116, display: "flex", alignItems: "flex-end", gap: 16, fontFamily: ANTON_SCHRIFT, color: "#fff", textShadow: "0 8px 24px #000" }}>
+        <div style={{ fontSize: 116, lineHeight: 1, color: BLAU }}>39</div>
+        <div style={{ fontSize: 50, lineHeight: 1.2, letterSpacing: 2, paddingBottom: 4 }}>AFD-SITZE</div>
+      </div>
+      <div style={{ position: "absolute", right: 1080 - linie + 14, top: top - 70, fontFamily: ANTON_SCHRIFT, fontSize: 50, lineHeight: 1.2, letterSpacing: 2, color: "#fff", textShadow: "0 8px 24px #000" }}>42 NÖTIG</div>
+      {Array.from({ length: n }, (_, i) => {
+        const b = blau(i), p = stimme ? stimme(i) : 0;
+        const lage: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: 2 };
+        return (
+          <div key={i} style={{ position: "absolute", left: 60 + i * schritt, top, width: schritt - (i >= 39 ? 4 : 2.5), height: 190 }}>
+            <div style={{ ...lage, background: "rgba(0,0,0,0.6)", boxShadow: `inset 0 0 0 3px ${i >= 39 ? GELB : "rgba(255,255,255,0.10)"}, inset 0 6px 10px rgba(0,0,0,0.9)${i >= 39 ? ", 0 0 14px rgba(255,210,63,0.45)" : ""}` }} />
+            {b > 0 && <div style={{ ...lage, opacity: b, background: "linear-gradient(180deg, #7cc8ff 0%, #2b9bf4 9%, #1f84d6 60%, #135a99 100%)", boxShadow: "inset 2px 0 0 rgba(255,255,255,0.30), inset -2.5px 0 1.5px rgba(3,24,48,0.55), 0 10px 16px rgba(0,0,0,0.5)" }} />}
+            {p > 0 && <div style={{ ...lage, opacity: p, translate: `0px ${(1 - p) * -70}px`, background: "linear-gradient(180deg, #ffffff 0%, #f1eadb 9%, #ddd4c2 100%)", boxShadow: "inset 2px 0 0 rgba(255,255,255,0.8), inset -2.5px 0 1.5px rgba(74,60,38,0.5), 0 10px 16px rgba(0,0,0,0.5)" }} />}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: linie - 3, top: top - 66, width: 6, height: 286, background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.8)" }} />
+    </>
+  );
+};
+const Huerde: React.FC<{ s: number }> = ({ s }) => (
+  <Raum>
+    <Quelle top={202}>Sitze: Landeswahlleiterin · Mehrheit: Landtag Sachsen-Anhalt</Quelle>
+    <Quelle top={240}>Archivfoto: Torsten Maue, CC BY-SA 2.0 (Ausschnitt)</Quelle>
+    <div style={{ position: "absolute", left: 40, top: 300, width: 1000, height: 470, overflow: "hidden", borderRadius: 6, boxShadow: "0 40px 90px rgba(0,0,0,0.8)" }}>
+      <Img src={staticFile("phase-10a/landtag.jpg")} style={{ position: "absolute", left: -40, top: -225, width: 1080 }} />
+    </div>
+    <Latte n={42} top={960} blau={(i) => (i < 39 ? von(s, 0.3 + i * 0.02, 0.25) : 0)} />
+    <Zeile vor="die AfD allein reicht also" wort="nicht" />
+  </Raum>
+);
+
+/* ───────── Szene 3b: zwei Gruppen Namensschilder, alle gleich ───────── */
+const Schild: React.FC<{ name: string; x: number; y: number; k: number }> = ({ name, x, y, k }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: 468, height: 158, opacity: k, translate: `0px ${(1 - k) * 34}px` }}>
+    <div style={{ position: "absolute", left: 6, right: 6, bottom: -12, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.85)", filter: "blur(10px)" }} />
+    <div style={{ position: "absolute", left: 12, right: 12, top: 0, height: 14, clipPath: "polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%)", background: "#8d8779" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 12, bottom: 0, clipPath: "polygon(2.5% 0, 97.5% 0, 100% 100%, 0 100%)", background: "linear-gradient(176deg, #fbf6ea 0%, #e9e2d3 60%, #cfc6b4 100%)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON_SCHRIFT, fontSize: 88, letterSpacing: 2, color: "#17191d" }}>{name}</div>
+  </div>
+);
+const Gruppe: React.FC<{ top: number; k: number; children: string }> = ({ top, k, children }) => (
+  <div style={{ position: "absolute", left: 60, top, fontFamily: ANTON_SCHRIFT, fontSize: 60, lineHeight: 1.2, letterSpacing: 2, color: "#fff", opacity: k, textShadow: "0 8px 24px #000" }}>{children}</div>
+);
+const Ankuendigung: React.FC<{ s: number }> = ({ s }) => (
+  <Raum>
+    <Quelle>Ankündigungen vor der Wahl · Quellen: LTO, ZDFheute</Quelle>
+    <Schild name="CDU" x={60} y={416} k={von(s, 0, 0.3)} />
+    <Schild name="SPD" x={552} y={416} k={von(s, 0.5, 0.3)} />
+    <Schild name="GRÜNE" x={60} y={608} k={von(s, 0.9, 0.3)} />
+    <Schild name="LINKE" x={552} y={608} k={von(s, 1.4, 0.3)} />
+    <Gruppe top={320} k={von(s, 1.9, 0.3)}>WOLLEN SEINE WAHL VERHINDERN</Gruppe>
+    <Schild name="BSW" x={60} y={960} k={von(s, 3.6, 0.3)} />
+    <Gruppe top={864} k={von(s, 4.2, 0.3)}>WILL SICH ENTHALTEN</Gruppe>
+    <Zeile vor="Das BSW will sich" wort="enthalten" nach="." />
+  </Raum>
+);
+
+/* ───────── Szene 6: neuer Schritt nach der Frage – Grenze bei 39, mindestens fünf darüber ───────── */
+const Kern: React.FC<{ s: number }> = ({ s }) => {
+  const src = staticFile("phase-10c/saal-0239.png");
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#111", overflow: "hidden" }}>
+      <Img src={src} style={{ position: "absolute", top: 1920 - HOCH - 1, width: 1080, height: 1920, transform: "scaleY(-1)" }} />
+      <Img src={src} style={{ position: "absolute", top: -HOCH, width: 1080, height: 1920 }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 48% 11% at 76% 21.5%, rgba(6,8,12,0.72) 0%, rgba(6,8,12,0.5) 55%, rgba(6,8,12,0) 100%), linear-gradient(180deg, rgba(6,8,12,0.70) 0%, rgba(6,8,12,0.55) 13%, rgba(6,8,12,0) 19%, rgba(6,8,12,0) 62%, rgba(6,8,12,0.45) 69%, rgba(6,8,12,0.35) 100%)" }} />
+      <Quelle top={202}>Modell · Sitze: Landeswahlleiterin · Stimmen: Landtag Sachsen-Anhalt</Quelle>
+      <Quelle top={240}>Saal: Olaf Kosinsky, CC BY-SA 3.0 de (bearbeitet)</Quelle>
+      <div style={{ position: "absolute", left: 500, width: 400, top: 660, textAlign: "center", fontFamily: ANTON_SCHRIFT, color: "#fff", textShadow: "0 4px 14px rgba(0,20,50,0.8)" }}>
+        <div style={{ fontSize: 190, lineHeight: 1.05 }}>39</div>
+        <div style={{ fontSize: 54, lineHeight: 1.2, letterSpacing: 3 }}>AFD-SITZE</div>
+      </div>
+      <div style={{ position: "absolute", left: 490, top: 318, fontFamily: ANTON_SCHRIFT, color: "#fff", textShadow: "0 4px 14px #000, 0 0 40px rgba(0,0,0,0.7)", opacity: von(s, 0.4, 0.3) }}>
+        <div style={{ fontSize: 100, lineHeight: 1.12, color: GELB }}>MINDESTENS 5</div>
+        <div style={{ fontSize: 48, lineHeight: 1.25, letterSpacing: 1 }}>AUS ANDEREN FRAKTIONEN</div>
+      </div>
+      <Zeile vor="Mindestens" wort="fünf" />
+    </AbsoluteFill>
+  );
+};
+
+/* ───────── Szene 7: fünf Stimmzettel, keiner trägt einen Namen ───────── */
+const Namenlos: React.FC<{ s: number }> = ({ s }) => (
+  <Raum licht="40% 24%">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <div key={i} style={{ position: "absolute", left: 67 + i * 194, top: 300, width: 88, height: 109, transformOrigin: "0 0", scale: "1.93", translate: `0px ${Math.sin(s * 1.6 + i) * 5}px` }}><Zettel i={i + 3} /></div>
+    ))}
+    <Img src={staticFile("posen/a-2-nachdenklich-kinn-halten.jpg")} style={{ position: "absolute", left: 170, top: 540, width: 740, height: 740, filter: "brightness(1.12)", maskImage: "radial-gradient(ellipse 50% 50% at 50% 47%, #000 58%, transparent 98%)" }} />
+    <Zeile vor="zeigt das Wahlergebnis" wort="nicht" nach="." />
+  </Raum>
+);
+
+/* ───────── Szene 9: Antwort auf die Frage – ohne die fünf endet der Balken vor der Linie ───────── */
+const Schluss: React.FC<{ s: number }> = ({ s }) => (
+  <Raum>
+    <Quelle top={202}>Sitze: Landeswahlleiterin · Stimmen: Landtag Sachsen-Anhalt</Quelle>
+    <Quelle top={240}>Archivfoto 2018: Olaf Kosinsky, CC BY-SA 3.0 de (Ausschnitt)</Quelle>
+    <div style={{ position: "absolute", left: 40, top: 300, width: 1000, height: 470, overflow: "hidden", borderRadius: 6, boxShadow: "0 40px 90px rgba(0,0,0,0.8)" }}>
+      <Img src={staticFile("phase-08a/bild/saal-1803.jpg")} style={{ position: "absolute", left: 0, top: -20, width: 1000, filter: "brightness(1.35)" }} />
+    </div>
+    <Latte n={44} top={960} blau={(i) => (i < 39 ? 1 : 0)} stimme={(i) => (i < 39 ? 0 : 1 - von(s, 1 + (i - 39) * 0.12, 0.35))} />
+    <Zeile vor="diesen Wahlgang nicht" wort="gewonnen" nach="." />
+  </Raum>
+);
+
+const SZENEN = { "1": Einstieg, "1b": EinstiegHalbrund, "2": Ort, "3a": Huerde, "3b": Ankuendigung, "4": EineFehlt, "6": Kern, "7": Namenlos, "8": Verfassung, "9": Schluss };
 export const Phase10bStandbild: React.FC<Phase10bProps> = ({ szene, s }) => {
   const Szene = SZENEN[szene];
   return <Szene s={s} />;
