@@ -22,7 +22,7 @@ const Quelle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 /** Fester Untertitel, damit das Standbild so voll ist wie später das Video. */
 const Zeile: React.FC<{ vor: string; wort: string; nach?: string }> = ({ vor, wort, nach = "" }) => (
-  <div style={{ position: "absolute", left: 90, right: 150, top: 1230, textAlign: "center", fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 62, lineHeight: 1.2, color: "#fff", textShadow: "0 3px 8px #000, 0 0 26px rgba(0,0,0,0.8)" }}>
+  <div style={{ position: "absolute", left: 90, right: 150, top: 1260, textAlign: "center", fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 62, lineHeight: 1.2, color: "#fff", textShadow: "0 3px 8px #000, 0 0 26px rgba(0,0,0,0.8)" }}>
     {vor} <span style={{ color: GELB }}>{wort}</span>{nach}
   </div>
 );
@@ -42,10 +42,10 @@ const Einstieg: React.FC = () => (
       <Zahl zahl="39" wort="AFD-SITZE" farbe={FARBE.afd} />
     </div>
     <Svg>
-      <Halbrund g={1.04} dy={350} farbe={(z) => (z.partei === "afd" ? FARBE.afd : null)} />
-      {[0, 1, 2, 3, 4].map((i) => <Frage key={i} s={0} i={i} x={380 + i * 80} y={632} r={24} />)}
+      <Halbrund g={1.04} dy={375} farbe={(z) => (z.partei === "afd" ? FARBE.afd : null)} />
+      {[0, 1, 2, 3, 4].map((i) => <Frage key={i} s={0} i={i} x={380 + i * 80} y={622} r={24} />)}
     </Svg>
-    <Zeile vor="nur" wort="neununddreißig" nach=" Sitze hat?" />
+    <Zeile vor="nur" wort="neununddreißig" nach=" Sitze" />
   </Buehne>
 );
 
@@ -70,8 +70,11 @@ const Anschluss: React.FC = () => {
   const src = staticFile(`phase-09/film/${FILM_BILD}.png`);
   return (
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
-      <Img src={src} style={{ position: "absolute", top: 1920 - HOCH - 1, width: 1080, height: 1920, transform: "scaleY(-1)" }} />
-      <Img src={src} style={{ position: "absolute", top: -HOCH, width: 1080, height: 1920 }} />
+      {/* ohne Farbe, damit der Zettel vor keiner Partei liegt; im Video kommt die Farbe erst nach dem Einwurf */}
+      <AbsoluteFill style={{ filter: "grayscale(1) brightness(0.42) contrast(1.1)" }}>
+        <Img src={src} style={{ position: "absolute", top: 1920 - HOCH - 1, width: 1080, height: 1920, transform: "scaleY(-1)" }} />
+        <Img src={src} style={{ position: "absolute", top: -HOCH, width: 1080, height: 1920 }} />
+      </AbsoluteFill>
       <div style={{ position: "absolute", left: ZETTEL.x, top: ZETTEL.y, width: ZETTEL.b, height: ZETTEL.h, borderRadius: 6, background: "#f4f1ea", boxShadow: "0 20px 34px rgba(0,0,0,0.45)" }} />
       <Quelle>Modell · Saal: Olaf Kosinsky, CC BY-SA 3.0 de</Quelle>
       <Zeile vor="Im" wort="zweiten" />
@@ -80,23 +83,25 @@ const Anschluss: React.FC = () => {
 };
 
 /** Ausschnitt aus Seite 28 des amtlichen PDFs, unverändert. Maße in PDF-Punkten, Ursprung unten links. */
-const AUSSCHNITT = { links: 48, rechts: 547, unten: 585, oben: 765 };
+const AUSSCHNITT = { links: 43, rechts: 510, unten: 667.5, oben: 765 };
 const BREITE = 1000;
 const M = BREITE / (AUSSCHNITT.rechts - AUSSCHNITT.links);
 const MARKEN = [{ x: 388.2, b: 107.6, oben: 702 }, { x: 56.7, b: 31.2, oben: 684.5 }]; // „in geheimer Abstim-“ und „mung“
 
 const Verfassung: React.FC = () => (
   <Buehne>
-    <div style={{ position: "absolute", left: 40, top: 330, width: BREITE, height: (AUSSCHNITT.oben - AUSSCHNITT.unten) * M, background: "#fff", boxShadow: "0 40px 90px rgba(0,0,0,0.85)", overflow: "hidden" }}>
-      <Img src={staticFile("phase-10b/verfassung-art65.png")} style={{ width: "100%", height: "100%" }} />
-      {MARKEN.map((m) => (
-        <div key={m.x} style={{ position: "absolute", left: (m.x - AUSSCHNITT.links) * M - 3, top: (AUSSCHNITT.oben - m.oben) * M, width: m.b * M + 6, height: 14 * M, background: GELB, mixBlendMode: "multiply" }} />
-      ))}
+    <div style={{ position: "absolute", left: 40, top: 400, padding: "14px 0 26px", background: "#fff", boxShadow: "0 40px 90px rgba(0,0,0,0.85)" }}>
+      <div style={{ position: "relative", width: BREITE, height: (AUSSCHNITT.oben - AUSSCHNITT.unten) * M }}>
+        <Img src={staticFile("phase-10b/verfassung-art65.png")} style={{ width: "100%", height: "100%" }} />
+        {MARKEN.map((m) => (
+          <div key={m.x} style={{ position: "absolute", left: (m.x - AUSSCHNITT.links) * M - 3, top: (AUSSCHNITT.oben - m.oben) * M, width: m.b * M + 6, height: 14 * M, background: GELB, mixBlendMode: "multiply" }} />
+        ))}
+      </div>
     </div>
-    <div style={{ position: "absolute", left: 60, right: 60, top: 760, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 66, lineHeight: 1.25, color: "#fff" }}>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 740, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 66, lineHeight: 1.25, color: "#fff" }}>
       „… vom Landtag ohne Aussprache <span style={{ color: GELB }}>in geheimer Abstimmung</span> gewählt.“
     </div>
-    <div style={{ position: "absolute", left: 60, top: 1050, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 30, color: "#d5dae0" }}>Verfassung des Landes Sachsen-Anhalt, Art. 65 Abs. 1</div>
+    <div style={{ position: "absolute", left: 60, top: 1020, fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 30, color: "#d5dae0" }}>Verfassung des Landes Sachsen-Anhalt, Art. 65 Abs. 1</div>
     <Zeile vor="Denn die Wahl war" wort="geheim" nach="." />
   </Buehne>
 );

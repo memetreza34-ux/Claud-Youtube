@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**30.12.2026 · Phase 10b, Mix aus alter und neuer Fassung: Sprechertext und Szenenplan abgenommen, letzte Textkorrektur drin, Standbildproben 1, 4 und 8 im Code vorbereitet, nicht gerendert. Wartet auf Armans Freigabe der Standbilder.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md). Nichts aufgenommen, gerendert oder heruntergeladen. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**30.12.2026 · Phase 10b, Mix aus alter und neuer Fassung: Sprechertext und Szenenplan abgenommen, letzte Textkorrektur drin, Standbildproben 1, 4 (mit 3D-Anschluss) und 8 lokal gerendert. Wartet auf das Urteil von Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md). Nichts aufgenommen, gerendert oder heruntergeladen. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman gibt den Render der Standbilder frei (Szene 1, 4 mit 3D-Anschluss, 8, dazu der PDF-Ausschnitt). Vorbereitung: [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 10. Stimme, Video und Foto von Siegmund erst danach, jeweils nur mit Armans OK. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT beurteilen die vier Standbilder (lokal in `animationen/public/phase-10b/`). Bericht: [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 11. Stimme, Video und Foto von Siegmund erst danach, jeweils nur mit Armans OK. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -102,3 +102,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 30.12.2026 · Phase 10b, Textkorrektur · Claude · Branch `qualitaet-phase-08` ab 50265c8, nach Review auf main (beb5936). Unbelegte Schlussbehauptung gestrichen, Fraktionen einzeln belegt, BSW als Enthaltung, Schluss beantwortet die Einstiegsfrage, rund 45 statt 50 Sekunden. Skript-Prüfer 8/10, Faktenprüfer ohne falschen Satz. Öffentliche Prüfung: 0 Fehler, 2 bekannte Hinweise, 234 Python- und 21 Node-Tests; Produktion: 1 bekannter Fehler (private Phase-10a-Dateien). Keine Medien erzeugt. Nächste Aufgabe: Textabnahme.
 
 - 30.12.2026 · Phase 10b, Vorbereitung Standbilder · Claude · Branch `qualitaet-phase-08` ab 7f522cf. Satz zur geheimen Wahl ersetzt, Szene 3 in zwei Schritte geteilt, `Phase10bStandbild` angelegt, 3D-Einstieg auf Filmbild 20 gelegt. Öffentliche Prüfung: 0 Fehler, 2 bekannte Hinweise, 234 Python- und 21 Node-Tests, 63 Kompositionen. Produktion: 1 bekannter Fehler (private Phase-10a-Dateien und der noch nicht erzeugte PDF-Ausschnitt). Keine Medien erzeugt. Nächste Aufgabe: Freigabe der Standbilder durch Arman.
+- 30.12.2026 · Phase 10b, Standbilder · Claude · Branch `qualitaet-phase-08` ab 104d9ac. PDF-Ausschnitt und vier Standbilder lokal gerendert, vier sichtbare Fehler behoben (Abschnitt 11). Nächste Aufgabe: Bildurteil von Arman und ChatGPT.

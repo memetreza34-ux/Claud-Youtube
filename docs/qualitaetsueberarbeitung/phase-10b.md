@@ -120,8 +120,9 @@ Die fünf Bauteile aus Reel 14 sind dafür nur freigegeben (`export`), nicht ver
 ```swift
 import PDFKit
 let a = CommandLine.arguments, f: CGFloat = 6
-let r = CGRect(x: 48, y: 585, width: 499, height: 180)
-let seite = PDFDocument(url: URL(fileURLWithPath: a[1]))!.page(at: 27)!
+let r = CGRect(x: 43, y: 667.5, width: 467, height: 97.5)
+let dokument = PDFDocument(url: URL(fileURLWithPath: a[1]))! // eigene Variable, sonst ist die Seite leer
+let seite = dokument.page(at: 27)!
 let c = CGContext(data: nil, width: Int(r.width * f), height: Int(r.height * f), bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
 c.setFillColor(.white); c.fill(CGRect(x: 0, y: 0, width: r.width * f, height: r.height * f))
 c.scaleBy(x: f, y: f); c.translateBy(x: -r.minX, y: -r.minY); seite.draw(with: .mediaBox, to: c)
@@ -131,3 +132,14 @@ try! NSBitmapImageRep(cgImage: c.makeImage()!).representation(using: .png, prope
 ```bash
 npx remotion still Phase10bStandbild <ziel>.png --props='{"szene":"4-anschluss"}'
 ```
+
+## 11. Standbilder gerendert (30.12.2026)
+Mit Armans Freigabe lokal erzeugt: PDF-Ausschnitt und vier Standbilder in `animationen/public/phase-10b/` (privat, nicht im Repo). Keine Stimme, kein Video, kein Download.
+
+Erst der Render hat diese Fehler gezeigt, alle behoben und neu gerendert:
+- **Anschluss:** Auch bei Filmbild 20 lag der weiße Zettel vor blauen AfD-Karten. Abschnitt 10 lag damit falsch. Der Film beginnt jetzt dunkel und ohne Farbe; das passt zugleich besser zum Noir-Bild davor. Wie die Farbe zurückkommt, ist nur geplant und nicht in Bewegung geprüft.
+- **Dokument:** Unten war eine Zeile angeschnitten, der Text saß außermittig. Jetzt enger Zuschnitt nur mit Überschrift und Absatz 1.
+- **Szene 1:** Untertitel brach mit einem einzelnen Wort um, die „?“-Punkte saßen zu dicht am Halbrund.
+- Das Ausschnitt-Skript lieferte zuerst eine leere Seite; oben berichtigt.
+
+**Offen:** Urteil von Arman und ChatGPT am Handy, Szene 3 als stilles Bild, Bewegung und Ton.
