@@ -9,7 +9,7 @@ Abends kochst du. In der Küche schießt sie nach oben.
 Und wenn niemand da ist, passiert meist wenig.
 [Pause 0,7] Aus Luft wird ein Tagebuch.
 ---
-Techem bietet solche Melder an und sagt: Nein. Ob jemand kommt oder geht, könne man nicht erkennen. Vom Raumklima werde nur ein Mittelwert pro Stunde übertragen.
+[Pause 1,9] Techem bietet solche Melder an und sagt: Nein. Ob jemand kommt oder geht, könne man nicht erkennen. Vom Raumklima werde nur ein Mittelwert pro Stunde übertragen.
 ---
 Forscher aus Chemnitz haben genau das in drei Wohnungen nachgestellt, mit eigenen Sensoren. Auch mit nur einem Wert pro Stunde.
 Dann sollten die Bewohner raten, was hinter ihren eigenen und hinter fremden Kurven steckt.
@@ -17,6 +17,6 @@ Dann sollten die Bewohner raten, was hinter ihren eigenen und hinter fremden Kur
 ---
 Aber manchmal lagen sie daneben. Denn wenn es im Zimmer kälter wird, kann das heißen: Das Fenster war offen. Oder: Die Heizung war aus. Oder: Es war niemand da.
 ---
-Kann ein Rauchmelder also verraten, ob du zu Hause bist? Beweisen kann er es nicht. Aber er kann Spuren liefern.
+[Pause 1,3] Kann ein Rauchmelder also verraten, ob du zu Hause bist? Beweisen kann er es nicht. Aber er kann Spuren liefern.
 Laut Vonovia wird das Raumklima nur übertragen, wenn du zustimmst.
 [Pause 0,7] Und jetzt weißt du, wozu du Ja sagst.

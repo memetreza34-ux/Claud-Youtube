@@ -1,7 +1,7 @@
 """Modellwohnung für „Was ein Rauchmelder über dich verrät“ (EEVEE, lokal und kostenlos).
 
   blender -b -P blender/wohnung.py -- <szene> <ordner> <bilder> [prozent] [strahlen]
-Szenen: decke, schlaf, kueche, wohnen, heizung, flur. Bilder: 0-120 | 30,60. Vorhandene Bilder werden übersprungen,
+Szenen: decke, schlaf, kueche, wohnen, heizung, thermostat, flur. Bilder: 0-120 | 30,60. Vorhandene Bilder werden übersprungen,
 nach einer Änderung einen neuen Ordner nehmen. Alles Modell, kein Nachbau des echten Geräts.
 """
 import math
@@ -22,6 +22,8 @@ s.render.engine = "BLENDER_EEVEE"
 s.eevee.taa_render_samples = STRAHLEN
 s.eevee.use_raytracing = True
 s.eevee.use_shadows = True
+s.eevee.shadow_ray_count, s.eevee.shadow_step_count = 3, 8
+s.eevee.ray_tracing_options.use_denoise = True
 s.render.resolution_percentage = PROZENT
 s.render.fps = 30
 random.seed(4)
@@ -46,8 +48,8 @@ def koernig(m, groesse, staerke, weite=0.004):
     return m
 
 
-WAND = koernig(stoff("Wand", (0.60, 0.56, 0.49), 0.9), 60, 0.35)
-WAND2 = koernig(stoff("Wand dunkel", (0.12, 0.20, 0.22), 0.9), 60, 0.35)
+WAND = koernig(stoff("Wand", (0.60, 0.56, 0.49), 0.9), 60, 0.12)
+WAND2 = koernig(stoff("Wand dunkel", (0.12, 0.20, 0.22), 0.9), 60, 0.12)
 DECKE = koernig(stoff("Decke", (0.72, 0.69, 0.63), 0.95), 45, 0.7, 0.006)
 WEISS = stoff("Lack", (0.80, 0.78, 0.73), 0.35)
 PLASTIK = stoff("Gehäuse", (0.86, 0.85, 0.82), 0.32)
@@ -184,14 +186,16 @@ def himmel(farben, staerken, tag=None):
     for f, w in staerken:
         b.inputs["Emission Strength"].default_value = w
         b.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
-    flaeche("Himmel", 14, 6, m, (0, 7.5, -0.62), (R(90), 0, 0)).visible_shadow = False
+    flaeche("Himmel", 14, 6, m, (0, 7.5, 0.35), (R(90), 0, 0)).visible_shadow = False
     haus = leucht("Haus", (0.030, 0.042, 0.075), 1)
     an = leucht("Fensterlicht", (1.0, 0.62, 0.25), 2.2)
     if tag:  # morgens liegen die Häuser im Dunst, ihre Lichter sind aus
         h, a = (x.node_tree.nodes["Principled BSDF"].inputs for x in (haus, an))
-        for f, c, w in ((tag - 1, (0.030, 0.042, 0.075), 2.2), (tag, (0.55, 0.36, 0.28), 0), (tag + 80, (0.50, 0.58, 0.68), 0)):
+        for f, c, w, q in ((tag - 1, (0.030, 0.042, 0.075), 2.2, (1.0, 0.62, 0.25)), (tag, (0.62, 0.40, 0.30), 1, (0.50, 0.32, 0.25)), (tag + 80, (0.56, 0.64, 0.74), 1, (0.44, 0.52, 0.62))):
             h["Emission Color"].default_value = (*c, 1)
             h["Emission Color"].keyframe_insert("default_value", frame=f)
+            a["Emission Color"].default_value = (*q, 1)
+            a["Emission Color"].keyframe_insert("default_value", frame=f)
             a["Emission Strength"].default_value = w
             a["Emission Strength"].keyframe_insert("default_value", frame=f)
     for i in range(9):
@@ -309,30 +313,104 @@ FRONT = dict(von_ort=(-0.10, -8.6, 1.30), bis_ort=(0.12, -7.9, 1.28), von_ziel=(
 
 
 # ───────── Szenen ─────────
+def ermittler(ort, g=1.0):
+    """Der Strichermittler von hinten: weißer Kugelkopf, Fedora mit orangem Band, hoher Kragen (figur/MASTER)."""
+    x, y, z = ort
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.118 * g, segments=64, ring_count=32, location=(x, y, z))
+    kopf = bpy.context.object
+    kopf.data.materials.append(KUGEL)
+    bpy.ops.object.shade_smooth()
+    h = hut((x, y - 0.012 * g, z + 0.050 * g), (R(-9), R(4), 0), 1.12 * g)
+    mantel = koernig(stoff("Mantel", (0.020, 0.022, 0.028), 0.85), 240, 0.6, 0.002)
+    kragen = drehkoerper("Kragen", [(0.118 * g, 0.055 * g), (0.122 * g, 0.050 * g), (0.135 * g, -0.06 * g), (0.155 * g, -0.13 * g)], mantel, (x, y, z - 0.085 * g))
+    di = kragen.modifiers.new("Dicke", "SOLIDIFY")
+    di.thickness = 0.012 * g
+    schulter = drehkoerper("Schulter", [(0.10 * g, 0.0), (0.17 * g, -0.02 * g), (0.27 * g, -0.07 * g), (0.33 * g, -0.16 * g), (0.35 * g, -0.8 * g)], mantel, (x, y, z - 0.17 * g))
+    schulter.scale = (1.0, 0.62, 1.0)
+    return kopf, h, kragen, schulter
+
+
+def strahl(laenge, grad):
+    """Sichtbarer Lichtkegel der Taschenlampe: leuchtender Mantel, der nach vorn und zum Rand ausläuft."""
+    m = bpy.data.materials.new("Strahl")
+    m.use_nodes = True
+    m.surface_render_method = "BLENDED"
+    n, l = m.node_tree.nodes, m.node_tree.links
+    n.clear()
+    aus, mix, tr, em = (n.new("ShaderNode" + x) for x in ("OutputMaterial", "MixShader", "BsdfTransparent", "Emission"))
+    em.inputs[0].default_value, em.inputs[1].default_value = (1.0, 0.84, 0.62, 1), 1.0
+    ko, tz, lw, mu, rp = (n.new("ShaderNode" + x) for x in ("TexCoord", "SeparateXYZ", "LayerWeight", "Math", "MapRange"))
+    l.new(ko.outputs["Object"], tz.inputs[0])
+    l.new(tz.outputs[2], rp.inputs[0])
+    for k, w in zip(range(1, 5), (-laenge, 0, 0.0, 0.16)):
+        rp.inputs[k].default_value = w
+    lw.inputs[0].default_value = 0.5
+    kehr = n.new("ShaderNodeMath")
+    kehr.operation, kehr.inputs[0].default_value = "SUBTRACT", 1
+    l.new(lw.outputs["Facing"], kehr.inputs[1])
+    mu.operation = "MULTIPLY"
+    l.new(kehr.outputs[0], mu.inputs[0])
+    l.new(rp.outputs[0], mu.inputs[1])
+    l.new(mu.outputs[0], mix.inputs[0])
+    l.new(tr.outputs[0], mix.inputs[1])
+    l.new(em.outputs[0], mix.inputs[2])
+    l.new(mix.outputs[0], aus.inputs[0])
+    o = drehkoerper("Strahl", [(0.022, 0), (0.022 + laenge * math.tan(R(grad / 2)), -laenge)], m, (0, 0, 0))
+    o.visible_shadow = False
+    return o
+
+
 def decke():
-    """Einstieg: Eine Taschenlampe sucht die dunkle Decke ab und bleibt am Melder hängen."""
-    welt((0.05, 0.08, 0.14), 0.10)
+    """Einstieg: Der Strichermittler leuchtet die dunkle Decke ab, findet den Melder, die Kamera fährt an ihm vorbei nach oben."""
+    welt((0.05, 0.08, 0.14), 0.16)
     flaeche("Decke", 9, 9, DECKE, (0, 0, H), (R(180), 0, 0))
     quader("Wand", (9, 0.1, 3), WAND2, (0, 1.9, H - 1.5))
     quader("Stuck", (9, 0.07, 0.07), WEISS, (0, 1.83, H - 0.035), rund=0.02)
-    _, m = melder(0, 0.35, g=3.4, hell=0)
+    _, m = melder(0, 0.35, g=3.6, hell=0)
     e = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for f, w in ((0, 0), (39, 0), (41, 60), (52, 60), (56, 6), (92, 6), (94, 60), (104, 6), (240, 6)):
         e.default_value = w
         e.keyframe_insert("default_value", frame=f)
-    l = lampe("SPOT", (0.55, -2.0, 0.2), (0, 0, H), 300, (1.0, 0.90, 0.74), 0.02)
-    l.data.spot_size, l.data.spot_blend = R(19), 0.30
+    # Figur von hinten, rechte Hand hält die Lampe
+    fx, fy, fz = -0.13, -1.12, 1.42
+    ermittler((fx, fy, fz), 1.0)
+    leder = stoff("Leder", (0.012, 0.012, 0.014), 0.38)
+    lampe_ort = (0.30, -0.92, 1.44)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.052, segments=48, ring_count=24, location=(0.30, -0.95, 1.39))
+    bpy.context.object.data.materials.append(leder)
+    bpy.ops.object.shade_smooth()
+    aermel = zylinder("Ärmel", 0.052, 0.36, bpy.data.materials["Mantel"], (0.235, -1.02, 1.235), (R(-22), R(20), 0), 0.02)
+    aermel.data.polygons.foreach_set("use_smooth", [True] * len(aermel.data.polygons))
+    l = lampe("SPOT", lampe_ort, (0, 0, H), 210, (1.0, 0.90, 0.74), 0.02)
+    l.data.spot_size, l.data.spot_blend = R(30), 0.30
     z = bpy.data.objects.new("Lichtziel", None)
     bpy.context.collection.objects.link(z)
     l.rotation_euler = (0, 0, 0)
     c = l.constraints.new("TRACK_TO")
     c.target, c.track_axis, c.up_axis = z, "TRACK_NEGATIVE_Z", "UP_Y"
-    for f, o in ((-14, (-1.1, 1.3, H)), (6, (-0.62, 0.55, H)), (20, (0.22, 0.12, H)), (30, (-0.05, 0.36, H)), (60, (0.0, 0.33, H)), (120, (0.05, 0.36, H)), (240, (-0.02, 0.33, H))):
+    for f, o in ((-14, (-1.3, 1.5, H)), (4, (-0.80, 0.80, H)), (18, (0.28, 0.20, H)), (28, (-0.05, 0.37, H)), (60, (0.0, 0.34, H)), (120, (0.05, 0.36, H)), (240, (-0.02, 0.34, H))):
         z.location = o
         z.keyframe_insert("location", frame=f)
+    griff = drehkoerper("Taschenlampe", [(0, 0.23), (0.024, 0.23), (0.026, 0.225), (0.026, 0.06), (0.040, 0.02), (0.040, 0.0), (0.034, 0.0), (0.030, 0.012), (0, 0.012)], STAHL, (0, 0, 0))
+    for o in (griff, strahl(1.25, 27)):
+        o.parent = l
+    figur = bpy.data.collections.new("Figur")
+    for o in bpy.data.objects:
+        if o.name.startswith(("Sphere", "Hut", "Kragen", "Schulter", "Ärmel", "Taschenlampe")):
+            figur.objects.link(o)
+    vorher = set(bpy.data.objects)
+    lampe("AREA", (-0.75, -0.75, 1.75), (fx, fy, fz + 0.05), 20, (1.0, 0.42, 0.08), 0.25)
+    lampe("AREA", (0.55, -0.55, 1.95), (fx, fy, fz + 0.08), 5, (0.60, 0.72, 1.0), 0.30)
+    lampe("AREA", (0.5, -2.7, 2.2), (fx, fy, fz + 0.05), 16, (0.60, 0.72, 1.0), 0.8)
+    for o in set(bpy.data.objects) - vorher:
+        o.light_linking.receiver_collection = figur
     lampe("AREA", (-2.4, 0.9, 1.5), (0, 0.35, H), 9, (1.0, 0.42, 0.10), 0.7)
-    lampe("AREA", (2.2, 0.0, 1.2), (0, 0.35, H), 5, (0.35, 0.55, 1.0), 0.9)
-    blick(0, 200, (0.0, -1.30, 0.95), (0.05, -1.02, 1.12), (0.0, 0.10, 2.02), (0.0, 0.14, 2.06), 40, 4.0)
+    k = blick(0, 1, (0.10, -2.75, 1.16), (0.10, -2.75, 1.16), (0.02, -0.2, 1.76), (0.02, -0.2, 1.76), 30)
+    z = k.constraints[0].target
+    for f, o, zi in ((0, (0.14, -2.86, 1.60), (0.02, -0.2, 1.90)), (26, (0.12, -2.68, 1.62), (0.02, -0.2, 1.93)), (74, (0.10, -0.62, 1.50), (0.0, 0.26, 2.22)), (240, (0.04, -0.42, 1.60), (0.0, 0.29, 2.26))):
+        k.location, z.location = o, zi
+        k.keyframe_insert("location", frame=f)
+        z.keyframe_insert("location", frame=f)
 
 
 def schlaf():
@@ -419,8 +497,11 @@ def schlaf():
     bild_an_wand(-0.98, 1.62, 0.62, 0.46, [(0.72, 0.36, 0.12), (0.10, 0.20, 0.28), (0.05, 0.09, 0.14)])
     melder(-0.35, -0.15, g=1.9)
     licht_keile(lampe("AREA", (0.62, 2.3, 2.0), (-0.3, 0, 0.5), 40, (0.42, 0.60, 1.0), 1.1), [(0, 110), (M - 1, 110), (M, 60)])
-    licht_keile(lampe("SUN", (2.4, 4.6, 3.2), (-0.2, 0, 0.2), 0, (1.0, 0.72, 0.44), 0.02), [(0, 0), (M - 1, 0), (M, 5), (M + 60, 8)])
-    licht_keile(lampe("AREA", (0, -3.6, 3.2), (0, 0, 0.9), 26, (0.55, 0.68, 1.0), 2.4), [(0, 62), (M - 1, 62), (M, 80), (M + 60, 130)])
+    licht_keile(lampe("SUN", (2.4, 4.6, 3.2), (-0.2, 0, 0.2), 0, (1.0, 0.72, 0.44), 0.02), [(0, 0), (M - 1, 0), (M, 9), (M + 60, 13)])
+    fuell = licht_keile(lampe("AREA", (0, -3.6, 3.2), (0, 0, 0.9), 26, (0.55, 0.68, 1.0), 2.4), [(0, 62), (M - 1, 62), (M, 230), (M + 60, 330)])
+    for f, c in ((M - 1, (0.55, 0.68, 1.0)), (M, (1.0, 0.80, 0.62)), (M + 60, (1.0, 0.92, 0.82))):
+        fuell.data.color = c
+        fuell.data.keyframe_insert("color", frame=f)
     sperre = flaeche("Sperre", 40, 30, DUNKEL, (0, T / 2, H + 0.13 + 15), (R(90), 0, 0))
     sperre.visible_camera = sperre.visible_glossy = sperre.visible_diffuse = False
     tisch_grund()
@@ -494,7 +575,7 @@ def wohnen(kalt=False, auf=False):
     """Niemand da: Das Licht geht aus, die Leuchte am Melder bleibt."""
     f = raum(WAND, fenster=(0.35, 1.45, 1.30, 1.15))
     welt((0.10, 0.15, 0.28), 0.22)
-    himmel([(0, (0.06, 0.12, 0.30) if not kalt else (0.55, 0.70, 0.95))], [(0, 0.6 if not kalt else 1.6)])
+    himmel([(0, (0.06, 0.12, 0.30) if not kalt else (0.55, 0.70, 0.95))], [(0, 0.6 if not kalt else 1.6)], None if not kalt else -90)
     fluegel(f, -1, [(0, 82 if auf else 0)])
     fluegel(f, 1, [(0, 70 if auf else 0)])
     vorhang(-0.48, 0.10, 2.28, 0.52, LEINEN, (0, 150) if auf else None)
@@ -532,14 +613,19 @@ def wohnen(kalt=False, auf=False):
     melder(-0.20, -0.15, g=1.9, hell=9)
     fuell = lampe("AREA", (0.3, -3.6, 3.0), (0, 0, 0.9), 40, (1.0, 0.78, 0.56), 2.4)
     licht_keile(fuell, [(0, 44), (16, 44), (18, 0)] if not kalt else [(0, 0)])
-    lampe("AREA", (0.2, -3.6, 3.2), (0, 0, 0.9), 13 if not kalt else 58, (0.45, 0.62, 1.0), 2.4)
-    lampe("AREA", (0.35, 2.3, 2.1), (-0.2, 0, 0.3), 50 if not kalt else 90, (0.45, 0.64, 1.0), 1.2)
+    lampe("AREA", (0.2, -3.6, 3.2), (0, 0, 0.9), 30 if not kalt else 300, (0.45, 0.62, 1.0) if not kalt else (0.80, 0.90, 1.0), 2.4)
+    lampe("AREA", (0.35, 2.3, 2.1), (-0.2, 0, 0.3), 50 if not kalt else 170, (0.45, 0.64, 1.0) if not kalt else (0.72, 0.86, 1.0), 1.2)
+    if kalt:
+        for o in bpy.data.objects:
+            if o.name.startswith("Stehschirm"):
+                o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
     tisch_grund()
 
 
 def fenster_offen():
     wohnen(True, True)
-    blick(0, 90, (0.30, -5.2, 1.42), (0.34, -4.9, 1.42), (0.32, 1.2, 1.42), (0.34, 1.2, 1.42), 60)
+    s.render.resolution_x, s.render.resolution_y = 1280, 576
+    blick(0, 90, (0.05, -3.4, 1.45), (0.12, -3.05, 1.45), (0.28, 1.2, 1.42), (0.30, 1.2, 1.42), 62)
 
 
 def heizung():
@@ -547,12 +633,53 @@ def heizung():
     for o in list(bpy.data.objects):
         if o.name.startswith(("Pflanze", "Vorhang")):
             o.hide_render = o.name.startswith("Vorhang")
-    blick(0, 90, (1.05, -0.55, 0.92), (1.00, -0.46, 0.90), (0.62, 1.36, 0.50), (0.62, 1.36, 0.50), 48, 4.0)
+    s.render.resolution_x, s.render.resolution_y = 1280, 576
+    blick(0, 90, (0.98, -0.62, 0.72), (0.90, -0.50, 0.70), (0.42, 1.36, 0.46), (0.42, 1.36, 0.46), 50, 4.0)
+
+
+def thermostat():
+    """Heizung aus: Der Drehknopf dreht sich von 3 auf 0."""
+    wohnen(True)
+    for o in list(bpy.data.objects):
+        if o.name.startswith(("Vorhang", "Ventil", "Zulauf")):
+            o.hide_render = True
+    s.render.resolution_x, s.render.resolution_y = 1280, 576
+    x, y, z = 0.935, T / 2 - 0.17, 0.61
+    zylinder("Anschluss", 0.020, 0.10, STAHL, (x, y + 0.075, z), (R(90), 0, 0), 0.004)
+    zylinder("Querrohr", 0.012, 0.11, STAHL, (x - 0.05, y + 0.085, z), (0, R(90), 0), 0.002)
+    zylinder("Rücklauf", 0.012, 0.60, STAHL, (x, y + 0.085, z - 0.30), rund=0.002)
+    zylinder("Kragen", 0.050, 0.030, WEISS, (x, y + 0.045, z), (R(90), 0, 0), 0.005)
+    dreh = bpy.data.objects.new("Dreh", None)
+    bpy.context.collection.objects.link(dreh)
+    dreh.location = (x, y, z)
+    teile = [zylinder("Knopf", 0.045, 0.060, WEISS, (0, 0, 0), (R(90), 0, 0), 0.006)]
+    for i in range(20):
+        a = 2 * math.pi * i / 20
+        teile.append(quader("Griff", (0.007, 0.050, 0.006), WEISS, (0.0455 * math.sin(a), 0.002, 0.0455 * math.cos(a)), (0, a, 0), rund=0.002))
+    schwarz = stoff("Ziffern", (0.02, 0.022, 0.028), 0.6)
+    for i in range(6):
+        a = R(52 * i)
+        t = bpy.data.curves.new("Ziffer", "FONT")
+        t.body, t.size, t.align_x, t.align_y, t.extrude = str(i), 0.024, "CENTER", "CENTER", 0.0004
+        o = bpy.data.objects.new("Ziffer", t)
+        bpy.context.collection.objects.link(o)
+        o.data.materials.append(schwarz)
+        o.location, o.rotation_euler = (0.029 * math.sin(a), -0.0308, 0.029 * math.cos(a)), (R(90), a, 0)
+        teile.append(o)
+    for o in teile:
+        o.parent = dreh
+    for b, w in ((0, -156), (6, -156), (22, 0)):
+        dreh.rotation_euler = (0, R(w), 0)
+        dreh.keyframe_insert("rotation_euler", frame=b)
+    quader("Marke", (0.008, 0.006, 0.016), stoff("Marke", (0.85, 0.16, 0.02), 0.5), (x, y + 0.026, z + 0.058), rund=0.002)
+    lampe("AREA", (x + 0.25, y - 0.6, z + 0.45), (x, y, z), 3, (1.0, 0.93, 0.84), 0.25)
+    blick(0, 60, (x - 0.10, y - 0.35, z + 0.028), (x - 0.085, y - 0.325, z + 0.024), (x - 0.040, y, z + 0.004), (x - 0.036, y, z + 0.004), 50, 5.6)
 
 
 def leer():
     wohnen(True)
-    blick(0, 90, **FRONT)
+    s.render.resolution_x, s.render.resolution_y = 1280, 576
+    blick(0, 90, (-0.25, -4.3, 1.20), (-0.18, -3.95, 1.16), (-0.12, 0, 0.92), (-0.12, 0, 0.92), 58)
 
 
 def streifenbild(ziel):
@@ -565,11 +692,11 @@ def streifenbild(ziel):
     for y in range(32, h, 64):
         p[y:y + 3] *= 0.88
     x = np.arange(b) / b * 6 * math.pi
-    y = 0.42 + 0.20 * np.exp(-((x % (2 * math.pi) - 1.6) / 0.7) ** 2) + 0.30 * np.exp(-((x % (2 * math.pi) - 4.6) / 0.28) ** 2) - 0.16 * np.exp(-((x % (2 * math.pi) - 2.9) / 0.25) ** 2) + 0.008 * np.sin(x * 21)
+    y = 0.42 + 0.20 * np.exp(-((x % (2 * math.pi) - 1.6) / 0.7) ** 2) + 0.30 * np.exp(-((x % (2 * math.pi) - 4.6) / 0.28) ** 2) - 0.16 * np.exp(-((x % (2 * math.pi) - 2.9) / 0.25) ** 2) + 0.0025 * np.sin(x * 9)
     yy = np.arange(h)[:, None] / h
     d = np.abs(yy - y[None]) / np.sqrt(1 + (np.gradient(y) * b / h) ** 2)[None]
     t = np.clip(1.6 - d * h / 6, 0, 1)[..., None]
-    p = p * (1 - t) + np.array([0.75, 0.10, 0.02]) * t
+    p = p * (1 - t) + np.array([0.06, 0.30, 0.66]) * t
     i = bpy.data.images.new("Streifen", b, h)
     i.pixels = np.concatenate([p, np.ones((h, b, 1))], 2).astype("f").ravel()
     i.filepath_raw, i.file_format = str(ziel), "PNG"
@@ -590,10 +717,11 @@ def flur():
         quader("Leiste", (0.018, 7, 0.10), WEISS, (v * 1.342, 0, 0.05), rund=0.004)
         quader("Zarge", (0.08, 0.20, 2.14), WEISS, (v * 0.50, y + 0.03, 1.07), rund=0.008)
     quader("Zarge", (1.08, 0.20, 0.08), WEISS, (0, y + 0.03, 2.12), rund=0.008)
-    quader("Tür", (0.92, 0.05, 2.055), NUSS, (0, y + 0.05, 1.052), rund=0.006)
+    lack = koernig(stoff("Türlack", (0.23, 0.085, 0.035), 0.38), 30, 0.12, 0.002)
+    quader("Tür", (0.92, 0.05, 2.055), lack, (0, y + 0.05, 1.052), rund=0.006)
     for z, h in ((1.52, 0.80), (0.60, 0.72)):
         for x in (-0.21, 0.21):
-            quader("Füllung", (0.32, 0.022, h), HOLZ, (x, y + 0.022, z), rund=0.009)
+            quader("Füllung", (0.32, 0.022, h), lack, (x, y + 0.022, z), rund=0.009)
     zylinder("Klinke", 0.011, 0.13, STAHL, (0.35, y - 0.045, 1.02), (0, R(90), 0), 0.004)
     zylinder("Rosette", 0.026, 0.02, STAHL, (0.40, y + 0.015, 1.02), (R(90), 0, 0), 0.003)
     zylinder("Klinkenhals", 0.010, 0.06, STAHL, (0.40, y - 0.02, 1.02), (R(90), 0, 0))
@@ -648,13 +776,25 @@ def flur():
         o.location.y = yy
         o.keyframe_insert("location", frame=b)
     lampe("AREA", (0, y + 0.5, 0.10), (0, 0.2, 0.0), 10, (1.0, 0.72, 0.40), 0.8, 0.10)
-    lampe("AREA", (-0.6, -2.2, 2.7), (0, 1.0, 0.4), 34, (1.0, 0.76, 0.50), 0.8)
+    lampe("AREA", (-0.6, -2.2, 2.7), (0, 1.2, 0.8), 85, (1.0, 0.78, 0.54), 0.9)
     lampe("SPOT", (0.5, -0.9, 2.7), (0, 1.0, 0.0), 120, (1.0, 0.86, 0.66), 0.08).data.spot_size = R(46)
     lampe("AREA", (1.1, 0.2, 2.5), (1.2, 0.9, 1.6), 5, (1.0, 0.45, 0.14), 0.3)
     blick(0, 210, (0.06, -3.1, 1.40), (0.0, -2.75, 1.22), (0.0, 1.5, 0.62), (0.0, 1.5, 0.55), 40)
 
 
-{"decke": decke, "schlaf": schlaf, "kueche": kueche, "wohnen": lambda: (wohnen(), blick(0, 130, **FRONT)), "fenster": fenster_offen, "heizung": heizung, "leer": leer, "flur": flur}[SZENE]()
+{"decke": decke, "schlaf": schlaf, "kueche": kueche, "wohnen": lambda: (wohnen(), blick(0, 130, **FRONT)), "fenster": fenster_offen, "heizung": heizung, "thermostat": thermostat, "leer": leer, "flur": flur}[SZENE]()
+# Entrauschen: wenige Strahlen reichen dann, ohne dass Ecken im Film flimmern
+ng = bpy.data.node_groups.new("Entrauschen", "CompositorNodeTree")
+ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+s.compositing_node_group, s.render.use_compositing = ng, True
+s.view_layers[0].use_pass_normal = s.view_layers[0].use_pass_diffuse_color = True
+rl, dn, ra = ng.nodes.new("CompositorNodeRLayers"), ng.nodes.new("CompositorNodeDenoise"), ng.nodes.new("NodeGroupOutput")
+ng.links.new(rl.outputs["Image"], dn.inputs["Image"])
+ng.links.new(rl.outputs["Normal"], dn.inputs["Normal"])
+ng.links.new(rl.outputs["Diffuse Color"], dn.inputs["Albedo"])
+ng.links.new(dn.outputs[0], ra.inputs[0])
+if SZENE in ("schlaf", "kueche", "wohnen"):  # darunter liegt im Film der Messstreifen auf dunklem Grund
+    s.render.use_border, s.render.border_min_y = True, 0.40
 ORDNER.mkdir(parents=True, exist_ok=True)
 bilder = []
 for t in A[2].split(","):

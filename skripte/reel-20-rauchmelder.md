@@ -46,12 +46,14 @@ Sprechtext: [sprechtexte/reel-20-rauchmelder.txt](sprechtexte/reel-20-rauchmelde
 | Dieselbe Kurve wurde verschieden gedeutet | bestätigt | Studie, Abschnitt 4.2 (primär) | Vortragstext 40C3 | 2026-12-30 | Fenster offen, Heizung aus oder niemand da | meistens falsch |
 | Vonovia plant Hunderttausende Wohnungen | bestätigt | nd nennt rund 480.000 | Dr. Web, fast eine halbe Million | 2026-12-30 | geplant | schon eingebaut |
 | Klimadaten nur mit Zustimmung übertragen | unbekannt | Vonovia und Techem (primär) | – ; die Datenschutzaufsicht NRW verlangt es so | 2026-12-30 | laut Vonovia, nur Raumklima, unabhängig offen | das Gerät sendet nichts |
+| Messen und Senden des Raumklimas lässt sich am Gerät jederzeit abschalten | unbekannt | Techem, Fragen und Antworten (primär) | – | 2026-12-31 | nur in der Caption, laut Techem, nur direkt am Gerät | schaltet alle Daten ab |
 | Atmen im Schlaf erhöht die Luftfeuchte | bestätigt | Umweltbundesamt, Schimmelleitfaden S. 54 (primär) | Studie, Abschnitt 4.1 | 2026-12-30 | Schlafzimmer, Kurve steigt | – |
 | Techem ist Anbieter, nicht Hersteller | bestätigt | Bedienungsanleitung: FireAngel stellt her | Techem-Kurzinfo | 2026-12-30 | Anbieter Techem | Hersteller Techem |
 
 Die Studie hat für Sensoren, Stundenwert und Zustimmung nur öffentliche Dokumente genutzt, sie zählt dort nicht als eigene Bestätigung. Ein technisches Status-Telegramm sendet das Gerät laut Techem immer, deshalb nie „keine Daten“ sagen.
 
 - LDI NRW: https://www.ldi.nrw.de/Rauchwarnmelder
+- Erste Geräte: Laut Vonovia-Interview funkten sie das Raumklima noch bis zu einem Gerät im Hausflur, dort wurde es ohne Einwilligung gelöscht. Heute werden sie mit ausgeschaltetem Funk eingebaut. Steht in der Caption.
 - Vonovia, Interview: https://www.vonovia.de/weitere-angebote/multisensor-plus/interview
 - Umweltbundesamt: https://www.umweltbundesamt.de/system/files/medien/4031/publikationen/240513_uba_fb_schimmelleitfaden_0.pdf
 - Bedienungsanleitung: https://vonovia.de/content/download/214516/9936700?version=8
