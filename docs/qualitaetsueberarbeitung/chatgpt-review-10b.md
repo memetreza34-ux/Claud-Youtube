@@ -55,3 +55,15 @@ Arman hat die vier lokalen Standbilder als Screenshots geteilt. Sein aktuelles U
 - Bei nächstem Schritt gezielt Szene 1 und Anschluss 4→5 als hochwertige Bilder überarbeiten, Szene 4 nur moderat, Szene 8 lesbar halten. Optional zwei Varianten je schwieriger Szene, aber nicht wieder endlose Designstudie. Eine Bildprüfung auf dem tatsächlichen gerenderten Standbild ist erforderlich. Vor neuer Stimme, Video, Render oder Download Armans ausdrückliches OK. Bestehende MP4s und Reel 17/19 schützen. Commit 3ff6b19 nach 7f522cf mit 7 geänderten Dateien und privatem Standbildrender gelesen; Tests nicht unabhängig ausgeführt.
 
 **Repo-Konsistenz:** In PROJEKTSTAND.md auf Arbeitsbranch steht gleichzeitig „Standbildproben ... lokal gerendert“ und unmittelbar „Nichts aufgenommen, gerendert oder heruntergeladen“. Das ist widersprüchlich; bei nächstem regulären Dokumentationsupdate berichtigen (es wurden lokale Standbilder gerendert, aber keine Sprachaufnahme/Video/Downloads). Keine neue Phase nur für diese Textkorrektur.
+
+## Nachprüfung Phase 10c – 30.12.2026 · Commit `2c24ba4`
+
+**Geprüft:** Ein Commit hinter 3ff6b19, sieben geänderte Dateien, vollständiger aktueller Szenenplan, neuer Remotion-Szenencode und Blender-Szene `blender/szene2_geheim.py` aus GitHub. Die privaten neuen PNGs/der Kontaktbogen lagen nicht in diesem Chat vor und wurden nicht unabhängig betrachtet, daher noch keine visuelle Abnahme. Keine unabhängigen Render- oder Testläufe.
+
+**Vorläufige inhaltliche Einschätzung:** Szene 1 mit zwei Papierstößen vor einem echten Querformat-Saalfoto ist die bevorzugte Variante, das segmentierte Halbrund 1b bleibt die Reserve; Szene 4 mit 41 von 42 durch ein leeres Feld passt; der helle Blender-Anschluss ohne Parteifarbe ist gegenüber dem dunkel gefilterten Anschluss konzeptionell verbessert; Szene 8 reduziert doppelte Texte. Premium-2D statt primitiver Punkte bleibt das Ziel, Blender auf den entscheidenden erklärenden Moment begrenzen.
+
+**Wichtigster Erzählpunkt:** Die Stöße in Szene 1 und der erneute 44/39-Stapel in Szene 6 dürfen sich nicht bloß wiederholen. Szene 1 erzeugt die Frage, Szene 6 muss einen **neuen Erkenntnisschritt** sichtbar machen: maximal 39 Sitze als Vergleichsgrenze und mindestens fünf zusätzliche, namenlose Stimmen; keine Zuordnung zu Personen/Fraktionen. Bewegung und Musik sollen das plausibel und ruhig vermitteln.
+
+**Ungeprüft bzw. vor Filmproduktion:** Szene 3 als Handy-Standbild zeigen (fünf Namen, weder zu viel noch zu wenig), saubere Farb-/Lichtkontinuität von `szene2_geheim.py` zum vorhandenen Phase-09-Teil bei Szene 6, 83 Karten und keine doppelte Karte, korrekte Quellen- und Lizenzzeilen, Untertitel nicht durch Bildausschnitte überdeckt, Stimme natürlich. Das neue Blender-Modell ist per Code angekündigt, aber die 120 Bilder für den bewegten Anschluss fehlen laut Claude noch; keine Freigabe zur Produktion erteilt.
+
+**Aufgabe:** Erst neue Standbilder/Übersicht zeigen und Bildkritik erhalten, dann bei Armans Freigabe zur integrierten kurzen bewegten/vertonten Version; keine weitere Design-Endlosschleife. Bereits freigegebene v2-Exporte und Reel 17/19 schützen. Kein Merge/Force-Push.
