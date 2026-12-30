@@ -181,7 +181,7 @@ export const RemotionRoot: React.FC = () => {
         {/* Phase 10a: Vergleichsprobe mit Ton, app=true zeigt die ungefähren Bedienflächen */}
         <Composition id="Phase10aProbe" component={Phase10aProbe} defaultProps={{ app: false }} durationInFrames={Math.round(PHASE10A_SEK * 30)} fps={30} width={1080} height={1920} />
         {/* Phase 10b: Standbildproben zu Szene 1, 4 (mit 3D-Anschluss) und 8 */}
-        <Composition id="Phase10bStandbild" component={Phase10bStandbild} defaultProps={{ szene: "1" as const }} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="Phase10bStandbild" component={Phase10bStandbild} defaultProps={{ szene: "1" as const, s: 5 }} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="MemeDemoLang" component={MemeDemo} durationInFrames={Math.round(MEME_DEMO_SEK * 30)} fps={30} width={1920} height={1080} />
       </Folder>
       <Folder name="Bausteine">

@@ -19,7 +19,7 @@ export const ENDE = Math.round((Z.ende + 1.3) * 100) / 100;
 const f = (s: number) => Math.round(s * 30);
 
 const GELB = "#ffd23f";
-export const FARBE: Record<string, string> = { linke: "#c2307a", spd: "#e3343a", gruene: "#4caf50", cdu: "#8f99a3", bsw: "#9b59d0", afd: "#2b9bf4" };
+const FARBE: Record<string, string> = { linke: "#c2307a", spd: "#e3343a", gruene: "#4caf50", cdu: "#8f99a3", bsw: "#9b59d0", afd: "#2b9bf4" };
 const NAME: Record<string, string> = { linke: "LINKE", spd: "SPD", gruene: "GRÜNE", cdu: "CDU", bsw: "BSW", afd: "AFD" };
 const ORDNUNG: [string, number][] = [["linke", 8], ["spd", 8], ["gruene", 8], ["cdu", 15], ["bsw", 5], ["afd", 39]];
 
@@ -42,7 +42,7 @@ const SITZE: Sitz[] = (() => {
   return out;
 })();
 
-export const Buehne: React.FC<{ children: React.ReactNode; zoom?: number; ursprung?: string; ueber?: React.ReactNode; alarm?: number }> = ({ children, zoom = 1, ursprung = "50% 42%", ueber, alarm = 0 }) => (
+const Buehne: React.FC<{ children: React.ReactNode; zoom?: number; ursprung?: string; ueber?: React.ReactNode; alarm?: number }> = ({ children, zoom = 1, ursprung = "50% 42%", ueber, alarm = 0 }) => (
   <AbsoluteFill style={{ backgroundColor: "#06080c", overflow: "hidden" }}>
     <RauerGrund ton="#0b0e14" />
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 45% at 50% 40%, rgba(43,155,244,0.10) 0%, rgba(0,0,0,0) 70%)" }} />
@@ -51,7 +51,7 @@ export const Buehne: React.FC<{ children: React.ReactNode; zoom?: number; urspru
     {ueber}
   </AbsoluteFill>
 );
-export const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible" }}>{children}</svg>
 );
 const Schild: React.FC<{ text: React.ReactNode; farbe?: string; schrift?: number; dunkel?: boolean; k?: number; style?: React.CSSProperties }> = ({ text, farbe = NOIR_ORANGE, schrift = 56, dunkel = true, k = 1, style }) => (
@@ -80,7 +80,7 @@ const Reaktion: React.FC<{ bild: string; s: number; ab: number; bis: number; gro
   );
 };
 /** Fragezeichen-Punkt: eine der fünf Stimmen ohne Herkunft */
-export const Frage: React.FC<{ x: number; y: number; r?: number; k?: number; s: number; i: number }> = ({ x, y, r = 22, k = 1, s, i }) => (
+const Frage: React.FC<{ x: number; y: number; r?: number; k?: number; s: number; i: number }> = ({ x, y, r = 22, k = 1, s, i }) => (
   <g transform={`translate(${x} ${y + Math.sin(s * 3 + i) * 6}) scale(${Math.min(1.1, k)})`} opacity={c01(k * 2)}>
     <circle r={r * 1.9} fill={GELB} opacity={0.18} />
     <circle r={r} fill={GELB} />
@@ -89,7 +89,7 @@ export const Frage: React.FC<{ x: number; y: number; r?: number; k?: number; s: 
 );
 
 /** Das Halbrund. farbe(sitz, index) bestimmt Füllung, sonst grau. */
-export const Halbrund: React.FC<{ farbe?: (z: Sitz, i: number) => string | null; k?: number; g?: number; dy?: number; sichtbar?: (z: Sitz, i: number) => number; labels?: number }> = ({ farbe, k = 1, g = 1, dy = 0, sichtbar, labels = 0 }) => (
+const Halbrund: React.FC<{ farbe?: (z: Sitz, i: number) => string | null; k?: number; g?: number; dy?: number; sichtbar?: (z: Sitz, i: number) => number; labels?: number }> = ({ farbe, k = 1, g = 1, dy = 0, sichtbar, labels = 0 }) => (
   <g transform={`translate(${MX} ${MY + dy}) scale(${g}) translate(${-MX} ${-MY})`}>
     {SITZE.map((z, i) => {
       const auf = Math.min(1, Math.max(0, k * 83 - i * 0.6) / 4);

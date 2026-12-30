@@ -143,3 +143,26 @@ Erst der Render hat diese Fehler gezeigt, alle behoben und neu gerendert:
 - Das Ausschnitt-Skript lieferte zuerst eine leere Seite; oben berichtigt.
 
 **Offen:** Urteil von Arman und ChatGPT am Handy, Szene 3 als stilles Bild, Bewegung und Ton.
+
+## 12. Bildkorrektur nach dem Bildreview zu 3ff6b19 (30.12.2026)
+Nur Standbilder, lokal in `animationen/public/phase-10c/` (privat). Keine Stimme, kein Video, kein Download, keine Installation. Jede Szene hängt im Code an der Zeit, die Bilder sind also echte Momente der geplanten Bewegung. **Die Bewegung selbst hat noch niemand als Video gesehen.**
+
+**Was unsere besseren alten Szenen gemeinsam haben** (Kontaktbögen Reel 13 v2, 14, 18): echte Fotos im Fenster, Papier mit Licht und Schatten, eine Zahl als Held. Die schwachen bestehen aus Punkten auf leerem Schwarz.
+
+| Bild | Vorher | Jetzt |
+|---|---|---|
+| Szene 1 | Punkte und Fragezeichen auf leerem Grund | 44 weiße Stimmen gegen 39 blaue Sitze als zählbare Stöße, dahinter der echte Plenarsaal im Querformat-Fenster. Die Frage ist als Höhenunterschied sichtbar |
+| Szene 1b (Ersatz) | – | Halbrund aus präzisen Segmenten, näher am alten Einstieg, aber ohne echtes Bild |
+| Szene 4 | drei gelbe Blöcke, gestrichelter Kasten | 7 × 6 Felder: 41 angekreuzte Zettel, eines leer. „Eine fehlt“ lässt sich nachzählen |
+| Übergang 4 → 5 | abgedunkelter, entfärbter Saal mit aufgeklebtem Rechteck | Kamera fährt ins leere Feld, das Feld öffnet sich als Fenster in den voll beleuchteten Saal |
+| Szene 8 | vollständiger Satz unter dem Auszug, dazu Untertitel | Auszug größer als Blatt, darunter nur noch drei Wörter |
+
+**Übergang im Detail:** Statt eines Filters hat Blender den Saal neu gerechnet (`blender/szene2_geheim.py`, nutzt den unveränderten Phase-09-Aufbau). Alle 83 Karten sind gleich grau, dadurch gibt es keine Partei, zu der der weiße Zettel gehören könnte. Er ist ein echtes Objekt mit Schatten und zählt mit: Eine graue Karte dahinter ist solange ausgeblendet, es bleiben 83.
+
+**Remotion-Skill:** `remotion-markup` geprüft und genutzt (`interpolate` mit eigenen Kurven, `scale`/`translate`/`rotate` statt `transform`). Kein neues Paket.
+
+**Ehrlich offen:**
+- Szene 1 nimmt das Stapelmotiv aus Szene 6 vorweg. Gedacht als Klammer (Frage in 2D, Antwort in 3D); ob das trägt oder sich wiederholt, muss das Review entscheiden. Sonst Variante 1b.
+- Die orange Linie lässt fünf Lagen überstehen. Das ist nur der Unterschied 44 minus 39, nicht fünf bestimmte Stimmen.
+- Bilder 20–137 des Saals müssen für das Video neu gerendert werden, geschätzt rund 15 Minuten bei 7 bis 8 s je Bild. Danach muss ein Schnitt auf die vorhandenen Stapel folgen, weil der alte Film dort noch Parteifarben zeigt.
+- Szene 3 als stilles Handy-Bild steht weiter aus.
