@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**31.12.2026 · Neuer Short „Was ein Rauchmelder über dich verrät“ (Reel 20) vollständig produziert.** Branch `short-rauchmelder` ab 96ea5bf, Bericht [phase-11-rauchmelder.md](docs/qualitaetsueberarbeitung/phase-11-rauchmelder.md). Neues Thema, neue Stimme, neue Modellwohnung in Blender, Cover und Caption. Unabhängige Kritik 7, danach 8 von 10. Freigabe durch Arman und Review durch ChatGPT offen. Kein Merge, nichts veröffentlicht. „Fünf Stimmen“ wird nicht weiter überarbeitet.
+**31.12.2026 · Neuer Short „Was ein Rauchmelder über dich verrät“ (Reel 20) vollständig produziert.** Branch `short-rauchmelder` ab 96ea5bf, Bericht [phase-11-rauchmelder.md](docs/qualitaetsueberarbeitung/phase-11-rauchmelder.md). Neues Thema, neue Stimme, neue Modellwohnung in Blender, Cover und Caption. Unabhängige Kritik 7, danach 8 von 10. Von Arman am 31.12.2026 freigegeben, Review durch ChatGPT offen. Kein Merge, nichts veröffentlicht. „Fünf Stimmen“ wird nicht weiter überarbeitet.
 
 **30.12.2026 · Phase 10b, Video „Fünf Stimmen“ vollständig produziert (48,3 s, neue Stimme, 157 neue Saalbilder). Stimme von Arman angenommen, Gesamturteil von ChatGPT und Freigabe offen.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 14. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
@@ -10,7 +10,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman sieht den Rauchmelder-Short an (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Danach Korrekturen oder Freigabe. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Rauchmelder-Short ist von Arman freigegeben (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -108,4 +108,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 30.12.2026 · Phase 10b, Bildkorrektur · Claude · Branch `qualitaet-phase-08` ab 3ff6b19. Szene 1, 4, Übergang und 8 neu gestaltet, neutraler Saal in Blender (`szene2_geheim.py`), nur Standbilder (Abschnitt 12). Nächste Aufgabe: Bildabnahme.
 - 30.12.2026 · Phase 10b, Bildübersicht · Claude · Branch `qualitaet-phase-08` ab 2c24ba4. Szenen 2, 3, 6, 7 und 9 als Standbild ergänzt, Linie aus Szene 1 entfernt, Filmanschluss auf Bild 177 gelegt (Abschnitt 13). Nächste Aufgabe: Bildabnahme, dann integrierte Probe.
 - 30.12.2026 · Phase 10b, vollständiges Video · Claude · Branch `qualitaet-phase-08` ab 7046a36. Stimme, Saalbilder und Render mit Armans Freigabe, Gestaltungsgrundsätze in `planung/regie-system.md` (Abschnitt 14). Nächste Aufgabe: Urteil zum fertigen MP4.
-- 31.12.2026 · Neuer Short Rauchmelder · Claude · Branch `short-rauchmelder` ab 96ea5bf. Thema, Skript, Stimme, Bilder, Ton, Cover und Caption eigenständig produziert, zwei Kritikrunden (7, 8 von 10). 234 Python- und 21 Node-Tests, TypeScript, ESLint, 66 Kompositionen und Medienschutz ohne Fehler. Automatische Produktionsfreigabe im Arbeitsordner nicht möglich (private Dateien anderer Videos fehlen). Nächste Aufgabe: Urteil von Arman und ChatGPT.
+- 31.12.2026 · Neuer Short Rauchmelder · Claude · Branch `short-rauchmelder` ab 96ea5bf. Thema, Skript, Stimme, Bilder, Ton, Cover und Caption eigenständig produziert, zwei Kritikrunden (7, 8 von 10). 234 Python- und 21 Node-Tests, TypeScript, ESLint, 66 Kompositionen und Medienschutz ohne Fehler. Automatische Produktionsfreigabe im Arbeitsordner nicht möglich (private Dateien anderer Videos fehlen). Von Arman freigegeben. Nächste Aufgabe: Review durch ChatGPT, Upload durch Arman.

@@ -38,4 +38,4 @@ Nach der ersten Kritik geändert: Tagebuch-Einträge stehen länger, Pause danac
 - „Vonovia“ sprach die Stimme zuerst mit F. Zwei Stücke sind neu aufgenommen, in der Schreibweise „Wonovia“. Die Aussprachedatei bleibt unverändert, bis Arman das Wort gehört hat.
 - Zwischen 0:36 und 0:52 (Beleg, Kurve, Studie) ist das Video am ruhigsten. Dort vermutet der Kritiker das größte Absprungrisiko, gemessen ist nichts.
 - Aussagen zu Übertragung, Stundenwert und Zustimmung stammen von Techem und Vonovia und sind nicht unabhängig bestätigt. Sie sind so gekennzeichnet.
-- Freigabe durch Arman und Review durch ChatGPT.
+- Review durch ChatGPT. Arman hat den Short am 31.12.2026 freigegeben.
