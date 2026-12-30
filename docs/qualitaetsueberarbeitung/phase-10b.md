@@ -81,7 +81,7 @@ Grundlage: `chatgpt-review-10b.md` auf main (beb5936). Geändert sind Text, Quel
 |---|---|
 | Satz „Ihren Wählern hat das bis heute keiner …“ gestrichen | umfassende Negativbehauptung, nicht belegbar |
 | „Mindestens fünf stammen also aus anderen Fraktionen“, davor „Höchstens neununddreißig dieser Stimmen können aus der AfD kommen“ | folgt zwingend aus den Zahlen, ohne Annahme |
-| „Aus welchen, lässt sich nicht nachweisen“ mit Grund geheime Wahl | sagt, was offen ist, und verdächtigt niemanden |
+| „Aus welchen, lässt sich nicht nachweisen“ mit Grund geheime Wahl (in Abschnitt 10 weiter präzisiert) | sagt, was offen ist, und verdächtigt niemanden |
 | Vier Fraktionen „haben angekündigt, seine Wahl zu verhindern“, BSW „will sich enthalten“ | die fünf hatten nicht denselben Plan; Belege je Fraktion im Quellenprotokoll |
 | „anders gewählt, als ihre Fraktion es angekündigt hatte“ gestrichen | klingt nach Vorwurf; Abgeordnete sind frei |
 | Schluss: „Ohne Stimmen aus anderen Fraktionen hätte Siegmund diesen Wahlgang nicht gewonnen“ | beantwortet das „Wie?“ aus dem Einstieg |
@@ -94,3 +94,40 @@ Grundlage: `chatgpt-review-10b.md` auf main (beb5936). Geändert sind Text, Quel
 **Skript-Prüfer:** 8/10. Übernommen: genaue Angabe zu den ersten beiden Wahlgängen, Fraktionen in zwei Sätzen, Stimmzettel-Satz gestrichen. Nicht übernommen: sein Schluss, wonach die geheime Wahl einen „Preis“ habe und Wähler nichts erfahren. Das wertet und kommt der gestrichenen Behauptung zu nahe. Sein Einwand bleibt gültig: Der Schluss ist nah an „mindestens fünf“ und hat wenig Gefühl.
 
 **Faktenprüfer:** kein Satz falsch, einer zu stark: Die vier Fraktionen „wollen“ klang wie eine Tatsache, belegt ist die Ankündigung. Geändert, ebenso „Sicher ist nur“ in „Sicher ist“. Belege je Fraktion stimmen und waren am Wahltag aktuell; bei SPD und Grünen steht jetzt die genauere Meldung vom 7.12., bei der Linken ist der Zeitpunkt der zweiten Kandidatur berichtigt. Keine Schuldzuweisung und keine unbelegte Negativbehauptung im Text. Diese letzten Wortänderungen kamen nach beiden Prüfungen und folgen ihren Vorschlägen; eine weitere Runde gab es nicht.
+
+## 10. Vorbereitung der Standbildproben (30.12.2026)
+Nach der Nachprüfung zu 7f522cf. **Nichts gerendert, kein Bild erzeugt.** Der Code ist nur auf Typen, Regeln und Verweise geprüft; wie es aussieht, zeigt erst der Render.
+
+**Text:** Letzte Korrektur übernommen: „Aus welchen Fraktionen diese Stimmen kamen, zeigt das Wahlergebnis nicht. Denn die Wahl war geheim.“ 116 Wörter, rund 46 Sekunden mit Ruhemomenten.
+
+**Szene 3 war überladen.** Der alte Plan hatte gleichzeitig Foto, Balken, Linie, fünf Schilder, zwei Überschriften, Quelle und Untertitel, dazu nur rund 5 s für die Namen. Unsere Regel sind höchstens zwei Ebenen. Jetzt zwei Schritte: erst die Latte, dann nur die fünf Namen als gleiche graue Liste. Ohne Überschriften, damit nicht das BSW als einzelnes Schild heraussticht. Ein stilles Handy-Bild davon steht wie von ChatGPT verlangt noch aus.
+
+**Vorbereitet** (`Phase10bStandbild`, `animationen/src/szenen/phase10b-standbilder.tsx`):
+
+| Bild | Inhalt | Darauf achten |
+|---|---|---|
+| Szene 1 | alter Noir-Grund, altes Halbrund, alte Schrift und „?“-Punkte aus Reel 14, neu angeordnet: Zahlen oben, Halbrund größer darunter | erkennt man den Kanal sofort, wirken die Punkte zu keiner Partei gehörig |
+| Szene 4 | gelbe Zettel, ein leerer Umriss, Linie bei 42 | versteht man „eine fehlt“ ohne Ton |
+| Szene 4, Anschluss | Filmbild 20 mit weißem Zettel an derselben Stelle | passt der Schnitt von Noir zu hellem 3D. Zusätzliches Kontrollbild, weil sich der Übergang an Szene 4 allein nicht beurteilen lässt |
+| Szene 8 | amtlicher Ausschnitt, darunter der Wortlaut groß | Lesbarkeit am Handy |
+
+Die fünf Bauteile aus Reel 14 sind dafür nur freigegeben (`export`), nicht verändert.
+
+**Zwei Fehler im Plan gefunden:** Bei Filmbild 0 hätte der fehlende Zettel auf einer blauen AfD-Karte gelegen, das wäre eine Zuordnung gewesen; Einstieg jetzt bei Bild 20 über der Urne. Und die geforderten 56 px sind mit dem unveränderten PDF-Ausschnitt nicht erreichbar, deshalb steht der Wortlaut zusätzlich groß darunter.
+
+**Nach der Freigabe** entsteht zuerst der Ausschnitt `public/phase-10b/verfassung-art65.png` (privat, nicht im Repo) aus dem [amtlichen PDF](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/20260601_Landesverfassung_LV1.pdf), dann die vier Standbilder. `swift ausschnitt.swift landesverfassung.pdf verfassung-art65.png`:
+
+```swift
+import PDFKit
+let a = CommandLine.arguments, f: CGFloat = 6
+let r = CGRect(x: 48, y: 585, width: 499, height: 180)
+let seite = PDFDocument(url: URL(fileURLWithPath: a[1]))!.page(at: 27)!
+let c = CGContext(data: nil, width: Int(r.width * f), height: Int(r.height * f), bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+c.setFillColor(.white); c.fill(CGRect(x: 0, y: 0, width: r.width * f, height: r.height * f))
+c.scaleBy(x: f, y: f); c.translateBy(x: -r.minX, y: -r.minY); seite.draw(with: .mediaBox, to: c)
+try! NSBitmapImageRep(cgImage: c.makeImage()!).representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: a[2]))
+```
+
+```bash
+npx remotion still Phase10bStandbild <ziel>.png --props='{"szene":"4-anschluss"}'
+```
