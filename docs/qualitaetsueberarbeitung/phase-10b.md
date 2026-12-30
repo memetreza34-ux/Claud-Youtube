@@ -205,3 +205,36 @@ Holz- und Stapelfarbe (je eine Stichprobenfläche) stimmen in allen vier Bildern
 **Korrigierte Fehler aus dem ersten Render:** Zettel in Szene 6 zu dunkel, Figur in Szene 7 durchscheinend, leere Plätze in 3a und 9 kaum sichtbar.
 
 **Offen:** Bildabnahme. Danach die integrierte Probe mit Bild und Ton; dafür braucht es Armans Freigabe für Stimme, die 157 Saalbilder und den Video-Render.
+
+## 14. Vollständiges Video „Fünf Stimmen“ (30.12.2026)
+Mit Armans Freigabe produziert: neue Sprecheraufnahme, 157 Saalbilder, vollständiger Render. Datei (privat): `animationen/public/fuenf-stimmen/fuenf-stimmen.mp4`, 1080 × 1920, 30 Bilder/s, 48,3 s. Komposition `FuenfStimmen` (`src/szenen/fuenf-stimmen.tsx`). Nichts installiert, heruntergeladen oder veröffentlicht. Die Wörter des Sprechertexts sind unverändert, nur Pausen kamen dazu.
+
+**Stimme:** Drei Fassungen mit der eigenen Stimmvorlage, je Satz die passendste nach Satzmelodie und Tempo. Pausen: 0,9 s vor und 1,0 s nach „Mindestens fünf …“, 0,6 s vor und 1,2 s nach „Denn die Wahl war geheim“.
+
+**Geprüft am fertigen MP4:**
+
+| Punkt | Ergebnis |
+|---|---|
+| Verständlichkeit (Spracherkennung) | 98,3 % der 116 Wörter, mit und ohne Mischung gleich; die einzige Abweichung ist die Schreibweise „AfD-Politiker 44“ |
+| Lautheit | −14,3 LUFS |
+| Saalbilder | 157 neue, 220 insgesamt, bei jedem neuen Bild 83 Karten gezählt |
+| Schnitte, Untertitel, Quellen | in Standbildern aus dem MP4 angesehen: nichts abgeschnitten, Quelle in jeder Szene mit Zahlen oder Foto |
+
+**Beim Prüfen gefunden und behoben:**
+- Die orange Linie stand gut eine Sekunde halb gezogen im Bild. Jetzt markiert sie erst die Höhe der 39 Sitze und läuft auf „Mindestens“ zu den Stimmen hinüber.
+- Das Papiergeräusch lag bei „ist gewählt“ nur 4 dB unter der Stimme, jetzt 8 dB.
+- „0 AfD-Sitze“ stand drei Sekunden im Bild, Zahlen lagen auf dem wachsenden Stoß, die Figur hatte einen dunklen Kasten, ein Schwenk zeigte kurz eine leere Fläche.
+- Ein grüner Sitzrest am linken Rand des alten Films ist in der Kopie für dieses Video entfärbt. Das Phase-09-Original ist unverändert.
+
+**Schwachstellen:**
+- Vier Nahtstellen der Stimme (rund 9,4 s, 31,9 s, 35,3 s und 41,4 s) springen messbar in der Tonhöhe. Ob das natürlich klingt, entscheidet das Ohr, nicht die Messung.
+- Beim Sortieren liegen rund eine Sekunde lang drei Stapel im Bild, nur der mit den 44 ist beschriftet.
+- Die amtliche Zeile in Szene 8 ist klein. Die drei wichtigen Wörter stehen deshalb groß darunter.
+- Kein Foto von Siegmund, weil dafür ein Download nötig wäre.
+- Der Agent `video-kritiker` stand bei der Schlussprüfung nicht zur Verfügung. Die Bildprüfung ist also keine unabhängige.
+
+**Dauerhafte Regeln:** Armans Gestaltungsgrundsätze stehen am Anfang von [regie-system.md](../../planung/regie-system.md), ausdrücklich als Orientierung und nicht als Vorlage.
+
+**Vor einer Veröffentlichung:** prüfen, ob die Herkunft der Stimmen inzwischen bekannt ist; Musik und Fotos in der Caption nennen (Kevin MacLeod CC BY 4.0, Olaf Kosinsky CC BY-SA 3.0 de, Torsten Maue CC BY-SA 2.0).
+
+**Projektprüfung:** öffentlich 0 Fehler, 2 bekannte Hinweise, 234 Python- und 21 Node-Tests, 64 Kompositionen. Die Produktionsprüfung gegen den Hauptordner schlägt weiter fehl: 16 private Dateien der Phasen 08a bis 10c und dieses Videos liegen nur im Arbeitsordner. Die beiden freigegebenen Videos, der Phase-09-Film und die Phase-10a-Videos sind unverändert.

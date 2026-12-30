@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**30.12.2026 · Phase 10b, Mix aus alter und neuer Fassung: Sprechertext und Szenenplan abgenommen, letzte Textkorrektur drin, Alle neun Szenen als Standbild fertig, Szene 1 und 6 klar getrennt, Anschluss an den Phase-09-Film geprüft. Wartet auf die Bildabnahme von Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md). Bisher nur lokale Standbilder gerendert; keine Stimme aufgenommen, kein neues Video, nichts heruntergeladen. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
+**30.12.2026 · Phase 10b, Video „Fünf Stimmen“ vollständig produziert (48,3 s, neue Stimme, 157 neue Saalbilder). Wartet auf das Urteil von Arman und ChatGPT.** Branch `qualitaet-phase-08`, Bericht [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 14. Phase-10a-Probe nur teilweise angenommen, unverändert. Kein Merge, nichts veröffentlicht. Reel 13 v2 und Short 03a v2 (`reels/2026-KW52/`) sind von Arman freigegeben, Upload durch Arman, noch nicht bestätigt. Alte Fassungen und Reel 11 bleiben gesperrt. Keine weitere Produktion ohne separate Freigabe.
 
 ## Armans Kanalziel vom 22.12.2026
 
@@ -8,7 +8,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT beurteilen die Übersicht aller neun Szenen (lokal, `animationen/public/phase-10c/uebersicht.png`). Bericht: [phase-10b.md](docs/qualitaetsueberarbeitung/phase-10b.md), Abschnitt 13. Danach die integrierte Probe mit Bild und Ton; Stimme, Saalbilder 20–176, Video-Render und Foto von Siegmund jeweils nur mit Armans OK. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT sehen und hören das fertige MP4 (lokal, `animationen/public/fuenf-stimmen/fuenf-stimmen.mp4`). Danach Korrekturen oder Freigabe. Upload und Foto von Siegmund nur mit Armans OK. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -105,3 +105,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 30.12.2026 · Phase 10b, Standbilder · Claude · Branch `qualitaet-phase-08` ab 104d9ac. PDF-Ausschnitt und vier Standbilder lokal gerendert, vier sichtbare Fehler behoben (Abschnitt 11). Nächste Aufgabe: Bildurteil von Arman und ChatGPT.
 - 30.12.2026 · Phase 10b, Bildkorrektur · Claude · Branch `qualitaet-phase-08` ab 3ff6b19. Szene 1, 4, Übergang und 8 neu gestaltet, neutraler Saal in Blender (`szene2_geheim.py`), nur Standbilder (Abschnitt 12). Nächste Aufgabe: Bildabnahme.
 - 30.12.2026 · Phase 10b, Bildübersicht · Claude · Branch `qualitaet-phase-08` ab 2c24ba4. Szenen 2, 3, 6, 7 und 9 als Standbild ergänzt, Linie aus Szene 1 entfernt, Filmanschluss auf Bild 177 gelegt (Abschnitt 13). Nächste Aufgabe: Bildabnahme, dann integrierte Probe.
+- 30.12.2026 · Phase 10b, vollständiges Video · Claude · Branch `qualitaet-phase-08` ab 7046a36. Stimme, Saalbilder und Render mit Armans Freigabe, Gestaltungsgrundsätze in `planung/regie-system.md` (Abschnitt 14). Nächste Aufgabe: Urteil zum fertigen MP4.

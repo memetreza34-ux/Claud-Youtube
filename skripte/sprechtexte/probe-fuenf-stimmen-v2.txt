@@ -6,8 +6,10 @@ Trotzdem fehlt ihm im ersten Wahlgang nur eine einzige Stimme.
 ---
 Im zweiten bekommt er vierundvierzig und ist gewählt.
 ---
-Höchstens neununddreißig dieser Stimmen können aus der AfD kommen. Mindestens fünf stammen also aus anderen Fraktionen.
+Höchstens neununddreißig dieser Stimmen können aus der AfD kommen.
+[Pause 0,9] Mindestens fünf stammen also aus anderen Fraktionen. [Pause 1,0]
 ---
-Aus welchen Fraktionen diese Stimmen kamen, zeigt das Wahlergebnis nicht. Denn die Wahl war geheim.
+Aus welchen Fraktionen diese Stimmen kamen, zeigt das Wahlergebnis nicht.
+[Pause 0,6] Denn die Wahl war geheim. [Pause 1,2]
 ---
 Sicher ist: Ohne Stimmen aus anderen Fraktionen hätte Siegmund diesen Wahlgang nicht gewonnen.

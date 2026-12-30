@@ -1,0 +1,43 @@
+# Marken für animationen/src/szenen/fuenf-stimmen-zeiten.ts (tools/zeitmarken.py)
+vierundvierzig1: vierundvierzig|44
+seine: seine
+neununddreissig1: neununddreißig|39
+sitze1: sitze
+siegmund: ulrich
+will: will
+ministerpraesident: ministerpräsident
+ersten: in
+zweiundvierzig: zweiundvierzig|42
+allein: allein
+nicht1: nicht
+cdu: cdu
+spd: spd
+gruene: grüne
+linke: linke
+angekuendigt: angekündigt
+verhindern: verhindern
+bsw: bsw
+enthalten: enthalten
+trotzdem: trotzdem
+einzige: einzige
+stimme1: stimme
+im: im
+vierundvierzig2: vierundvierzig|44
+gewaehlt: gewählt
+hoechstens: höchstens
+neununddreissig2: neununddreißig|39
+mindestens: mindestens
+fuenf: fünf|5
+anderen1: anderen
+welchen: aus @ab anderen1
+fraktionen2: fraktionen @ab welchen
+zeigt: zeigt
+nicht2: nicht
+denn: denn
+geheim: geheim
+sicher: sicher
+ohne: ohne
+anderen2: anderen
+haette: hätte
+nicht3: nicht
+gewonnen: gewonnen

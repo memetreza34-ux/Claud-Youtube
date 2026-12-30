@@ -2,6 +2,16 @@
 
 Maßgeblich für alle Videos (9:16 und 16:9). Ziel: **die klarste und stärkste Darstellung des Gedankens**, nicht die aufwendigste. Befehle: [tools/LIES-MICH.md](../tools/LIES-MICH.md).
 
+## Armans Grundsätze (30.12.2026)
+**Kreative Orientierung, keine Vorlage.** Kein Video muss alle Punkte zeigen oder wie das vorige aussehen.
+- **Bildwelt:** unser alter Noir-Stil, gemischt mit den neuen hochwertigen Animationen.
+- **Einfach ist erwünscht,** wenn es professionell aussieht und man es versteht: Material, Licht, saubere Kanten. 3D nur, wo es mehr zeigt als eine flache Grafik.
+- **Echte Fotos** bevorzugt als Querformat-Fenster in unserer Bildwelt, nicht ständig bildfüllend.
+- **Nicht:** billige Grafiken, generische KI-Bilder, Effekte ohne Grund.
+- **Einstieg:** eine starke Frage, die neugierig macht. Danach ein roter Faden bis zur Antwort.
+- **Zusammenspiel:** Bild, Stimme, Musik, Geräusche und Kamera meinen im selben Moment dasselbe. Natürliche Betonung, gezielte Pausen.
+- **Übergänge** abwechslungsreich, aber aus dem Inhalt: Etwas bleibt stehen, öffnet sich oder wird zum nächsten Gegenstand. Ein harter Schnitt ist auch einer.
+
 ## 1. Was braucht der Gedanke?
 | Der Zuschauer fragt | Zeigen |
 |---|---|

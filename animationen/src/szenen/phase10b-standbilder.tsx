@@ -10,17 +10,17 @@ import { ANTON_SCHRIFT, TEXT_SCHRIFT } from "../stil";
  */
 export type Phase10bProps = { szene: "1" | "1b" | "2" | "3a" | "3b" | "4" | "6" | "7" | "8" | "9"; s: number };
 
-const GELB = "#ffd23f";
-const BLAU = "#2b9bf4";
-const PAPIER = "linear-gradient(158deg, #fffaf0 0%, #f1eadb 55%, #d9cfbc 100%)";
-const klemm = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const AUS = Easing.bezier(0.16, 1, 0.3, 1);
-const FAHRT = Easing.bezier(0.7, 0, 0.2, 1);
-const von = (s: number, ab: number, dauer: number, a = 0, b = 1, easing = AUS) => interpolate(s, [ab, ab + dauer], [a, b], { ...klemm, easing });
+export const GELB = "#ffd23f";
+export const BLAU = "#2b9bf4";
+export const PAPIER = "linear-gradient(158deg, #fffaf0 0%, #f1eadb 55%, #d9cfbc 100%)";
+export const klemm = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const AUS = Easing.bezier(0.16, 1, 0.3, 1);
+export const FAHRT = Easing.bezier(0.7, 0, 0.2, 1);
+export const von = (s: number, ab: number, dauer: number, a = 0, b = 1, easing = AUS) => interpolate(s, [ab, ab + dauer], [a, b], { ...klemm, easing });
 /** Fester, wiederholbarer Zufall von -1 bis 1. */
 const streu = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
 
-const Quelle: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 236 }) => (
+export const Quelle: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 236 }) => (
   <div style={{ position: "absolute", left: 60, top, whiteSpace: "nowrap", fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 28, color: "#d5dae0", textShadow: "0 2px 10px #000" }}>{children}</div>
 );
 const Zeile: React.FC<{ vor: string; wort: string; nach?: string }> = ({ vor, wort, nach = "" }) => (
@@ -29,7 +29,7 @@ const Zeile: React.FC<{ vor: string; wort: string; nach?: string }> = ({ vor, wo
   </div>
 );
 /** Alter rauer Grund, aber mit einer Lichtquelle: warm von oben links, zum Rand dunkel. */
-const Raum: React.FC<{ children: React.ReactNode; licht?: string }> = ({ children, licht = "38% 30%" }) => (
+export const Raum: React.FC<{ children: React.ReactNode; licht?: string }> = ({ children, licht = "38% 30%" }) => (
   <AbsoluteFill style={{ backgroundColor: "#06080c", overflow: "hidden" }}>
     <RauerGrund ton="#10141b" />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 95% 58% at ${licht}, rgba(255,196,128,0.20) 0%, rgba(120,140,170,0.10) 45%, rgba(0,0,0,0) 75%)` }} />
@@ -37,7 +37,7 @@ const Raum: React.FC<{ children: React.ReactNode; licht?: string }> = ({ childre
     {children}
   </AbsoluteFill>
 );
-const Kopf: React.FC<{ zahl: number; wort: string; farbe: string; g?: number }> = ({ zahl, wort, farbe, g = 220 }) => (
+export const Kopf: React.FC<{ zahl: number; wort: string; farbe: string; g?: number }> = ({ zahl, wort, farbe, g = 220 }) => (
   <div style={{ fontFamily: ANTON_SCHRIFT, textAlign: "center", color: "#fff", textShadow: "0 6px 14px rgba(0,0,0,0.75), 0 18px 50px rgba(0,0,0,0.8)" }}>
     <div style={{ fontSize: g, lineHeight: 1.08, color: farbe, letterSpacing: 2 }}>{zahl}</div>
     <div style={{ fontSize: 50, lineHeight: 1.15, letterSpacing: 4 }}>{wort}</div>
@@ -45,8 +45,8 @@ const Kopf: React.FC<{ zahl: number; wort: string; farbe: string; g?: number }> 
 );
 
 /* ───────── Szene 1: 44 Stimmen gegen 39 Sitze als zwei Stöße, einzeln zählbar ───────── */
-const FUSS = 1212, TAKT = 12.6, BREIT = 398, DECK = 30;
-const Stoss: React.FC<{ n: number; x: number; sitz?: boolean; s: number; ab: number; dauer: number }> = ({ n, x, sitz, s, ab, dauer }) => {
+export const FUSS = 1212, TAKT = 12.6, BREIT = 398, DECK = 30;
+export const Stoss: React.FC<{ n: number; x: number; sitz?: boolean; s: number; ab: number; dauer: number }> = ({ n, x, sitz, s, ab, dauer }) => {
   if (s < ab) return null;
   const lagen = Array.from({ length: n }, (_, i) => ({ i, k: von(s, ab + (i / n) * dauer, 0.22) })).filter((l) => l.k > 0);
   const oben = lagen[lagen.length - 1];
@@ -129,12 +129,12 @@ const EinstiegHalbrund: React.FC<{ s: number }> = ({ s }) => (
 );
 
 /* ───────── Szene 4 und Übergang: 41 Stimmzettel, ein leeres Feld, die Fahrt hinein öffnet den Saal ───────── */
-const ZIEL = { x: 574, y: 763, b: 171, h: 212 }; // Einzelzettel in Bild 20 von blender/szene2_geheim.py
-const ZB = 88, ZH = (ZB * ZIEL.h) / ZIEL.b, LX = 24, LY = 16, FELD_X = 158, FELD_Y = 476;
-const LEER = { x: FELD_X + 6 * (ZB + LX), y: FELD_Y + 5 * (ZH + LY) };
-const HOCH = 200; // Filmversatz wie in phase10a-probe.tsx
+export const ZIEL = { x: 574, y: 763, b: 171, h: 212 }; // Einzelzettel in Bild 20 von blender/szene2_geheim.py
+export const ZB = 88, ZH = (ZB * ZIEL.h) / ZIEL.b, LX = 24, LY = 16, FELD_X = 158, FELD_Y = 476;
+export const LEER = { x: FELD_X + 6 * (ZB + LX), y: FELD_Y + 5 * (ZH + LY) };
+export const HOCH = 200; // Filmversatz wie in phase10a-probe.tsx
 
-const Zettel: React.FC<{ i: number }> = ({ i }) => (
+export const Zettel: React.FC<{ i: number }> = ({ i }) => (
   <div style={{ position: "absolute", inset: 0, borderRadius: 3, background: PAPIER, rotate: `${streu(i) * 1.5}deg`, boxShadow: "0 1px 1px rgba(0,0,0,0.5), 0 9px 16px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.35)" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 5, background: "linear-gradient(180deg, rgba(90,75,50,0.20), rgba(255,255,255,0.55) 45%, rgba(255,255,255,0))" }} />
     <svg viewBox="0 0 96 119" style={{ position: "absolute", inset: 0 }}>
@@ -197,8 +197,8 @@ const EineFehlt: React.FC<{ s: number }> = ({ s }) => {
 
 /* ───────── Szene 8: amtlicher Auszug, darunter nur die drei entscheidenden Wörter ───────── */
 /** Ausschnitt aus Seite 28 des amtlichen PDFs, unverändert. Maße in PDF-Punkten, Ursprung unten links. */
-const AUSSCHNITT = { links: 43, rechts: 510, unten: 667.5, oben: 765 };
-const DOK = 1000, M = DOK / (AUSSCHNITT.rechts - AUSSCHNITT.links);
+export const AUSSCHNITT = { links: 43, rechts: 510, unten: 667.5, oben: 765 };
+export const DOK = 1000, M = DOK / (AUSSCHNITT.rechts - AUSSCHNITT.links);
 const MARKEN = [{ x: 388.2, b: 107.6, oben: 702, ab: 0.7 }, { x: 56.7, b: 31.2, oben: 684.5, ab: 1.0 }]; // „in geheimer Abstim-“ und „mung“
 const Verfassung: React.FC<{ s: number }> = ({ s }) => {
   const k = von(s, 0, 0.5);
@@ -239,27 +239,27 @@ const Ort: React.FC<{ s: number }> = ({ s }) => (
 );
 
 /* ───────── Latte: ein Platz je Lamelle, die Linie steht hinter dem 42. ───────── */
-const Latte: React.FC<{ n: number; top: number; blau: (i: number) => number; stimme?: (i: number) => number }> = ({ n, top, blau, stimme }) => {
+export const Latte: React.FC<{ n: number; top: number; zahl?: number; platz?: (i: number) => number; ziel?: number; glut?: number; luecke?: number; blau: (i: number) => number; stimme?: (i: number) => number }> = ({ n, top, zahl = 39, platz = () => 1, ziel = 1, glut = 0.45, luecke = 1, blau, stimme }) => {
   const schritt = 960 / n, linie = 60 + 42 * schritt - 1;
   return (
     <>
-      <div style={{ position: "absolute", left: 60, top: top - 116, display: "flex", alignItems: "flex-end", gap: 16, fontFamily: ANTON_SCHRIFT, color: "#fff", textShadow: "0 8px 24px #000" }}>
-        <div style={{ fontSize: 116, lineHeight: 1, color: BLAU }}>39</div>
+      <div style={{ position: "absolute", left: 60, top: top - 116, opacity: zahl > 0 ? 1 : 0, display: "flex", alignItems: "flex-end", gap: 16, fontFamily: ANTON_SCHRIFT, color: "#fff", textShadow: "0 8px 24px #000" }}>
+        <div style={{ fontSize: 116, lineHeight: 1, color: BLAU }}>{zahl}</div>
         <div style={{ fontSize: 50, lineHeight: 1.2, letterSpacing: 2, paddingBottom: 4 }}>AFD-SITZE</div>
       </div>
-      <div style={{ position: "absolute", right: 1080 - linie + 14, top: top - 70, fontFamily: ANTON_SCHRIFT, fontSize: 50, lineHeight: 1.2, letterSpacing: 2, color: "#fff", textShadow: "0 8px 24px #000" }}>42 NÖTIG</div>
+      <div style={{ position: "absolute", right: 1080 - linie + 14, top: top - 70, opacity: ziel, fontFamily: ANTON_SCHRIFT, fontSize: 50, lineHeight: 1.2, letterSpacing: 2, color: "#fff", textShadow: "0 8px 24px #000" }}>42 NÖTIG</div>
       {Array.from({ length: n }, (_, i) => {
         const b = blau(i), p = stimme ? stimme(i) : 0;
         const lage: React.CSSProperties = { position: "absolute", inset: 0, borderRadius: 2 };
         return (
-          <div key={i} style={{ position: "absolute", left: 60 + i * schritt, top, width: schritt - (i >= 39 ? 4 : 2.5), height: 190 }}>
-            <div style={{ ...lage, background: "rgba(0,0,0,0.6)", boxShadow: `inset 0 0 0 3px ${i >= 39 ? GELB : "rgba(255,255,255,0.10)"}, inset 0 6px 10px rgba(0,0,0,0.9)${i >= 39 ? ", 0 0 14px rgba(255,210,63,0.45)" : ""}` }} />
+          <div key={i} style={{ position: "absolute", left: 60 + i * schritt, opacity: platz(i), top, width: schritt - (i >= 39 ? 4 : 2.5), height: 190 }}>
+            <div style={{ ...lage, background: "rgba(0,0,0,0.6)", boxShadow: `inset 0 0 0 3px ${i >= 39 ? `rgba(255,${Math.round(255 - 45 * luecke)},${Math.round(255 - 192 * luecke)},${0.1 + 0.9 * luecke})` : "rgba(255,255,255,0.10)"}, inset 0 6px 10px rgba(0,0,0,0.9)${i >= 39 ? `, 0 0 ${8 + 14 * glut}px rgba(255,210,63,${glut * luecke})` : ""}` }} />
             {b > 0 && <div style={{ ...lage, opacity: b, background: "linear-gradient(180deg, #7cc8ff 0%, #2b9bf4 9%, #1f84d6 60%, #135a99 100%)", boxShadow: "inset 2px 0 0 rgba(255,255,255,0.30), inset -2.5px 0 1.5px rgba(3,24,48,0.55), 0 10px 16px rgba(0,0,0,0.5)" }} />}
             {p > 0 && <div style={{ ...lage, opacity: p, translate: `0px ${(1 - p) * -70}px`, background: "linear-gradient(180deg, #ffffff 0%, #f1eadb 9%, #ddd4c2 100%)", boxShadow: "inset 2px 0 0 rgba(255,255,255,0.8), inset -2.5px 0 1.5px rgba(74,60,38,0.5), 0 10px 16px rgba(0,0,0,0.5)" }} />}
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: linie - 3, top: top - 66, width: 6, height: 286, background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.8)" }} />
+      <div style={{ position: "absolute", left: linie - 3, top: top - 66, width: 6, height: 286 * ziel, background: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.8)" }} />
     </>
   );
 };
@@ -276,14 +276,14 @@ const Huerde: React.FC<{ s: number }> = ({ s }) => (
 );
 
 /* ───────── Szene 3b: zwei Gruppen Namensschilder, alle gleich ───────── */
-const Schild: React.FC<{ name: string; x: number; y: number; k: number }> = ({ name, x, y, k }) => (
+export const Schild: React.FC<{ name: string; x: number; y: number; k: number }> = ({ name, x, y, k }) => (
   <div style={{ position: "absolute", left: x, top: y, width: 468, height: 158, opacity: k, translate: `0px ${(1 - k) * 34}px` }}>
     <div style={{ position: "absolute", left: 6, right: 6, bottom: -12, height: 26, borderRadius: "50%", background: "rgba(0,0,0,0.85)", filter: "blur(10px)" }} />
     <div style={{ position: "absolute", left: 12, right: 12, top: 0, height: 14, clipPath: "polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%)", background: "#8d8779" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 12, bottom: 0, clipPath: "polygon(2.5% 0, 97.5% 0, 100% 100%, 0 100%)", background: "linear-gradient(176deg, #fbf6ea 0%, #e9e2d3 60%, #cfc6b4 100%)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: ANTON_SCHRIFT, fontSize: 88, letterSpacing: 2, color: "#17191d" }}>{name}</div>
   </div>
 );
-const Gruppe: React.FC<{ top: number; k: number; children: string }> = ({ top, k, children }) => (
+export const Gruppe: React.FC<{ top: number; k: number; children: string }> = ({ top, k, children }) => (
   <div style={{ position: "absolute", left: 60, top, fontFamily: ANTON_SCHRIFT, fontSize: 60, lineHeight: 1.2, letterSpacing: 2, color: "#fff", opacity: k, textShadow: "0 8px 24px #000" }}>{children}</div>
 );
 const Ankuendigung: React.FC<{ s: number }> = ({ s }) => (
