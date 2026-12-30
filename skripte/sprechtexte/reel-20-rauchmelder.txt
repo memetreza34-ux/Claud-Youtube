@@ -1,0 +1,22 @@
+Kann ein Rauchmelder verraten, ob du gerade zu Hause bist? Ganz ohne Kamera und ohne Mikrofon?
+---
+Deutschlands größter Wohnungskonzern, Vonovia, baut gerade neue Rauchmelder ein. Geplant sind sie für Hunderttausende Wohnungen.
+Die messen nicht nur Rauch, sondern auch, wie warm und wie feucht die Luft im Zimmer ist. Und genau diese Luft veränderst du den ganzen Tag.
+---
+Du schläfst und atmest dabei Feuchtigkeit aus. Im Schlafzimmer steigt die Messkurve.
+Morgens machst du das Fenster auf. Sie fällt.
+Abends kochst du. In der Küche schießt sie nach oben.
+Und wenn niemand da ist, passiert meist wenig.
+[Pause 0,7] Aus Luft wird ein Tagebuch.
+---
+Techem bietet solche Melder an und sagt: Nein. Ob jemand kommt oder geht, könne man nicht erkennen. Vom Raumklima werde nur ein Mittelwert pro Stunde übertragen.
+---
+Forscher aus Chemnitz haben genau das in drei Wohnungen nachgestellt, mit eigenen Sensoren. Auch mit nur einem Wert pro Stunde.
+Dann sollten die Bewohner raten, was hinter ihren eigenen und hinter fremden Kurven steckt.
+[Pause 0,8] Und selbst darin fanden sie noch Spuren: Lüften, Kochen, Schlafen. Sogar Hinweise, ob jemand da war.
+---
+Aber manchmal lagen sie daneben. Denn wenn es im Zimmer kälter wird, kann das heißen: Das Fenster war offen. Oder: Die Heizung war aus. Oder: Es war niemand da.
+---
+Kann ein Rauchmelder also verraten, ob du zu Hause bist? Beweisen kann er es nicht. Aber er kann Spuren liefern.
+Laut Vonovia wird das Raumklima nur übertragen, wenn du zustimmst.
+[Pause 0,7] Und jetzt weißt du, wozu du Ja sagst.
