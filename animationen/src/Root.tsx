@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { Phase08aBild } from "./szenen/phase08a-bilder";
 import { PHASE09_BILDER, Phase09Probe } from "./szenen/phase09-probe";
+import { PHASE10A_SEK, Phase10aProbe } from "./szenen/phase10a-probe";
 import { REEL_DM_SEK, ReelDm } from "./ReelDm";
 import { REEL_WEBGO_SEK, ReelWebgo } from "./ReelWebgo";
 import { REEL_VERIVOX_SEK, ReelVerivox } from "./ReelVerivox";
@@ -176,6 +177,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Phase08aBild" component={Phase08aBild} defaultProps={{ szene: 1 as const, zustand: "a" as const }} durationInFrames={1} fps={30} width={1080} height={1920} />
         {/* Phase 09: stumme Bewegungsprobe, zonen=true zeigt den freien Bereich der Apps */}
         <Composition id="Phase09Probe" component={Phase09Probe} defaultProps={{ zonen: false }} durationInFrames={PHASE09_BILDER} fps={30} width={1080} height={1920} />
+        {/* Phase 10a: Vergleichsprobe mit Ton, app=true zeigt die ungefähren Bedienflächen */}
+        <Composition id="Phase10aProbe" component={Phase10aProbe} defaultProps={{ app: false }} durationInFrames={Math.round(PHASE10A_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="MemeDemoLang" component={MemeDemo} durationInFrames={Math.round(MEME_DEMO_SEK * 30)} fps={30} width={1920} height={1080} />
       </Folder>
       <Folder name="Bausteine">

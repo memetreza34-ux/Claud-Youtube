@@ -49,3 +49,13 @@ test("Seiten überlappen nie und stehen nach dem letzten Wort noch kurz", () => 
   const z = s.map((_, i) => seitenZeit(s, i, 30, 600));
   assert.deepEqual(z, [{ von: 0, bis: 36 }, { von: 78, bis: 132 }]);
 });
+
+test("bewusste Stille beendet den Nachlauf sofort, die nächste Seite bleibt", () => {
+  const s = ruhigeSeiten(worte("Alle", "haben", "ihn", "gewählt.", 900, "Dann", "fehlen", "noch", "fünf."));
+  const ohne = s.map((_, i) => seitenZeit(s, i, 30, 600));
+  const ende = Math.round((s[0].startMs + s[0].durationMs) * 0.03);
+  const mit = s.map((_, i) => seitenZeit(s, i, 30, 600, [s[0].startMs + s[0].durationMs]));
+  assert.ok(ohne[0].bis > ende);
+  assert.equal(mit[0].bis, ende);
+  assert.deepEqual(mit[1], ohne[1]);
+});

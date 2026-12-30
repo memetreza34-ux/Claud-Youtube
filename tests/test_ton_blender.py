@@ -1,6 +1,7 @@
 """musik.py, klang.py und die Fortsetzung von Blender-Bildfolgen: Altbestand bleibt, nichts Halbes wird übernommen."""
 import json
 import math
+import os
 import shutil
 import struct
 import subprocess
@@ -68,6 +69,26 @@ class Musik(Fall):
         self.assertIn("Nichts ersetzt", r.stderr)
         self.assertEqual(self.ziel.read_bytes(), b"alt")
         self.assertEqual(self.reste(), [])
+
+    def test_kurze_stimme_verdeckt_keinen_fehler(self):
+        # früher: 0,05 s Stimme lag in der Toleranz von 0,1 s, eine leere Ausgabe ersetzte die gute Datei
+        ton(self.stimme, 0.05)
+        echt = shutil.which("ffmpeg")
+        attrappe = self.tmp / "bin"
+        attrappe.mkdir()
+        for name, inhalt in (("Exit 1, leer", "exit 1"), ("Exit 0, leer", 'for z; do :; done; : > "$z"; exit 0'),
+                             ("Exit 1, aber fertiger Ton", f'"{echt}" "$@"; exit 1')):
+            self.ziel.write_bytes(b"GOOD")
+            (attrappe / "ffmpeg").write_text("#!/bin/sh\n" + inhalt + "\n")
+            (attrappe / "ffmpeg").chmod(0o755)
+            r = subprocess.run([sys.executable, str(TOOLS / "musik.py"), str(self.musik), str(self.stimme), str(self.ziel), "--ueberschreiben"],
+                               capture_output=True, text=True, env={**os.environ, "PATH": f"{attrappe}{os.pathsep}{os.environ['PATH']}"})
+            self.assertNotEqual(r.returncode, 0, name)
+            self.assertIn("Nichts ersetzt", r.stderr, name)
+            self.assertEqual(self.ziel.read_bytes(), b"GOOD", name)
+            self.assertEqual(self.reste(), [], name)
+        self.assertEqual(self.lauf("--ueberschreiben").returncode, 0)  # Kontrolle: mit echtem ffmpeg klappt es
+        self.assertGreater(self.ziel.stat().st_size, 1000)
 
     def test_ziel_ist_nie_die_quelle(self):
         vorher = self.stimme.read_bytes()

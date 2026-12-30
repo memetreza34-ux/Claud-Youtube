@@ -13,6 +13,7 @@ hidden-agenda, lightless-dawn, the-descent, darkness-speaks, ossuary-6---air, lo
 wird automatisch in bildnachweise.txt geschrieben → Caption), oder eigener Teppich: tools/klang.py spannung --dauer 60.
 """
 import argparse
+import math
 import os
 import subprocess
 import sys
@@ -109,7 +110,8 @@ def main():
             laenge = dauer(tmp) if lauf.returncode == 0 else 0
         except (subprocess.CalledProcessError, ValueError):
             laenge = 0
-        if abs(laenge - d) > 0.1:
+        # Exit-Code zählt für sich: bei sehr kurzen Stimmen läge auch „0 s“ in der Längentoleranz
+        if lauf.returncode != 0 or not 0 < laenge < math.inf or abs(laenge - d) > 0.1:
             sys.exit(f"Nichts ersetzt: Musik wurde nicht vollständig erzeugt ({laenge:.1f} statt {d:.1f} s). {lauf.stderr.strip()[-300:]}")
         os.chmod(tmp, ziel.stat().st_mode & 0o777 if ziel.exists() else 0o644)
         os.replace(tmp, ziel)

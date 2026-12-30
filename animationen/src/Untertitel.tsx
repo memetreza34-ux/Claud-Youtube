@@ -40,6 +40,7 @@ const Seite: React.FC<{ page: TikTokPage; top: number; groesse: number; comic: b
 };
 
 const KEINE: [number, number][] = [];
+const NIE: number[] = [];
 
 export const Untertitel: React.FC<{
   datei: string;
@@ -51,7 +52,9 @@ export const Untertitel: React.FC<{
   ruhig?: boolean; // Seiten nach Wortgruppen statt nach festem Takt (untertitel-seiten.ts), für neue Videos
   // Zeitbereiche in ms ohne Untertitel (z. B. wenn ein Schild denselben Text zeigt)
   ohne?: [number, number][];
-}> = ({ datei, top, wechselMs = 1200, groesse = 78, comic = false, saetze = false, ruhig = false, ohne = KEINE }) => {
+  // Ab diesen Zeiten (ms) kein Nachlauf: Der Text verschwindet für eine bewusste Pause sofort
+  stille?: number[];
+}> = ({ datei, top, wechselMs = 1200, groesse = 78, comic = false, saetze = false, ruhig = false, ohne = KEINE, stille = NIE }) => {
   const { fps } = useVideoConfig();
   const [captions, setCaptions] = useState<Caption[] | null>(null);
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -81,7 +84,7 @@ export const Untertitel: React.FC<{
   return (
     <AbsoluteFill>
       {pages.map((page, i) => {
-        const { von, bis } = seitenZeit(pages, i, fps, ruhig ? 600 : 400);
+        const { von, bis } = seitenZeit(pages, i, fps, ruhig ? 600 : 400, stille);
         if (bis - von <= 0) return null;
         return (
           <Sequence key={i} from={von} durationInFrames={bis - von}>

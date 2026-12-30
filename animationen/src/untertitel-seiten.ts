@@ -98,10 +98,12 @@ export const ruhigeSeiten = (captions: Caption[]): TikTokPage[] => {
   return seiten;
 };
 
-// Von wann bis wann steht eine Seite (in Bildern)? Endet mit der nächsten oder nachlaufMs nach dem letzten Wort.
-export const seitenZeit = (seiten: TikTokPage[], i: number, fps: number, nachlaufMs: number) => {
+// Von wann bis wann steht eine Seite (in Bildern)? Endet mit der nächsten oder nachlaufMs nach dem letzten Wort,
+// spätestens mit der nächsten bewussten Stille (stille in ms).
+export const seitenZeit = (seiten: TikTokPage[], i: number, fps: number, nachlaufMs: number, stille: number[] = []) => {
   const p = seiten[i];
   const von = Math.round((p.startMs / 1000) * fps);
   const naechste = i + 1 < seiten.length ? (seiten[i + 1].startMs / 1000) * fps : Infinity;
-  return { von, bis: Math.round(Math.min(naechste, von + ((p.durationMs + nachlaufMs) / 1000) * fps)) };
+  const pause = stille.map((ms) => (ms / 1000) * fps).find((b) => b > von) ?? Infinity;
+  return { von, bis: Math.round(Math.min(naechste, pause, von + ((p.durationMs + nachlaufMs) / 1000) * fps)) };
 };
