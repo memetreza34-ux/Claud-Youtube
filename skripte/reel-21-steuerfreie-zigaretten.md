@@ -1,5 +1,5 @@
 # Reel 21 – Die Zigaretten ohne Tabaksteuer
-Stand 31.12.2026: Thema von ChatGPT bestätigt, zweite Fassung mit zwei Auflösungen zur Textabnahme. Nichts produziert.
+Stand 31.12.2026: Produktion von Arman freigegeben. Text endgültig in `skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt`.
 
 # Thema: Zigaretten ohne Tabaksteuer
 # Regel: Die Steuerbefreiung sollte einmal Diebstahl in den Fabriken verhindern, und sie gilt bis heute.
@@ -68,29 +68,30 @@ Die Zahl 600 übernehmen wir von ChatGPT. Nr. 2 packt alles in einen Satz, beim 
 5. „Rund die Hälfte“ braucht den Schnitt durch die Schachtel.
 6. Die Summe steht in der Zeile des Originalberichts, nicht auf einer Tafel.
 
-## Szenenplan
-**Wiederkehrend:** matte graue Schachtel ohne Marke, geschlossen, mit leichten Gebrauchsspuren. Ihr Aufreißfaden ist unser oranger Strich.
-**Keine Werbung:** Beweisstück unter einer Arbeitslampe, kein Glanz, keine Drehung wie im Schaufenster, kein Rauch, niemand raucht.
+## Szenenplan (so produziert)
+**Wiederkehrend:** matte Schachtel ohne Marke mit orangem Aufreißfaden. Der Faden ist unser Strich.
+**Keine Werbung:** keine Marke, kein Rauch, niemand raucht.
+**Bauteile:** 3D-Bilder aus `blender/zigaretten.py`, Schnitt in `animationen/src/szenen/reel-21-zigaretten.tsx`, Zeiten aus `reel-21-zigaretten-zeiten.ts`.
 
-| # | Text | Bild und Veränderung | Mittel | Ton | Übergang |
-|---|---|---|---|---|---|
-| 1 | „Manche Leute … Warum?“ | Eine Schachtel im engen Lampenlicht. Bei „600“ geht das Licht auf, dahinter stehen dreißig in Reihen. Bei „Warum?“ ist nur noch die vordere hell. | Blender | Karton auf Holz, Lampe klickt | Licht bleibt auf dem Faden |
-| 2 | „Willkommen …“ | Unsere bekannte Anfangsanimation: Der Ermittler leuchtet auf den orangen Faden, der Handschuh zieht, der Faden wird zum Strich und legt den Namen frei. | alte Anfangsanimation, Schachtel aus Blender | Folie reißt | der Strich legt sich wieder um die Schachtel |
-| 3 | „Diese Leute … nicht.“ | Eine Lohnabrechnung ohne Namen gleitet unter die Schachtel. Bei „verkaufen“ kippt die Schachtel auf die Rückseite: „Steuerfreies Deputat! Abgabe gegen Entgelt unzulässig!“, klein „nachgebaut nach § 44 TabStV“. | Blender, Papier | Papier rutscht, Schachtel kippt | Kamera senkt sich auf die Seitenkante |
-| 4 | „Dass eine Firma … hier.“ | Eine Schachtel mit Preisschild kommt dazu. Ein Schnitt, eine Hälfte rückt weg und trägt das Wort „Tabaksteuer“. Bei „verzichtet“ geht das Licht zur geschenkten Schachtel, dort rückt nichts weg. | Blender, ein Wort | ein Schnitt, Ruhe | Licht wird warm |
-| 5 | „Der Grund … Jahre alt.“ | Echtes Archivbild einer deutschen Zigarettenfabrik im Querformat-Fenster, mit Ort und Jahr. Die Kamera nähert sich einem Fenster der Fabrik. | Foto | Maschinen, weit weg | durch das Fenster in das Modell |
-| 6 | „Nach dem … klauen.“ | Fabrikraum mit Tiefe: Band, Lampen, Staub im Licht. Der Schatten einer Hand wandert zum Band. Bei „geschenkt“ schiebt eine zweite Schattenhand eine Schachtel hin, die erste hält an und zieht sich zurück. Klein: „Symbolische Darstellung“. | Blender, größter Aufwand | Band läuft und stockt | Band bleibt stehen, Licht wird schmal |
-| 7 | „Der Staat hat … geklaut wird.“ | Nur die Schachtel im Lichtkegel. Nichts bewegt sich. | Ruhe | Musik weg, danach eine halbe Sekunde Luft | die Lampe schwingt an |
-| 8 | „Und diese Ausnahme … abschaffen?“ | Der alte Fabriktisch wird zum heutigen Schreibtisch, die Schachtel liegt an derselben Stelle. Unsere Figur beugt sich ins Licht und sieht sie an. | Blender, Figur | Bass kommt leise zurück | erstes Papier fällt ins Licht |
-| 9 | „Doch … gelte immer noch.“ | Echte Titelseiten landen auf ihr Wort: 1989, 2005, 2017. Das Papier wird heller, das Licht wandert wie an einem Tag. Beim Ministerium schlägt der Bericht von 2017 dessen Antwort auf, eine Markierung auf „weiterhin aktuell“. Die Schachtel bewegt sich nie. | Belege als Papier | drei Papierschläge, Blättern | Blatt gibt den Blick auf das Fenster frei |
-| 10 | „Inzwischen … drin.“ | Echtes Foto des Ministeriums im Querformat-Fenster über dem Tisch. Bei „höhere Tabaksteuer“ kommt das Preisschild der gekauften Schachtel zurück und steigt, ohne Betrag. Bei „drin“ zurück auf unsere, unverändert. | Foto, Blender | Raumton, Schild klackt | Fenster geht zu |
-| 11 | „Und was … entgangen.“ | Auf die Frage fällt der Bericht von 2026 zu den anderen. Er liegt ruhig und lesbar, eine Markierung auf „seit dem Jahr 1989 … insgesamt 208,8 Mio. Euro“. Klein darunter: „alle Tabakwaren-Deputate zusammen · Bundesrechnungshof 2026“. Keine Kurve, kein Zählwerk, kein Geldregen. | Beleg, eine Markierung | ein Papierschlag, der Stift, Stille | das Blatt gleitet zur Seite |
-| 12 | „Und angefangen … klaut.“ | Dieselbe Schachtel zwischen den vier Berichten. Der Schatten der Hand erscheint noch einmal am Rand, die Taschenlampe geht aus. | Blender | Klick, Stille | Ende |
+| # | Text | Bild und Veränderung | Ton |
+|---|---|---|---|
+| 1 | „Manche Leute … Warum?“ | Eine offene Schachtel mit Zigaretten im Dunkeln. Bei „600“ fährt die Kamera hoch, das Licht geht Reihe für Reihe über 30 Schachteln. Bei „Staat“ legen sich Zettel „STEUER“ auf jede Schachtel, bei „keine“ fliegen sie davon. Bei „Warum?“ bleibt nur die vordere hell. | Lampe, sechs dumpfe Schläge |
+| 2 | „Willkommen …“ | Der Faden löst sich, fliegt eine Schleife um die Figur und zieht den Strich unter den Kanalnamen. Danach wandert der Strich nach oben und gibt den Lohnzettel frei. | Folie reißt |
+| 3 | „Diese Leute … nicht.“ | Ein Muster-Lohnzettel gleitet ins Licht, ein Textmarker hebt die Zeile „Deputat: Zigaretten“ hervor, die Schachtel landet darauf. Bei „verkaufen“ kippt sie auf den nachgebauten Pflichtaufdruck. | Karton |
+| 4 | „Dass eine Firma … hier.“ | Aus dem Faden wird eine Geschenkschleife. Daneben die gekaufte Schachtel: Eine Hälfte rückt ab und wird orange. Dann stehen beide gleich groß nebeneinander. Bei „verzichtet“ versinkt diese Hälfte bei der geschenkten. | Schleife, Absinken |
+| 5 | „Der Grund … Jahre alt.“ | Ansichtskarte einer Zigarettenfabrik in Hannover, um 1922. | Papier |
+| 6 | „Nach dem … verzichtet.“ | Fabrikhalle mit Förderband, Werkbank mit Lohntüte und drei Münzen, Griff vom Band, dann schenkt eine Hand die Schachtel und die zweite Hand hält davor an, schließt sich leer und zieht sich zurück. Ein Stempel drückt „OHNE TABAKSTEUER“ auf. „Symbolische Darstellung“. | Maschinen, Leder, Stempel |
+| 7 | „Diese Ausnahme … abschaffen?“ | Nur die Schachtel auf dem Schreibtisch, Ruhe. | Uhr, Musik leise |
+| 8 | „Doch … wieder.“ | Fotos des Rechnungshofs, dann fallen die echten Titelseiten 1989, 2005 und 2017. Bei „1989“ steht das Fensterlicht ruhig, danach wandert es. Die Schachtel bleibt. | drei Aufschläge |
+| 9 | „2017 … anschauen.“ | Wenige Originalwörter von 2017 groß („… weiterhin aktuell“), dann Foto des Ministeriums und die Stelle zum nächsten größeren Gesetz. | Papier |
+| 10 | „Aber … drin.“ | Bundesgesetzblatt vom Oktober 2026 allein, dann davor groß die Stelle, dass die Ausnahme bleibt. | Papier |
+| 11 | „Und was … entgangen.“ | Der Bericht von 2026 fällt dazu. Bei „zusammengezählt“ rücken alle vier bündig zusammen, dann kommen Tabakbeutel und Zigarre dazu. Originalstelle groß, „208,8 Mio. Euro“ wächst aus der Zeile heraus, der Rest wird dunkel. | Aufschlag, dann Stille |
+| 12 | „Und angefangen … klaut.“ | Dieselbe Schachtel vor vier Berichten, eine Hand kommt von oben und bleibt in der Luft stehen. Licht aus. | Schalter |
 
-**Stimme:** ruhig und neugierig. „Geschenkt“ fast nebenbei. Nach Szene 7 Luft. Die Jahre trocken, jedes etwas müder. Vor „fast 210 Millionen“ kurz warten, dann nicht lauter werden.
-**Musik:** gezupfter Bass, ab Szene 5 dünner, in Szene 7 aus, ab Szene 8 wieder da, vor der Summe weg.
-**Aufwand:** Szene 6 und Szene 9 bekommen die meiste Arbeit. Szene 7, 11 und 12 leben von Ruhe.
-**Noch zu beschaffen:** Fabrikbild mit klarer Lizenz (Wikimedia: Yenidze, Josetti, Garbáty, Jasmatzi). Die Bundestagsdrucksachen 11/5383, 16/160 und 19/170 liegen als Original-PDF vor. Fotos des Ministeriums (CC0, CC BY) sind gefunden.
+**Geändert gegenüber dem Plan:** Statt Schatten gibt es echte 3D-Handschuhe, das wirkt glaubwürdiger. Das steigende Preisschild entfällt, dafür trägt das Bundesgesetzblatt den Satz.
+**Belegzeilen:** Die Wörter sind Ausschnitte der echten Seiten, nur schmaler umbrochen. Auslassungen stehen als „[…]“, getrennte Wörter sind zusammengesetzt.
+**Musik:** „Hidden Agenda“ (Kevin MacLeod, CC BY 4.0), in Szene 7 leise, bei der Summe aus.
+**Fotos:** Hannover um 1922 (gemeinfrei), S. Steinke (CC BY-SA 4.0), Gerd Eichmann (CC BY 4.0), alle Wikimedia Commons.
 
 ## Behauptungen
 | Behauptung | Status | Ursprung | Unabhängig bestätigt | Geprüft | So darf es ins Bild | Das wäre zu viel |
@@ -114,9 +115,3 @@ Die Zahl 600 übernehmen wir von ChatGPT. Nr. 2 packt alles in einen Satz, beim 
 - [30. Subventionsbericht](https://dserver.bundestag.de/btd/21/016/2101600.pdf)
 - Steuererhöhung: [BGBl. 2026 I Nr. 309](https://www.recht.bund.de/bgbl/1/2026/309/regelungstext.pdf), Nachbesserung [Nr. 354](https://www.recht.bund.de/eli/bund/bgbl-1/2026/354), Preisbeispiel beim [Bundesfinanzministerium](https://www.bundesfinanzministerium.de/Content/DE/FAQ/aenderung-des-tabaksteuergesetzes.html)
 - Für die Caption: Laut [Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/wirtschaft/mitarbeiter-tabakindustrie-600-zigaretten-steuerfrei-pro-monat-79033417.html) (2021) ist das Deputat tariflich vereinbart. Der Subventionsbericht nennt als heutiges Ziel eine Vergünstigung für Arbeitnehmer. Derzeit geht es um rund 2 Mio. Euro im Jahr. Die 208,8 Mio. Euro sind eine Summe geschätzter Jahreswerte für alle Tabakwaren-Deputate. Das Ministerium widerspricht dem Rechnungshof im Ergebnis nicht und sieht sich an seine Zusage gebunden.
-
-## Selbstkritik
-- **Weiterswipen:** am ehesten bei den Jahren 1989, 2005, 2017. Die Papiere müssen dort schnell fallen.
-- **Könnte billig wirken:** die Schattenhand in Szene 6. Wirkt der erste Bewegungstest wie ein Schattenspiel, bleibt nur der Schatten am Rand.
-- **Könnte künstlich wirken:** das steigende Preisschild. Es bewegt sich einmal und trägt keinen Betrag.
-- **Verworfen:** in jeden Bericht hineinzoomen, Summe als Zählwerk, Verlauf als Kurve.
