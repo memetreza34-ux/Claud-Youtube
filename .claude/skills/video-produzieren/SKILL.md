@@ -12,11 +12,12 @@ Ablauf und Abnahme stehen in `PRODUKTION.md` (Schritte 1–8), hier nur, was je 
 | Schritt | Lesen | Ergebnis |
 |---|---|---|
 | 1 Thema und Recherche | `planung/themen.md`, `planung/kanal.md`, `planung/kanal-lernen.md` | `skripte/<video>.md` mit Themenkarte, Quellen und Behauptungen |
-| 2 Skript und Bildidee | `planung/reel-regeln.md`, lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, Bildidee in `skripte/<video>.md`, beide Prüf-Agenten sauber |
+| 2 Skript und Bildidee | `planung/reel-regeln.md`, `planung/erzaehlformen.md` (Übergänge, Sprechsprache), lang auch `planung/langvideo-regeln.md` | `skripte/sprechtexte/<video>.txt`, Bildidee in `skripte/<video>.md`, beide Prüf-Agenten sauber |
 | 3 Stimme | `planung/stimme.md` | `audio.wav`, `untertitel.json`, `<video>-zeiten.ts` |
 | 4–5 Szenen | Skill `szene-gestalten`, `figur/MASTER.md` nur für neue Posen | Plan, Komposition in `Root.tsx`, geprüfte Vorschau |
 | 6–8 Abgabe | `PRODUKTION.md` | Video, Cover, Caption, `_intern/abnahme.txt`, Ablage |
 
+- **Schritt 2 nicht abkürzen:** frei erzählen → Erzählkette → Höhepunkt → Text. Wer mit der Behauptungstabelle beginnt, schreibt eine Meldung. Zwei bis drei Shorts eines Vorbilds zum selben Themenbereich vorher als Text lesen (`tools/yt_text.py`), nur für Tempo und Übergänge.
 - Befehle: `tools/LIES-MICH.md`, nur den passenden Abschnitt. Prüf-Agenten immer mit dem absoluten Pfad des aktuellen Projektordners beauftragen.
 - `video-kritiker` über die **Vorschau**, mit Sprechtext, bevor final gerendert wird. K.-o.-Punkte zuerst beheben.
 - Lang: danach 2–3 Shorts nach `planung/langvideo-regeln.md`.

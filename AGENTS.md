@@ -23,7 +23,7 @@ Jede Regel hat **eine** Fundstelle. Widerspricht etwas, gilt die Datei aus diese
 |---|---|
 | Ausrichtung, Haltung, Politik/Promis | [planung/kanal.md](planung/kanal.md) |
 | Themen suchen und auswählen, recherchieren, Short oder lang | [planung/themen.md](planung/themen.md) |
-| Skript, Belege, Nachgestelltes | [planung/reel-regeln.md](planung/reel-regeln.md); 16:9 zusätzlich [planung/langvideo-regeln.md](planung/langvideo-regeln.md) |
+| Skript, Belege, Nachgestelltes | [planung/reel-regeln.md](planung/reel-regeln.md) und für Übergänge und Sprechsprache [planung/erzaehlformen.md](planung/erzaehlformen.md); 16:9 zusätzlich [planung/langvideo-regeln.md](planung/langvideo-regeln.md) |
 | Szene, Bild, Bewegung, Klang, Untertitel | [planung/regie-system.md](planung/regie-system.md) |
 | Ganzes Video, Abnahme, Cover, Ablage, Recht | [PRODUKTION.md](PRODUKTION.md) |
 | Figur, Posen, Prompts | [figur/MASTER.md](figur/MASTER.md) |
@@ -31,7 +31,7 @@ Jede Regel hat **eine** Fundstelle. Widerspricht etwas, gilt die Datei aus diese
 | Werkzeuge, Befehle, Speicherorte, technische Fallen | [tools/LIES-MICH.md](tools/LIES-MICH.md) |
 | Zuschauerdaten | [planung/kanal-lernen.md](planung/kanal-lernen.md) |
 
-Nur zum Nachschlagen: `planung/erzaehlformen.md`, `planung/einstiege.md`, `planung/visuelle-techniken.md`, `planung/stil-register.md`, `planung/video-ideen.md`. Nie als Anweisung: `docs/`.
+Nur zum Nachschlagen: `planung/einstiege.md`, `planung/visuelle-techniken.md`, `planung/stil-register.md`, `planung/video-ideen.md`. Nie als Anweisung: `docs/`.
 
 ## 3. Drei Arten von Regeln
 - **Verbindlich:** Fakten, Belege, Kennzeichnung, Personen- und Datenschutz, Kosten, Figur, Technik, Lesbarkeit. Keine Ausnahme.

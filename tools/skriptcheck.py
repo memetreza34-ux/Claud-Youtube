@@ -4,7 +4,9 @@
   python3 tools/skriptcheck.py skripte/sprechtexte/<video>.txt [--kopf skripte/<video>.md] [--lang]
 
 FEHLER (objektiv, muss behoben werden):
-  Skript-Kopf   Datei fehlt, oder Regel, Faden, Fallhöhe, Person sind leer
+  Skript-Kopf   Datei fehlt, oder Regel, Faden, Fallhöhe, Person, Höhepunkt sind leer
+  Erzählkette   „## Erzählkette“ fehlt oder ist leer
+  Begrüßung     Short ohne „Willkommen beim Strichermittler.“ direkt nach dem Hook. Ausnahme im Kopf: „# Begrüßung: ohne – <Grund>“
   Textende      der Text bricht ohne Satzzeichen ab
 HINWEIS (Stelle ansehen, ändern oder so lassen – der Fall entscheidet):
   Kopf          Bildwelt, Held-Momente oder „## Bildidee“ fehlen noch
@@ -12,6 +14,7 @@ HINWEIS (Stelle ansehen, ändern oder so lassen – der Fall entscheidet):
   Zahlen        viele verschiedene Zahlen (Reel) oder dicht hintereinander (auch lang)
   Sätze         sehr lang oder lang und verschachtelt; viele sehr kurze oder fast gleich lange Sätze
   Stimmen       viele Aussagen von außen. Quellenangaben sind gewollt und werden nicht gezählt („laut …“)
+  Nach Begrüßung  die Geschichte beginnt mit einem Datum oder einer Ankündigung
   Formeln       Sätze oder Satzanfänge, die auch in mehreren anderen Sprechtexten stehen
   Länge         Reel über 230 Wörter (≈ 85 s). Ein kurzer Text ist nie ein Vorteil und nie ein Mangel
 
@@ -46,7 +49,11 @@ STIMME_RE = re.compile(
     r"|nennt(?! man\b| sich\b))\b",  # „das nennt man …“ erklärt einen Begriff
     re.IGNORECASE,
 )
-PFLICHT = ("Regel", "Faden", "Fallhöhe", "Person")
+PFLICHT = ("Regel", "Faden", "Fallhöhe", "Person", "Höhepunkt")
+GRUSS = "Willkommen beim Strichermittler."
+MONAT = r"(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)"
+DATUM_VORN = re.compile(rf"^(?:\w+,?\s+){{0,3}}(?:\d{{1,2}}\.|\w+(?:ten|ter|te)|Anfang|Mitte|Ende)\s+(?:(?:und|bis zum)\s+\S+\s+)?{MONAT}\b", re.IGNORECASE)
+ANKUENDIGUNG = re.compile(r"^(?:schauen wir|fangen wir|heute (?:geht|zeige|erkläre)|in diesem video|beginnen wir)", re.IGNORECASE)
 SATZENDE = re.compile(r"[.!?…][“”\"’)]*$")
 SPRECHTEXTE = Path(__file__).resolve().parent.parent / "skripte" / "sprechtexte"
 FORMEL_AB = 3  # so viele andere Sprechtexte, dann Hinweis
@@ -87,6 +94,35 @@ def formeln(text: str, ausser: Path):
     return [f"„{a} …“ ({n}×)" for a, n in zaehler.items() if n >= FORMEL_AB]
 
 
+def abschnitt_gefuellt(md: str, titel: str):
+    m = re.search(rf"^##\s*{titel}\b[^\n]*\n(.*?)(?=^##?\s|\Z)", md, re.MULTILINE | re.DOTALL)
+    return bool(m and len(woerter(m.group(1))) >= 5)
+
+
+def begruessung(text: str, e):
+    """Wortlaut und Platz: Hook, Begrüßung, Geschichte. Ob sie gut eingebunden ist, zeigt erst das Bild."""
+    ss = [re.sub(r"^(?:\[[^\]]*\]\s*)+", "", s) for s in saetze(text)]
+    orte = [i for i, s in enumerate(ss) if "willkommen" in s.lower()]
+    if not orte:
+        e.fehler(f"Begrüßung fehlt: „{GRUSS}“ gehört direkt nach dem Hook (Ausnahme im Kopf: „# Begrüßung: ohne – <Grund>“)")
+        return
+    if len(orte) > 1:
+        e.fehler("Begrüßung kommt mehrfach vor")
+    i = orte[0]
+    if ss[i] != GRUSS:
+        e.fehler(f"Begrüßung weicht ab: „{ss[i]}“ statt „{GRUSS}“")
+    if i == 0:
+        e.fehler("Begrüßung steht vor dem Hook")
+    if i == len(ss) - 1:
+        e.fehler("nach der Begrüßung kommt keine Geschichte")
+        return
+    if (n := sum(len(woerter(s)) for s in ss[:i])) > 30:
+        e.hinweis(f"{n} Wörter vor der Begrüßung (≈ {n / 2.7:.0f} s) – noch der Hook, oder schon die Geschichte?")
+    folge = " ".join(ss[i + 1:])  # „Am 3. Dezember“ zerfällt sonst nach „3.“
+    if DATUM_VORN.search(folge) or ANKUENDIGUNG.search(folge):
+        e.hinweis(f"nach der Begrüßung beginnt die Geschichte mit Datum oder Ankündigung: „{folge[:70]}“ – was will man hier wirklich wissen?")
+
+
 def zahlendichte(ss):
     """Stellen mit mindestens 4 Zahlen in vier Sätzen hintereinander, überlappende zusammengefasst."""
     n = [len(ZAHL_RE.findall(s)) for s in ss]
@@ -104,7 +140,7 @@ def rhythmus(ss):
         return []
     kurz = sum(x <= 6 for x in laengen) / len(laengen)
     kette = max(len(k) for k in "".join("k" if x <= 6 else " " for x in laengen).split(" "))
-    if kurz >= 0.5 and kette >= 4:  # kurz im Wechsel mit lang ist gut, erst eine Kette klingt abgehackt
+    if kette >= 4 and kurz >= 0.3:  # kurz im Wechsel mit lang ist gut, erst eine Kette klingt abgehackt
         return [f"{kurz:.0%} der Sätze haben höchstens 6 Wörter – bis zu {kette} hintereinander, klingt schnell abgehackt. Zusammengehörige Gedanken verbinden (weil, aber, während)?"]
     if statistics.pstdev(laengen) < 2.5:
         return [f"fast alle Sätze sind gleich lang (im Mittel {statistics.mean(laengen):.0f} Wörter) – beim Hören eintönig?"]
@@ -138,6 +174,8 @@ def main():
         for name in ("Bildwelt", "Held-Momente"):
             if not kopf_feld(md, name):
                 e.hinweis(f"Skript-Kopf: „# {name}: …“ fehlt oder ist leer")
+        if not abschnitt_gefuellt(md, "Erzählkette"):
+            e.fehler("„## Erzählkette“ fehlt oder ist leer (planung/reel-regeln.md, Erzählen)")
         if not re.search(r"^##\s*Bildidee\b", md, re.MULTILINE):
             e.hinweis("„## Bildidee“ fehlt noch – vor der Vertonung nötig")
     bloecke = [b.strip() for b in re.split(r"^\s*---\s*$", text, flags=re.MULTILINE) if woerter(b)]
@@ -146,6 +184,10 @@ def main():
     for b in bloecke[:-1]:
         if not SATZENDE.search(b) and not b.endswith(":"):
             e.hinweis(f"Abschnitt endet ohne Satzzeichen: „… {b[-50:]}“")
+
+    ohne = re.match(r"ohne\s*[–-]\s*\w", kopf_feld(md or "", "Begrüßung") or "", re.IGNORECASE)
+    if not a.lang and not ohne:
+        begruessung(text, e)
 
     # Wortabgleich: findet nur dieselben Wörter, kein Verständnis
     fallhoehe, person = kopf_feld(md or "", "Fallhöhe"), kopf_feld(md or "", "Person")

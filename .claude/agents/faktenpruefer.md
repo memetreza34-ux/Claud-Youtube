@@ -17,7 +17,8 @@ Lies den Sprechtext und die Recherche-Datei im Projektordner aus dem Auftrag (Re
    - **UNGENAU** – Kern stimmt, Detail (Zahl, Datum, Wortwahl) weicht ab → genaue Korrektur.
    - **UNBESTÄTIGT** – nur ein nicht-primärer Ursprung oder nur Behauptung einer Partei → im Text als „laut …“/„nach Angaben von …“ kennzeichnen.
    - **FALSCH** – Quellen widersprechen → streichen oder korrigieren.
-4. **Vereinfachungen und Vergleiche:** Zieht jemand ohne Vorwissen daraus einen falschen Schluss (wer handelt, wie sicher, wie weit)? Dann UNGENAU, mit Ersatzsatz. Eine Vermutung bleibt an jeder Stelle eine Vermutung, muss aber nicht dreimal wiederholt werden.
+   Ersatzsätze sind **sprechbar**: gleicher Anschluss an den Satz davor und danach, keine Klammern, keine zweite Quellenangabe, wenn die Quelle schon genannt ist und der Bezug eindeutig bleibt.
+4. **Vereinfachungen, Vergleiche und Verbindungswörter:** „deshalb“, „weil“ und „denn“ behaupten eine Ursache. Ist nur ein zeitlicher Zusammenhang belegt, ist das UNGENAU. Zieht jemand ohne Vorwissen daraus einen falschen Schluss (wer handelt, wie sicher, wie weit)? Dann UNGENAU, mit Ersatzsatz. Eine Vermutung bleibt an jeder Stelle eine Vermutung, muss aber nicht dreimal wiederholt werden.
    Achte besonders auf: Schuldzuweisungen an Personen/Firmen ohne Urteil oder Bestätigung, Unschuldsvermutung, Gerüchte, alte Zahlen, Verwechslung von Schätzung und Fakt.
    **Einstieg gesondert prüfen**, Satz und erstes Bild zusammen: Wird aus Vermutung Tatsache, aus möglicher Gefahr sicherer Schaden, aus Verdacht Schuld, aus einem Plan geltende Regel? Steht die Zahl in ihrem Zusammenhang? Behauptet das Bild etwas anderes, oder wirkt eine Rekonstruktion wie eine Aufnahme? Löst das Video ein, was der Einstieg verspricht? Eigene Zeile „EINSTIEG:“.
 

@@ -23,7 +23,7 @@ Nur für Transkript oder echte Bewegung (Animationstempo) den Browser-Weg unten 
 2. **Video öffnen.** Werbung abwarten/überspringen per JS-Schleife (`.ad-showing`, `.ytp-skip-ad-button`), dann `video.muted=true; video.pause()`. Player-Position mit `#movie_player.getBoundingClientRect()` holen.
 3. **Transkript:** Beschreibung ausklappen (`#expand`), Knopf „Transkript“ klicken, Segmente aus `ytd-transcript-segment-renderer` / `transcript-segment-view-model` lesen.
 4. **Standbilder:** in einem `browser_batch` abwechselnd `video.currentTime = t` (+ 2 s warten) und `computer` → `zoom` auf den Player-Bereich (Koordinaten im 800×600-Rahmen des letzten Screenshots). 6–10 Zeitpunkte über das ganze Video verteilen.
-5. **Auswerten:** Aufbau (Hook, Kapitel, Brückensätze, Schluss), Satzlänge, Bildwechsel-Takt, Bildsprache (Material, Grafikstil, Farben, Kamera, Übergänge), was davon wir im Noir-Stil können.
+5. **Auswerten:** Einstieg, Begrüßung, erster Satz der Geschichte, Verbindungswörter zwischen den Abschnitten, Zeitpunkt des stärksten Moments, Schluss, je mit Zeitmarke. Dabei immer angeben, ob Video, Standbilder oder nur Text vorlagen. Außerdem Aufbau (Hook, Kapitel, Brückensätze, Schluss), Satzlänge, Bildwechsel-Takt, Bildsprache (Material, Grafikstil, Farben, Kamera, Übergänge), was davon wir im Noir-Stil können.
 
 ## Ergebnis festhalten
 - **Erst lesen, was schon da ist** (`visuelle-techniken.md`, `doku-bausteine*.tsx`), nur Neues ergänzen, nichts doppelt anlegen.

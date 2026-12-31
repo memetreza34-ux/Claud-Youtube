@@ -23,25 +23,13 @@ Mischen ist erlaubt. Die Beispiele zeigen eine Idee, keinen Satz zum Nachfüllen
 | 14 Originalbeleg | ein Satz im Dokument überrascht | man ihn nicht lesen kann | Papier ohne Aussage | ein Satz groß, Quelle klein | Nvidia: der Brief an die Belegschaft |
 | 15 Visuelles Rätsel | man es in Sekunden halb lösen kann | die Lösung erst am Ende kommt | Rätsel um des Rätsels willen | etwas fehlt oder ist zu viel | fünf Stimmen ohne Platz |
 
-## Was dahinter wirkt und wann es kippt
-Allgemeine Annahmen aus Psychologie und Handwerk, kein Nachweis für unseren Kanal.
+## Woran man einen starken Einstieg erkennt
+Neugier entsteht, wenn man schon etwas weiß und genau ein Stück fehlt. Deshalb nennt ein guter Einstieg das Bekannte (Rauchmelder, Landtag, Hotelbuchung) **und** das, was daran nicht stimmt.
 
-| Mechanismus | Geeignet für | Irreführend, wenn |
-|---|---|---|
-| Informationslücke | Fälle mit klarer Antwort | die Lücke nur durch Weglassen entsteht |
-| Überraschung | Technik, Natur, Zahlen | der Fakt nur ohne Zusammenhang erstaunt |
-| Erwartungsverletzung | Lieferketten, Betrug | niemand die Erwartung wirklich hat |
-| Persönliche Relevanz | Verbraucher, Gesetze | kaum jemand betroffen ist |
-| Konkrete Folge | Warnungen, Politik | „kann“ zu „wird“ wird |
-| Visuelles Verstehen | unsichtbare Technik | das Bild mehr behauptet als der Satz |
-| Widerspruch | Politik, Justiz | eine Seite verkürzt ist |
-| Rätselhaftes Detail | Kriminalfälle | es für den Fall unwichtig ist |
-| Ursache und Wirkung | Ausfälle, Wirtschaft | nur ein Zusammenhang belegt ist |
-| Größenverhältnis | Geld, Umwelt | Maßstab oder Zeitraum fehlt |
-| Ungewöhnlicher Vergleich | Digitales, Wissenschaft | er den Kern falsch erklärt |
-| Zeitdruck | echte Frist, laufende Masche | die Frist erfunden oder vorbei ist |
-| Emotionale Beteiligung | Betroffene mit belegter Geschichte | Leid nur Schauwert ist |
-| Verständlich ohne Vorwissen | immer | Genauigkeit verloren geht |
+- **Zu wenig:** „Wer seine Webseite bei webgo hat, sollte heute ein Wort kennen.“ Wer dort keine hat, ist weg.
+- **Zu viel:** Einstieg, der Ort, Firma, Zahl und Folge zugleich nennt.
+- **Unehrlich:** Die Lücke entsteht nur, weil wir etwas verschweigen, das im nächsten Satz stehen müsste, oder „kann“ wird zu „wird“.
+- **Probe:** Den Einstieg jemandem sagen und aufhören. Fragt er nach, und beantwortet der Rest genau diese Nachfrage?
 
 ## Übergänge nach dem Einstieg
 | Übergang | Gut, wenn | Beispiel |
@@ -53,7 +41,7 @@ Allgemeine Annahmen aus Psychologie und Handwerk, kein Nachweis für unseren Kan
 | Vergleich ausbauen | der Vergleich weit trägt | Mit dem Schlüssel zieht das Haus um |
 | Ort und Zeit einordnen | sonst niemand weiß, wo wir sind | ein Satz und eine Karte, nicht mehr |
 
-Das Objekt aus dem ersten Bild bleibt über den Schnitt erhalten, wenn es weiter gebraucht wird. Die Begrüßung liegt am besten dort, wo ohnehin Luft ist, nicht zwischen Frage und Antwort.
+Das Objekt aus dem ersten Bild bleibt über den Schnitt erhalten, wenn es weiter gebraucht wird. Bei Shorts liegt die Begrüßung dazwischen ([reel-regeln.md](reel-regeln.md)): Der Übergang beginnt dann schon in ihr.
 
 ## Ton
 Musik und Geräusch brauchen eine Aufgabe: eine Veränderung hörbar machen, Größe andeuten, eine Pause setzen. Trifft nichts zu, bleibt nur die Stimme. Stille ist eine Möglichkeit, wenn das Bild allein verständlich ist.

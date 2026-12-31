@@ -23,7 +23,7 @@ Alles, was wie ein Original aussieht, gehört in genau eine Zeile:
 - Titel, Cover, Untertitel und Caption behaupten nie mehr, als belegt ist.
 
 ## Skript-Kopf
-Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `tools/skriptcheck.py` verlangt Regel, Faden, Fallhöhe und Person.
+Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `tools/skriptcheck.py` verlangt Regel, Faden, Fallhöhe, Person, Höhepunkt und die Erzählkette.
 ```text
 # Thema:       die Sache, die im ersten Satz fällt
 # Regel:       der eine Satz, den der Zuschauer behalten soll
@@ -31,6 +31,7 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 # Held:        das wiederkehrende Bildelement und seine Zustände, oder „keiner“
 # Fallhöhe:    warum die Frage wichtig ist – fällt in den ersten 15 s
 # Person:      die Hauptperson und wer sie ist, oder „keine“
+# Höhepunkt:   der stärkste Erkenntnismoment: was man dort plötzlich versteht
 # Bildwelt:    die Bildwelt des Videos
 # Held-Momente: die Momente, in denen er etwas erklärt, oder „keine“
 ```
@@ -40,7 +41,7 @@ Sechs kurze Antworten unter `## Bildidee` in `skripte/<video>.md`. Keine Bilder 
 1. Welcher Vorgang ist der Kern, und wie kann man ihn zeigen?
 2. Was trägt die Erklärung: Beweisstück, Vorgang, Ort, Person oder nur die Stimme?
 3. Welcher Moment trägt die Geschichte, und was verändert sich dabei sichtbar?
-4. Welchen Satz macht das Bild überflüssig? Streichen.
+4. Welche Beschreibung macht das Bild überflüssig? Streichen, aber nie den Grund oder Übergang.
 5. Welcher Satz braucht ein Bild, damit man ihn versteht?
 6. Welche Aussage ist kaum zeigbar? Kürzen, streichen oder bewusst der Stimme überlassen.
 
@@ -64,17 +65,19 @@ Für die **drei bis fünf wichtigsten Gedanken** je eine Zeile unter der Bildide
 6. Fragt das Video „Wie?“, wird der Vorgang wirklich erklärt, nicht nur sein Ergebnis genannt.
 7. Vereinfachen heißt weglassen, nicht umdeuten. Wer, wie sicher und wie weit bleiben erhalten.
 
-## Erzählen (Empfehlung)
-Formen, Reihenfolgen, Sprechsprache und Schlüsse zum Nachschlagen: [erzaehlformen.md](erzaehlformen.md).
+## Erzählen: so entsteht der Text
+Die Schritte sind verbindlich, die Form ist frei. Formen, Übergänge und Sprechsprache mit Beispielen: [erzaehlformen.md](erzaehlformen.md). Der Text entsteht **aus der Erzählung, nie aus der Behauptungstabelle**. Die Tabelle prüft ihn danach.
 
-- **Roter Faden:** Frage → nötiger Kontext → Entwicklung → entscheidender Moment → Erklärung → Auflösung. Kontext nur, wenn der nächste Satz ohne ihn unverständlich ist. Die Auflösung sagt etwas Neues, sie wiederholt die Erklärung nicht.
-- Erst Fließtext, dann mit `---` teilen. Ein Fall läuft durch, ein zweiter nur, wenn er etwas Neues zeigt. Jeder Satz folgt aus dem vorigen („weil“, „deshalb“, „aber“).
-- **Der zweite Gedanke:** Nach dem Einstieg kommt das, was man jetzt wissen will. Oft ist das der Mechanismus oder „wer war es nicht“. Datum, Zeitraum und Datenliste dort, wo sie etwas erklären, sonst in die Caption.
-- Eine Warnung nennt früh, woran man die Falle erkennt. Ein komplizierter Fall darf zuerst einordnen, aber nur so viel, wie der nächste Satz braucht.
-- Zahlen und Stimmen von außen: so viele, wie man zum Folgen braucht. Drei Zahlen zum Merken und zwei Stimmen sind ein guter Richtwert, kein Grenzwert.
-- Jeder Abschnitt klärt etwas. Keine Ankündigung, wo gleich die Sache stehen kann.
-- Kurze und längere Sätze mischen. Lang ist gut, wenn man ihn in einem Atemzug versteht.
-- Kein Füllstoff, eigene Worte, nie Formulierungen von Vorbildern.
+1. **Frei erzählen.** Recherche zu. Unter `## Frei erzählt` in `skripte/<video>.md` steht der Fall so, wie man ihn einem klugen Freund erzählt, der nichts davon weiß: ganze Sätze, keine Quellen, nur Zahlen, die man im Kopf behält. Was dabei nicht vorkommt, fehlt wahrscheinlich niemandem.
+2. **Erzählkette.** Unter `## Erzählkette` vier bis sieben Glieder, jedes beginnt mit seinem Verbindungswort: „deshalb“, „aber“, „denn“, „und trotzdem“. Passt nur „außerdem“ oder „und dann“, ist das Glied eine Nebengeschichte oder steht falsch. Dahinter in Klammern die Frage, die der Zuschauer jetzt hat. Das nächste Glied beantwortet sie.
+3. **Höhepunkt festlegen,** bevor geschrieben wird. Alles davor macht ihn verständlich, danach kommt nur noch, was er bedeutet. Dort treffen der einfachste Satz, das aufwendigste Bild, Ton und oft eine Pause zusammen. Er liegt meist im letzten Drittel, darf aber früher kommen, wenn danach eine stärkere Frage entsteht.
+4. **Schreiben,** Abschnitt für Abschnitt, jeweils mit der Bildidee dazu:
+   - **Einleitung:** Nach der Begrüßung beginnt die Geschichte. Erst, was normal ist oder wer handelt, dann, was diesmal anders ist. Kein Datum, kein Firmenporträt, keine Namensliste, solange man sie nicht braucht.
+   - **Hauptteil:** Der Zusammenhang wird ausgesprochen, nicht vorausgesetzt. Neue Begriffe erklärt der Fall selbst („Der Code, der sonst deinen Laptop verbindet, …“). Ein Fall läuft durch, ein zweiter nur, wenn er etwas Neues zeigt. Gegenstimmen kommen dort, wo der Zuschauer selbst zweifelt.
+   - **Schluss:** Er beantwortet die Frage in einem klaren Satz und fügt etwas hinzu, das man erst jetzt verstehen kann: eine Folge, eine Einordnung, den genauen Rest, der offen bleibt. Die Frage nicht wörtlich wiederholen, nichts zusammenfassen, keine Moral, kein Aufruf.
+5. **Glätten nach dem Faktencheck.** Korrekturen machen Sätze steif. Deshalb den ganzen Text danach noch einmal am Stück laut lesen und Übergänge, Bezüge und Rhythmus reparieren. Wer dabei eine Aussage ändert, lässt genau diese Sätze erneut prüfen.
+
+**Sprache:** wie ein kluger Mensch, der einem Freund etwas Spannendes erklärt. Vollständige Sätze, konkrete Verben, dieselbe Sache immer mit demselben Wort. Kurze Sätze sind ein Akzent, kein Stil: Mehrere hintereinander klingen nach Telegramm. Zahlen und Stimmen nur, soweit man sie zum Folgen braucht. Eine Quelle einmal klar nennen, danach reicht der Bezug. Keine Wendung von Vorbildern.
 
 ## Hook
 Erster Satz, erstes Bild und erste Teilantwort werden **zusammen** geplant. Formen, Beispiele und Übergänge zum Nachschlagen: [einstiege.md](einstiege.md).
@@ -98,13 +101,14 @@ Erster Satz, erstes Bild und erste Teilantwort werden **zusammen** geplant. Form
 
 Gegenprobe: Was versteht man ohne Ton, was ohne Bild, was erst zusammen? Sagen Stimme, Untertitel und Überschrift dreimal dasselbe, fliegt die Überschrift.
 
-**Danach:** Nach dem Einstieg kommt der Vorgang oder das Beweisstück. Datum, Datenliste und Vorgeschichte erst, wenn man sie braucht. Die Frage nicht wiederholen, einen Nebenfall nur nehmen, wenn er sie beantwortet.
+**Als Paket beurteilen:** Einstieg, erstes Bild, Begrüßung und den ersten Satz der Geschichte hintereinander laut lesen. Ein starker Satz, dem nichts folgt, verliert. Austauschbar ist ein Einstieg, wenn er auch über einem anderen Video stehen könnte.
 
-## Begrüßung – vier erlaubte Formen
-Die Noir-Identität ist Pflicht, ein fester Platz für die Begrüßung nicht. Welche Form Zuschauer hält, ist eine offene Hypothese.
-1. **In der Handlung:** Figur oder Name taucht im Geschehen auf, die Erklärung läuft weiter.
-2. **Kurze Signatur:** Hut, oranger Lichtstrich, Name, höchstens 1 s, ohne die Stimme zu unterbrechen.
-3. **Klassisch:** „Willkommen beim Strichermittler.“ mit `NoirBegruessung`, wenn nach dem Hook eine Pause trägt.
-4. **Direkt weiter:** keine Begrüßung. Standard nach einer Frage, damit nichts zwischen Frage und Antwort steht. Die Figur kommt dann später.
+## Begrüßung (verbindlich, Armans Entscheidung vom 31.12.2026)
+Jeder reguläre Short hat die Reihenfolge **Hook → „Willkommen beim Strichermittler.“ → Geschichte.** Der Satz wird gesprochen, genau so, ohne Zusatz („zurück“, „heute schauen wir“). `tools/skriptcheck.py` prüft Wortlaut und Platz.
 
-Wahl mit einem Satz in `skripte/<video>.md` begründen.
+- **Bild:** die bekannte Anfangsanimation, also Figur, Lampe oder Taschenlampe, oranger Strich, Name. Bevorzugt führt sie die Handlung weiter: Das Objekt aus dem Hook bleibt im Bild, die Lampe des Ermittlers findet es, der Strich legt kurz den Namen frei, und das Licht wandert auf das erste Bild der Geschichte. `NoirBegruessung` allein geht, wenn sich beides nicht verbinden lässt.
+- **Tempo:** Der Satz dauert etwa 1,3 s. Kein Schwarzbild davor, kein Stehenbleiben danach.
+- **Text:** Der Hook lässt eine Frage offen, die über die Begrüßung trägt. Der Satz danach bringt sofort Neues und wiederholt den Hook nicht.
+- **Ausnahmen:** lange Videos dürfen sie nutzen, müssen nicht. Shorts aus langen Videos und Sonderfälle, etwa Todesopfer, nur mit `# Begrüßung: ohne – <Grund>` im Skript-Kopf. Fertige Videos werden dafür nicht geändert.
+
+Ob die Begrüßung Zuschauer kostet oder bindet, ist nicht gemessen ([kanal-lernen.md](kanal-lernen.md)).

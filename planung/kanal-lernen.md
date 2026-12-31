@@ -10,7 +10,7 @@ _Noch keine Bindungsdaten (Stand 22.12.2026), nur öffentliche Aufrufe weniger V
 |---|---|
 | Direkte Folge oder Widerspruch hält besser als eine angehängte Frage | Anteil „Stayed to watch“, ähnliche Themen |
 | Erste Teilantwort bis 15 s hält besser als nach 25 s | Kurve zwischen 8 und 30 s |
-| Klassische Begrüßung kostet oder bindet Zuschauer | Kurve in den 3 s danach, gegen eine andere Form |
+| Gesprochene Begrüßung (seit 31.12.2026 fest in regulären Shorts) kostet oder bindet Zuschauer | Kurve in den 3 s danach, gegen Shorts ohne Begrüßung (Reel 20); in die Handlung gelegt gegen Vollbild |
 | Mehr Bildwechsel halten länger | Bindung gegen Zustände pro Sekunde aus `neuigkeit.py` |
 | 60–90 s ist die beste Länge | angesehener Anteil je Länge |
 | Eine Signalfarbe hebt die Klickrate | Klickrate je Cover |

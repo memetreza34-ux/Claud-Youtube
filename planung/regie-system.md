@@ -72,7 +72,7 @@ Bausteine: `zahl`, `artikel`, `browser`, `pinnwand` (Spuren), `bauplan` (Technik
 
 ## 7. Klang und Untertitel
 - Klang auf das Ereignis, nicht davor. Ausnahme: ein bewusster Vorgriff, bei dem der Ton des nächsten Bildes 0,3–0,5 s früher beginnt. Atmo 0,08–0,15, Ereignisse 0,25–0,5, harte Klänge 0,2–0,3. Ein starker Klang pro Aussage, Stille vor der Pointe ist ein Mittel. Das Kernbild braucht danach 2–3 s zum Lesen: Pause im Sprechtext einplanen (`[Pause 0,9]`, [stimme.md](stimme.md)), nicht erst im Schnitt. Nicht jede Bewegung braucht ein Geräusch. Stimme immer verständlich, −14 LUFS.
-- **Reels mit Untertiteln** (60 px Inter, ganze Wortgruppen mit `untertitel={{ datei, ruhig: true }}`, gesprochenes Wort gelb, bei klassischer Begrüßung aus). **Lange Videos ohne**, dafür kurze Kapitel-Titel.
+- **Reels mit Untertiteln** (60 px Inter, ganze Wortgruppen mit `untertitel={{ datei, ruhig: true }}`, gesprochenes Wort gelb, während der Begrüßung aus, wenn der Name im Bild steht). **Lange Videos ohne**, dafür kurze Kapitel-Titel.
 
 ## 8. Planen und prüfen
 - Plan `src/plaene/<video>.ts`, Fläche über `useFlaeche()`. Jede `notiz` nennt, was zu sehen ist (Figur, Beleg, Foto, Held), genau eine beginnt mit „Höhepunkt: …“. Vor dem Bauen `tools/regie-pruefen.mjs`.

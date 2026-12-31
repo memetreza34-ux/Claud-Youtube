@@ -44,7 +44,7 @@ class Links(unittest.TestCase):
     def test_abschnitte(self):
         """Verweise auf benannte Abschnitte treffen eine Überschrift."""
         for datei, titel in (("planung/reel-regeln.md", "## Belege und Nachgestelltes"), ("planung/reel-regeln.md", "## Skript-Kopf"),
-                             ("planung/reel-regeln.md", "## Bildidee"), ("planung/reel-regeln.md", "## Hook"), ("planung/reel-regeln.md", "## Begrüßung"),
+                             ("planung/reel-regeln.md", "## Bildidee"), ("planung/reel-regeln.md", "## Erzählen"), ("planung/reel-regeln.md", "## Hook"), ("planung/reel-regeln.md", "## Begrüßung"),
                              ("planung/regie-system.md", "## 3."), ("planung/regie-system.md", "## 4."), ("planung/regie-system.md", "## 5."),
                              ("planung/regie-system.md", "## 6."), ("AGENTS.md", "## 1."), ("AGENTS.md", "## 3.")):
             self.assertIn("\n" + titel, lies(REPO / datei), datei)
@@ -57,7 +57,9 @@ class Regeln(unittest.TestCase):
         "Prozent-Rahmung": r"55\s*[–-]\s*90\s*%|60\s*[–-]\s*80\s*%",
         "Wechselquote": r"4 von 6|vier von sechs",
         "ohne Grenzen": r"ohne Grenzen",
-        "Begrüßung als Pflichtplatz": r"immer (?:direkt )?nach dem Hook",
+        # Bis 31.12.2026 stand hier „Begrüßung als Pflichtplatz“. Arman hat die Begrüßung in regulären Shorts wieder festgelegt.
+        "Begrüßung freigestellt": r"vier erlaubte Formen|Direkt weiter:\*\* keine Begrüßung|optionale Signatur",
+        "Text am Bild kürzen": r"einmal an ihr kürzen",
     }
 
     def test_abgeschaffte_formeln(self):
@@ -152,6 +154,30 @@ class Bildidee(unittest.TestCase):
             self.assertIn(f"| {urteil} |", ablauf)
         self.assertRegex(ablauf, r"\| BILDIDEE NACHBESSERN \| Text bleibt")
         self.assertNotIn("NICHT VERTONEN", pruefer + ablauf)
+
+
+class Skriptverfahren(unittest.TestCase):
+    """Erst erzählen, dann schreiben. Kein Punktwert verdeckt ein Verständnisproblem."""
+
+    def test_reihenfolge_in_reel_regeln(self):
+        t = lies(REPO / "planung/reel-regeln.md").split("## Erzählen", 1)[1].split("\n## ", 1)[0]
+        orte = [t.index(w) for w in ("**Frei erzählen.**", "**Erzählkette.**", "**Höhepunkt festlegen,**", "**Schreiben,**", "**Glätten nach dem Faktencheck.**")]
+        self.assertEqual(orte, sorted(orte))
+        ablauf = lies(REPO / "PRODUKTION.md")
+        self.assertLess(ablauf.index("3. Agent `faktenpruefer`"), ablauf.index("4. **Glätten:**"))
+        self.assertLess(ablauf.index("4. **Glätten:**"), ablauf.index("## 3. Stimme"))
+
+    def test_begruessung_ueberall_gleich(self):
+        satz = "Willkommen beim Strichermittler."
+        self.assertIn(f"Hook → „{satz}“ → Geschichte", lies(REPO / "planung/reel-regeln.md"))
+        self.assertIn(f'GRUSS = "{satz}"', lies(REPO / "tools/skriptcheck.py"))
+
+    def test_pruefer_beantwortet_zehn_fragen_ohne_note(self):
+        t = lies(REPO / ".claude/agents/skript-pruefer.md")
+        fragen = t.split("zehn Fragen beantworten", 1)[1].split("\n## ", 1)[0]
+        self.assertEqual([int(n) for n in re.findall(r"^(\d+)\. ", fragen, re.M)], list(range(1, 11)))
+        self.assertNotRegex(t, r"Note 1|/10|unter 8")
+        self.assertIn("gilt immer, wenn einer dieser Punkte zutrifft", t)
 
 
 class Kennzeichnung(unittest.TestCase):

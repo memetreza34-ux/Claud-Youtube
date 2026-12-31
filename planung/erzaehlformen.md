@@ -18,16 +18,17 @@ Keine Pflichtlektüre, keine Pflichtzuordnung. Regeln stehen in [reel-regeln.md]
 | 11 Untersuchung einer offenen Frage | man die Möglichkeiten eingrenzen kann | es nur Meinungen gibt | dass sie offen ist | Möglichkeiten, von denen welche wegfallen | eine Seite als Täter stehen lassen | Reel 14: zwei Rechnungen, beide gehen auf |
 | 12 Direkte Erklärung | die Nachricht neu und folgenreich ist | schon alle sie kennen | was sich ändert und für wen | vorher und nachher | Nachrichtensprecher-Ton | Reel 12: Steht der Betrag in der Mail, ist sie falsch |
 
-## Fünf Reihenfolgen
-| Reihenfolge | Stark | Schwach |
-|---|---|---|
-| Hook → Begrüßung → Datum → Hintergrund → Erklärung | wenn man den Hintergrund zum Verstehen braucht (Reel 18) | sonst: Der erste Erkenntnisgewinn kommt zuletzt |
-| Hook → erste Erklärung → Ursache → Hintergrund | Technik, Betrug, Datenlecks | wenn Namen und Lage unbekannt sind |
-| Vorgang → Erklärung → Folge | der Vorgang ist sichtbar | unsichtbarer oder unbelegter Vorgang |
-| Folge → Ursache → Beleg → Auflösung | Schaden ist groß und belegt | Folge ist nur möglich: klingt nach Alarm |
-| Widerspruch → Untersuchung → Erkenntnis | Politik, Gericht, offene Fragen | niemand spürt den Widerspruch ohne Vorwissen |
+## Übergänge, die tragen
+Der häufigste Fehler unserer Texte war nicht der falsche Aufbau, sondern der fehlende Zusammenhang zwischen zwei richtigen Sätzen.
 
-**Warnung:** Woran man die Falle erkennt oder was man lässt, gehört in die erste Hälfte. Wer nach 20 s aussteigt, soll es mitnehmen. **Komplexer Fall:** Erst einordnen ist richtig, wenn die Erklärung sonst ins Leere läuft. Dann nur das eine Stück Hintergrund, das der nächste Satz braucht.
+| Verbindung | So klingt der Bruch | So trägt es |
+|---|---|---|
+| Ursache → Folge | „Du lüftest. Die Kurve fällt.“ | „Machst du morgens das Fenster auf, strömt trockene Luft herein, und die Kurve fällt.“ |
+| Beobachtung → Erklärung | „39 Sitze, 44 Stimmen. Die Wahl ist geheim.“ | „Fünf Stimmen müssen also von woanders kommen. Nur kann das niemand nachsehen, denn die Wahl war geheim.“ |
+| Behauptung → Prüfung | „Der Anbieter sagt nein. Forscher haben getestet.“ | „Der Anbieter sagt, das gehe nicht. Genau das wollten Forscher wissen und haben es nachgebaut.“ |
+| Erwartung → Wirklichkeit | „Der Link ist echt. Trotzdem Vorsicht.“ | „Du prüfst den Link, und er ist echt. Gerade deshalb fällt niemandem auf, was fehlt.“ |
+
+**Reihenfolge finden:** Womit würde der Freund nachfragen? Eine Warnung sagt in der ersten Hälfte, woran man die Falle erkennt. Ein komplizierter Fall ordnet zuerst ein, aber nur mit dem einen Stück Hintergrund, das der nächste Satz braucht.
 
 ## Neugier ohne Hinhalten
 Neugier hält, solange jeder Abschnitt etwas klärt und dabei eine genauere Frage öffnet: Teilantwort, neuer Widerspruch, sichtbare Veränderung, geprüfte Vermutung, Gegenargument, überraschender Zusammenhang. Es gibt kein Zeitraster. Prüfen: Was weiß ich nach diesem Abschnitt, das ich vorher nicht wusste? Lautet die Antwort „nichts“, fehlt nicht Spannung, sondern Inhalt.
@@ -54,6 +55,9 @@ Keine verbotenen Wörter. Diese Muster standen in unseren Texten so oft, dass si
 | Formelfrage: „Wie geht das?“ | konkrete Frage oder gar keine |
 | Meldungsdeutsch: „verschafften sich Unbefugte Zugriff auf“ | „Fremde kamen an“ |
 | Kette kurzer Sätze: „AfD 39 Sitze. CDU 15.“ | verbinden, was zusammengehört |
+| Quelle vor jedem Satz: „Laut X … Laut X …“ | einmal nennen, dann „die Forscher“, „dort“ |
+| Der Name zuerst: „Techem bietet solche Melder an und sagt: Nein.“ | erst die Rolle, die er für die Geschichte hat, dann der Name |
+| Kunstpointe: „Aus Luft wird ein Tagebuch.“ | nur, wenn man sie einem Freund wirklich so sagen würde |
 | Schachtel mit vier Verben | je Handlung ein Satz, dazwischen „dann“ oder „deshalb“ |
 
 Lange Sätze sind erlaubt, wenn sie sich in einem Atemzug von links nach rechts verstehen lassen. Rechtlich nötige Wörter („soll“, „laut“, „nicht rechtskräftig“) bleiben, auch wenn sie bremsen.
@@ -61,8 +65,8 @@ Lange Sätze sind erlaubt, wenn sie sich in einem Atemzug von links nach rechts 
 ## Schluss
 | Fall | Möglichkeit |
 |---|---|
-| abgeschlossen | letzter Satz löst den ersten ein, dann Ende |
-| offen | sagen, was als Nächstes kommt: „Entscheidet der Bundesgerichtshof, erzähle ich es dir.“ Hier passt auch „Ich bleibe dran.“ |
+| abgeschlossen | klare Antwort, dann das eine, was sie bedeutet |
+| offen | genau sagen, was fehlt und wer es klären könnte |
 | Warnung | die eine Handlung, möglichst mit dem Bild vom Anfang |
 | Erklärstück | der Satz, den man weitererzählt |
 

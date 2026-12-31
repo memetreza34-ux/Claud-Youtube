@@ -9,12 +9,12 @@ Nur was von [reel-regeln.md](reel-regeln.md) und [regie-system.md](regie-system.
 - Belege kaum zoomen (höchstens etwa 1,1). Meldegrenze `neuigkeit.py --max 5`.
 
 ## Aufbau
-Es gibt keinen Pflichtaufbau. Formen und Reihenfolgen: [erzaehlformen.md](erzaehlformen.md). Vor dem Schreiben **zwei verschiedene Gliederungen** aus je 5–7 Zeilen nebeneinander legen und die nehmen, die früher erklärt und weniger wiederholt. Was ein langes Video vom Short unterscheidet, ist die Antwort auf „warum gerade so?“, nicht mehr Beispiele derselben Sache.
+Es gibt keinen Pflichtaufbau. Formen und Übergänge: [erzaehlformen.md](erzaehlformen.md). Vor dem Schreiben **zwei verschiedene Erzählketten** aus je 5–7 Gliedern nebeneinander legen und die nehmen, die früher erklärt und weniger wiederholt. Eine Begrüßung ist erlaubt, nicht Pflicht. Was ein langes Video vom Short unterscheidet, ist die Antwort auf „warum gerade so?“, nicht mehr Beispiele derselben Sache.
 
 - Zweiter Fall nur, wenn er etwas zeigt, das der erste nicht zeigt.
 - Listen (Orte, Belege, Hersteller) auf das kürzen, was den Gedanken trägt. Der Rest gehört in die Beschreibung.
 - Bei einer Warnung kommt die wichtigste Regel in den ersten zwei Minuten, am Schluss nur noch die Zusammenfassung.
-- Jedes Kapitel endet mit etwas, das man jetzt weiß.
+- Jedes Kapitel endet mit etwas, das man jetzt weiß, und daraus entsteht die Frage des nächsten. Es sagt nicht noch einmal, was gerade erklärt wurde. Der stärkste Moment steht fest, bevor geschrieben wird.
 
 **Eine Möglichkeit: Frage-Kette** (aus einem einzigen Hood-Video abgeleitet, 28.11.2026)
 1. Ablauf des Falls

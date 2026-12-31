@@ -5,6 +5,10 @@ KOPF = """# Regel: Wer vor dem Bundestag aussagt, muss die Wahrheit sagen.
 # Faden: Wofür wird er verurteilt? Für seine Aussage.
 # Fallhöhe: Ein Schlüssel öffnet dein Konto.
 # Person: keine
+# Höhepunkt: Der Code verbindet nicht mein Gerät, sondern ein fremdes.
+## Erzählkette
+1. Jemand will einen Code (Wozu?)
+2. deshalb bekommt sein Gerät Zugang
 # Bildwelt: Büro
 # Held-Momente: Schlüssel kommt an
 ## Bildidee
@@ -12,6 +16,8 @@ KOPF = """# Regel: Wer vor dem Bundestag aussagt, muss die Wahrheit sagen.
 """
 # Keine Frage, kein Merksatz, verschiedene Satzlängen, Antwort sofort
 ERKLAERUNG = """Dein Konto hat einen Zweitschlüssel, und du gibst ihn gerade selbst heraus.
+---
+Willkommen beim Strichermittler.
 ---
 Er heißt Kopplungscode. WhatsApp erzeugt ihn, sobald jemand ein weiteres Gerät mit deiner Nummer verbinden will.
 Zeigt ihn dir eine fremde Seite und du gibst ihn in WhatsApp ein, liest dort jemand mit. Mehr braucht es nicht.
@@ -22,6 +28,12 @@ Nachsehen kannst du das in den Einstellungen unter „Verknüpfte Geräte“, de
 
 class Skriptcheck(Fall):
     def check(self, text, *args, kopf=KOPF):
+        """Kurze Testtexte ohne Begrüßung tragen die erlaubte Ausnahme im Kopf. Die Regel selbst prüft Begruessung."""
+        if "Willkommen" not in text:
+            kopf = "# Begrüßung: ohne – Testtext\n" + kopf
+        return self.roh(text, *args, kopf=kopf)
+
+    def roh(self, text, *args, kopf=KOPF):
         return self.lauf(TOOLS / "skriptcheck.py", self.datei("neu.txt", text), "--kopf", self.datei("neu.md", kopf), *args)
 
     def test_erklaerung_ohne_frage_ist_ok(self):
@@ -31,12 +43,12 @@ class Skriptcheck(Fall):
         for einstieg in ("Kopplungscode, bitte.", "Um neun klingelt es. Vor der Tür steht ein Kurier, den niemand bestellt hat.",
                          "Warum liest jemand mit?", "Die Bank hat recht, und trotzdem ist das Geld weg."):
             with self.subTest(einstieg):
-                self.erwarte(self.check(einstieg + " Dein Konto hat einen zweiten Schlüssel.\n---\n" + ERKLAERUNG), 0, "ERGEBNIS skriptcheck: OK")
+                self.erwarte(self.check(einstieg + "\n---\nWillkommen beim Strichermittler.\n---\nDein Konto hat einen zweiten Schlüssel.\n---\n" + ERKLAERUNG.split("---\n", 2)[2]), 0, "ERGEBNIS skriptcheck: OK")
 
     def test_leer_und_pflichtangaben(self):
         self.erwarte(self.check("---\n \n---"), 2, "enthält keinen Text")
         self.erwarte(self.lauf(TOOLS / "skriptcheck.py", self.datei("neu.txt", ERKLAERUNG), "--kopf", self.tmp / "fehlt.md"), 1, "Skript-Kopf fehlt")
-        for feld in ("Regel", "Faden", "Fallhöhe", "Person"):
+        for feld in ("Regel", "Faden", "Fallhöhe", "Person", "Höhepunkt"):
             zeilen = [z for z in KOPF.splitlines() if not z.startswith(f"# {feld}")]
             with self.subTest(feld):
                 self.erwarte(self.check(ERKLAERUNG, kopf="\n".join(zeilen)), 1, f"# {feld}")
@@ -80,4 +92,39 @@ class Skriptcheck(Fall):
 
     def test_formeln_aus_anderen_sprechtexten(self):
         self.erwarte(self.check("Wie geht das? " + ERKLAERUNG + " Ich bleibe dran."), 0, "Wie geht das", "Ich bleibe dran")
-        self.assertNotIn("anderen Sprechtexten", self.check("Willkommen beim Strichermittler. " + ERKLAERUNG).aus)
+        self.assertNotIn("anderen Sprechtexten", self.check(ERKLAERUNG).aus)
+
+    def test_erzaehlkette_ist_pflicht(self):
+        vorn, rest = KOPF.split("## Erzählkette")
+        ohne = vorn + "# Bildwelt" + rest.split("# Bildwelt")[1]
+        self.erwarte(self.check(ERKLAERUNG, kopf=ohne), 1, "Erzählkette")
+        self.erwarte(self.check(ERKLAERUNG, kopf=ohne + "## Erzählkette\n\n## Weiter\nDieser Text gehört nicht mehr zur Kette.\n"), 1, "Erzählkette")
+
+    def test_begruessung_wortlaut_und_platz(self):
+        hook, gruss, rest = "Warum liest jemand mit?", "Willkommen beim Strichermittler.", "Dein Konto hat einen zweiten Schlüssel, und den gibst du selbst heraus."
+        self.erwarte(self.roh(f"{hook}\n---\n{gruss}\n---\n{rest}"), 0, "ERGEBNIS skriptcheck: OK")
+        self.erwarte(self.roh(f"{hook}\n---\n[Pause 0,3] {gruss} {rest}"), 0, "ERGEBNIS skriptcheck: OK")
+        for text, meldung in ((f"{hook}\n---\n{rest}", "Begrüßung fehlt"), (f"{gruss} {hook} {rest}", "vor dem Hook"),
+                              (f"{hook} {rest} {gruss}", "keine Geschichte"), (f"{hook} Willkommen zurück beim Strichermittler. {rest}", "weicht ab"),
+                              (f"{hook} {gruss} {rest} {gruss}", "mehrfach")):
+            with self.subTest(meldung):
+                self.erwarte(self.roh(text), 1, meldung)
+
+    def test_begruessung_ausnahmen(self):
+        text = "Warum liest jemand mit? Dein Konto hat einen zweiten Schlüssel."
+        self.erwarte(self.roh(text, "--lang"), 0)
+        self.erwarte(self.roh(text, kopf="# Begrüßung: ohne – Short aus Video 03\n" + KOPF), 0)
+        self.erwarte(self.roh(text, kopf="# Begrüßung: ohne\n" + KOPF), 1, "Begrüßung fehlt")  # ohne Grund zählt nicht
+
+    def test_geschichte_beginnt_nicht_mit_datum(self):
+        vorn = "Warum liest jemand mit? Willkommen beim Strichermittler. "
+        for satz in ("Am 3. Dezember verschaffen sich Unbefugte Zugriff.", "Am 22. und 23. November greift jemand an.", "Anfang Dezember bemerkte Rolex etwas.",
+                     "Am dritten Dezember passiert es.", "Zwischen dem 29. und 31. Oktober griffen Unbekannte zu.", "Magdeburg, 8. Dezember.", "Schauen wir uns an, wie es so weit kam."):
+            with self.subTest(satz):
+                self.erwarte(self.roh(vorn + satz), 0, "Datum oder Ankündigung")
+        for satz in ("Dein Konto hat einen zweiten Schlüssel.", "Eigentlich verbindest du so deinen Laptop, seit Dezember nutzen das Fremde."):
+            self.assertNotIn("Datum oder Ankündigung", self.roh(vorn + satz).aus)
+
+    def test_kette_kurzer_saetze_faellt_auch_neben_langen_auf(self):
+        lang = "Der Anrufer kennt deinen Namen, deine Bank und den Betrag, der gestern abgebucht wurde. "
+        self.erwarte(self.check(lang * 4 + "Du lüftest. Sie fällt. Du kochst. Sie steigt. " + lang * 3), 0, "abgehackt")
