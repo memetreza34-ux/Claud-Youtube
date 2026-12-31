@@ -1,5 +1,7 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
+**31.12.2026 · Vorschlag für das nächste Short liegt zur Prüfung: „Die Zigaretten ohne Tabaksteuer“ (Reel 21).** Themenvergleich, Hooks, Szenenplan und Quellen in [skripte/reel-21-steuerfreie-zigaretten.md](skripte/reel-21-steuerfreie-zigaretten.md), [Sprechertext](skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt). Nichts produziert. Produktion erst nach Entscheidung von Arman und ChatGPT.
+
 **31.12.2026 · Skriptqualität überarbeitet und nach dem Review von ChatGPT (9d300e9) abgeschlossen.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-12-skriptqualitaet.md), [Textproben](docs/qualitaetsueberarbeitung/phase-12-gegenproben.md). Kein Video geändert, kein Merge.
 **Gilt für alle zukünftigen Videos, unabhängig vom Thema:** (1) Reguläre Shorts: Hook → gesprochen „Willkommen beim Strichermittler.“ → Geschichte, in unserer Strichermittler-Bildwelt. (2) Frei erzählen → Erzählkette → Text mit Bildidee → Prüfen → Glätten. Übergänge sind frei, auch chronologisch. (3) Größter Bildaufwand dort, wo er am meisten erklärt. (4) Rund 60–90 Sekunden als Orientierung, Verständlichkeit geht vor. (5) Keine Textnoten, ein Verständnisproblem sperrt. (6) Zuschauerdaten helfen, sind aber keine Voraussetzung.
 
@@ -13,7 +15,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT entscheiden über das nächste Thema. Bis dahin keine Produktion. Rauchmelder-Short ist von Arman freigegeben (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman und ChatGPT prüfen Thema, Skript und Bildideen von Reel 21. Bis dahin keine Produktion. Rauchmelder-Short ist von Arman freigegeben (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -114,3 +116,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 31.12.2026 · Neuer Short Rauchmelder · Claude · Branch `short-rauchmelder` ab 96ea5bf. Thema, Skript, Stimme, Bilder, Ton, Cover und Caption eigenständig produziert, zwei Kritikrunden (7, 8 von 10). 234 Python- und 21 Node-Tests, TypeScript, ESLint, 66 Kompositionen und Medienschutz ohne Fehler. Automatische Produktionsfreigabe im Arbeitsordner nicht möglich (private Dateien anderer Videos fehlen). Von Arman freigegeben. Nächste Aufgabe: Review durch ChatGPT, Upload durch Arman.
 - 31.12.2026 · Phase 12, Skriptqualität · Claude · Branch `skriptqualitaet` ab 5977db3. Skriptverfahren, Begrüßung, Prüfer und `skriptcheck.py` überarbeitet, sechs alte Texte verglichen, drei neue Themen als Text erprobt. 242 Python- und 21 Node-Tests, TypeScript, ESLint, 66 Kompositionen ohne Fehler, 2 bekannte Hinweise. Ein Test wegen Armans Begrüßungsentscheidung umgedreht. Ungeprüft: Zuschauerwirkung, echte Zuhörer, Begrüßungsszene im Bild. Nächste Aufgabe: Review durch ChatGPT.
 - 31.12.2026 · Phase 12, Abschluss nach Review · Claude · Branch `skriptqualitaet` ab 9d300e9. Übergänge und Aufwand freigestellt, Länge als Orientierung, Ablauf gekürzt, drei Entwürfe erneut faktengeprüft und korrigiert. 243 Python- und 21 Node-Tests sowie alle weiteren Prüfungen ohne Fehler, 2 bekannte Hinweise. Nächste Aufgabe: Themenentscheidung.
+- 31.12.2026 · Reel 21, Thema, Skript und Bildplan · Claude · Branch `skriptqualitaet` ab fa8b52a. Mehr als zehn Kandidaten verglichen, Text zweimal gehört und faktengeprüft. Nichts produziert. Nächste Aufgabe: Entscheidung über Reel 21.
