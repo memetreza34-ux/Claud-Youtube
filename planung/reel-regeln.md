@@ -33,7 +33,6 @@ Steht vor dem Schreiben oben in `skripte/<video>.md` (nicht im Sprechtext). `too
 # Person:      die Hauptperson und wer sie ist, oder „keine“
 # Höhepunkt:   der stärkste Erkenntnismoment: was man dort plötzlich versteht
 # Bildwelt:    die Bildwelt des Videos
-# Held-Momente: die Momente, in denen er etwas erklärt, oder „keine“
 ```
 
 ## Bildidee (vor der Vertonung)
@@ -68,14 +67,18 @@ Für die **drei bis fünf wichtigsten Gedanken** je eine Zeile unter der Bildide
 ## Erzählen: so entsteht der Text
 Die Schritte sind verbindlich, die Form ist frei. Formen, Übergänge und Sprechsprache mit Beispielen: [erzaehlformen.md](erzaehlformen.md). Der Text entsteht **aus der Erzählung, nie aus der Behauptungstabelle**. Die Tabelle prüft ihn danach.
 
-1. **Frei erzählen.** Recherche zu. Unter `## Frei erzählt` in `skripte/<video>.md` steht der Fall so, wie man ihn einem klugen Freund erzählt, der nichts davon weiß: ganze Sätze, keine Quellen, nur Zahlen, die man im Kopf behält. Was dabei nicht vorkommt, fehlt wahrscheinlich niemandem.
-2. **Erzählkette.** Unter `## Erzählkette` vier bis sieben Glieder, jedes beginnt mit seinem Verbindungswort: „deshalb“, „aber“, „denn“, „und trotzdem“. Passt nur „außerdem“ oder „und dann“, ist das Glied eine Nebengeschichte oder steht falsch. Dahinter in Klammern die Frage, die der Zuschauer jetzt hat. Das nächste Glied beantwortet sie.
-3. **Höhepunkt festlegen,** bevor geschrieben wird. Alles davor macht ihn verständlich, danach kommt nur noch, was er bedeutet. Dort treffen der einfachste Satz, das aufwendigste Bild, Ton und oft eine Pause zusammen. Er liegt meist im letzten Drittel, darf aber früher kommen, wenn danach eine stärkere Frage entsteht.
-4. **Schreiben,** Abschnitt für Abschnitt, jeweils mit der Bildidee dazu:
+1. **Frei erzählen.** Recherche zu und den Fall so erzählen, wie man ihn einem klugen Freund erklärt, der nichts davon weiß. Was dabei nicht vorkommt, fehlt wahrscheinlich niemandem. Muss nicht abgelegt werden.
+2. **Erzählkette.** Unter `## Erzählkette` die wichtigsten Schritte der Geschichte in Stichworten. Der stärkste Erkenntnismoment steht vor dem Schreiben im Kopf unter `# Höhepunkt`. Man muss sehen, warum ein Schritt auf den anderen folgt: weil er ihn verursacht, ihm widerspricht, eine Frage beantwortet oder **weil es danach passiert ist**. Kein Verbindungswort ist vorgeschrieben, eine chronologische Erzählung ist genauso gut. Zu prüfen ist nur ein Schritt, den man weglassen oder beliebig verschieben könnte.
+3. **Schreiben,** Abschnitt für Abschnitt, jeweils mit der Bildidee dazu:
    - **Einleitung:** Nach der Begrüßung beginnt die Geschichte. Erst, was normal ist oder wer handelt, dann, was diesmal anders ist. Kein Datum, kein Firmenporträt, keine Namensliste, solange man sie nicht braucht.
-   - **Hauptteil:** Der Zusammenhang wird ausgesprochen, nicht vorausgesetzt. Neue Begriffe erklärt der Fall selbst („Der Code, der sonst deinen Laptop verbindet, …“). Ein Fall läuft durch, ein zweiter nur, wenn er etwas Neues zeigt. Gegenstimmen kommen dort, wo der Zuschauer selbst zweifelt.
-   - **Schluss:** Er beantwortet die Frage in einem klaren Satz und fügt etwas hinzu, das man erst jetzt verstehen kann: eine Folge, eine Einordnung, den genauen Rest, der offen bleibt. Die Frage nicht wörtlich wiederholen, nichts zusammenfassen, keine Moral, kein Aufruf.
-5. **Glätten nach dem Faktencheck.** Korrekturen machen Sätze steif. Deshalb den ganzen Text danach noch einmal am Stück laut lesen und Übergänge, Bezüge und Rhythmus reparieren. Wer dabei eine Aussage ändert, lässt genau diese Sätze erneut prüfen.
+   - **Hauptteil:** Man versteht beim Hören, wie die Dinge zusammenhängen. Neue Begriffe erklärt der Fall selbst („Der Code, der sonst deinen Laptop verbindet, …“). Gegenstimmen kommen dort, wo der Zuschauer selbst zweifelt.
+   - **Höhepunkt:** Alles davor macht ihn verständlich. Er bekommt den einfachsten Satz und Platz zum Wirken.
+   - **Schluss:** Er beantwortet die Frage und fügt etwas hinzu, das man erst jetzt verstehen kann: eine Folge, eine Einordnung, den genauen Rest, der offen bleibt. Die Frage nicht wörtlich wiederholen, nichts zusammenfassen, keine Moral, kein Aufruf.
+4. **Glätten nach dem Faktencheck.** Korrekturen machen Sätze steif. Den Text am Stück laut lesen und Fluss und Bezüge reparieren. Ändert sich dabei eine Aussage, diese Sätze erneut prüfen.
+
+**Aufwand im Bild:** Die aufwendigste Animation gehört dorthin, wo sie am meisten erklärt. Oft ist das der Höhepunkt, manchmal der Vorgang davor. Ein Höhepunkt darf auch ein ruhiges Bild sein.
+
+**Länge:** Orientierung für reguläre Shorts sind ungefähr 60–90 Sekunden. Ist ein Text länger, zuerst nach einer Nebenspur suchen, nie Erklärungen oder Übergänge herauskürzen. Lässt sich nichts entbehren, darf er länger sein.
 
 **Sprache:** wie ein kluger Mensch, der einem Freund etwas Spannendes erklärt. Vollständige Sätze, konkrete Verben, dieselbe Sache immer mit demselben Wort. Kurze Sätze sind ein Akzent, kein Stil: Mehrere hintereinander klingen nach Telegramm. Zahlen und Stimmen nur, soweit man sie zum Folgen braucht. Eine Quelle einmal klar nennen, danach reicht der Bezug. Keine Wendung von Vorbildern.
 
@@ -92,12 +95,7 @@ Erster Satz, erstes Bild und erste Teilantwort werden **zusammen** geplant. Form
 
 **Richtwerte** (gesetzt, nicht gemessen): Short etwa 7 s, langes Video etwa 20 s. Erste Teilantwort im Short bis 15 s, lang in der ersten Minute. Bevorzugt beginnt ein Short direkt mit einer konkreten Frage, in der ein echter Widerspruch, ein Rätsel oder eine überraschende Entwicklung steckt und die das Video beantwortet. Keine Pflicht: Ist ein Einstieg ohne Frage stärker, gewinnt er.
 
-**Gemeinsam planen,** je ein Halbsatz in `skripte/<video>.md`:
-1. Erstes Bild: das eine Ding, das man zuerst ansieht
-2. Erster Satz: was er sagt, das man **nicht** schon sieht
-3. Erste Veränderung im Bild und das Wort, auf das sie fällt
-4. Ton: welche Aufgabe er hat, sonst Stille
-5. Erste Teilantwort und der Satz danach
+**Gemeinsam planen:** ein bis zwei Sätze in `skripte/<video>.md`. Was sieht man zuerst, was sagt der erste Satz, das man **nicht** schon sieht, und was verändert sich auf welches Wort?
 
 Gegenprobe: Was versteht man ohne Ton, was ohne Bild, was erst zusammen? Sagen Stimme, Untertitel und Überschrift dreimal dasselbe, fliegt die Überschrift.
 

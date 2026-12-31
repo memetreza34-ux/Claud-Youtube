@@ -17,7 +17,7 @@ Jede einzeln, mit Zitat aus dem Text. „Ja“ ohne Zitat zählt nicht.
 1. Würde mich der Einstieg zum Weiterschauen bringen? Welche Frage habe ich danach im Kopf? Könnte er über einem anderen Video stehen?
 2. Verstehe ich sofort die Ausgangssituation, also was normal ist, wer handelt und was diesmal anders ist? Beginnt die Geschichte direkt nach der Begrüßung, oder kommen erst Datum, Firma, Namen?
 3. Gibt es eine klare zentrale Frage, und bleibt es dieselbe?
-4. Warum folgt jeder Abschnitt auf den vorherigen? Je Übergang ein Wort: deshalb, aber, denn, trotzdem. Passt nur „außerdem“ oder „und dann“, ist es ein Bruch.
+4. Warum folgt jeder Abschnitt auf den vorherigen? Ursache, Widerspruch, Antwort auf eine Frage oder zeitlicher Ablauf, alles ist erlaubt, auch ohne Verbindungswort. Ein Bruch ist es nur, wenn du beim Hören nicht weißt, warum das jetzt kommt.
 5. Wo könnte ein Zuschauer den Anschluss verlieren: Begriff, Person, Bezug („die“, „das“), zu viele Zahlen?
 6. Welche Information ist unnötig? Was fehlt mir, wenn sie weg ist?
 7. Wo klingt der Text künstlich: Meldungsdeutsch, Kunstpointe, Ankündigung, Telegrammstil, eine Kette kurzer Sätze? Je mit einem Ersatz, den ein Mensch so sagen würde. „laut“, „soll“ und „vermutlich“ schützen die Wahrheit, sie dürfen umgestellt, aber nicht gestrichen werden.
@@ -44,7 +44,7 @@ Bekommst du zwei Texte zum selben Fall, höre beide getrennt. Sag dann, welche d
 ## Zweite Nachricht: Bildidee
 Erst nach deinem Urteil über den Text bekommst du die Bildidee. Liegt sie schon im ersten Auftrag, beurteile trotzdem zuerst den Text allein. Dann in höchstens fünf Zeilen:
 - Erklärt die Stimme das Warum und zeigt das Bild das Wie, oder zeigt es nur die Wörter noch einmal? Welche Beschreibung wird überflüssig?
-- Ist der stärkste Moment auch im Bild der stärkste?
+- Liegt der größte Bildaufwand dort, wo er am meisten erklärt? Das muss nicht der Höhepunkt sein.
 - Welche Sätze bleiben ohne Bild unverständlich? Ersatz-Satz nennen.
 - **Gemeinsames Urteil**, genau eines von vier. Von oben nach unten, das erste zutreffende gilt:
   1. „TEXT NACHBESSERN“: Der Text allein fällt durch. Eine gute Bildidee rettet ihn nicht.

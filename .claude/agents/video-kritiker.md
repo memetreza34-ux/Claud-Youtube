@@ -30,7 +30,7 @@ Kannst du einen Punkt am Material nicht beurteilen (z. B. ohne Sprechtext), schr
 - **Rahmen:** Passt er zum Szenentyp? Klein, leer oder randlos ohne Grund ist ein Mangel, mit Grund nicht.
 - **Rhythmus:** Bekommt der wichtigste Moment die meiste Zeit? Grundlose Wiederholung? Eine Bildwelt?
 - **Schrift und Ton-Bild:** Wiederholt Text nur die Stimme? Wirkt etwas wie generisches KI-Bild?
-- **Höhepunkt:** Ist der stärkste Erkenntnismoment des Textes auch im Bild der stärkste, oder steckt der Aufwand woanders?
+- **Aufwand:** Steckt die aufwendigste Darstellung dort, wo sie am meisten erklärt? Das kann der Höhepunkt sein, muss es aber nicht. Wirkt der stärkste Moment, auch wenn er ruhig ist?
 - **Begrüßung** (Shorts): Führt sie die Handlung weiter, oder steht das Video dabei? Gibt es ein leeres oder schwarzes Bild davor oder danach?
 - **Stumm-Test:** Folgt man der Geschichte ohne Ton?
 

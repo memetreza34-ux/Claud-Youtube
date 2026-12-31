@@ -9,7 +9,7 @@ FEHLER (objektiv, muss behoben werden):
   Begrüßung     Short ohne „Willkommen beim Strichermittler.“ direkt nach dem Hook. Ausnahme im Kopf: „# Begrüßung: ohne – <Grund>“
   Textende      der Text bricht ohne Satzzeichen ab
 HINWEIS (Stelle ansehen, ändern oder so lassen – der Fall entscheidet):
-  Kopf          Bildwelt, Held-Momente oder „## Bildidee“ fehlen noch
+  Kopf          Bildwelt oder „## Bildidee“ fehlen noch
   Wortabgleich  Fallhöhe oder Hauptperson kommen am Anfang nicht wörtlich vor
   Zahlen        viele verschiedene Zahlen (Reel) oder dicht hintereinander (auch lang)
   Sätze         sehr lang oder lang und verschachtelt; viele sehr kurze oder fast gleich lange Sätze
@@ -141,7 +141,7 @@ def rhythmus(ss):
     kurz = sum(x <= 6 for x in laengen) / len(laengen)
     kette = max(len(k) for k in "".join("k" if x <= 6 else " " for x in laengen).split(" "))
     if kette >= 4 and kurz >= 0.3:  # kurz im Wechsel mit lang ist gut, erst eine Kette klingt abgehackt
-        return [f"{kurz:.0%} der Sätze haben höchstens 6 Wörter – bis zu {kette} hintereinander, klingt schnell abgehackt. Zusammengehörige Gedanken verbinden (weil, aber, während)?"]
+        return [f"{kurz:.0%} der Sätze haben höchstens 6 Wörter – bis zu {kette} hintereinander, klingt schnell abgehackt. Gehören Gedanken zusammen, die man in einem Atemzug sagen würde?"]
     if statistics.pstdev(laengen) < 2.5:
         return [f"fast alle Sätze sind gleich lang (im Mittel {statistics.mean(laengen):.0f} Wörter) – beim Hören eintönig?"]
     return []
@@ -171,9 +171,8 @@ def main():
         for name in PFLICHT:
             if not kopf_feld(md, name):
                 e.fehler(f"Skript-Kopf: „# {name}: …“ fehlt oder ist leer (planung/reel-regeln.md, Skript-Kopf)")
-        for name in ("Bildwelt", "Held-Momente"):
-            if not kopf_feld(md, name):
-                e.hinweis(f"Skript-Kopf: „# {name}: …“ fehlt oder ist leer")
+        if not kopf_feld(md, "Bildwelt"):
+            e.hinweis("Skript-Kopf: „# Bildwelt: …“ fehlt oder ist leer")
         if not abschnitt_gefuellt(md, "Erzählkette"):
             e.fehler("„## Erzählkette“ fehlt oder ist leer (planung/reel-regeln.md, Erzählen)")
         if not re.search(r"^##\s*Bildidee\b", md, re.MULTILINE):
@@ -218,8 +217,8 @@ def main():
     for h in rhythmus(ss):
         e.hinweis(h)
 
-    if not a.lang and len(alle_woerter) > 230:
-        e.hinweis(f"{len(alle_woerter)} Wörter ≈ {len(alle_woerter) / 2.7:.0f} s – trägt jeder Abschnitt, oder ist eine Nebenspur drin?")
+    if not a.lang and len(alle_woerter) > 250:  # rund 90 s, Orientierung
+        e.hinweis(f"{len(alle_woerter)} Wörter ≈ {len(alle_woerter) / 2.7:.0f} s, Orientierung sind 60–90 s – ist eine Nebenspur drin? Erklärungen und Übergänge nicht kürzen")
     stimmen = [s for s in ss if STIMME_RE.search(s)]
     if len(stimmen) > (5 if a.lang else 3):
         e.hinweis(f"{len(stimmen)} Sätze mit Stimmen von außen – braucht es alle, und weiß man, wer spricht?\n         "

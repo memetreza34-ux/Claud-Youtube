@@ -21,11 +21,14 @@ Keine Pflichtlektüre, keine Pflichtzuordnung. Regeln stehen in [reel-regeln.md]
 ## Übergänge, die tragen
 Der häufigste Fehler unserer Texte war nicht der falsche Aufbau, sondern der fehlende Zusammenhang zwischen zwei richtigen Sätzen.
 
+Beispiele, keine Vorgabe: Der Zusammenhang muss hörbar sein, das Wort dafür ist frei. Oft reicht die Reihenfolge der Ereignisse.
+
 | Verbindung | So klingt der Bruch | So trägt es |
 |---|---|---|
 | Ursache → Folge | „Du lüftest. Die Kurve fällt.“ | „Machst du morgens das Fenster auf, strömt trockene Luft herein, und die Kurve fällt.“ |
 | Beobachtung → Erklärung | „39 Sitze, 44 Stimmen. Die Wahl ist geheim.“ | „Fünf Stimmen müssen also von woanders kommen. Nur kann das niemand nachsehen, denn die Wahl war geheim.“ |
 | Behauptung → Prüfung | „Der Anbieter sagt nein. Forscher haben getestet.“ | „Der Anbieter sagt, das gehe nicht. Genau das wollten Forscher wissen und haben es nachgebaut.“ |
+| Ablauf in der Zeit | „8. Dezember: Wahlgang eins. Wahlgang zwei: 44.“ | „Im ersten Wahlgang fehlt ihm eine Stimme. Nach der Pause wird noch einmal gewählt, und diesmal reicht es.“ |
 | Erwartung → Wirklichkeit | „Der Link ist echt. Trotzdem Vorsicht.“ | „Du prüfst den Link, und er ist echt. Gerade deshalb fällt niemandem auf, was fehlt.“ |
 
 **Reihenfolge finden:** Womit würde der Freund nachfragen? Eine Warnung sagt in der ersten Hälfte, woran man die Falle erkennt. Ein komplizierter Fall ordnet zuerst ein, aber nur mit dem einen Stück Hintergrund, das der nächste Satz braucht.

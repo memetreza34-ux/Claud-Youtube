@@ -10,7 +10,6 @@ KOPF = """# Regel: Wer vor dem Bundestag aussagt, muss die Wahrheit sagen.
 1. Jemand will einen Code (Wozu?)
 2. deshalb bekommt sein Gerät Zugang
 # Bildwelt: Büro
-# Held-Momente: Schlüssel kommt an
 ## Bildidee
 1. Der Schlüssel wandert.
 """

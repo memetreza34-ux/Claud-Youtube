@@ -119,3 +119,6 @@ Wirklich helfen würden: **die Bindungskurven aus YouTube Studio**, **ein bis dr
 - **Die Regeltexte sind nicht kürzer geworden:** `reel-regeln.md` wuchs von 1.338 auf rund 1.630 Wörter, `erzaehlformen.md` leicht, `einstiege.md` schrumpfte um rund 100.
 - **Bildideen** der neuen Themen sind Entwürfe, nichts davon ist gebaut.
 - **Agentendateien:** Der Hauptordner auf dem Mac nutzt noch die alten Prüfer, bis dieser Branch übernommen ist.
+
+## 9. Anpassungen nach dem Review (31.12.2026)
+Gelten statt der älteren Angaben oben: Verbindungswörter sind frei, auch chronologisch darf erzählt werden. Der größte Bildaufwand gehört dorthin, wo er am meisten erklärt. 60–90 Sekunden sind Orientierung. Zuschauerdaten und Testhörer helfen, sind aber keine Voraussetzung. Vereinfacht: „Frei erzählt“ wird nicht mehr abgelegt, „Held-Momente“ entfällt, die Hook-Planung ist ein Satz statt fünf Punkte, erneutes Hören nur bei neuem Aufbau, Einstieg oder Schluss, Berichte nur auf Wunsch.

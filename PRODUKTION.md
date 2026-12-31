@@ -6,7 +6,7 @@ Gilt nur im Modus **Videoproduktion** ([AGENTS.md](AGENTS.md), Abschnitt 1). Dan
 Suchen, vergleichen und belegen nach [planung/themen.md](planung/themen.md): mindestens 3 Kandidaten aus 2 Bereichen, vier Tore, dann eine begründete Rangfolge ohne Punktsumme. Hat Arman das Thema vorgegeben, gelten nur die Tore. Themenkarte, Quellen und Behauptungen stehen in `skripte/<video>.md`; `python3 tools/themen.py pruefen <datei>` meldet Lücken, entscheidet aber nichts.
 
 ## 2. Skript und Bildidee
-Nach [planung/reel-regeln.md](planung/reel-regeln.md): frei erzählen, Erzählkette und Höhepunkt, Skript-Kopf, Einstieg mit Begrüßung, Fließtext, dann die grobe Bildidee. Sie wächst beim Schreiben mit und wird danach aufgeschrieben. Text und Bild **aufeinander abstimmen**: Das Bild nimmt der Stimme Beschreibungen ab, nie Gründe, Bezüge und Übergänge. Dann in dieser Reihenfolge, bevor etwas vertont wird:
+Nach [planung/reel-regeln.md](planung/reel-regeln.md): frei erzählen, Erzählkette, Skript-Kopf, Einstieg mit Begrüßung, Fließtext, dann die grobe Bildidee. Text und Bild **aufeinander abstimmen**: Das Bild nimmt der Stimme Beschreibungen ab, nie Gründe, Bezüge und Übergänge. Dann in dieser Reihenfolge, bevor etwas vertont wird:
 1. `tools/skriptcheck.py` ohne FEHLER (Hinweise ansehen, nicht abarbeiten), Wahl des Einstiegs mit `tools/hook.py --wahl` festgehalten
 2. Agent `skript-pruefer`, erst nur der Sprechtext, danach Text und Bildidee zusammen. Er gibt genau eines von vier Urteilen, weiter geht es nur mit „VERTONEN“:
 
@@ -18,7 +18,7 @@ Nach [planung/reel-regeln.md](planung/reel-regeln.md): frei erzählen, Erzählke
 | VERTONEN | Schritt 3, sobald auch der `faktenpruefer` sauber ist |
 
 3. Agent `faktenpruefer`: nichts FALSCH/UNGENAU offen, auch nicht bei geplanten Belegen und Nachbauten
-4. **Glätten:** den korrigierten Text am Stück laut lesen, Fluss reparieren. Hat sich mehr als ein Wort geändert, hört der `skript-pruefer` die Endfassung noch einmal, geänderte Aussagen gehen zurück an den `faktenpruefer`
+4. **Glätten:** den korrigierten Text am Stück laut lesen, Fluss reparieren. Nur geänderte Aussagen gehen zurück an den `faktenpruefer`. Der `skript-pruefer` hört noch einmal, wenn Aufbau, Einstieg oder Schluss neu sind, nicht wegen einzelner Wörter
 
 ## 3. Stimme und Wortzeiten
 Stimme erzeugen ([planung/stimme.md](planung/stimme.md)), Abschrift auf Hörfehler prüfen, einmal ganz anhören und dann die Stellen aus `tools/hoerliste.py`, Zeitmarken schreiben. Betrifft der Auftrag nur Bild oder Schnitt, bleibt die vorhandene Tonspur.
@@ -40,7 +40,7 @@ Ergebnis in `_intern/abnahme.txt`. Die Ebenen werden **getrennt** bewertet und n
 |---|---|
 | A Technik | Produktionsfreigabe JA; `endkontrolle.sh`, `tonpruefung.py`, `randpruefung.py` ohne offene Stelle |
 | B Richtigkeit | `faktenpruefer` sauber, auch für Titel, Cover und Caption; jeder Beleg stützt genau den gesprochenen Satz; Nachgestelltes im Bild gekennzeichnet |
-| C Verständlichkeit | `skript-pruefer`: gemeinsames Urteil „VERTONEN“ für die Endfassung; kein K.-o.-Punkt im `video-kritiker` |
+| C Verständlichkeit | `skript-pruefer`: gemeinsames Urteil „VERTONEN“; kein K.-o.-Punkt im `video-kritiker` |
 | D Gestaltung | `video-kritiker` ab 8/10, Eil-Reel ab 7/10 |
 | E Vermutete Wirkung | als Vermutung notieren, entscheidet nichts |
 | F Gemessene Wirkung | erst nach Veröffentlichung, Skill `zuschauer-auswertung` |

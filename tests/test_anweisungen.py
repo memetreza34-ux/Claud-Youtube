@@ -161,11 +161,21 @@ class Skriptverfahren(unittest.TestCase):
 
     def test_reihenfolge_in_reel_regeln(self):
         t = lies(REPO / "planung/reel-regeln.md").split("## Erzählen", 1)[1].split("\n## ", 1)[0]
-        orte = [t.index(w) for w in ("**Frei erzählen.**", "**Erzählkette.**", "**Höhepunkt festlegen,**", "**Schreiben,**", "**Glätten nach dem Faktencheck.**")]
+        orte = [t.index(w) for w in ("**Frei erzählen.**", "**Erzählkette.**", "**Schreiben,**", "**Glätten nach dem Faktencheck.**")]
         self.assertEqual(orte, sorted(orte))
         ablauf = lies(REPO / "PRODUKTION.md")
         self.assertLess(ablauf.index("3. Agent `faktenpruefer`"), ablauf.index("4. **Glätten:**"))
         self.assertLess(ablauf.index("4. **Glätten:**"), ablauf.index("## 3. Stimme"))
+
+    def test_uebergaenge_und_aufwand_bleiben_frei(self):
+        regeln, pruefer = lies(REPO / "planung/reel-regeln.md"), lies(REPO / ".claude/agents/skript-pruefer.md")
+        for t in (regeln, pruefer):
+            self.assertNotRegex(t, r"Passt nur „außerdem“|beginnt mit seinem Verbindungswort")
+        self.assertIn("chronologische Erzählung", regeln)
+        for p in ("planung/reel-regeln.md", ".claude/agents/video-kritiker.md", ".claude/skills/szene-gestalten/SKILL.md"):
+            self.assertRegex(lies(REPO / p), r"am meisten erklärt", p)
+        self.assertRegex(regeln, r"ungefähr 60–90 Sekunden")
+        self.assertIn("keine Voraussetzung", lies(REPO / "planung/kanal-lernen.md"))
 
     def test_begruessung_ueberall_gleich(self):
         satz = "Willkommen beim Strichermittler."

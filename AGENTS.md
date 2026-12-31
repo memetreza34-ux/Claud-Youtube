@@ -38,7 +38,7 @@ Nur zum Nachschlagen: `planung/einstiege.md`, `planung/visuelle-techniken.md`, `
 - **Empfehlung:** Gestaltung. Mit einem Satz Begründung in der `notiz` der Szene darf man abweichen.
 - **Hypothese:** alles über Zuschauerwirkung, solange [planung/kanal-lernen.md](planung/kanal-lernen.md) keine Daten dazu hat. Nie als bewiesen ausgeben.
 
-Neue Regel nur, wenn sie an **zwei** Videos nötig war oder Arman sie ausspricht, und dann eine alte ersetzen oder kürzen.
+Berichte kurz: Ein Eintrag im Projektstand reicht, wenn nichts anderes verlangt ist. Neue Regel nur, wenn sie an **zwei** Videos nötig war oder Arman sie ausspricht, und dann eine alte ersetzen oder kürzen.
 
 ## 4. Schutz und Git (verbindlich)
 - Das Repo ist **öffentlich**: nur Code und Texte. Nie Stimme, Videos, Posen, Screenshots, Fotos, Zugangsdaten. Neue Medienordner erst gegen `.gitignore` prüfen.

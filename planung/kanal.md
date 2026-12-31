@@ -39,11 +39,11 @@ Die Form folgt dem Fall. Keine ist Pflicht, weitere sind erlaubt, ein einzelnes 
 ## Formate
 | Format | Länge | Abnahme |
 |---|---|---|
-| Reel / Short (Hauptformat) | 60–90 s | Gestaltung ab 8/10 |
+| Reel / Short (Hauptformat) | ungefähr 60–90 s | Gestaltung ab 8/10 |
 | Eil-Reel bei großer Schlagzeile | 60–90 s, fertig in 24 Stunden | ab 7/10, alles Verbindliche bleibt |
 | Langes Video | 7–10 Min. | ab 8/10 |
 
-Die Längen sind Arbeitswerte, kein bewiesenes Optimum. Reels gehen auf YouTube Shorts, Instagram und TikTok.
+Die Längen sind Orientierung, kein bewiesenes Optimum. Verständlichkeit geht vor. Reels gehen auf YouTube Shorts, Instagram und TikTok.
 
 ## Aufgaben
 **Agenten:** Recherche bis Ablage. **Arman:** beauftragt, hört und sieht das fertige Video, lädt hoch, liefert Zuschauerdaten. Ohne sein Wort wird nichts veröffentlicht.

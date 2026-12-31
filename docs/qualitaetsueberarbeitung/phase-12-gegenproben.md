@@ -250,14 +250,14 @@ Alt: `skripte/sprechtexte/reel-10-webgo-transfercode.txt`
 - Ghost Pairing war schon gut, weil es als Ablauf erzählt ist. Das bestätigt das Verfahren mehr als jeder neue Entwurf.
 
 ## 2. Drei neue Themen
-Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in `planung/reel-regeln.md`: Erzählkette, Höhepunkt, Text, Prüfung, Faktenprüfung, Glätten, zweites Hören. **Es sind Verfahrensproben, keine beschlossenen Themen.** Die Fakten der ersten Fassung wurden geprüft, die danach geänderten Sätze stützen sich auf dieselben Quellen, wurden aber nicht noch einmal unabhängig geprüft.
+Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in `planung/reel-regeln.md`: Erzählkette, Höhepunkt, Text, Prüfung, Faktenprüfung, Glätten, zweites Hören. **Es sind Verfahrensproben, keine beschlossenen Themen.** Die Endfassungen wurden am 31.12.2026 ein zweites Mal unabhängig geprüft und danach korrigiert.
 
 ### Darf ein leerer Bundestag Gesetze beschließen?
 **Bereich:** Politik und Gesetze · **Stand:** zeitlos, Fall von 2019, Regel heute im Kern gleich (Geschäftsordnung seit 1.11.2025: „nicht zweifelsfrei bejaht“)
 
 **Einstiege zur Wahl**
 - Nachts um halb zwei beschließt der Bundestag ein Gesetz, und die allermeisten Stühle sind leer. Darf er das? **(gewählt: Bild und Zweifel in einem)**
-- Der Bundestag braucht 355 Abgeordnete. In dieser Nacht ist er mit rund hundert ausgekommen. (Zahl vor Regel, trockener)
+- 355 Abgeordnete hätten da sein müssen. In dieser Nacht waren es nach Schätzungen nur rund hundert. (Zahl vor Regel, trockener)
 - 133 Abgeordnete stimmen ab, und plötzlich ist die Sitzung vorbei. (starker Vorgang, verrät aber den Höhepunkt)
 
 **Erzählkette**
@@ -285,11 +285,11 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 > Gut vier Monate später passiert fast dasselbe noch einmal. Wieder ist es mitten in der Nacht, wieder gibt es Zweifel, und wieder sagt die Sitzungsleitung: Es sind genug da. Aber diesmal verlangt die AfD, dass jeder mit seinem Namen abstimmt. Und dabei wird jede Stimme gezählt.
 > [Pause 0,8] Es sind hundertdreiunddreißig, nicht einmal halb so viele wie nötig. Die Sitzung ist sofort vorbei.
 >
-> Beim zweiten Mal waren es also viel zu wenige, und beim ersten Mal wahrscheinlich auch. Nur hat da niemand nachgezählt. Die AfD ist deswegen bis vor das Bundesverfassungsgericht gezogen, aber das hat die Klage schon aus formalen Gründen abgewiesen. Ob die Sitzungsleitung damals so entscheiden durfte, ist damit offen.
+> Beim zweiten Mal waren es also viel zu wenige, und beim ersten Mal wahrscheinlich auch. Nur hat da niemand nachgezählt. Die AfD ist deswegen bis vor das Bundesverfassungsgericht gezogen, aber das hat die Klage schon aus formalen Gründen abgewiesen. Ob die Sitzungsleitung damals so entscheiden durfte, hat das Gericht also gar nicht geprüft.
 >
-> [Pause 0,6] Ein fast leerer Bundestag kommt mit einem Gesetz also durch. Es darf nur niemand nachzählen.
+> [Pause 0,6] Ein fast leerer Bundestag kann mit einem Gesetz also durchkommen. Es darf nur niemand nachzählen.
 
-**Bildidee:** Plenarsaal von oben, die Lampe des Ermittlers streift leere Reihen. Zwei gleiche Säle nebeneinander: links gehen die Sitze einfach auf Grün, rechts läuft ein Zähler und bleibt bei 133 stehen. Der Zähler ist der Höhepunkt. Zeigt keine nachgestellten echten Abgeordneten.
+**Bildidee:** Plenarsaal von oben, die Lampe des Ermittlers streift leere Reihen. Zwei gleiche Säle nebeneinander: links bleiben die Sitze leer und nur die Anzeige „beschlussfähig“ springt auf Grün, rechts läuft ein Zähler und bleibt bei 133 stehen. Der Zähler ist der Höhepunkt. Zeigt keine nachgestellten echten Abgeordneten.
 
 **Was die Faktenprüfung fand:** „120 im Saal“ stand als Tatsache da und ist eine Schätzung. „Das Gesetz war gültig, denn niemand zweifelte“ war falsch, denn es gab Zweifel. „Darf“ im Schluss hätte eine Frage beantwortet, die das Gericht offenließ. Dass die Sitzungsleitung auch beim zweiten Mal zuerst Ja sagte, fehlte und macht die Geschichte sogar besser.
 
@@ -300,7 +300,7 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 
 **Einstiege zur Wahl**
 - Diese Tafel Schokolade sieht von vorn so groß aus wie immer und kostet meistens so viel wie immer. Trotzdem fehlt ein Viertel. Woran hättest du das merken können? **(gewählt: jeder kennt den Gegenstand)**
-- In Österreich muss der Supermarkt dir sagen, wenn du weniger bekommst. In Deutschland nicht. (Vergleich, aber abstrakt)
+- In Österreich müssen große Supermärkte dir sagen, wenn du weniger bekommst. In Deutschland nicht. (Vergleich, aber abstrakt)
 - Drei Millimeter. So viel dünner ist deine Schokolade geworden. (schön, aber die Folge fehlt)
 
 **Erzählkette**
@@ -318,16 +318,16 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 >
 > Willkommen beim Strichermittler.
 >
-> An der Größe jedenfalls nicht, denn die Tafel ist nur dünner geworden. Seit Mai verkauft Ritter Sport drei Sorten mit fünfundsiebzig statt hundert Gramm. Das steht zwar auf der Packung, aber wer liest das schon bei einer Tafel, die er seit Jahren kauft? Und weil der Preis meistens gleich geblieben ist, zahlst du für dieselbe Menge Schokolade jetzt ein Drittel mehr.
+> An der Größe jedenfalls nicht, denn von vorn ist sie gleich groß, nur eben dünner. Seit dem Frühjahr verkauft Ritter Sport drei dunkle Sorten mit fünfundsiebzig Gramm, die bisherigen hatten hundert. Das Gewicht steht auf der Packung, und dass die Tafel neu ist, auch. Aber wer vergleicht das beim Einkaufen schon mit früher? Und weil der Preis meistens gleich geblieben ist, zahlst du für dieselbe Menge Schokolade jetzt ein Drittel mehr.
 >
 > Ritter Sport sagt, das sei keine geschrumpfte Tafel, sondern eine ganz neue Produktgruppe. Die Verbraucherzentrale Hamburg sieht das anders: Wenn die neuen Tafeln die alten ersetzen, sei das eine versteckte Preiserhöhung.
 >
 > Eigentlich gibt es eine Zahl, mit der so etwas auffliegt, nämlich den Kilopreis, der klein am Regal steht. Der ist kräftig gestiegen. Das merkst du aber nur, wenn du noch weißt, wie hoch er vorher war.
 > [Pause 0,7] Und die alte Tafel liegt ja nicht mehr daneben.
 >
-> Genau da setzt Österreich an. Wenn dort in einer gleich aussehenden Packung plötzlich weniger drin ist und der Preis nicht mitsinkt, müssen die meisten Supermärkte das seit April dazuschreiben, und zwar zwei Monate lang. Du musst dich also nicht mehr selbst erinnern.
+> Genau da setzt Österreich an. Wenn dort in einer gleich aussehenden Packung plötzlich weniger drin ist und der Preis nicht mitsinkt, müssen größere Supermärkte und Ketten das seit April dazuschreiben, und zwar zwei Monate lang. In dieser Zeit musst du dich also nicht selbst erinnern.
 >
-> In Deutschland gibt es so eine Pflicht nicht. Hier können Verbraucherschützer nur gegen einzelne Packungen klagen, eine nach der anderen.
+> In Deutschland gibt es so eine Pflicht nicht. Hier ziehen Verbraucherschützer stattdessen vor Gericht, Fall für Fall, und oft erst, wenn die Packung längst im Regal liegt.
 >
 > Deshalb bleibt es hier an dir hängen. Fotografier doch beim nächsten Einkauf mal die Preisschilder von den Sachen, die du immer kaufst. Dann hast du beim nächsten Mal das, was im Regal fehlt: den Vergleich.
 
@@ -341,7 +341,7 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 **Bereich:** Technik und Weltgeschehen · **Stand:** aktuell, Zahl der Antennen von Mai 2026
 
 **Einstiege zur Wahl**
-- Ein Schiff fährt über die Ostsee, und sein GPS zeigt einen Ort, an dem es gar nicht ist. Kaputt ist daran nichts. Jemand hat es angelogen. **(gewählt: Rätsel mit einfachem Wort)**
+- Im Juli fährt ein Frachter über die Ostsee. Doch sein GPS zeigt ihn an Land. Wie kann das sein? **(gewählt: belegter Vorfall und Rätsel in einem)**
 - Was passiert, wenn dein GPS lügt, statt auszufallen? (gute Frage, aber ohne Ort)
 - Fast dreißig Stunden lang kamen auf der Ostsee falsche GPS-Signale an. (belegt, klingt nach Meldung)
 
@@ -357,11 +357,11 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 
 **Text**
 
-> Ein Schiff fährt über die Ostsee, und sein GPS zeigt einen Ort, an dem es gar nicht ist. Kaputt ist daran nichts. Jemand hat es angelogen.
+> Im Juli fährt ein Frachter über die Ostsee. Doch sein GPS zeigt ihn an Land. Wie kann das sein?
 >
 > Willkommen beim Strichermittler.
 >
-> Dein Handy, ein Schiff und ein Flugzeug nutzen für ihren Standort dieselbe Technik: Sie hören Satelliten zu. Die sind rund zwanzigtausend Kilometer entfernt, und deshalb kommt ihr Signal hier unten nur noch ganz schwach an.
+> So hat es der Kapitän dem dänischen Rundfunk erzählt. Und kaputt sein muss dafür nichts, denn man kann ein GPS auch anlügen. Dein Handy, ein Schiff und ein Flugzeug nutzen für ihren Standort dieselbe Technik: Sie hören Satelliten zu. Die sind rund zwanzigtausend Kilometer entfernt, und deshalb kommt ihr Signal hier unten nur noch ganz schwach an.
 >
 > Das macht es leicht, sie zu übertönen. Ein starker Sender am Boden reicht, und das GPS findet nichts mehr. Das ist lästig, aber man merkt es wenigstens.
 >
@@ -370,15 +370,15 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 >
 > Und das passiert wirklich: Forscher aus Polen haben solche falschen Signale auf der Ostsee gemessen. Ihr Messgerät fuhr auf einem Schiff mit, auch in die Nähe von Kaliningrad, das zu Russland gehört. Einmal kamen die falschen Signale fast dreißig Stunden am Stück.
 >
-> Wer sie sendet und warum, sagen die Messungen allein nicht. Die Funkbehörde in Litauen hat aber einen Verdacht: In Kaliningrad sollen inzwischen Dutzende Antennen für solche Signale stehen. Unabhängig bestätigt ist das nicht, und Russland weist solche Vorwürfe zurück.
+> Wer sie sendet und warum, sagen die Messungen allein nicht. Und auch bei dem Frachter ist die Ursache nicht geklärt. Die Funkbehörde in Litauen macht aber Russland verantwortlich: In Kaliningrad sollen inzwischen Dutzende Antennen für solche Signale stehen. Unabhängig bestätigt ist das nicht, und Russland weist solche Vorwürfe zurück.
 >
 > Gefährlich wird es, sobald jemand dem falschen Ort glaubt, auf dem Wasser oder in der Luft. Abgestürzt ist deswegen an der Ostsee, soweit bekannt, noch kein Flugzeug, und Piloten können auch ohne GPS navigieren. Aber dafür müssen sie erst einmal merken, dass etwas nicht stimmt. Und deshalb ist ein falsches Signal gefährlicher als gar keins.
 
 **Bildidee:** Nachtsee, Schiff und Bildschirm nebeneinander. Beim Übertönen fällt die Anzeige aus. Beim Fälschen bleibt sie ruhig, während das echte Schiff langsam von seinem Punkt wegdriftet. Dieses stille Auseinanderlaufen ist der Höhepunkt und die Stelle für 3D. Bildschirm als Nachbau kennzeichnen.
 
-**Was die Faktenprüfung fand:** Es sind Antennen, nicht Sender, und Russlands Widerspruch fehlte. „Kein Absturz, denn Piloten können ohne GPS fliegen“ behauptete eine Ursache, die niemand belegt hat. Eine der messenden Stellen verkauft selbst Störungsmelder, das gehört in die Caption. EASA wurde nur im Suchauszug gelesen.
+**Was die Faktenprüfung fand:** Es sind Antennen, nicht Sender, und Russlands Widerspruch fehlte. „Kein Absturz, denn Piloten können ohne GPS fliegen“ behauptete eine Ursache, die niemand belegt hat. Eine der messenden Stellen verkauft selbst Störungsmelder, das gehört in die Caption.
 
-**Quellen:** [GPSPATRON, Messbericht](https://gpspatron.com/new-gnss-interference-report-released-shipborne-measurements-near-the-kaliningrad-border/) · [heise](https://heise.de/-11105103) · [Reuters über The Star](https://www.thestar.com.my/news/world/2026/05/26/russia-can-falsify-gps-signals-deep-into-europe-lithuania-says) · [gps.gov](https://www.gps.gov/systems/gps/space) · [EASA](https://ad.easa.europa.eu/blob/EASA_SIB_2022_02_R3.pdf/SIB_2022-02R3_1)
+**Quellen:** [GPSPATRON, Messbericht](https://gpspatron.com/new-gnss-interference-report-released-shipborne-measurements-near-the-kaliningrad-border/) · [heise](https://heise.de/-11105103) · [Reuters über The Star](https://www.thestar.com.my/news/world/2026/05/26/russia-can-falsify-gps-signals-deep-into-europe-lithuania-says) · [gps.gov](https://www.gps.gov/space-segment) · [DR, Frachter „Saturn“](https://www.dr.dk/nyheder/indland/rekord-mange-gps-forstyrrelser-ved-bornholm-jens-sejlede-i-24-timer-uden-signal) · [Militarnyi](https://militarnyi.com/en/news/without-gps-denmark-disruptions-baltic-sea/) · [EASA](https://ad.easa.europa.eu/blob/EASA_SIB_2022_02_R3.pdf/SIB_2022-02R3_1)
 
 ### Prüfergebnis
 | Entwurf | Erstes Hören | Endfassung |
@@ -390,4 +390,4 @@ Alle drei sind nach `tools/themen.py schon` noch nicht produziert. Ablauf wie in
 
 Letzte Satzvorschläge aus diesem Durchgang sind eingearbeitet und danach nicht noch einmal gehört worden. „TEXT TRÄGT“ ist keine Freigabe zum Vertonen. Vor einer Produktion fehlen noch Bildidee-Urteil, letzte Faktenprüfung und ein echter Zuhörer.
 
-Hinweis zu GPS: Das Schiff im Einstieg ist ein Beispiel. Belegt sind falsche Signale in Reichweite eines Forschungsschiffs, kein einzelnes fehlgeleitetes Schiff. Vor einer Produktion braucht der Einstieg entweder einen dokumentierten Fall oder die Form „Stell dir ein Schiff vor“.
+**Zweite Faktenprüfung:** Zwei Sätze beim Bundestag, fünf bei der Schokolade und zwei beim GPS waren noch ungenau und sind ersetzt. Der GPS-Einstieg beruht jetzt auf einem berichteten Fall (Frachter „Saturn“, 29.07.2026, Aussage des Kapitäns, Ursache ungeklärt). Vor einer Produktion den Artikel des dänischen Rundfunks im Original gegenlesen. Vom Messbericht lag nur die Zusammenfassung des Herstellers vor. In die Caption gehört, dass er selbst Störungsmelder verkauft.

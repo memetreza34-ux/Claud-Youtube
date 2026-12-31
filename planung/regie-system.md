@@ -60,7 +60,7 @@ Der Fehler ist nicht eine Prozentzahl, sondern: klein ohne Grund, leer ohne Grun
 2. Vorhandener Baustein (`doku-bausteine*.tsx`, `requisiten.tsx`), angepasst
 3. Eigene Szene (`src/szenen/`)
 
-Eigenbau lohnt, wenn (a) der Vorgang der Kern des Videos ist, (b) kein Baustein ihn verständlich zeigt oder (c) es der Höhepunkt ist. In der Regel sind das 1–3 Szenen pro Reel. 3D (Blender) nur für einen Vorgang, den echtes Material oder eine flache Grafik nicht zeigen kann, nicht als Dauerstil. Dort gibt es keine Grenze nach oben. „Sieht aufwendiger aus“ ist kein Grund.
+Eigenbau lohnt, wenn (a) der Vorgang der Kern des Videos ist, (b) kein Baustein ihn verständlich zeigt oder (c) er an dieser Stelle deutlich mehr erklärt. Oft ist das der Höhepunkt, nicht zwingend. In der Regel sind das 1–3 Szenen pro Reel. 3D (Blender) nur für einen Vorgang, den echtes Material oder eine flache Grafik nicht zeigen kann, nicht als Dauerstil. Dort gibt es keine Grenze nach oben. „Sieht aufwendiger aus“ ist kein Grund.
 
 Bausteine: `zahl`, `artikel`, `browser`, `pinnwand` (Spuren), `bauplan` (Technik), `terminal`, `chat`, `akte` (tragen ihre Kennzeichnung selbst), `karte`, `foto3d` (Foto räumlich), `ausschnitte` (Akteure), `wortSchnitt` (gleiches Wort in vielen Belegen), `figur`, `meme…`, `eigen`. Typen: `animationen/src/regie/typen.ts`. Requisiten: `Brief`, `Handy`, `Karte`, `Stempel`. Gute Rahmen zum Wiederverwenden: `Gerahmt`, `BelegKarte`, `Raum`, `Linie`, `Paket` aus `szenen/reel16-hotel.tsx`.
 
@@ -75,7 +75,7 @@ Bausteine: `zahl`, `artikel`, `browser`, `pinnwand` (Spuren), `bauplan` (Technik
 - **Reels mit Untertiteln** (60 px Inter, ganze Wortgruppen mit `untertitel={{ datei, ruhig: true }}`, gesprochenes Wort gelb, während der Begrüßung aus, wenn der Name im Bild steht). **Lange Videos ohne**, dafür kurze Kapitel-Titel.
 
 ## 8. Planen und prüfen
-- Plan `src/plaene/<video>.ts`, Fläche über `useFlaeche()`. Jede `notiz` nennt, was zu sehen ist (Figur, Beleg, Foto, Held), genau eine beginnt mit „Höhepunkt: …“. Vor dem Bauen `tools/regie-pruefen.mjs`.
+- Plan `src/plaene/<video>.ts`, Fläche über `useFlaeche()`. Jede `notiz` nennt, was zu sehen ist (Figur, Beleg, Foto, Held), genau eine beginnt mit „Höhepunkt: …“ (markiert den stärksten Moment, nicht den größten Aufwand). Vor dem Bauen `tools/regie-pruefen.mjs`.
 - **FEHLER** (Lücke, falsche Zeit, fehlende Datei) sind immer zu beheben. **HINWEISE** (STILL, STEHT, VOLL, KLEIN, HEKTIK …) sind Stellen zum Ansehen: ändern oder begründen, nie nur wegen der Meldung animieren.
 - Stumm-Test: Am Kontaktbogen ohne Ton muss die Geschichte erkennbar sein.
 - Schwache Szene: erst weglassen und vereinfachen, dann Neues bauen.
