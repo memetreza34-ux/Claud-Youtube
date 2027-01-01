@@ -1,6 +1,8 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**01.01.2027 · Nische neu ausgerichtet, Themensuche mit gemessenen Signalen, fünf Themen zur Wahl.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-14-neuausrichtung.md). Kein Video produziert oder geändert. Themenentscheidung offen.
+**01.01.2027 · Thema entschieden: „Der Spritpreisdeckel“ wird Reel 22. Skript und Szenenplan liegen vor, nichts produziert.** Branch `skriptqualitaet`, [Konzept, Belege, Szenenplan](skripte/reel-22-spritpreisdeckel.md), [Sprechertext](skripte/sprechtexte/reel-22-spritpreisdeckel.txt). Produktionsfreigabe offen. Sollte am 5. oder 6. Januar erscheinen, am 05.01. gegen den ersten echten Höchstpreis prüfen.
+
+**01.01.2027 · Nische neu ausgerichtet, Themensuche mit gemessenen Signalen, fünf Themen zur Wahl, Arman hat den Spritpreisdeckel gewählt.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-14-neuausrichtung.md). Kein Video produziert oder geändert.
 
 **01.01.2027 · „Die Zigaretten ohne Tabaksteuer“ (Reel 21) vollständig produziert.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-13-reel-21.md), [Szenenplan und Quellen](skripte/reel-21-steuerfreie-zigaretten.md), [Sprechertext](skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt). 89,8 s, unabhängige Kritik 7, danach 8 von 10. Gefällt Arman sehr gut, Review durch ChatGPT offen. Kein Merge, nichts veröffentlicht.
 
@@ -19,7 +21,7 @@ Aktueller, journalistisch geprägter Kanal für außergewöhnliche Ereignisse, K
 
 **Wichtigster Qualitätswunsch:** Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche vermitteln denselben Gedanken im passenden Moment.
 
-**Nächster Schritt:** Arman und ChatGPT entscheiden über das nächste Thema, Auswahl im [Bericht](docs/qualitaetsueberarbeitung/phase-14-neuausrichtung.md). Bis dahin keine Stimme, kein Render, keine Credits. Upload der freigegebenen Videos nur durch Arman. Reel 17/19 unangetastet lassen.
+**Nächster Schritt:** Produktionsfreigabe für Reel 22 durch Arman. Bis dahin keine Stimme, kein Render, keine Credits. Upload der freigegebenen Videos nur durch Arman. Reel 17/19 unangetastet lassen.
 
 **Begrüßung (Armans Entscheidung vom 31.12.2026, ersetzt die frühere Empfehlung):** Reguläre Shorts laufen Hook → gesprochen „Willkommen beim Strichermittler.“ → direkt die Geschichte, eingebunden in die bekannte Anfangsanimation. Einzelheiten und Ausnahmen: `planung/reel-regeln.md`. Fertige Videos werden dafür nicht geändert. Die Wirkung auf Zuschauer ist nicht gemessen.
 
@@ -120,3 +122,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 31.12.2026 · Reel 21, Endfassung mit zwei Auflösungen · Claude · Branch `skriptqualitaet` ab 1665ba6. Rechnungshofberichte 1989, 2005, 2017 und 2026 im Original gelesen. Nächste Aufgabe: Textabnahme.
 - 01.01.2027 · Reel 21, vollständige Produktion · Claude · Branch `skriptqualitaet` ab 29ce11f. Stimme, 3D-Szenen, Belege, Ton, Cover und drei Captions neu. Zwei Kritikrunden (7→8), danach alle 3D-Bilder wegen flackernder Flächen neu gerendert. Ungeprüft: Zuschauerwirkung, Klang durch einen Menschen. Nächste Aufgabe: Urteil von Arman und Review durch ChatGPT.
 - 01.01.2027 · Phase 14, Neuausrichtung · Claude · Branch `skriptqualitaet` ab 7ae905c. Nische auf aktuelle Skandale und Kontroversen umgestellt, `themen.py` misst Interesse (Google Trends, Wikipedia, YouTube), 34 Kandidaten gesichtet, fünf ausgewählt. Nichts produziert. Nächste Aufgabe: Themenentscheidung durch Arman und ChatGPT.
+- 01.01.2027 · Reel 22, Skript und Bildplan · Claude · Branch `skriptqualitaet` ab 09f37ff. Verordnung mit Begründung im Original gelesen. Zuhörtest zweimal, Faktenprüfung zweimal; überholte Ersparnis (10 bis 15 Euro) durch die neuere RWI-Zahl ohne 12-Uhr-Regel ersetzt (6 bis 8 Euro). Nichts produziert. Nächste Aufgabe: Produktionsfreigabe.
