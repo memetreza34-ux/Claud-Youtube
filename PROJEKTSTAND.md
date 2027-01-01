@@ -1,6 +1,6 @@
 # Der Strichermittler – Übergabe für ChatGPT, Codex und Claude
 
-**31.12.2026 · „Die Zigaretten ohne Tabaksteuer“ (Reel 21): Thema bestätigt, Endfassung liegt zur Textabnahme.** Zwei Auflösungen: erst der Grund (Diebstahl), dann die Summe (fast 210 Mio. Euro seit 1989). [Szenenplan und Quellen](skripte/reel-21-steuerfreie-zigaretten.md), [Sprechertext](skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt). Nichts produziert.
+**01.01.2027 · „Die Zigaretten ohne Tabaksteuer“ (Reel 21) vollständig produziert.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-13-reel-21.md), [Szenenplan und Quellen](skripte/reel-21-steuerfreie-zigaretten.md), [Sprechertext](skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt). 89,8 s, unabhängige Kritik 7, danach 8 von 10. Urteil von Arman und Review durch ChatGPT offen. Kein Merge, nichts veröffentlicht.
 
 **31.12.2026 · Skriptqualität überarbeitet und nach dem Review von ChatGPT (9d300e9) abgeschlossen.** Branch `skriptqualitaet`, [Bericht](docs/qualitaetsueberarbeitung/phase-12-skriptqualitaet.md), [Textproben](docs/qualitaetsueberarbeitung/phase-12-gegenproben.md). Kein Video geändert, kein Merge.
 **Gilt für alle zukünftigen Videos, unabhängig vom Thema:** (1) Reguläre Shorts: Hook → gesprochen „Willkommen beim Strichermittler.“ → Geschichte, in unserer Strichermittler-Bildwelt. (2) Frei erzählen → Erzählkette → Text mit Bildidee → Prüfen → Glätten. Übergänge sind frei, auch chronologisch. (3) Größter Bildaufwand dort, wo er am meisten erklärt. (4) Rund 60–90 Sekunden als Orientierung, Verständlichkeit geht vor. (5) Keine Textnoten, ein Verständnisproblem sperrt. (6) Zuschauerdaten helfen, sind aber keine Voraussetzung.
@@ -15,7 +15,7 @@ Der Strichermittler erklärt einfach und anschaulich, was auf der Welt passiert 
 
 **Wichtigster Qualitätswunsch** – Skript, Stimme, echte Bilder, Motion Graphics, Schnitt, Musik und Geräusche sollen denselben Gedanken im passenden Moment vermitteln. Vor der Vertonung an der Kernszene prüfen, was gesprochen wird, was sich sichtbar verändert und was dadurch verständlich wird.
 
-**Nächster Schritt** – Arman und ChatGPT nehmen den Text von Reel 21 ab. Bis dahin keine Produktion. Rauchmelder-Short ist von Arman freigegeben (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
+**Nächster Schritt** – Arman sieht Reel 21 an (lokal, `reels/2026-KW53/reel-21-steuerfreie-zigaretten/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Rauchmelder-Short ist von Arman freigegeben (lokal, `reels/2026-KW53/reel-20-rauchmelder/FINAL-VIDEO.mp4`), ChatGPT prüft Branch und Bericht. Upload nur durch Arman. Reel 17/19 unangetastet lassen.
 
 ## Armans Klarstellung vom 23.12.2026 – redaktionelle Arbeitsrichtung
 
@@ -118,3 +118,4 @@ Für Phase 05/06 am bestehenden webgo-Reel untersuchen, ob die Begrüßung ab 6,
 - 31.12.2026 · Phase 12, Abschluss nach Review · Claude · Branch `skriptqualitaet` ab 9d300e9. Übergänge und Aufwand freigestellt, Länge als Orientierung, Ablauf gekürzt, drei Entwürfe erneut faktengeprüft und korrigiert. 243 Python- und 21 Node-Tests sowie alle weiteren Prüfungen ohne Fehler, 2 bekannte Hinweise. Nächste Aufgabe: Themenentscheidung.
 - 31.12.2026 · Reel 21, Thema, Skript und Bildplan · Claude · Branch `skriptqualitaet` ab fa8b52a. Mehr als zehn Kandidaten verglichen, Text zweimal gehört und faktengeprüft. Nichts produziert. Nächste Aufgabe: Entscheidung über Reel 21.
 - 31.12.2026 · Reel 21, Endfassung mit zwei Auflösungen · Claude · Branch `skriptqualitaet` ab 1665ba6. Rechnungshofberichte 1989, 2005, 2017 und 2026 im Original gelesen. Nächste Aufgabe: Textabnahme.
+- 01.01.2027 · Reel 21, vollständige Produktion · Claude · Branch `skriptqualitaet` ab 29ce11f. Stimme, 3D-Szenen, Belege, Ton, Cover und drei Captions neu. Zwei Kritikrunden (7→8), danach alle 3D-Bilder wegen flackernder Flächen neu gerendert. Ungeprüft: Zuschauerwirkung, Klang durch einen Menschen. Nächste Aufgabe: Urteil von Arman und Review durch ChatGPT.

@@ -1,5 +1,5 @@
 # Reel 21 – Die Zigaretten ohne Tabaksteuer
-Stand 31.12.2026: Produktion von Arman freigegeben. Text endgültig in `skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt`.
+Stand 01.01.2027: vollständig produziert, Urteil von Arman und ChatGPT offen. Text endgültig in `skripte/sprechtexte/reel-21-steuerfreie-zigaretten.txt`.
 
 # Thema: Zigaretten ohne Tabaksteuer
 # Regel: Die Steuerbefreiung sollte einmal Diebstahl in den Fabriken verhindern, und sie gilt bis heute.
