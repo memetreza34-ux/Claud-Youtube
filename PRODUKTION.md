@@ -3,7 +3,7 @@
 Gilt nur im Modus **Videoproduktion** ([AGENTS.md](AGENTS.md), Abschnitt 1). Dann läuft alles bis zur Ablage ohne Zwischenfragen; Arman sieht das fertige Video. Stopp nur bei Kosten, fremden Downloads und Veröffentlichen, oder wenn ein K.-o.-Punkt nach 3 Runden bleibt. Befehle: [tools/LIES-MICH.md](tools/LIES-MICH.md).
 
 ## 1. Thema und Recherche
-Suchen, vergleichen und belegen nach [planung/themen.md](planung/themen.md): mindestens 3 Kandidaten aus 2 Bereichen, vier Tore, dann eine begründete Rangfolge ohne Punktsumme. Hat Arman das Thema vorgegeben, gelten nur die Tore. Themenkarte, Quellen und Behauptungen stehen in `skripte/<video>.md`; `python3 tools/themen.py pruefen <datei>` meldet Lücken, entscheidet aber nichts.
+Suchen, vergleichen und belegen nach [planung/themen.md](planung/themen.md): aktueller Anlass, mindestens 20 gesichtete Kandidaten, gemessene Signale, vier Tore, begründete Rangfolge ohne Punktsumme, die fünf stärksten an Arman. Hat Arman das Thema vorgegeben, gelten nur Tore und Anlass. Bei einem Eil-Reel entfällt die Kandidatensuche, nie die Faktenprüfung. Vor der Vertonung prüfen, ob sich der Stand seit der Themenwahl geändert hat. Themenkarte, Quellen und Behauptungen stehen in `skripte/<video>.md`; `python3 tools/themen.py pruefen <datei>` meldet Lücken, entscheidet aber nichts.
 
 ## 2. Skript und Bildidee
 Nach [planung/reel-regeln.md](planung/reel-regeln.md): frei erzählen, Erzählkette, Skript-Kopf, Einstieg mit Begrüßung, Fließtext, dann die grobe Bildidee. Text und Bild **aufeinander abstimmen**: Das Bild nimmt der Stimme Beschreibungen ab, nie Gründe, Bezüge und Übergänge. Dann in dieser Reihenfolge, bevor etwas vertont wird:

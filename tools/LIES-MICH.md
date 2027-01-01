@@ -22,7 +22,7 @@ Die T7 ist exFAT: stören `._`-Dateien, `dot_clean -m <ordner>`.
 |---|---|
 | `python3 tools/pruefen.py` | vor jedem Commit: Code, Tests, Pläne, Zeitmarken, Schutz |
 | `… --produktion [--komposition <Id>]` | vor dem Rendern. Freigabe nur bei „Produktionsfreigabe: JA“; `--nur` ist immer Teilprüfung |
-| `python3 tools/themen.py signale\|schon\|pruefen\|liste` | Themensuche und Recherche ([themen.md](../planung/themen.md)), entscheidet nichts |
+| `python3 tools/themen.py trends\|ausreisser\|messen\|signale\|schon\|pruefen\|liste` | Interesse messen, Themen suchen, Recherche prüfen ([themen.md](../planung/themen.md)), entscheidet nichts |
 | `python3 tools/zuschauer.py <kurve.csv> [--untertitel <json>]` | Absprungstellen einer abgelesenen Bindungskurve samt gesprochenem Wort |
 | `python3 tools/skriptcheck.py <sprechtext> [--lang]` | Pflichtangaben und Textende (FEHLER), sonst nur Zählbares als Hinweis: Zahlen, Satzlängen, Stimmen, Formeln. Keine Freigabe |
 | `python3 tools/hook.py --varianten <datei> [--lang\|--short] [--wahl <nr> --grund "…"]` | Einstiege vergleichen und Wahl festhalten, keine Punkte; `--diagnose` für einzelne Ideen |

@@ -1,4 +1,5 @@
 """themen.py und zuschauer.py: Lücken, doppelte Ursprünge, Einschränkungen und Alter werden gemeldet, sonst nichts behauptet."""
+import datetime as dt
 import sys
 import unittest
 
@@ -138,6 +139,55 @@ class Pruefen(Fall):
         self.assertGreaterEqual(len(karten), 12)
         self.assertGreaterEqual(len(set(bereiche)), 5)
         self.assertLessEqual(sum("Hacks" in b for b in bereiche), 2)
+
+    NEU = KARTE.replace("2026-12-2", "2027-01-0").replace("22.12.2026", "01.01.2027") + "- Anlass: 2027-01-01 Gesetz in Kraft\n- Signale: mittel [Messwert] 197.201 Aufrufe am 01.01.2027\n"
+
+    def test_neue_linie_braucht_anlass_und_signale(self):
+        self.erwarte(self.p(self.NEU, "2027-01-03"), 0, "ERGEBNIS themen: OK")
+        ohne = "\n".join(z for z in self.NEU.splitlines() if not z.startswith(("- Anlass", "- Signale")))
+        self.erwarte(self.p(ohne, "2027-01-03"), 1, "„Anlass“ fehlt", "„Signale“ fehlt")
+        self.erwarte(self.p(self.NEU.replace("2027-01-01 Gesetz", "neulich: Gesetz"), "2027-01-03"), 1, "beginnt mit dem Datum")
+        self.erwarte(self.p(self.NEU.replace("2027-01-01 Gesetz", "2026-11-01 Gesetz"), "2027-01-03"), 0, "Was ist daran jetzt neu")
+        self.erwarte(self.p(self.NEU.replace("197.201 Aufrufe am 01.01.2027", "viele Aufrufe"), "2027-01-03"), 1, "keine Zahl mit Datum")
+
+    def test_neue_linie_ohne_zeitlose_fenster(self):
+        for fenster in "CD":
+            self.erwarte(self.p(self.NEU.replace("Fenster: A", f"Fenster: {fenster}"), "2027-01-03"), 1, "aktueller Anlass ist Pflicht")
+
+
+class Messen(Fall):
+    """Auswertung ohne Netz."""
+    JETZT = dt.datetime(2027, 1, 1, 12, tzinfo=dt.timezone.utc)
+
+    def v(self, aufrufe, art="Short", tage=3):
+        return {"aufrufe": aufrufe, "art": art, "zeit": self.JETZT - dt.timedelta(days=tage), "titel": "T", "id": "x"}
+
+    def test_ausreisser_nur_gegen_gleiche_art(self):
+        shorts = [self.v(100), self.v(100), self.v(100), self.v(500)]
+        funde = list(themen.ausreisser_finden(shorts + [self.v(9000, "Video"), self.v(9000, "Video")], self.JETZT))
+        self.assertEqual([(f["aufrufe"], f["faktor"], f["vergleich"]) for f in funde], [(500, 5.0, 3)])
+
+    def test_ausreisser_zu_wenig_vergleich(self):
+        self.assertEqual(list(themen.ausreisser_finden([self.v(1), self.v(1), self.v(900)], self.JETZT)), [])
+        self.assertEqual(list(themen.ausreisser_finden([self.v(1, tage=0), self.v(1, tage=0), self.v(1), self.v(900)], self.JETZT)), [])
+
+    def test_kanalfeed(self):
+        x = ('<feed><entry><yt:videoId>abc</yt:videoId><title>A &amp; B</title><link href="https://www.youtube.com/shorts/abc"/><published>2027-01-01T10:00:00+00:00</published>'
+             '<media:statistics views="1234"/></entry></feed>')
+        self.assertEqual([(v["aufrufe"], v["art"], v["titel"], v["id"]) for v in themen.videos(x)], [(1234, "Short", "A & B", "abc")])
+
+    def test_trends_und_wikipedia(self):
+        x = "<item><title>sprit</title><ht:approx_traffic>1000+</ht:approx_traffic><ht:news_item><ht:news_item_title>M</ht:news_item_title></ht:news_item></item>"
+        self.assertEqual(list(themen.trendliste(x)), [("sprit", "1000+", "M")])
+        tage = [{"Kuba": 900, "Immer": 500, "Neu": 300, "Spezial:Suche": 9999}] + [{"Kuba": 100, "Immer": 490}] * 3
+        self.assertEqual(list(themen.anstieg(tage)), [(900, 9.0, "Kuba"), (300, None, "Neu")])
+
+    def test_zahlen_und_suchseite(self):
+        self.assertEqual([themen.zahl(x) for x in ("1.600.727 Aufrufe", "1,6 Mio. Aufrufe", "Keine Aufrufe")], [1600727, 1600000, 0])
+        v = '{"videoRenderer":{"videoId":"a","title":{"runs":[{"text":"T"}]},"viewCountText":{"simpleText":"12 Aufrufe"}}}'
+        self.assertEqual(themen.suchtreffer(f"<script>var ytInitialData = {v};</script>"), [(12, "?", "?", "?", "T")])
+        with self.assertRaises(ValueError):
+            themen.suchtreffer("<html>gesperrt</html>")
 
 
 class Suchen(Fall):

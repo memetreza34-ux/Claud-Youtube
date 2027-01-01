@@ -2,17 +2,24 @@
 """Hilft bei Themensuche und Recherche nach planung/themen.md. Meldet Lücken, wählt nie ein Thema aus.
 
   python3 tools/themen.py signale [--je 6]        Überschriften aus In- und Ausland (öffentliche RSS-Feeds, braucht Netz)
+  python3 tools/themen.py trends                  Was wird gerade gesucht? Google Trends DE und Wikipedia-Abrufe mit Anstieg
+  python3 tools/themen.py ausreisser [@kanal …]   Videos weit über der üblichen Leistung ihres Kanals
+  python3 tools/themen.py messen "<suche>" […]    Meistgesehene YouTube-Videos dieser Woche je Suche: Interesse und Konkurrenz
   python3 tools/themen.py schon <wörter …>        Kommt das in skripte/ schon vor?
   python3 tools/themen.py pruefen <datei.md>      Themenkarten und Behauptungen: Vollständigkeit, Ursprünge, Alter
   python3 tools/themen.py liste <datei.md>        Karten nebeneinander, in der Reihenfolge der Datei, ohne Punkte
 
 „pruefen“ sieht nur die Form. Ob eine Quelle das wirklich sagt und ob ein Thema gut ist, prüft es nicht.
+Zahlen sind Momentaufnahmen mit Uhrzeit, nie eine Vorhersage. Instagram, TikTok und Reddit sind ohne Anmeldung nicht messbar.
 """
 import argparse
 import datetime as dt
 import html
+import json
 import re
+import statistics
 import sys
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -21,24 +28,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pruefergebnis import Ergebnis, NichtGeprueft, ausfuehren  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-# Alle am 22.12.2026 ohne Anmeldung abrufbar. Reddit und Guardian sperren Programme (403): nicht umgehen, im Browser lesen.
+# Alle am 22.12.2026 oder 01.01.2027 ohne Anmeldung abrufbar. Reddit und Guardian sperren Programme (403): nicht umgehen, im Browser lesen.
 FEEDS = {
     "Welt": [("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"), ("NPR", "https://feeds.npr.org/1001/rss.xml"),
+             ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
              ("Rest of World", "https://restofworld.org/feed/latest")],
     "Deutschland": [("tagesschau", "https://www.tagesschau.de/index~rss2.xml"), ("Bundestag", "https://www.bundestag.de/static/appdata/includes/rss/hib.rss"),
-                    ("Google News", "https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de")],
+                    ("Google News", "https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de"), ("SPIEGEL", "https://www.spiegel.de/schlagzeilen/index.rss"),
+                    ("ntv", "https://www.n-tv.de/rss"), ("LTO (Recht)", "https://www.lto.de/rss/feed.xml")],
     "Recherche": [("CORRECTIV", "https://correctiv.org/feed/"), ("ProPublica", "https://www.propublica.org/feeds/propublica/main")],
     "Technik und Wissenschaft": [("ScienceDaily", "https://www.sciencedaily.com/rss/top/science.xml"), ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
                                  ("netzpolitik", "https://netzpolitik.org/feed/")],
     "Amtlich": [("EU-Kommission", "https://ec.europa.eu/commission/presscorner/api/rss?language=de&pagesize=20"),
                 ("Destatis", "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml")],
-    "Suchtrends (oft Sport und Fernsehen)": [("Google Trends DE", "https://trends.google.com/trending/rss?geo=DE")],
 }
+TRENDS = "https://trends.google.com/trending/rss?geo=DE"
+WIKI = "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/de.wikipedia/all-access/"
+# Vergleichbare Kanäle, am 01.01.2027 geprüft. Nur zum Messen, nicht als Themenliste zum Nachmachen.
+KANAELE = ("hoodinformatik", "tagesschau", "ZDFheute", "BILD", "DERSPIEGEL", "Simplicissimus", "MrWissen2go", "STRG_F", "HerrAnwalt",
+           "ParabelRitter", "zdfmagazinroyale", "Tomatolix", "ColdFusion", "johnnyharris")
+NEUE_LINIE = dt.date(2027, 1, 1)  # ab hier braucht jede Karte Anlass und Signale, zeitlose Fenster gibt es nicht mehr
 FRIST = {"A": 3, "B": 14, "C": 90, "D": 90, "E": 30}
 TORE = ("Frage", "Antwort", "Beleg", "Verantwortbar")
 MERKMALE = ("Publikum", "Überraschung", "Vorgang", "Lücke")
 STUFEN, GRUNDLAGEN = ("stark", "mittel", "schwach", "unbekannt"), ("Messwert", "Indikator", "Einschätzung", "Hypothese")
 PFLICHT = ("Frage", "Bereich", "Fenster", "Ereignis", "Geprüft", "Tore", *MERKMALE, "Aufwand", "Erzählform", "Format", "Unsicher")
+PFLICHT_NEU = ("Anlass", "Signale")
 ARTEN = ("primär", "eigen", "übernimmt")
 STATUS = ("bestätigt", "vorwurf", "vermutung", "schätzung", "unbekannt")
 _BEHAUPTET = r"\b(laut|soll|sollen|angeblich|vorwurf|vorgeworfen|wirft|werfen|nach angaben|vermut\w*|möglicherweise|könnte\w*)\b"
@@ -130,7 +145,9 @@ def pruefe_quellen(e, k, quellen):
 
 def pruefe_karte(e, titel, f, quellen, heute):
     k = f"„{titel}“"
-    for name in PFLICHT:
+    geprueft = datum(f.get("Geprüft", ""))
+    neu = bool(geprueft and geprueft >= NEUE_LINIE)
+    for name in PFLICHT + (PFLICHT_NEU if neu else ()):
         if not f.get(name) or f[name].startswith("<"):
             e.fehler(f"{k}: Feld „{name}“ fehlt")
     for name in f.get("_mehrfach", []):
@@ -141,7 +158,7 @@ def pruefe_karte(e, titel, f, quellen, heute):
     for t, antwort in tore.items():
         if antwort != "ja":
             e.hinweis(f"{k}: Tor „{t}“ steht auf {antwort}, so nicht produzieren")
-    for m in MERKMALE:
+    for m in MERKMALE + (("Signale",) if neu else ()):
         if not f.get(m):
             continue
         r = re.match(r"(\w+) \[(\w+)\] *(.*)", f[m])
@@ -159,6 +176,14 @@ def pruefe_karte(e, titel, f, quellen, heute):
     fenster = f.get("Fenster", "")
     if fenster and fenster not in FRIST:
         e.fehler(f"{k}: Fenster muss A bis E sein")
+    if neu and fenster in ("C", "D"):
+        e.fehler(f"{k}: Fenster {fenster} (zeitlos) gibt es seit 01.01.2027 nicht mehr, ein aktueller Anlass ist Pflicht")
+    if neu and f.get("Anlass") and not f["Anlass"].startswith("<"):
+        a = datum(f["Anlass"][:10])
+        if not a:
+            e.fehler(f"{k}: „Anlass“ beginnt mit dem Datum (JJJJ-MM-TT)")
+        elif (geprueft - a).days > 7:
+            e.hinweis(f"{k}: Anlass war {(geprueft - a).days} Tage alt, als geprüft wurde. Was ist daran jetzt neu?")
     for name in ("Ereignis", "Geprüft"):
         d = datum(f.get(name, ""))
         if f.get(name) and not d and not (name == "Ereignis" and f[name].startswith("zeitlos")):
@@ -258,8 +283,12 @@ def schon(a, e):
         print("Kein Treffer in skripte/ (Wortvergleich, andere Wörter für dieselbe Sache werden nicht erkannt).")
 
 
+# SOCS=CAI heißt bei YouTube „nicht notwendige Cookies abgelehnt“.
+KOPF = {"User-Agent": "Mozilla/5.0", "Accept-Language": "de-DE,de;q=0.9", "Cookie": "SOCS=CAI"}
+
+
 def lade(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=KOPF), timeout=20) as r:
         return r.read(3_000_000).decode("utf-8", "ignore")
 
 
@@ -269,6 +298,155 @@ def eintraege(xml):
         g = lambda tag: sauber((re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", x, re.S) or ["", ""])[1])
         if g("title"):
             yield g("title"), g("link")
+
+
+def stand():
+    return f"Stand {dt.datetime.now():%d.%m.%Y, %H:%M} Uhr"
+
+
+def trendliste(xml):
+    """(Suchbegriff, „1000+“, erste Meldung dazu) aus dem Trends-Feed."""
+    for x in xml.split("<item>")[1:]:
+        g = lambda tag: html.unescape((re.search(rf"<{tag}>(.*?)</{tag}>", x, re.S) or ["", ""])[1]).strip()
+        yield g("title"), g("ht:approx_traffic") or "?", g("ht:news_item_title")
+
+
+def anstieg(tage):
+    """tage: [{Artikel: Abrufe}], neuester zuerst. Gibt (Abrufe, Faktor oder None, Artikel), stärkste zuerst. None = vorher nicht in den Top 1000."""
+    neu, alt = tage[0], tage[1:]
+    for name, n in sorted(neu.items(), key=lambda x: -x[1]):
+        if ":" in name or name == "Hauptseite":
+            continue
+        frueher = [t[name] for t in alt if name in t]
+        faktor = n / statistics.median(frueher) if len(frueher) > len(alt) / 2 else None
+        if faktor is None or faktor >= 2:
+            yield n, faktor, name.replace("_", " ")
+
+
+def trends(a, e):
+    gut = 0
+    try:
+        print(f"## Google Trends DE ({stand()}, Suchen laut Google, grob gerundet)")
+        for begriff, n, meldung in trendliste(lade(TRENDS)):
+            gut += 1
+            print(f"- {n:>8}  {begriff}  |  {meldung[:110]}")
+    except Exception as f:  # noqa: BLE001
+        e.hinweis(f"Quelle ausgefallen: Google Trends ({type(f).__name__}: {f})"[:120])
+
+    def tag(d):
+        try:
+            return {x["article"]: x["views"] for x in json.loads(lade(f"{WIKI}{d:%Y/%m/%d}"))["items"][0]["articles"]}
+        except Exception:  # noqa: BLE001 – der jüngste Tag fehlt oft noch
+            return {}
+    heute = dt.date.today()
+    daten = [heute - dt.timedelta(i) for i in range(1, 10)]
+    with ThreadPoolExecutor(3) as pool:
+        da = [(d, t) for d, t in zip(daten, pool.map(tag, daten)) if t]
+    if len(da) < 4:
+        e.hinweis(f"Wikipedia: nur {len(da)} Tage abrufbar, kein Anstieg berechnet")
+    else:
+        gut += 1
+        print(f"\n## Wikipedia DE, Abrufe am {da[0][0]:%d.%m.%Y}, mindestens verdoppelt gegen die {len(da) - 1} Tage davor")
+        for n, faktor, name in list(anstieg([t for _, t in da]))[:a.je]:
+            print(f"- {n:>8}  {'neu  ' if faktor is None else f'x{faktor:.1f} '}  {name}")
+    if not gut:
+        raise NichtGeprueft("keine Trendquelle erreichbar")
+    print("\nSport, Fernsehen und Todesfälle überwiegen oft. Ein Suchtrend zeigt Interesse, nicht dass es eine Geschichte gibt.")
+
+
+def videos(xml):
+    for x in xml.split("<entry>")[1:]:
+        g = lambda muster: (re.search(muster, x, re.S) or ["", ""])[1]
+        if g(r'views="(\d+)"'):
+            yield {"aufrufe": int(g(r'views="(\d+)"')), "zeit": dt.datetime.fromisoformat(g(r"<published>(.*?)</published>")), "titel": html.unescape(g(r"<title>(.*?)</title>")),
+                   "id": g(r"videoId>(.*?)<"), "art": "Short" if "/shorts/" in x else "Video"}
+
+
+def ausreisser_finden(liste, jetzt, faktor=2.0):
+    """Shorts nur mit Shorts, Videos nur mit Videos vergleichen. Der Median kommt nur aus Veröffentlichungen, die älter als ein Tag sind."""
+    for art in ("Short", "Video"):
+        gruppe = [v for v in liste if v["art"] == art]
+        for v in gruppe:
+            andere = [w["aufrufe"] for w in gruppe if w is not v and (jetzt - w["zeit"]).total_seconds() > 86400]
+            if len(andere) >= 3 and statistics.median(andere) and v["aufrufe"] >= faktor * statistics.median(andere):
+                yield {**v, "faktor": v["aufrufe"] / statistics.median(andere), "vergleich": len(andere)}
+
+
+def ausreisser(a, e):
+    namen = [k.lstrip("@") for k in a.kanaele] or KANAELE
+
+    def hole(k):
+        try:
+            kennung = re.search(r'"externalId":"(UC[\w-]{22})"', lade(f"https://www.youtube.com/@{urllib.parse.quote(k)}"))[1]
+            return list(videos(lade(f"https://www.youtube.com/feeds/videos.xml?channel_id={kennung}")))
+        except Exception as f:  # noqa: BLE001
+            return f"{type(f).__name__}: {f}"
+    with ThreadPoolExecutor(6) as pool:
+        alle = list(zip(namen, pool.map(hole, namen)))
+    jetzt, funde, gut = dt.datetime.now(dt.timezone.utc), [], 0
+    for k, r in alle:
+        if isinstance(r, str) or not r:
+            e.hinweis(f"Kanal nicht lesbar: @{k} ({str(r)[:60]})")
+            continue
+        gut += 1
+        funde += [(v, k) for v in ausreisser_finden(r, jetzt) if (jetzt - v["zeit"]).days <= a.tage]
+    if not gut:
+        raise NichtGeprueft("kein Kanal lesbar")
+    print(f"## Mindestens doppelt so viele Aufrufe wie üblich, höchstens {a.tage} Tage alt ({stand()}, {gut} Kanäle)")
+    for v, k in sorted(funde, key=lambda x: -x[0]["faktor"]):
+        print(f"- x{v['faktor']:.1f}  {v['aufrufe']:>8}  {v['zeit']:%d.%m.}  {v['art']}  @{k}: {v['titel'][:90]}  (Vergleich: {v['vergleich']})  https://youtu.be/{v['id']}")
+    print("Grundlage sind nur die letzten 15 Veröffentlichungen je Kanal. Der Faktor sagt, dass etwas lief, nicht warum.")
+
+
+def zahl(s):
+    m = re.search(r"([\d.,]+)\s?(Mio|Mrd)?", s.replace("\xa0", " "))
+    if not m:
+        return 0
+    return int(float(m[1].replace(".", "").replace(",", ".")) * {"Mio": 1e6, "Mrd": 1e9}[m[2]]) if m[2] else int(re.sub(r"\D", "", m[1]) or 0)
+
+
+def suchtreffer(seite):
+    m = re.search(r"ytInitialData\s*=\s*(\{.+?\});</script>", seite, re.S)
+    if not m:
+        raise ValueError("YouTube liefert keine Trefferliste")
+    funde = {}
+
+    def geh(x):
+        if isinstance(x, dict):
+            v = x.get("videoRenderer")
+            if v and "videoId" in v:
+                t = lambda n: v.get(n, {}).get("simpleText", "?")
+                funde[v["videoId"]] = (zahl(t("viewCountText")), t("publishedTimeText"), t("lengthText"), (v.get("ownerText", {}).get("runs") or [{}])[0].get("text", "?"), v["title"]["runs"][0]["text"])
+            for y in x.values():
+                geh(y)
+        elif isinstance(x, list):
+            for y in x:
+                geh(y)
+    geh(json.loads(m[1]))
+    return sorted(funde.values(), reverse=True)
+
+
+def messen(a, e):
+    def hole(q):
+        try:
+            return suchtreffer(lade("https://www.youtube.com/results?sp=CAMSAggD&search_query=" + urllib.parse.quote(q)))
+        except Exception as f:  # noqa: BLE001
+            return f"{type(f).__name__}: {f}"
+    with ThreadPoolExecutor(4) as pool:
+        alle = list(zip(a.suchen, pool.map(hole, a.suchen)))
+    print(f"YouTube, diese Woche, nach Aufrufen ({stand()})")
+    gut = 0
+    for q, r in alle:
+        if isinstance(r, str):
+            e.hinweis(f"Suche fehlgeschlagen: {q} ({r[:80]})")
+            continue
+        gut += 1
+        print(f"\n## {q}: {len(r)} Treffer auf der ersten Seite")
+        for n, alter, laenge, kanal, titel in r[:a.je]:
+            print(f"- {n:>8}  {alter}  {laenge}  {kanal}: {titel[:90]}")
+    if not gut:
+        raise NichtGeprueft("keine Suche gelungen")
+    print("\nHohe Zahlen zeigen Interesse, wenige Treffer nur wenig Angebot. YouTube übersetzt Titel: Sprache am Video prüfen. Passt der Treffer überhaupt zum Thema?")
 
 
 def signale(a, e):
@@ -302,6 +480,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="was", required=True)
     s.add_parser("signale").add_argument("--je", type=int, default=6)
+    s.add_parser("trends").add_argument("--je", type=int, default=25)
+    x = s.add_parser("ausreisser")
+    x.add_argument("kanaele", nargs="*")
+    x.add_argument("--tage", type=int, default=7)
+    x = s.add_parser("messen")
+    x.add_argument("suchen", nargs="+")
+    x.add_argument("--je", type=int, default=5)
     s.add_parser("schon").add_argument("woerter", nargs="+")
     x = s.add_parser("pruefen")
     x.add_argument("datei")
@@ -309,7 +494,7 @@ def main():
     s.add_parser("liste").add_argument("datei")
     a = p.parse_args()
     e = Ergebnis()
-    {"signale": signale, "schon": schon, "pruefen": pruefen, "liste": liste}[a.was](a, e)
+    {"signale": signale, "trends": trends, "ausreisser": ausreisser, "messen": messen, "schon": schon, "pruefen": pruefen, "liste": liste}[a.was](a, e)
     for b in e.befunde:
         print(f"{b['stufe']}: {b['text']}")
     return e

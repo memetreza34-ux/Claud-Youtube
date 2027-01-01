@@ -12,6 +12,8 @@ Maßgeblich für alle Videos (9:16 und 16:9). Ziel: **die klarste und stärkste 
 - **Zusammenspiel:** Bild, Stimme, Musik, Geräusche und Kamera meinen im selben Moment dasselbe. Natürliche Betonung, gezielte Pausen.
 - **Übergänge** abwechslungsreich, aber aus dem Inhalt: Etwas bleibt stehen, öffnet sich oder wird zum nächsten Gegenstand. Ein harter Schnitt ist auch einer.
 
+**Referenz für die Qualität: Reel 21** (Arman, 01.01.2027). Beibehalten: Begrüßung nach der Hook in der bekannten Anfangsanimation, Figur, hochwertige 2D-Motion-Graphics, gezielte Blender-Szenen mit Licht und Tiefe, echte Bilder im Querformat-Fenster, lesbare Originaldokumente, passende Musik und Geräusche, eigenes Cover. **Nicht wiederholen:** Motiv und Schauplatz. Jedes Thema bekommt eine eigene Bildidee, nicht wieder einen Gegenstand auf einem Holztisch.
+
 ## 1. Was braucht der Gedanke?
 | Der Zuschauer fragt | Zeigen |
 |---|---|

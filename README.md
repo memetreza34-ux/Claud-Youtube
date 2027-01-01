@@ -1,6 +1,6 @@
 # Der Strichermittler (Claud-Youtube)
 
-YouTube- und Social-Media-Kanal: Nachrichten, Politik, Tech-Skandale, Prozesse und Betrug, seriös erklärt von einer anonymen Detektivfigur. Dieses Repo enthält Code und Texte, keine Medien.
+YouTube- und Social-Media-Kanal: aktuelle Skandale, Kontroversen und folgenreiche Entscheidungen, sachlich untersucht von einer anonymen Detektivfigur. Dieses Repo enthält Code und Texte, keine Medien.
 
 - **Agenten starten hier:** [AGENTS.md](AGENTS.md) (Claude zusätzlich [CLAUDE.md](CLAUDE.md))
 - **Aktueller Stand:** [PROJEKTSTAND.md](PROJEKTSTAND.md)

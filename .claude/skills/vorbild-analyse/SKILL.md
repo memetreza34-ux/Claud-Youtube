@@ -17,6 +17,8 @@ Werbung, Cookie-Wand und versteckter Browser bremsen den Browser-Weg aus. Deshal
 6. **Text ohne Abspielen:** `python3 -I tools/yt_text.py ID [ID …] --max 1200` → Untertitel als kompakter Text (Original-Sprache, gleichmäßig gekürzt, ganzer Text in `/Volumes/T7/strichermittler-tmp/texte/`). Für Tutorials und Skript-Analysen der schnellste und günstigste Weg; Videos nacheinander holen (sonst sperrt YouTube kurz).
 Nur für Transkript oder echte Bewegung (Animationstempo) den Browser-Weg unten nehmen.
 
+**Was läuft gerade ungewöhnlich gut?** `python3 tools/themen.py ausreisser @kanal …` vergleicht jedes neue Video mit der üblichen Leistung seines Kanals. Zuerst diese Videos ansehen: Welche Frage, welcher Einstieg, was blieb offen? Das Thema nur aufgreifen, wenn wir etwas Neues dazu klären.
+
 ## Vorgehen im eingebauten Browser (`mcp__Claude_Browser__*`)
 0. Cookie-Wand: „Alle ablehnen“. Ist das Browser-Fenster versteckt, spielt das Video nicht ab (Seite läuft im Hintergrund) → Schnellweg nutzen.
 1. **Kanal:** `https://www.youtube.com/@<kanal>/videos`, Reiter „Beliebt“ klicken. Liste per JavaScript auslesen: `[...document.querySelectorAll('ytd-rich-item-renderer')].map(e=>e.innerText)` → Titel, Länge, Aufrufe.
