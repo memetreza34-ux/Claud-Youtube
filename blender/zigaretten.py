@@ -134,6 +134,7 @@ def drehkoerper(name, profil, mat, ort, ecken=64):
 def fahrt(stationen, mm=50, blende=None):
     """Kamera über mehrere Stationen: (bild, ort, ziel). Weich, mit Schärfe auf dem Ziel."""
     k = kamera(stationen[0][1], stationen[0][2], mm)
+    k.data.clip_start = 0.2  # zu nah gesetzt, blitzen dicht liegende Flächen auf
     z = leer("Ziel")
     c = k.constraints.new("TRACK_TO")
     c.target, c.track_axis, c.up_axis = z, "TRACK_NEGATIVE_Z", "UP_Y"
@@ -764,8 +765,8 @@ def tisch():
     welt((0.06, 0.09, 0.15), 0.05)
     tischplatte(24, 24)
     packung((0, -0.95, 0), (0, 0, R(-10)))
-    lagen = {"1989": (b("neunundachtzig", 0.15), (-0.62, 1.50, 0.0), 8, -0.78), "2005": (b("wieder", -0.35), (0.24, 1.26, 0.14), -6, -0.26), "2017": (b("wieder", 0.35), (0.02, 0.98, 0.28), 2.5, 0.26),
-             "2026": (b("rechnungshof2", 0.15), (0.34, 0.70, 0.42), -3.0, 0.78)}
+    lagen = {"1989": (b("neunundachtzig", 0.15), (-0.62, 1.50, 0.0), 8, -0.78), "2005": (b("wieder", -0.35), (-0.08, 1.26, 0.14), -6, -0.26), "2017": (b("wieder", 0.35), (0.20, 0.98, 0.28), 2.5, 0.26),
+             "2026": (b("rechnungshof2", 0.15), (0.36, 0.70, 0.42), -3.0, 0.78)}
     zs = b("schaetzungen", 1.12)  # „zusammengezählt“: die vier Hefte rücken bündig zu einem Stapel
     for i, (j, (f, ort, w, rt)) in enumerate(lagen.items()):
         o = bericht(j, ort, (0, 0, R(w)), rt)
@@ -782,14 +783,13 @@ def tisch():
     sonne = lampe("SPOT", (-7, 4, 8), (0, 0.6, 0), 0, (1.0, 0.86, 0.66), 0.03)
     sonne.data.spot_size, sonne.data.spot_blend = R(46), 0.2
     n1, n2 = b("neunundachtzig", -0.5), b("siebzehn", 0.2)
-    # Bei „1989“ steht das Licht ruhig auf dem ersten Bericht, danach zieht es mit jedem weiteren einmal vorüber
+    # Das Fensterlicht wandert einmal langsam in eine Richtung, die fallenden Berichte tragen den Satz
     zi = leer("Sonnenziel", (0, 0.7, 0))
     sonne.rotation_euler = (0, 0, 0)
     c = sonne.constraints.new("TRACK_TO")
     c.target, c.track_axis, c.up_axis = zi, "TRACK_NEGATIVE_Z", "UP_Y"
-    w1 = b("wieder", -0.85)
-    keil(sonne, "location", [(n1, (-7.5, 4.6, 5.4)), (w1, (-6.0, 5.0, 6.4)), ((w1 + n2) // 2, (0.5, 5.5, 9.0)), (n2 + 8, (7.5, 4.6, 5.6))])
-    hell(sonne, [(0, 0), (n1, 0), (n1 + 16, 3600), (w1, 3600), ((w1 + n2) // 2, 4600), (n2 + 8, 900), (b("gekostet", -1), 0)])
+    keil(sonne, "location", [(n1, (-7.6, 4.6, 5.6)), (n2 + 14, (-4.4, 5.3, 6.6))])
+    hell(sonne, [(0, 0), (n1, 0), (n1 + 16, 3600), (n2 + 14, 3600), (b("gekostet", -1.5), 0)])
     rahmen = leer("Rahmen")
     rahmen.parent = sonne
     for i in range(-2, 3):
@@ -799,7 +799,7 @@ def tisch():
     hell(raumlicht, [(0, 0), (d0, 0), (n1, 90), (kost - 10, 90), (kost + 14, 34), (b("rechnungshof2", 0), 80), (ang - 4, 80), (ang + 16, 24), (aus - 1, 24), (aus + 1, 0)])
     warm = lampe("AREA", (-3.0, 0.4, 3.0), (0, 0.6, 0.2), 0, (1.0, 0.70, 0.40), 1.4)
     hell(warm, [(0, 0), (d0, 0), (n1, 70), (kost - 10, 70), (kost + 14, 14), (b("rechnungshof2", 0), 70), (ang - 4, 70), (ang + 16, 10), (aus - 1, 10), (aus + 1, 0)])
-    lampe("AREA", (1.5, 0.35, 1.3), (0, -0.95, 0.45), 9, (1.0, 0.36, 0.06), 0.4)
+    hell(lampe("AREA", (1.5, 0.35, 1.3), (0, -0.95, 0.45), 9, (1.0, 0.36, 0.06), 0.4), [(0, 9), (aus - 1, 9), (aus, 0)], "LINEAR")
     nur_hand = bpy.data.collections.new("Nur Hand")
     for ort, w, farbe in (((-1.2, -4.6, 3.4), 150, (1.0, 0.80, 0.58)), ((2.6, 0.9, 3.6), 260, (1.0, 0.40, 0.08)), ((-1.6, 0.6, 2.6), 120, (1.0, 0.40, 0.08))):
         hl = lampe("AREA", ort, (0.9, -0.95, 1.6), 0, farbe, 0.6)
@@ -811,7 +811,7 @@ def tisch():
         nur_hand.objects.link(q)
     kl = b("klaut2", 0.0)
     griff(h, [(0, 0.12), (kl - 16, 0.18), (kl + 4, 0.62), (kl + 40, 0.70)])
-    ziel = Vector((0.93, -0.94, 2.25))
+    ziel = Vector((0.93, -0.94, 2.46))
     schraeg = Vector((0.80, 0.0, 0.60))
     keil(h, "location", [(0, ziel + schraeg * 9), (b("angst", -0.35), ziel + schraeg * 2.3), (b("angst", 0.75), ziel + schraeg * 0.42), (kl + 4, ziel + schraeg * 0.06), (kl + 60, ziel)])
     # Finger zeigen schräg nach unten links, Handfläche nach unten, Daumen zur Kamera

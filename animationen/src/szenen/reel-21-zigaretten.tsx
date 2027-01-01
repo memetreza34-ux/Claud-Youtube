@@ -107,7 +107,7 @@ const Steuer: React.FC<{ s: number }> = ({ s }) => {
       <Wort x={752} y={498} k={von(s, Z.haelfte + 0.45, 0.35) * (1 - von(s, Z.verzichtet - 0.95, 0.25))} g={52} farbe="#ff9a4d">Tabaksteuer</Wort>
       <Wort x={245} y={1236} k={zwei} g={48}>geschenkt</Wort>
       <Wort x={800} y={1236} k={zwei} g={48}>gekauft</Wort>
-      {s > Z.aber - 0.1 && <Quelle top={202}>Vereinfacht, Anteil je nach Marke · Bundesrechnungshof 2026</Quelle>}
+      {s > Z.aber - 0.1 && <Quelle top={202}>Vereinfacht, je nach Marke · Bundesrechnungshof</Quelle>}
     </AbsoluteFill>
   );
 };
@@ -167,11 +167,11 @@ const Zeilen: React.FC<{ s: number; ab: number; m: number; top: number; reihen: 
   return (
     <AbsoluteFill>
       {seite && (
-        <div style={{ position: "absolute", left: 70, top: top - 150, width: 940, height: 1000, overflow: "hidden", borderRadius: 4, rotate: "1.6deg", translate: `0px ${-14 * lauf}px`, filter: "brightness(0.42) blur(1px)", boxShadow: "0 40px 90px rgba(0,0,0,0.8)" }}>
+        <div style={{ position: "absolute", left: 70, top: top - 128, width: 940, height: 1000, overflow: "hidden", borderRadius: 4, rotate: "1.6deg", translate: `0px ${-14 * lauf}px`, filter: "brightness(0.42) blur(1px)", boxShadow: "0 40px 90px rgba(0,0,0,0.8)" }}>
           <Img src={datei(seite)} style={{ position: "absolute", width: 940, top: -seiteY }} />
         </div>
       )}
-      <div style={{ position: "absolute", left: 40, top, width: 1000, padding: "34px 0 34px 46px", boxSizing: "border-box", borderRadius: 4, background: "#fff", rotate: `${dreh - 2 * (1 - vor)}deg`, scale: String(0.8 + 0.2 * vor + 0.018 * lauf), translate: `0px ${90 * (1 - vor)}px`, opacity: Math.min(1, vor * 3), filter: `brightness(${1 - 0.72 * dunkel})`, boxShadow: "0 40px 90px rgba(0,0,0,0.85)" }}>
+      <div style={{ position: "absolute", left: 40, top, width: 1000, padding: "34px 0 34px 46px", boxSizing: "border-box", borderRadius: 4, background: "#fff", rotate: `${dreh - 2 * (1 - vor)}deg`, scale: String(0.8 + 0.2 * vor + 0.018 * lauf), translate: `0px ${90 * (1 - vor)}px`, opacity: Math.min(1, vor * 14), filter: `brightness(${1 - 0.72 * dunkel})`, boxShadow: "0 40px 90px rgba(0,0,0,0.85)" }}>
         {reihen.map((r, i) => (
           <div key={i} style={{ position: "relative", height: 62 * m, display: "flex", alignItems: "center", opacity: frei === i ? 1 - Math.min(1, dunkel * 3) : 1 }}>
             {r.map((t) => typeof t === "string"
@@ -201,7 +201,7 @@ const Amt: React.FC<{ s: number }> = ({ s }) => {
       <Fenster src={datei("foto/bmf.jpg")} s={s} ab={T.amt} top={282} hoehe={600 - 270 * b} breit={1090} y={-22 - 120 * b} k={von(s, T.amt, 0.5, 0, 1, FAHRT)} />
       <div style={{ position: "absolute", left: 60, top: 916 - 412 * b, opacity: von(s, T.amt + 0.35, 0.3), fontFamily: ANTON_SCHRIFT, fontSize: 84, lineHeight: 1.2, color: "#fff", textShadow: "0 4px 14px #000, 0 8px 26px #000" }}>FINANZMINISTERIUM</div>
       <Zeilen s={s} ab={Z.inzwischen + 1.75} m={1.85} top={630} dreh={0.4} reihen={[[["26a-1", 399]], [["26a-2", 428]], [["26a-3", 374]], [["26a-4", 489]], [["26a-5", 217]]]}
-        marken={[{ zeile: 0, breite: 399, ab: Z.inzwischen + 2.35 }, { zeile: 1, breite: 314, ab: Z.inzwischen + 2.65 }]} />
+        marken={[{ zeile: 2, breite: 374, ab: Z.inzwischen + 2.5 }, { zeile: 3, breite: 489, ab: Z.inzwischen + 2.85 }]} />
       <Quelle top={202}>Foto: Gerd Eichmann, CC BY 4.0</Quelle>
       {b > 0.5 && <Quelle top={238}>Text: Bundesrechnungshof 2026</Quelle>}
     </AbsoluteFill>
@@ -212,10 +212,10 @@ const Gesetz: React.FC<{ s: number }> = ({ s }) => {
   const b = von(s, Z.blieb - 0.7, 0.5, 0, 1, FAHRT);
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", inset: 0, translate: `0px ${1300 * (1 - von(s, T.gesetz, 0.55, 0, 1, FAHRT)) - 60 * b}px`, scale: String(1 - 0.06 * b), filter: `brightness(${1 - 0.6 * b})` }}>
+      <div style={{ position: "absolute", inset: 0, translate: `0px ${-1500 * (1 - von(s, T.gesetz, 0.55, 0, 1, FAHRT)) - 60 * b}px`, scale: String(1 - 0.06 * b), filter: `brightness(${1 - 0.6 * b})` }}>
         <Blatt src={datei("dok/bgbl-309.jpg")} seite={1800} x={150} y={190} b={1500} h={1200} top={400} s={s} dreh={-0.6} stellen={[{ x: 552, y: 908, b: 695, h: 33, ab: Z.hoehere - 0.1 }]} />
       </div>
-      <Zeilen s={s} ab={Z.blieb - 0.8} m={2.75} top={560} dreh={0.5} reihen={[[["26b-1", 306]], [["26b-2", 267]], [["26b-3", 319]], [["26b-4", 277]]]} marken={[{ zeile: 1, breite: 186, ab: Z.blieb - 0.02 }]} />
+      <Zeilen s={s} ab={Z.blieb - 0.8} m={2.3} top={655} dreh={0.5} reihen={[[["26b-1", 306]], [["26b-2", 267]], [["26b-3", 319]], [["26b-4", 277]]]} marken={[{ zeile: 1, breite: 186, ab: Z.blieb - 0.02 }]} />
       <Quelle top={232}>{b > 0.5 ? "Bundesrechnungshof 2026 über das neue Gesetz" : "Bundesgesetzblatt, 20. Oktober 2026"}</Quelle>
     </AbsoluteFill>
   );
@@ -229,7 +229,7 @@ const Beleg: React.FC<{ s: number }> = ({ s }) => {
       <Zeilen s={s} ab={T.beleg} m={m} top={430} seite="dok/brh-2026-s2.jpg" seiteY={560} dunkel={g} frei={3} reihen={[[["26c-1", 373]], [["26c-2", 352]], [["26c-3", 293]], [["26c-4", 304]], [["26c-5", 232]]]}
         marken={[{ zeile: 0, breite: 373, ab: Z.allein + 0.1 }]} />
       {g > 0 && (
-        <div style={{ position: "absolute", left: 86 - 66 * g, top: 911 - 171 * g, width: 304 * m + (1040 - 304 * m) * g, background: "#fff", borderRadius: 4, opacity: Math.min(1, g * 6), scale: String(1 + 0.03 * puls), rotate: `${-0.5 - 0.7 * g}deg`, boxShadow: `0 ${30 * g}px ${90 * g}px rgba(0,0,0,0.9), 0 0 ${120 * g}px rgba(255,190,40,0.28)` }}>
+        <div style={{ position: "absolute", left: 86 - 40 * g, top: 911 - 165 * g, width: 304 * m + (988 - 304 * m) * g, background: "#fff", borderRadius: 4, opacity: Math.min(1, g * 6), scale: String(1 + 0.03 * puls), rotate: `${-0.5 - 0.7 * g}deg`, boxShadow: `0 ${30 * g}px ${90 * g}px rgba(0,0,0,0.9), 0 0 ${120 * g}px rgba(255,190,40,0.28)` }}>
           <Img src={datei("dok/z-26c-4.png")} style={{ display: "block", width: "100%" }} />
           <div style={{ position: "absolute", inset: 0, background: GELB, mixBlendMode: "multiply" }} />
         </div>
@@ -319,7 +319,7 @@ export const Reel21Zigaretten: React.FC = () => {
       <Ton ab={T.gesetz} src={klang("papier")} v={0.3} />
       <Ton ab={Z.blieb - 0.75} src={klang("papier")} v={0.26} />
       <Ton ab={Z.schaetzungen + 1.05} src={eigen("kippen")} v={0.4} />
-      <Ton ab={Z.tabak - 0.88} src={eigen("schachtel")} v={0.36} />
+      <Ton ab={Z.tabak - 0.84} src={eigen("schachtel")} v={0.24} />
       <Ton ab={Z.tabak - 0.58} src={eigen("schachtel")} v={0.26} />
       <Ton ab={Z.angst + 0.1} src={eigen("leder")} v={0.34} />
       <Ton ab={T.beleg} src={klang("papier")} v={0.34} />
@@ -339,7 +339,7 @@ export const CoverZigaretten: React.FC = () => (
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,4,7,0.78) 0%, rgba(3,4,7,0.62) 26%, rgba(3,4,7,0) 40%, rgba(3,4,7,0) 72%, rgba(3,4,7,0.75) 88%)" }} />
     <div style={{ position: "absolute", left: 40, right: 40, top: 262, textAlign: "center", fontFamily: ANTON_SCHRIFT, color: "#fff", lineHeight: 1.12, textShadow: "0 8px 30px #000" }}>
       <div style={{ fontSize: 158, whiteSpace: "nowrap" }}>600 ZIGARETTEN</div>
-      <div style={{ fontSize: 133, color: GELB, whiteSpace: "nowrap" }}>OHNE TABAKSTEUER?</div>
+      <div style={{ fontSize: 126, color: GELB, whiteSpace: "nowrap" }}>OHNE TABAKSTEUER?</div>
     </div>
   </AbsoluteFill>
 );
