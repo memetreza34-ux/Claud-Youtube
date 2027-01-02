@@ -1,5 +1,5 @@
 # Reel 22 – Der Spritpreisdeckel
-Stand 01.01.2027: Konzept, nichts produziert. Text: `skripte/sprechtexte/reel-22-spritpreisdeckel.txt`.
+Stand 02.01.2027: vollständig produziert, nicht veröffentlicht ([Bericht](../docs/qualitaetsueberarbeitung/phase-15-reel-22.md)). Text: `skripte/sprechtexte/reel-22-spritpreisdeckel.txt`.
 **Zeitfenster:** Erster Höchstpreis am 05.01.2027, gültig ab 06.01., 12 Uhr. Erscheinen am 5. oder 6. Januar.
 
 # Thema: Spritpreisdeckel ab dem 6. Januar

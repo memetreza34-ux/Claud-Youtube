@@ -100,6 +100,9 @@ const Fenster: React.FC<{ src: string; top: number; hoehe: number; s: number; ab
     </div>
   );
 };
+const Binde: React.FC<{ s: number; ab: number; top: number; children: React.ReactNode }> = ({ s, ab, top, children }) => (
+  <div style={{ position: "absolute", left: 40, top, padding: "14px 26px", background: "rgba(5,8,12,0.9)", borderLeft: `8px solid ${ORANGE}`, opacity: von(s, ab, 0.3), fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 46, color: "#fff" }}>{children}</div>
+);
 const Gross: React.FC<{ s: number; ab: number; top: number; g?: number; children: React.ReactNode }> = ({ s, ab, top, g = 96, children }) => (
   <div style={{ position: "absolute", left: 44, top, opacity: von(s, ab, 0.3), translate: `${-30 * (1 - von(s, ab, 0.4))}px 0px`, whiteSpace: "nowrap", fontFamily: ANTON_SCHRIFT, fontSize: g, lineHeight: 1.2, color: "#fff", textShadow: "0 8px 26px #000" }}>{children}</div>
 );
@@ -136,8 +139,10 @@ const Karte: React.FC<{ s: number }> = ({ s }) => {
 /* 9/10: Nur die Spitze wird gekappt, sie ist 6 bis 8 Euro wert */
 const Kurve: React.FC<{ s: number }> = ({ s }) => {
   const d = ort("kurve", "deckel", s), fort = von(s, Z.abseits - 0.45, 0.25), z = von(s, Z.sechs - 0.08, 0.3, 0, 1, FAHRT), j = von(s, Z.ganzen - 0.1, 0.4, 0, 1, FAHRT), r = von(s, Z.rwi - 0.25, 0.45, 0, 1, FAHRT) * (1 - fort);
+  // Langsames Herangehen, solange die Kurve steht; die 3D-Fahrt zum Kalender nimmt es wieder zurück
+  const nah = 1 + 0.04 * von(s, Z.rwi - 0.2, Z.abseits - 0.5 - Z.rwi + 0.2, 0, 1, LINEAR) * (1 - von(s, Z.abseits - 0.5, 0.9, 0, 1, FAHRT));
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ scale: String(nah), transformOrigin: "50% 45%" }}>
       <Film szene="kurve" s={s} bis={Math.round((T.zurueck + 0.3 - FILM.kurve) * 30)} />
       <AbsoluteFill style={{ height: 330, background: "linear-gradient(180deg, rgba(4,6,9,0.8), rgba(4,6,9,0))" }} />
       <Wort x={190} y={d[1] - 54} k={von(s, Z.hilft - 0.4, 0.3) * (1 - fort)} g={50} farbe="#ffa05a">Deckel</Wort>
@@ -150,7 +155,7 @@ const Kurve: React.FC<{ s: number }> = ({ s }) => {
       )}
       {r > 0 && <Quelle top={480} k={r}>Leibniz-Institut für<br />Wirtschaftsforschung</Quelle>}
       {z > 0 && (
-        <AbsoluteFill>
+        <AbsoluteFill style={{ opacity: 1 - von(s, T.zurueck - 0.1, 0.15) }}>
           <div style={{ position: "absolute", left: 0, right: 0, top: 122, textAlign: "center", opacity: z, scale: String(0.86 + 0.14 * z), fontFamily: ANTON_SCHRIFT, fontSize: 150, lineHeight: 1.15, color: "#fff", whiteSpace: "nowrap", textShadow: "0 8px 30px #000, 0 0 60px rgba(0,0,0,0.9)" }}><span style={{ display: "inline-block", translate: `${262 * (1 - j)}px 0px` }}>6–8 €</span> <span style={{ opacity: j }}>IM JAHR</span></div>
           <div style={{ position: "absolute", left: 0, right: 0, top: 302, textAlign: "center", opacity: von(s, Z.euro - 0.2, 0.3), fontFamily: TEXT_SCHRIFT, fontWeight: 700, fontSize: 34, lineHeight: 1.25, color: "#eef1f4", textShadow: "0 2px 6px #000, 0 0 16px #000" }}>RWI-Rechnung für ein ganzes Jahr, 800 Liter,<br />ohne 12-Uhr-Regel, ohne Autobahn</div>
         </AbsoluteFill>
@@ -165,7 +170,7 @@ const Blatt: React.FC<{ s: number }> = ({ s }) => {
   const v = von(s, T.blatt + 0.05, 0.55, 0, 1, FAHRT), w = von(s, T.zeile, 0.5, 0, 1, FAHRT), m = 0.70, zug = von(s, Z.begruendung + 0.1, 1.3, 0, 1, RUHIG);
   const reihe = ([n, b]: [string, number]) => <Img key={n} src={datei(`dok/z-${n}.png`)} style={{ display: "block", height: 129 * m, width: b * m, marginBottom: 6 }} />;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ scale: String(von(s, T.zeile, REEL22_SEK - T.zeile, 1, 1.04, LINEAR)), transformOrigin: "50% 40%" }}>
       <AbsoluteFill>
         <div style={{ position: "absolute", left: 60, top: 300 - 40 * w, width: 960, height: 980, overflow: "hidden", borderRadius: 4, background: "#fff", translate: `0px ${-1400 * (1 - v)}px`, rotate: `${-1.2 + 2.4 * w}deg`, scale: String(1 - 0.05 * w + 0.02 * von(s, T.blatt, 4, 0, 1, LINEAR)), filter: `brightness(${1 - 0.66 * w})`, boxShadow: "0 40px 90px rgba(0,0,0,0.85)" }}>
           <Img src={datei("dok/seite1.jpg")} style={{ position: "absolute", width: 1130, left: -84, top: -24 }} />
@@ -182,7 +187,7 @@ const Blatt: React.FC<{ s: number }> = ({ s }) => {
             </div>
           </div>
         )}
-        <Quelle top={202} k={von(s, T.blatt + 0.3, 0.3)}>Verordnung der Bundesregierung, Fassung vom 02.12.2026</Quelle>
+        <Quelle top={202} k={von(s, T.blatt + 0.55, 0.3)}>Verordnung der Bundesregierung, Fassung vom 02.12.2026</Quelle>
         {w > 0.5 && <Quelle top={242}>Begründung, Seite 15</Quelle>}
       </AbsoluteFill>
       {/* Der Deckel unterstreicht die Stelle und bleibt als Letztes stehen */}
@@ -226,7 +231,7 @@ export const Reel22Spritpreisdeckel: React.FC = () => {
       {tafel(T.lager, T.karte + 0.3, "saeule", (
         <>
           <Fenster src={datei("foto/tanklager.jpg")} s={s} ab={T.lager} top={430} hoehe={600} breit={1090} />
-          <Gross s={s} ab={T.lager + 0.3} top={1060}>GROSSHANDEL</Gross>
+          <Binde s={s} ab={T.lager + 0.3} top={1040}>Großhandel</Binde>
           <Quelle top={370}>Tanklager in Braunschweig · Foto: TeWeBs, CC BY-SA 4.0</Quelle>
         </>
       ))}
@@ -234,7 +239,7 @@ export const Reel22Spritpreisdeckel: React.FC = () => {
       {tafel(T.amt, T.teuer + 0.25, "karte", (
         <>
           <Fenster src={datei("foto/bmwk.jpg")} s={s} ab={T.amt} top={400} hoehe={690} breit={1060} y={-62} aus={-1} dx={30} dreh={-1.4} />
-          <div style={{ position: "absolute", left: 40, top: 1030, padding: "14px 26px", background: "rgba(5,8,12,0.9)", borderLeft: `8px solid ${ORANGE}`, opacity: von(s, T.amt + 0.3, 0.3), fontFamily: TEXT_SCHRIFT, fontWeight: 800, fontSize: 46, color: "#fff" }}>Bundeswirtschaftsministerium</div>
+          <Binde s={s} ab={T.amt + 0.3} top={1030}>Bundeswirtschaftsministerium</Binde>
           <Quelle top={336}>Berlin, 2009 · Foto: Karsten11, gemeinfrei</Quelle>
         </>
       ))}
@@ -306,8 +311,8 @@ export const CoverSpritpreisdeckel: React.FC = () => (
     <Img src={datei("cover.jpg")} style={{ position: "absolute", width: 1080, height: 1920 }} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,4,7,0.55) 0%, rgba(3,4,7,0.35) 26%, rgba(3,4,7,0) 40%, rgba(3,4,7,0) 72%, rgba(3,4,7,0.75) 90%)" }} />
     <div style={{ position: "absolute", left: 40, right: 40, top: 250, textAlign: "center", fontFamily: ANTON_SCHRIFT, color: "#fff", lineHeight: 1.12, textShadow: "0 8px 30px #000" }}>
-      <div style={{ fontSize: 176, whiteSpace: "nowrap" }}>DECKEL DRAUF.</div>
-      <div style={{ fontSize: 138, color: GELB, whiteSpace: "nowrap" }}>KAUM ERSPARNIS?</div>
+      <div style={{ fontSize: 134, whiteSpace: "nowrap" }}>SPRITPREISDECKEL:</div>
+      <div style={{ fontSize: 137, color: ORANGE, whiteSpace: "nowrap" }}>KAUM ERSPARNIS?</div>
     </div>
   </AbsoluteFill>
 );
