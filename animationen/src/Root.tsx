@@ -4,6 +4,7 @@ import { PHASE09_BILDER, Phase09Probe } from "./szenen/phase09-probe";
 import { PHASE10A_SEK, Phase10aProbe } from "./szenen/phase10a-probe";
 import { CoverRauchmelder, REEL20_SEK, Reel20Rauchmelder } from "./szenen/reel-20-rauchmelder";
 import { CoverZigaretten, REEL21_SEK, Reel21Zigaretten } from "./szenen/reel-21-zigaretten";
+import { CoverSpritpreisdeckel, REEL22_SEK, Reel22Spritpreisdeckel } from "./szenen/reel-22-spritpreisdeckel";
 import { FUENF_STIMMEN_SEK, FuenfStimmen } from "./szenen/fuenf-stimmen";
 import { Phase10bStandbild } from "./szenen/phase10b-standbilder";
 import { REEL_DM_SEK, ReelDm } from "./ReelDm";
@@ -186,8 +187,10 @@ export const RemotionRoot: React.FC = () => {
         {/* Phase 10b: Standbildproben zu Szene 1, 4 (mit 3D-Anschluss) und 8 */}
         <Composition id="Reel20Rauchmelder" component={Reel20Rauchmelder} durationInFrames={Math.round(REEL20_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="Reel21Zigaretten" component={Reel21Zigaretten} durationInFrames={Math.round(REEL21_SEK * 30)} fps={30} width={1080} height={1920} />
+        <Composition id="Reel22Spritpreisdeckel" component={Reel22Spritpreisdeckel} durationInFrames={Math.round(REEL22_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="CoverRauchmelder" component={CoverRauchmelder} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="CoverZigaretten" component={CoverZigaretten} durationInFrames={1} fps={30} width={1080} height={1920} />
+        <Composition id="CoverSpritpreisdeckel" component={CoverSpritpreisdeckel} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="FuenfStimmen" component={FuenfStimmen} durationInFrames={Math.round(FUENF_STIMMEN_SEK * 30)} fps={30} width={1080} height={1920} />
         <Composition id="Phase10bStandbild" component={Phase10bStandbild} defaultProps={{ szene: "1" as const, s: 5 }} durationInFrames={1} fps={30} width={1080} height={1920} />
         <Composition id="MemeDemoLang" component={MemeDemo} durationInFrames={Math.round(MEME_DEMO_SEK * 30)} fps={30} width={1920} height={1080} />
